@@ -8,9 +8,9 @@
  * 每個圖示都是裝飾（旁邊一定有文字），所以 aria-hidden ＋ focusable="false"；顏色只准
  * currentColor／none（`tests/lib/icons.test.ts` 守），尺寸由 `.icon`（components.css）給 1em。
  */
-// `extra` 是額外的 class：箭頭用它標出自己在文字的哪一側（`icon-trail`／`icon-lead`），間距規則
-// 靠它而不是 `:first-child`／`:last-child`——後兩者不計文字節點，「圖示＋一段文字」的連結裡
-// 圖示同時是 first 與 last child，兩側都會吃到間距（2026-09-23 /code-review）。
+// `extra` 是額外的 class：返回箭頭用它標出自己在文字前面（`icon-lead`），間距規則靠它而不是
+// `:first-child`——後者不計文字節點，「圖示＋一段文字」的連結裡圖示同時是 first 與 last child。
+// 沒有「在文字後面」的那一種：連結後面不接箭頭（決策，不要加回）。
 const svg = (body: string, viewBox = '0 0 24 24', extra = ''): string =>
   `<svg class="icon${extra ? ` ${extra}` : ''}" viewBox="${viewBox}" aria-hidden="true" focusable="false">${body}</svg>`;
 
@@ -22,8 +22,6 @@ export const ICONS = {
     + '<circle cx="12" cy="12" r="1.8" fill="currentColor"/>'
     + '<circle cx="16" cy="16" r="1.8" fill="currentColor"/>',
   ),
-  /** 往前（連結的「進去」）。取代文字 `→`。 */
-  arrow: svg('<path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>', undefined, 'icon-trail'),
   /** 往回（「← 活動」這種回上一層的路標）。 */
   back: svg('<path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>', undefined, 'icon-lead'),
   /** 步進的「減」（‹）。按鈕裡唯一的內容，名字由按鈕的 aria-label 給。 */

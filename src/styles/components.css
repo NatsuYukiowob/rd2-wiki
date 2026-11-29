@@ -399,11 +399,6 @@ a.row-card:active {
   margin: var(--space-2) 0 0;
   font-size: var(--fs-sm);
 }
-.home-repo a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-}
 
 .home-changelog {
   padding-top: 0;
@@ -730,8 +725,7 @@ a.row-card:active {
   flex: none;
   vertical-align: -0.125em;
 }
-/* 文字後面（或前面）接一個箭頭圖示時的間距。用 margin 不用 gap：這些連結是行內元素。
-   哪一側由圖示自己的 class 決定（見 icons.ts 的 `extra`），⚠️ 不要改回 :first-child／:last-child
-   ——它們不計文字節點，「圖示＋文字」裡圖示兩者都是，兩側都會多 4px（E2E ST4c）。 */
-a > .icon-trail { margin-inline-start: var(--space-1); }
+/* 文字前面接一個返回箭頭時的間距。用 margin 不用 gap：這些連結是行內元素。
+   靠圖示自己的 class（見 icons.ts 的 `extra`），⚠️ 不要改成 :first-child
+   ——它不計文字節點，「圖示＋文字」裡圖示同時是 first 與 last child（E2E ST4c）。 */
 a > .icon-lead { margin-inline-end: var(--space-1); }
