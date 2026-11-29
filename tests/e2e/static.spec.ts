@@ -269,6 +269,12 @@ test('ST10. 段落標題的底線撐滿它那一列，不是只有字那麼寬',
   // 同一頁會有長有短。那種標題要嘛把線交給外層那一列畫，要嘛不畫。
   for (const path of ALL_PAGES) {
     await page.goto(path);
+    // 沒選中的分頁（/rewards 的其他分類、/guide/keywords 的其他組）是 [hidden]，量不到寬度：先全部攤開。
+    // 只攤開裝著段落標題的那些，其餘的 [hidden]（空狀態提示、對話框）不動。
+    await page.evaluate(() => {
+      for (const el of document.querySelectorAll<HTMLElement>('[hidden]'))
+        if (el.matches('.sec-title') || el.querySelector('.sec-title')) el.hidden = false;
+    });
     const short = await page.locator('.sec-title').evaluateAll(els => els
       .filter(el => el.getClientRects().length > 0 && parseFloat(getComputedStyle(el).borderBottomWidth) > 0)
       .map(el => {

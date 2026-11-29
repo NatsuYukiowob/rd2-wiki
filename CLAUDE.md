@@ -226,8 +226,9 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 
 - **表面分層**：卡片、面板、下拉 `--surface-1`；次按鈕與面裡再亮一階的東西 `--surface-2`；選中 `--surface-3`；
   `--surface-0` 只給凹進去的元素（比卡片低一階）。導覽列與篩選列是不透明的 `--bg`，只靠一條底線分開。
-- **面是純色**：沒有漸層、亮邊、厚度；只有浮層（面板、下拉）帶 `--face-float`，元件裡不准自己疊 box-shadow
-  （例外只有凹進去的槽：`.pill` 與 `.board-cell` 的內陰影）。hover 是框線亮一階，**不位移**。
+- **共用元件的面是純色**（`.card`／`.row-card`／`.btn`／`.seg`／`.chip`）：沒有漸層、亮邊、厚度，靜止時沒有 box-shadow；
+  hover 是框線亮一階，**不位移**。`--face-float` 只給浮在內容或畫布上的面（面板、下拉、工具列）；
+  凹進去的槽（`.pill`、`.board-cell`）有自己的內陰影。
 - **框線跟著它落在哪個面上選**：落在 `--surface-2` 上的一律 `--border-strong`（`--border` 疊上去等於沒畫，D23 守）；
   `--border` 只給 `--bg` 與 `--surface-1`。改之前量元素實際落在哪個面，不要照選擇器猜。
 - **介面沒有強調色**：選中、目前分頁、主按鈕都靠明暗（`--fg`／`--muted`／亮一階的面）。金色只留給畫布的選取與前置鏈；
@@ -245,7 +246,8 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   ⚠️ `--t-med`／`--slide-ms` **長度不准動**（`tree-canvas.ts` 用 `cssMs()` 讀成常數），只換曲線安全。
 - **按壓**＝`transform: scale(var(--p-press))`；⚠️ **不要在 `:active` 裡寫 `transition-duration`**（單值覆寫整份清單）；
   停用的按鈕要 `:not(:disabled)`（用 `aria-disabled` 停用的要連它一起排除，見 `.btn`）。
-- **沒有進場動畫**（決策：整套拿掉，不要加回；`tokens.test.ts`「進場動畫已整套拿掉」守）。
+- **沒有進場動畫**（決策：整套拿掉，不要加回）。`tokens.test.ts`「進場動畫已整套拿掉」只看 `base.css`、`Base.astro` 與模板裡的 `--i`，
+  加在別的檔它擋不到。
 - **JS 讀 CSS 時間一律 `cssMs()`**（`src/lib/css-ms.ts`），**不准裸 `parseFloat`**（建置會把 `440ms` 壓成 `.44s`）。
 - **減少動態的規則每個 CSS 檔自帶一個 `@media (prefers-reduced-motion: reduce)`**（`/tree` 的在 `tree.astro`），
   不寫全域 `*{transition-duration:0.01ms}`（會關掉傳達資訊的 opacity）。⚠️ **覆寫選擇器要跟被覆寫那條一模一樣、

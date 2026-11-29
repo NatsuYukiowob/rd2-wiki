@@ -227,7 +227,7 @@ const offgamePayload = {
     </div>
 
     {/* 工具列：按鈕文字固定不隨狀態改變，避免整條列的寬度跳動。
-         「隱藏星數」用 aria-pressed 表達開關狀態，視覺上只換底色（跟 hover 共用同一色階），
+         「隱藏星數」用 aria-pressed 表達開關狀態，視覺上是底與框各亮一階（外觀在 components.css 的 `.btn`），
          不加會撐寬按鈕的圖示或文字——理由同一段見 board.css 的骰盤區塊。 */}
     <div id="board-tools">
       <button type="button" id="board-clear" class="btn btn-alt">清空骰盤</button>

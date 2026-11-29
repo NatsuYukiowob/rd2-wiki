@@ -256,9 +256,12 @@ const TYPES = Object.entries(TYPE_ZH);
     background: var(--surface-1);
     color: var(--fg);
   }
-  /* 字本來就是 --fg，`.chip:hover` 改字色那一條在這裡看不出來：滑過去改成框亮一階。 */
-  :is(#branch-nav, #branch-chips) .chip:hover {
-    border-color: var(--muted);
+  /* 字本來就是 --fg，`.chip:hover` 改字色那一條在這裡看不出來：滑過去改成框亮一階。
+     ⚠️ 只給有滑鼠的裝置：觸控上點過的那顆會一直留在 :hover，框亮著就像被選中了（CL3）。 */
+  @media (hover: hover) {
+    :is(#branch-nav, #branch-chips) .chip:hover {
+      border-color: var(--muted);
+    }
   }
   :is(#branch-nav, #branch-chips) .branch-dot {
     opacity: 1;
