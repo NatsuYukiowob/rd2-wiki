@@ -185,12 +185,6 @@
 .dice-stats:not(:has(input[value='base']:checked)) .stat-pill.is-fixed {
   opacity: 0.5;
 }
-/* ⚠️ `:has()` 不支援時，四個 [data-m] 會同時顯示成「150 750 2250 2850」。退化路徑是
-   只留基礎值並把切換鈕收掉——給不出功能就不要留一排按不動的按鈕。 */
-@supports not (selector(:has(*))) {
-  .stat-v > [data-m='base'] { visibility: visible; }
-  .stat-modes { display: none; }
-}
 
 .stat-note {
   margin: var(--space-2) 0 0;
@@ -280,7 +274,11 @@
   white-space: nowrap;
   pointer-events: none;
 }
-.dice-stats[data-holding] .stat-up,
+/* ⚠️ 兩條分開寫，不要併成一份選擇器清單：不認得 `:has()` 的瀏覽器會把整條規則丟掉，
+   連腳本掛 data-holding 的那一半也跟著失效（tests/styles/dice-icon.test.ts 守）。 */
+.dice-stats[data-holding] .stat-up {
+  display: block;
+}
 .dice-stats:has(.stat-up-btn:active) .stat-up {
   display: block;
 }
@@ -292,6 +290,15 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   touch-action: manipulation;
+}
+/* ⚠️ `:has()` 不支援時，四個 [data-m] 會同時顯示成「150 750 2250 2850」。退化路徑是
+   只留基礎值並把檔位分頁列（連同「局內升級」）收掉——給不出功能就不要留一排按不動的分頁。
+   ⚠️ 這個區塊必須排在 `.stat-modes` 本體之後：兩條具體度相同，排前面的話 `display: none`
+   會被後面的 `display: flex` 蓋回去（Chromium 不會進這個區塊，E2E 量不到；
+   tests/styles/dice-icon.test.ts 讀檔守順序）。 */
+@supports not (selector(:has(*))) {
+  .stat-v > [data-m='base'] { visibility: visible; }
+  .stat-modes { display: none; }
 }
 /* 覺醒區塊原本靠左邊一條 --support 色條標示自己。卡片左緣 2026-08-22 改掛分支色條之後，
    同一張卡上會出現兩條顏色不同的直條，互相搶。改成填一階底色來分層，身分改由標題的

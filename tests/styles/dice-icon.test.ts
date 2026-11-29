@@ -21,3 +21,26 @@ describe('DICE_CARD_ICON_PX', () => {
     expect(rule![0]).toMatch(/object-fit:\s*contain/);
   });
 });
+
+// `:has()` 不支援的瀏覽器走 dice.css 的 `@supports not (selector(:has(*)))` 退化路徑。
+// Chromium 永遠不會進那個區塊，E2E 量不到，所以直接讀 CSS 守兩件事。
+describe('dice.css 沒有 :has() 時的退化路徑', () => {
+  const css = readFileSync('src/styles/dice.css', 'utf8');
+
+  it('退化區塊排在 .stat-modes 本體之後，否則「收掉分頁列」會被後面同具體度的 display: flex 蓋回去', () => {
+    const fallback = css.indexOf('@supports not (selector(:has(*)))');
+    const body = css.search(/^\.stat-modes \{/m);
+    expect(fallback, '找不到退化區塊').toBeGreaterThan(-1);
+    expect(body, '找不到 .stat-modes 本體').toBeGreaterThan(-1);
+    expect(fallback, '退化區塊在 .stat-modes 本體之前').toBeGreaterThan(body);
+    expect(css.slice(fallback, css.indexOf('\n}\n', fallback)), '退化區塊沒有收掉 .stat-modes').toMatch(/\.stat-modes \{ display: none; \}/);
+  });
+
+  it('含 :has() 的選擇器不跟別的選擇器寫在同一條規則：整份清單會一起失效', () => {
+    // 選擇器清單裡有一個不認得的，瀏覽器丟掉的是整條規則。
+    const mixed = [...css.matchAll(/(^|\})\s*([^{}@/]+)\{/g)]
+      .map(m => m[2]!.trim())
+      .filter(sel => sel.includes(',') && sel.split(/,\s*\n?/).some(x => x.includes(':has(')) && sel.split(/,\s*\n?/).some(x => !x.includes(':has(')));
+    expect(mixed).toEqual([]);
+  });
+});
