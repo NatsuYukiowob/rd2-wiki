@@ -411,7 +411,7 @@ test('C7b. 「局內升級」按住時 pill 右上角浮出每級增減、不佔
   }
 });
 
-test('C8. 切檔只換數字：每張卡片的 pill 區塊高度在四個檔位全都不動', { tag: '@mobile' }, async ({ page }) => {
+test('C8. 切檔只換數字：每張卡片的數值區塊高度在四個檔位全都不動，也沒有任何一列折成兩行', { tag: '@mobile' }, async ({ page }) => {
   await page.goto('/dice');
   const card = page.locator('.dice-card').filter({ hasText: '火骰子' }).first();
   const pills = card.locator('.stat-pill');
@@ -438,12 +438,19 @@ test('C8. 切檔只換數字：每張卡片的 pill 區塊高度在四個檔位�
   const result = await page.evaluate(() => {
     const modes = ['base', 'dice7', 'lv15', 'lv15dice7'];
     const bad: string[] = [];
+    const wrapped: string[] = [];
     let measured = 0;
     let anyValueChanged = false;
     for (const c of document.querySelectorAll('.dice-card')) {
       const block = c.querySelector('.stat-pills');
       if (block === null) continue;
       measured++;
+      // 一項一列：名稱與數值都不折行，所以每一列的高度就是一行字。折成兩行＝卡片太窄放不下。
+      for (const li of block.querySelectorAll<HTMLElement>('.stat-pill')) {
+        const line = parseFloat(getComputedStyle(li).lineHeight);
+        if (li.getBoundingClientRect().height > line * 1.5)
+          wrapped.push(`${c.querySelector('h3')?.textContent}／${li.querySelector('.stat-k')?.textContent}`);
+      }
       const first = c.querySelector('.stat-v') as HTMLElement | null;
       const seen = new Set<string>();
       const heights = new Set<number>();
@@ -459,14 +466,15 @@ test('C8. 切檔只換數字：每張卡片的 pill 區塊高度在四個檔位�
         bad.push(`${c.querySelector('h3')?.textContent} ${[...heights].join('→')}`);
       }
     }
-    return { bad, measured, anyValueChanged };
+    return { bad, wrapped, measured, anyValueChanged };
   });
 
   // 前提斷言：每顆骰子都掃到了，而且四個檔位真的有值在變。少了這兩行，選擇器哪天改名之後
   // 這條測試會掃到 0 張卡片、然後「通過」。
   expect(result.measured, `應該掃到 ${dice.length} 張卡片（每顆骰子一張）`).toBe(dice.length);
   expect(result.anyValueChanged, '四個檔位應該真的有值不一樣，否則這條在量一個不會動的東西').toBe(true);
-  expect(result.bad, 'pill 區塊高度隨檔位改變的卡片').toEqual([]);
+  expect(result.bad, '數值區塊高度隨檔位改變的卡片').toEqual([]);
+  expect(result.wrapped, '折成兩行的數值列').toEqual([]);
 });
 
 test('C9. 不隨骰點或強化改變的項目，切到別的檔會淡下去', async ({ page }) => {

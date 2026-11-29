@@ -87,7 +87,7 @@ const modeName = `stat-mode-${node.id}`;
         <div class="dice-stats">
           <ul class="stat-pills">
             {stats.stats.map(s => (
-              <li class={`stat-pill pill${isFixed(s) ? ' is-fixed' : ''}`} title={growthNote(s) ?? undefined}>
+              <li class={`stat-pill${isFixed(s) ? ' is-fixed' : ''}`} title={growthNote(s) ?? undefined}>
                 <span class="stat-k">{s.label}</span>
                 <span class="stat-v">
                   {isFixed(s)

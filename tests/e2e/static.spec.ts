@@ -44,11 +44,11 @@ for (const p of PAGES) {
   });
 }
 
-test('ST1b. /dice 的數值 pill 全部掛著 .pill', async ({ page }) => {
+test('ST1b. /dice 的數值列不再是藥丸：沒有任何一項掛著 .pill', async ({ page }) => {
   await page.goto('/dice');
   const all = await page.locator('.stat-pill').count();
   expect(all).toBeGreaterThan(0);
-  expect(await page.locator('.stat-pill.pill').count()).toBe(all);
+  expect(await page.locator('.stat-pill.pill').count()).toBe(0);
 });
 
 test('ST2. 頁首 h1 是 800 字重、沒有字影；段落標題底下一條細線、前面沒有裝飾', async ({ page }) => {
@@ -189,7 +189,7 @@ test('ST5. 篩選鈕：8px 圓角、選中＝亮一階的底與框、沒選是�
   expect(bar.bg, '篩選列的底不是 --bg（沾頂時卡片會透出來）').toBe(await resolveColor(page, '--bg'));
 });
 
-test('ST6. 列式卡片圓角 12px、沒有影子；數值 pill 沒有可見邊框、是凹槽', async ({ page }) => {
+test('ST6. 列式卡片圓角 12px、沒有影子', async ({ page }) => {
   for (const [path, sel] of [['/events', '.event-card-link'], ['/boss', '.battle-item']] as const) {
     await page.goto(path);
     const s = await page.locator(sel).first().evaluate(el => {
@@ -198,12 +198,35 @@ test('ST6. 列式卡片圓角 12px、沒有影子；數值 pill 沒有可見邊�
     expect(s.radius, `${sel} 圓角`).toBe('12px');
     expect(s.shadow, `${sel} 有影子，石墨的列卡是平的`).toBe('none');
   }
+});
+
+test('ST12. 圖鑑卡片的數值是一項一列：名稱靠左、數值靠右，沒有底、沒有框、沒有影子', { tag: '@mobile' }, async ({ page }) => {
   await page.goto('/dice');
-  const pill = await page.locator('.stat-pill').first().evaluate(el => {
-    const c = getComputedStyle(el); return { border: c.borderTopColor, shadow: c.boxShadow };
+  const r = await page.locator('.dice-card .stat-pills').first().evaluate(ul => {
+    const u = ul.getBoundingClientRect();
+    return [...ul.querySelectorAll(':scope > .stat-pill')].map(li => {
+      const c = getComputedStyle(li);
+      const k = li.querySelector('.stat-k')!, v = li.querySelector('.stat-v')!;
+      return {
+        bg: c.backgroundColor, shadow: c.boxShadow,
+        borders: [c.borderTopWidth, c.borderRightWidth, c.borderBottomWidth, c.borderLeftWidth],
+        top: Math.round(li.getBoundingClientRect().top),
+        kLeft: k.getBoundingClientRect().left - u.left, vRight: u.right - v.getBoundingClientRect().right,
+        kColor: getComputedStyle(k).color,
+      };
+    });
   });
-  expect(pill.border, 'pill 還有可見邊框').toBe('rgba(0, 0, 0, 0)');
-  expect(pill.shadow, 'pill 沒有內凹陰影').toContain('inset');
+  expect(r.length, '這張卡片沒有數值列').toBeGreaterThan(1);
+  const muted = await resolveColor(page, '--muted');
+  for (const li of r) {
+    expect(li.bg, '數值列還有底色').toBe('rgba(0, 0, 0, 0)');
+    expect(li.shadow, '數值列還有影子').toBe('none');
+    expect(li.borders, '數值列還有框').toEqual(['0px', '0px', '0px', '0px']);
+    expect(Math.abs(li.kLeft), '名稱沒有貼齊左緣').toBeLessThan(0.5);
+    expect(Math.abs(li.vRight), '數值沒有貼齊右緣').toBeLessThan(0.5);
+    expect(li.kColor, '名稱不是 --muted').toBe(muted);
+  }
+  expect(new Set(r.map(li => li.top)).size, '不是一項一列（有兩項排在同一列）').toBe(r.length);
 });
 
 test('ST4c. 箭頭圖示只在靠文字那一側留間距：返回箭頭在前（右側留）、前進箭頭在後（左側留）', async ({ page }) => {
