@@ -13,6 +13,10 @@ describe('ICONS', () => {
     expect(Object.keys(ICONS)).toContain('brand');
   });
 
+  it('首頁入口卡要的四個圖示都在（少一個的話卡片標題前面是空的，頁面照樣建得出來）', () => {
+    expect(Object.keys(ICONS)).toEqual(expect.arrayContaining(['board', 'sim', 'events', 'guide']));
+  });
+
   for (const [name, markup] of entries) {
     it(`${name}：單一 <svg class="icon">、aria-hidden、不可聚焦`, () => {
       const { document } = parseHTML(`<div>${markup}</div>`);
