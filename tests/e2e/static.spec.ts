@@ -221,6 +221,59 @@ test('ST4f. 首頁在平板寬度不擠壞：不橫捲、文字欄與縮圖不�
   }
 });
 
+const BRANCHES = ['nature', 'engineering', 'magic', 'order', 'chaos'] as const;
+
+test('ST4g. 首頁縮圖是一塊凹下去的純色面：五系的點是分支色，亮著的鏈是畫布的金色，其餘都是中性色', async ({ page, isMobile }) => {
+  test.skip(isMobile, '顏色兩邊同一份規則，桌機量就夠');
+  await page.goto('/');
+  const c = Object.fromEntries(await Promise.all(
+    ['--surface-0', '--muted', '--border', '--border-strong', '--gold', ...BRANCHES.map(b => `--${b}`)]
+      .map(async v => [v, await resolveColor(page, v)] as const)));
+  const thumb = page.locator('a.home-tree');
+  const css = (sel: string, prop: string) =>
+    page.locator(sel).first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
+
+  expect(await css('a.home-tree', 'background-image'), '縮圖的底還有漸層（中央的光暈已經拿掉）').toBe('none');
+  expect(await css('a.home-tree', 'background-color'), '縮圖的底不是 --surface-0').toBe(c['--surface-0']);
+  expect(await css('a.home-tree', 'box-shadow'), '縮圖有影子').toBe('none');
+  expect(await css('a.home-tree', 'text-decoration-line'), '縮圖的說明文字被畫了底線').toBe('none');
+  expect(await css('a.home-tree', 'border-top-color'), '靜止時的框').toBe(c['--border']);
+  expect(await css('.home-tree-cap', 'color'), '說明文字不是 --muted').toBe(c['--muted']);
+  expect(await css('path.ht-edge', 'stroke'), '沒亮的線不是中性色').toBe(c['--border-strong']);
+  expect(await css('path.ht-edge', 'fill'), '線段被填色了').toBe('none');
+  expect(await css('path.ht-lit', 'stroke'), '亮著的線').toBe(c['--gold']);
+  expect(await css('.ht-nodes > .ht-on', 'stroke'), '亮著的節點外框').toBe(c['--gold']);
+  for (const b of BRANCHES) {
+    expect(await css(`.ht-nodes[data-branch="${b}"] > :not(.ht-on)`, 'fill'), `${b} 的點不是它的分支色`).toBe(c[`--${b}`]);
+    expect(await css(`.ht-nodes[data-branch="${b}"] > :not(.ht-on)`, 'stroke'), `${b} 沒亮的點被描了邊`).toBe('none');
+  }
+  // 亮著的節點除了金框，裡面仍是自己的分支色（示範鏈在 engineering）。
+  expect(await css('.ht-nodes[data-branch="engineering"] > .ht-on', 'fill'), '亮著的節點裡面不是分支色').toBe(c['--engineering']);
+
+  await thumb.hover();
+  await expect.poll(() => css('a.home-tree', 'border-top-color'), { message: 'hover 時框沒有亮一階' }).toBe(c['--border-strong']);
+});
+
+test('ST4h. 高對比模式下縮圖的顏色不被系統改掉：五系分得出來，亮著的鏈跟沒亮的線不同色', async ({ page, isMobile }) => {
+  test.skip(isMobile, '顏色兩邊同一份規則，桌機量就夠');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/');
+  const css = (sel: string, prop: string) =>
+    page.locator(sel).first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
+  expect.soft(await css('a.home-tree', 'forced-color-adjust'), '縮圖沒有排除在系統重新著色之外').toBe('none');
+  // Chromium 目前不會改 SVG 圖形的 fill／stroke，下面兩條在它上面拿掉規則也不會紅；留著是給照規範改的引擎。
+  // 在 Chromium 上真正會紅的是第一條與最後一條（底被換成系統底色）。
+  const fills = await Promise.all(BRANCHES.map(b => css(`.ht-nodes[data-branch="${b}"] > :not(.ht-on)`, 'fill')));
+  expect.soft(new Set(fills).size, `五系的點被改成同一個顏色了：${fills.join(' ')}`).toBe(BRANCHES.length);
+  expect.soft(await css('path.ht-lit', 'stroke'), '亮著的鏈跟沒亮的線變成同一個顏色').not.toBe(await css('path.ht-edge', 'stroke'));
+  // 底也要自己保住：系統把底換成 Canvas（可能是白的）的話，深色上才看得清楚的點會糊掉。
+  const plain = await page.evaluate(() => {
+    const probe = document.createElement('span'); probe.style.color = 'var(--surface-0)'; probe.style.forcedColorAdjust = 'none';
+    document.body.appendChild(probe); const v = getComputedStyle(probe).color; probe.remove(); return v;
+  });
+  expect.soft(await css('a.home-tree', 'background-color'), '縮圖的底被系統換掉了').toBe(plain);
+});
+
 test('ST4b. 靜態頁的可見文字裡沒有文字箭頭 → ←；連結後面也不畫箭頭圖示（首頁除外）', async ({ page }) => {
   for (const path of ['/', '/guide', '/guide/keywords', '/dice', '/events', '/events/chuseok-2026', '/no-such-page']) {
     await page.goto(path);

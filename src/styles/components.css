@@ -281,10 +281,12 @@ a.row-card:active {
   font-size: var(--fs-sm);
 }
 
-/* 骰子樹縮圖（幾何來自 src/lib/home-tree.ts）。外框是共用的 .card。 */
+/* 骰子樹縮圖（幾何來自 src/lib/home-tree.ts）。外框是共用的 .card，這裡只換底：縮圖是「一塊螢幕」，
+   用凹下去的 --surface-0 當底，五系色的點才跳得出來。底是純色，不疊光暈。 */
 .home-tree {
   display: block;
   padding: var(--space-3);
+  background: var(--surface-0);
 }
 /* ⚠️ 只選直屬的那張圖：說明文字裡之後若放進別的 <svg>，寫成 `.home-tree svg` 會把它撐成整張卡片寬。 */
 .home-tree > svg {
@@ -292,12 +294,53 @@ a.row-card:active {
   width: 100%;
   height: auto;
 }
+/* 線寬與節點外框是畫布單位（跟 viewBox 一起縮放），不是 CSS 長度。 */
+.ht-edge,
+.ht-lit {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 4;
+}
+/* 亮著的前置鏈是畫布的縮影，跟 /tree 選取時同一個顏色。全站介面只有這條線與下面亮著的節點外框
+   用這個顏色（tests/styles/gold.test.ts 鎖住這兩條規則），其他地方不要跟著用。 */
+.ht-lit {
+  stroke: var(--gold);
+  stroke-width: 9;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 var(--space-1) var(--gold));
+}
+/* 分支色跟 /dice 卡片、篩選鈕同一組 token；--branch 的供應者在下面（`.ht-nodes` 一起列在那裡）。 */
+.ht-nodes > * {
+  fill: var(--branch);
+  opacity: 0.8;
+}
+.ht-nodes > .ht-on {
+  opacity: 1;
+  stroke: var(--gold);
+  stroke-width: 6;
+  paint-order: stroke;
+}
+.ht-hub {
+  fill: var(--surface-3);
+  stroke: var(--border-strong);
+  stroke-width: 6;
+}
 /* 說明文字在圖的下面、正常排版（不疊在圖上）：名字長一點或字放大時自己換行，不會壓到最底下的節點。 */
 .home-tree-cap {
   display: block;
   margin: var(--space-1) var(--space-1) 0;
+  color: var(--muted);
   font-size: var(--fs-sm);
   text-align: right;
+}
+
+/* 縮圖的顏色就是內容（哪一系、哪一條鏈亮著）：高對比模式下系統會把底換成自己的底色（可能是白的），
+   規範上 fill／stroke 也在會被改掉的名單裡，五系與亮著的鏈就看不清楚了。比照畫布頁的 #canvas-host，
+   整塊不讓系統重新著色。 */
+@media (forced-colors: active) {
+  .home-tree {
+    forced-color-adjust: none;
+  }
 }
 
 /* 四張入口卡：桌機一列、≤720px 兩欄。張數固定是四，所以直接寫欄數——`auto-fill` 在桌機會多出
@@ -561,11 +604,11 @@ a.row-card:active {
 /* ⚠️ 這組 `--branch` 供應者留在 components.css，不要搬進 dice.css：它同時是 `.chip[data-branch]`
    的唯一來源，而 `.chip` 也用在 /tree 的篩選面板（該頁不載 dice.css），搬走之後 /tree 的分支色點
    會安靜地失去顏色。 */
-:is(.dice-card, .chip)[data-branch='nature'] { --branch: var(--nature); }
-:is(.dice-card, .chip)[data-branch='engineering'] { --branch: var(--engineering); }
-:is(.dice-card, .chip)[data-branch='magic'] { --branch: var(--magic); }
-:is(.dice-card, .chip)[data-branch='order'] { --branch: var(--order); }
-:is(.dice-card, .chip)[data-branch='chaos'] { --branch: var(--chaos); }
+:is(.dice-card, .chip, .ht-nodes)[data-branch='nature'] { --branch: var(--nature); }
+:is(.dice-card, .chip, .ht-nodes)[data-branch='engineering'] { --branch: var(--engineering); }
+:is(.dice-card, .chip, .ht-nodes)[data-branch='magic'] { --branch: var(--magic); }
+:is(.dice-card, .chip, .ht-nodes)[data-branch='order'] { --branch: var(--order); }
+:is(.dice-card, .chip, .ht-nodes)[data-branch='chaos'] { --branch: var(--chaos); }
 
 /* --- 遊戲介紹索引 --- */
 .guide-cards {
