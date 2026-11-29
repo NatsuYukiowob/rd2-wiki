@@ -12,8 +12,7 @@
   font-weight: 800;
 }
 
-/* 區塊標題：金色菱形＋標題（＋可選的附註，沿用各頁自己的 class，例如 .battle-group-note）。
-   取代三種舊寫法：首頁與詞條區的左邊金線、/guide 的裸標題、/boss 的後接附註。
+/* 區塊標題：標題（＋可選的附註，沿用各頁自己的 class，例如 .battle-group-note），底下一條細線。
    ⚠️ display: flex 的具體度只有 (0,1,0)，`.battle-group-head[hidden]` (0,2,0) 仍然贏——
    /rift-shop 篩掉的那一組標題靠這個消失（E2E ST2b）。 */
 .sec-title {
@@ -21,27 +20,9 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-1) var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
   font-size: var(--fs-xl);
-}
-.sec-title::before {
-  content: '';
-  flex: none;
-  align-self: center;
-  width: 0.5em;
-  height: 0.5em;
-  border-radius: var(--space-h);
-  background: var(--gold);
-  box-shadow: 0 0 var(--space-2) var(--gold);
-  box-shadow: 0 0 var(--space-2) color-mix(in srgb, var(--gold) 55%, transparent);
-  transform: rotate(45deg);
-}
-/* 高對比模式會把背景改成 Canvas，菱形就跟底色融在一起。它是裝飾，但留著比消失好認。 */
-@media (forced-colors: active) {
-  .sec-title::before {
-    forced-color-adjust: none;
-    background: CanvasText;
-    box-shadow: none;
-  }
 }
 
 /* 直式卡片：首頁入口、遊戲介紹索引、/dice 圖鑑。
@@ -114,6 +95,8 @@ a.row-card:active {
   font: inherit;
   font-size: var(--fs-sm);
   line-height: 1.2;
+  /* 有的按鈕是 <a>（/sim 的「儲存圖片」），不要連結的底線。 */
+  text-decoration: none;
   cursor: pointer;
   transition:
     transform var(--t-press) var(--e-out),
@@ -289,7 +272,7 @@ a.row-card:active {
   gap: var(--space-2);
   margin: 0 0 var(--space-2);
   font-size: var(--fs-base);
-  color: var(--gold);
+  color: var(--fg);
 }
 .home-card p {
   margin: 0;
@@ -329,7 +312,7 @@ a.row-card:active {
   font-size: var(--fs-sm);
 }
 .log-stamp {
-  color: var(--gold);
+  color: var(--muted);
   font-size: var(--fs-xs);
 }
 .log-entry ul {
@@ -537,7 +520,7 @@ a.row-card:active {
 .guide-card :is(h2, h3) {
   margin: var(--space-2) 0 var(--space-2);
   font-size: var(--fs-base);
-  color: var(--gold);
+  color: var(--fg);
 }
 .guide-card p {
   margin: 0;

@@ -51,7 +51,7 @@ test('ST1b. /dice 的數值 pill 全部掛著 .pill', async ({ page }) => {
   expect(await page.locator('.stat-pill.pill').count()).toBe(all);
 });
 
-test('ST2. 頁首 h1 是 800 字重、沒有字影；段落標題前面是一顆旋轉 45° 的金色菱形、沒有左邊金線', async ({ page }) => {
+test('ST2. 頁首 h1 是 800 字重、沒有字影；段落標題底下一條細線、前面沒有裝飾', async ({ page }) => {
   for (const path of ['/', '/guide/keywords', '/boss', '/events/chuseok-2026']) {
     await page.goto(path);
     const h1 = await page.locator('h1.page-head').evaluate(el => {
@@ -61,21 +61,17 @@ test('ST2. 頁首 h1 是 800 字重、沒有字影；段落標題前面是一顆
     expect(h1.weight, `${path} h1 字重`).toBe('800');
     expect(h1.shadow, `${path} h1 還帶著字影`).toBe('none');
 
+    const line = await resolveColor(page, '--border');
     const sec = await page.locator('.sec-title').first().evaluate(el => {
-      const b = getComputedStyle(el, '::before');
-      const probe = document.createElement('i');
-      probe.style.color = 'var(--gold)';
-      el.appendChild(probe);
-      const gold = getComputedStyle(probe).color;
-      probe.remove();
-      return { content: b.content, bg: b.backgroundColor, transform: b.transform, gold,
-        borderLeft: getComputedStyle(el).borderLeftWidth };
+      const s = getComputedStyle(el);
+      return { before: getComputedStyle(el, '::before').content, bottom: s.borderBottomWidth, bottomColor: s.borderBottomColor,
+        bottomStyle: s.borderBottomStyle, left: s.borderLeftWidth };
     });
-    expect(sec.content, `${path} .sec-title 沒有 ::before`).not.toBe('none');
-    expect(sec.bg, `${path} 菱形不是金色`).toBe(sec.gold);
-    // rotate(45deg) 的 matrix 是 (cos45, sin45, -sin45, cos45, 0, 0)
-    expect(sec.transform, `${path} 菱形沒有轉 45°`).toMatch(/^matrix\(0\.707/);
-    expect(sec.borderLeft, `${path} 舊的左邊金線還在`).toBe('0px');
+    expect(sec.before, `${path} .sec-title 前面還有裝飾`).toBe('none');
+    expect(sec.bottom, `${path} .sec-title 底下沒有線`).toBe('1px');
+    expect(sec.bottomStyle).toBe('solid');
+    expect(sec.bottomColor, `${path} .sec-title 底線不是 --border`).toBe(line);
+    expect(sec.left, `${path} 舊的左邊線還在`).toBe('0px');
   }
 });
 
