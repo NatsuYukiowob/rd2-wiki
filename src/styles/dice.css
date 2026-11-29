@@ -159,7 +159,8 @@
   /* 純數字，走 Manrope。數字是半形、比系統中文字型的全形數字窄，是這整塊面板改字型
      最有感的地方。 */
   font-family: var(--font-num);
-  font-size: var(--fs-md);
+  /* --fs-sm 不是 --fs-md：Manrope 的數字比較寬，--fs-md 會讓窄欄裡的 pill 多折一列。 */
+  font-size: var(--fs-sm);
   /* 數字用粗體沒問題；⚠️ 中文標籤不要跟著加粗，--fs-xs ＋ 600 的中文橫筆畫會連成一條線。 */
   font-weight: 600;
   font-variant-numeric: tabular-nums;
