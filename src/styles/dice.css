@@ -17,23 +17,8 @@
   padding: var(--space-3);
   /* 面、邊框、圓角、過場與 hover 在 components.css 的 `.card`。 */
 }
-/* 頂緣 3px 的屬性色漸層——這是卡片上**唯一**的分支色條（決策：不要左緣那一條，
-   兩條同色的線圍成「⌐」太吵）。
-   fallback 走 --border-strong：資料若冒出第六個分支，`--branch` 解不出來，這條線會是一條
-   中性的灰線，而不是消失或變黑。
-   ⚠️ z-index 要 2：`.card-term`（關鍵字就地視圖）是 `inset:0; z-index:1` 的覆蓋層，
-   不給 2 的話翻到關鍵字頁時這條線會被蓋掉，看起來像卡片換了一張。
-   ⚠️ pointer-events: none：它橫跨整張卡片的頂緣，會吃掉標題列的點擊。
-   `.dice-card` 本來就有 overflow: hidden（見上面的說明），圓角不會被這條線戳出去。 */
-.dice-card::after {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 2;
-  height: 3px;
-  pointer-events: none;
-  background: linear-gradient(90deg, var(--branch, var(--border-strong)), transparent 70%);
-}
+/* 卡片上沒有分支色條（頂緣、左緣都掛過，都拿掉了；決策：不要加回）。分支由名稱前的色點講，
+   hover 時框線換成分支色（components.css 的 `.card`）。 */
 .dice-card[hidden] {
   display: none; /* 篩選用；這裡要真的收掉版面，跟 /tree 的淡出是兩回事（那裡要保留位置） */
 }
@@ -300,9 +285,7 @@
   .stat-v > [data-m='base'] { visibility: visible; }
   .stat-modes { display: none; }
 }
-/* 覺醒區塊原本靠左邊一條 --support 色條標示自己。卡片左緣 2026-08-22 改掛分支色條之後，
-   同一張卡上會出現兩條顏色不同的直條，互相搶。改成填一階底色來分層，身分改由標題的
-   --support 字色講。 */
+/* 覺醒區塊用填一階底色來分層，不畫色條；身分由標題的 --support 字色講。 */
 .dice-card .awakening {
   margin-top: var(--space-3);
   padding: var(--space-2) var(--space-3);

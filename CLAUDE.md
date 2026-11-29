@@ -316,7 +316,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   切換鈕列距由 `line-height` 給，**不准 `margin-bottom`**（P）。
 - **導覽列偏移只能有一個來源**：`html { scroll-padding-top }`，元素不准再加 `scroll-margin-top`（D10）。
 - ⚠️ **`[aria-current='page']` 的標記線畫在 `::before`**（不要搬到 `::after`）；選擇器要把 `.nav-menu > summary` 一起列（D3、D11）。
-- ⚠️ `.dice-card` 的分支色條是頂緣 `::after`（`z-index: 2`，要贏過 `.card-term` 覆蓋層，C12）。
+- **`.dice-card` 不畫分支色條**（決策：頂緣、左緣都不要加回）：分支由名稱前的色點講，hover 時框線換成分支色（D4）。
 - ⚠️ `body` 是 flex column 時 `main` 寫 `width: 100%; margin-inline: auto`，不寫 `margin: 0 auto`。
 - ⚠️ **`.sr-only` 一律 clip-path**；拿掉可見文字時不要把 live region 一起拿掉。
 - **`.astro` 模板裡的註解一律 `{/* */}`**：`<!-- -->` 會原樣輸出到正式 HTML，寫在 `.map()` 裡還會每張卡片重複一次（`tests/components/template-comments.test.ts` 擋）。

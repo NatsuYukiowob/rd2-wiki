@@ -170,7 +170,7 @@ describe('版面級距', () => {
       '--sim-panel-user-h', // 同上：使用者把 /sim 手機版抽屜拖到的高度，存在 localStorage
       '--sim-panel-w', // sim.astro 自己在 body 上設：桌機側欄寬度，#sim-panel 與工具列的 max-width 共用
       '--sim-search-w', '--sim-search-open-w', // sim.astro 的桌機工具列：搜尋框收合／展開寬度，展開時的負 margin 由這兩個算
-      '--branch', // .dice-card[data-branch=…] 自己設，見 components.css 的分支色條
+      '--branch', // .dice-card[data-branch=…] 自己設，見 components.css 的 --branch 供應者
     ]);
 
     const missing = new Set<string>();
