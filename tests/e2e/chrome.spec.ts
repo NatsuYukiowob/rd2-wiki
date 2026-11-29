@@ -914,3 +914,36 @@ test('D21. 手機導覽列最後一項至少露出一截，看得出還能往右
   expect(r.left, `「遊戲介紹」從 ${r.left}px 開始，視窗只有 ${r.vw}px——整個被推出畫面了`)
     .toBeLessThan(r.vw - 12);
 });
+
+// 框線要在它所在的面上看得見：--border 疊在 --surface-2 上只有 1.08，等於沒畫（疊 --surface-1 是 1.21）。
+// 自己的面是 --surface-2 的東西（.panel、工具列、篩選列）連同畫在它們上面的分隔線，一律用 --border-strong（1.42）。
+// ⚠️ 判準是「這個元素自己落在哪個面上」，不是它的祖先：面板裡的晶片與列式卡片自己是 --surface-1，
+// 跟面板差一階面，不在這條範圍內。中途遇到漸層底就不判（算不出一個顏色）。
+test('D23. 落在 --surface-2 上的框線不用 --border', { tag: '@mobile' }, async ({ page }) => {
+  for (const path of ['/tree?node=5201', '/sim', '/board', '/dice', '/events', '/rewards', '/tactic', '/rift-shop']) {
+    await page.goto(path);
+    const weak = await resolveColor(page, '--border');
+    const raised = await resolveColor(page, '--surface-2');
+    const bad = await page.evaluate(([weak, raised]) => {
+      const face = (el: Element | null): string => {
+        for (let e = el; e; e = e.parentElement) {
+          const cs = getComputedStyle(e);
+          if (cs.backgroundImage !== 'none') return 'image';
+          if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)') return cs.backgroundColor;
+        }
+        return '';
+      };
+      const out = new Set<string>();
+      for (const el of document.querySelectorAll('body *')) {
+        const cs = getComputedStyle(el);
+        const drawn = (['Top', 'Right', 'Bottom', 'Left'] as const).some(side =>
+          parseFloat(cs[`border${side}Width`]) > 0 && cs[`border${side}Style`] !== 'none' && cs[`border${side}Color`] === weak);
+        if (drawn && face(el) === raised) {
+          out.add(el.tagName.toLowerCase() + (el.id ? `#${el.id}` : '') + (el.classList.length ? `.${[...el.classList].join('.')}` : ''));
+        }
+      }
+      return [...out];
+    }, [weak, raised] as const);
+    expect(bad, `${path}：這些元素落在 --surface-2 上，框線卻用 --border（對比 1.08，看不見）`).toEqual([]);
+  }
+});

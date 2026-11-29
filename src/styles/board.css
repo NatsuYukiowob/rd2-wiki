@@ -173,7 +173,7 @@
 .dice-card-title {
   margin: 0 0 var(--space-2);
   padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-strong);
 }
 .dice-card-rows {
   display: grid;

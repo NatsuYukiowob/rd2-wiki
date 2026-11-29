@@ -143,8 +143,8 @@ const TYPES = Object.entries(TYPE_ZH);
     gap: var(--space-3);
     padding: var(--space-2) var(--space-4);
     background: var(--surface-2);
-    border-bottom: 1px solid var(--border);
-    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-strong);
+    border-right: 1px solid var(--border-strong);
     border-bottom-right-radius: var(--r-md);
     /* 浮在畫布上的東西要有陰影（--face-float：上緣高光＋浮起的陰影，不帶下緣硬邊——它沒有坐在任何平面上）。 */
     box-shadow: var(--face-float);
@@ -214,7 +214,7 @@ const TYPES = Object.entries(TYPE_ZH);
     white-space: nowrap;
     background: var(--surface-2);
     color: var(--fg);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     border-radius: var(--r-xs);
     padding: var(--space-1) var(--space-2);
     font: inherit;
@@ -345,7 +345,7 @@ const TYPES = Object.entries(TYPE_ZH);
       padding: var(--space-4);
       font-size: var(--fs-base);
       border: none;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-strong);
       border-radius: 0;
       box-shadow: none;
       /* ⚠️ 這裡曾經是 `bottom: 0` ＋ `padding-bottom: 4.5rem`：讓抽屜壓到螢幕最底下，
@@ -375,7 +375,7 @@ const TYPES = Object.entries(TYPE_ZH);
     #detail .node-body > .chain {
       border-left: none;
       padding-left: 0;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-strong);
       padding-top: var(--space-3);
     }
     /* 手機版篩選抽屜：**留在 #toolbar 的正常流程裡**，收起就不存在、展開就接在工具列下面。
@@ -425,7 +425,7 @@ const TYPES = Object.entries(TYPE_ZH);
       justify-content: space-around;
       background: var(--surface-2);
       padding: var(--space-2);
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-strong);
       box-shadow: var(--shadow-3);
       z-index: 5;
     }

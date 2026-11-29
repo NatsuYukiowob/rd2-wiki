@@ -209,8 +209,8 @@ const optional = [...ctx.optional]
     gap: var(--space-2);
     padding: var(--space-2) var(--space-3);
     background: var(--surface-2);
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
     border-bottom-right-radius: var(--r-md);
     box-shadow: var(--face-float);
   }
@@ -477,7 +477,7 @@ const optional = [...ctx.optional]
     padding-bottom: var(--space-2);
     font-size: var(--fs-base);
     font-weight: 600;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-strong);
   }
 
   /* 對照持有資源：跟上面三列合計同一種列（.sim-total-row），用一條細線隔開。
@@ -486,7 +486,7 @@ const optional = [...ctx.optional]
   #sim-totals #sim-gap {
     margin: var(--space-2) 0 0;
     padding-top: var(--space-2);
-    border-top: 1px dashed var(--border);
+    border-top: 1px dashed var(--border-strong);
   }
 
   #sim-gap .is-short dd {
@@ -501,7 +501,7 @@ const optional = [...ctx.optional]
   #sim-detail {
     margin-top: var(--space-4);
     padding-top: var(--space-3);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--border-strong);
   }
 
   #sim-detail h3 {
@@ -559,7 +559,7 @@ const optional = [...ctx.optional]
   .sim-level {
     margin-top: var(--space-3);
     padding-top: var(--space-3);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--border-strong);
   }
 
   .sim-level-row {
@@ -667,7 +667,7 @@ const optional = [...ctx.optional]
     justify-content: space-between;
     padding: var(--space-1) 0;
     font-size: var(--fs-md);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-strong);
   }
 
   .sim-ability-row strong {
@@ -895,7 +895,7 @@ const optional = [...ctx.optional]
     #sim-panel > footer {
       margin-top: var(--space-4);
       padding-top: var(--space-3);
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-strong);
     }
 
     /* 沒有 JS 時 footer 還留在原處，抽屜（fixed bottom:0）會疊在它上面。

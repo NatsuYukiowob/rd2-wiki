@@ -103,6 +103,8 @@
   --surface-1: #1b1b1f;
   --surface-2: #242429;
   --surface-3: #2e2e35;
+  /* 框線跟著它落在哪個面上選：--border 給 --bg 與 --surface-1（1.29／1.21）；落在 --surface-2 上
+     只有 1.08、等於沒畫，那裡的框與分隔線一律用 --border-strong（1.42）。chrome.spec 的 D23 守。 */
   --border-strong: #3c3c46;
 
   /* 陰影：跟表面層次配對用。--shadow-3 是浮在畫布上的東西（下拉選單、詳情面板）。 */

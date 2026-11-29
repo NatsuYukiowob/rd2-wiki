@@ -35,7 +35,8 @@ test('CL1. #detail 是 .panel（桌機浮動卡片、手機抽屜仍然歸零）
     expect(s.shadow).toBe('none');
   } else {
     expect(s.radius, '#detail 不是 --r-lg').toBe('12px');
-    expect(s.border, '#detail 框色不是 --border').toBe(await tokenColor(page, '--border'));
+    // --border 疊在 --surface-2 上只有 1.08，面板的框要用亮一階的那條（全站規則見 chrome.spec 的 D23）。
+    expect(s.border, '#detail 框色不是 --border-strong').toBe(await tokenColor(page, '--border-strong'));
     expect(s.shadow, '#detail 沒有 --face-float 的上緣高光').toContain('inset');
   }
   // #toolbar：陰影換成 --face-float（帶 inset 高光），不是裸的 --shadow-2。

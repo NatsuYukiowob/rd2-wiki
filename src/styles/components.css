@@ -305,7 +305,7 @@ a.row-card:active {
    /board 的明細先用；PR ④ 的 /sim 側欄與 /tree 詳情卡跟著套。 */
 .panel {
   background: var(--surface-2);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--r-lg);
   box-shadow: var(--face-float);
 }
@@ -656,7 +656,7 @@ a.row-card:active {
   margin: 0 0 var(--space-5);
   padding: var(--space-3) var(--space-4);
   background: var(--surface-2);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--r-lg);
   /* 它浮在捲動中的卡片上方（sticky），所以是 --face-float、不要下緣硬邊。 */
   box-shadow: var(--face-float);
