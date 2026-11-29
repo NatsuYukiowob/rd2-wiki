@@ -15,20 +15,20 @@ export interface Theme {
   font: string;
   fontNum: string;
   labelPx: number; // --fs-xs 換算成 px
-  shadow: string; // rgb(10 7 18 / 48%)
+  shadow: string; // rgb(0 0 0 / 48%)
 }
 
 export const DEFAULT_THEME: Theme = {
-  bg: '#17161a',
-  fg: '#f5f1ff',
+  bg: '#141416',
+  fg: '#ececf1',
   edge: '#a89ad3',
   gold: '#ffd66f',
-  surface1: '#28213f',
-  borderStrong: '#5d5090',
+  surface1: '#1b1b1f',
+  borderStrong: '#3c3c46',
   font: "'Noto Sans TC', 'Microsoft JhengHei', sans-serif",
   fontNum: "'Baloo 2', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif",
   labelPx: 12, // --fs-xs: 0.75rem，用預設 16px 根字級換算
-  shadow: 'rgb(10 7 18 / 48%)',
+  shadow: 'rgb(0 0 0 / 48%)',
 };
 
 /**

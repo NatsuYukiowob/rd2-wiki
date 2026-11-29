@@ -5,21 +5,19 @@
  * 避免各頁面各自定義出不一致的顏色。
  */
 :root {
-  /* 骰桌（2026-09-23）。**頁面底色維持炭燼（2026-08-26 起的 `#17161a`），面與框線換成紫色系**，
-     跟節點底盤（`#453e60`／`#423a5b`，烤進 data/icons/ 238 張 PNG、改不動）同一個色系：
-     灰色的桌面上擺紫色的骰子。底色本來也一起換成紫，Yuki 2026-09-23 看過實際畫面後改回炭灰。
-     2026-08-26 離開暗紫的理由是舊色階太擠（`--bg`→`--surface-1` 只有 1.04），不是紫色本身；
-     這一版的面各階 1.10–1.18、底到卡片 1.18，魔法紫疊在卡片上 4.52、
-     `--muted` 疊在 `--surface-3` 上 4.88（全部過 4.5）。對比數字見
-     docs/superpowers/specs/2026-09-23-visual-redesign-design.md §4.1（不進版控）。
-     ⚠️ 節點底盤仍是遊戲原作的色，所以「站台底色跟著原圖走」這條約束到此為止，別再拿它當理由。 */
-  --bg: #17161a;
-  --fg: #f5f1ff;
-  --muted: #b0a8c8;
+  /* 石墨：介面本身無彩。底、面、框線都是中性灰，畫面上的顏色只留給遊戲的東西
+     （骰子圖、五系色點、關鍵字）。節點底盤（`#453e60`／`#423a5b`，烤進 data/icons/ 的 PNG、改不動）
+     是畫面上唯一的紫，疊在 --bg 上 1.85。
+     面各階 1.07–1.15、底到卡片 1.07，層次靠「亮一階＋一條框線」，不是靠色相；
+     `--muted` 疊在 `--surface-3` 上 4.91。下限由 tests/styles/tokens.test.ts「石墨色階的對比」守。
+     ⚠️ 節點底盤仍是遊戲原作的色，「站台底色跟著原圖走」不是約束，別拿它當理由把紫色帶回介面。 */
+  --bg: #141416;
+  --fg: #ececf1;
+  --muted: #9b9ba8;
   --gold: #ffd66f;
   /* 局外加成的貢獻（/board 數值卡片的括號），對應遊戲局內面板的綠色。站台只有深色主題，一組值。 */
   --bonus: #7ee08a;
-  --border: #463b6e;
+  --border: #2a2a31;
   /* 詳情卡片換頁的節奏。**JS 會讀這兩個值**（src/scripts/tree-canvas.ts 的 SLIDE_MS），
      動畫收尾的時機跟這裡同步——只改 CSS 不改 JS 的話，收尾會在動畫還沒跑完就把
      inline style 清掉，看起來像動到一半被切斷。
@@ -99,14 +97,13 @@
   /* 表面層次。原本全站只有一個 --panel，nav／卡片／下拉／篩選列同色同框，看不出誰疊在誰
      上面。三階由低到高：卡片 → 浮起的列與選單 → hover／選中的填色。
      舊的 --panel 已經拆掉：一個東西兩個名字，正是這一輪要收掉的漂移來源。 */
-  /* --surface-0 比卡片還低一階，只給「凹進去」的元素用（目前是 /dice 的數值 pill）。
-     它比 --bg 淺（對比 1.07）不是更深——這不影響任何畫面，因為 .stat-pill 只出現在卡片
-     （--surface-1）上、從不貼著 --bg；要看的是 --surface-0 → --surface-1 這一階＝1.10。 */
-  --surface-0: #1f1935;
-  --surface-1: #28213f;
-  --surface-2: #342b52;
-  --surface-3: #3f3563;
-  --border-strong: #5d5090;
+  /* --surface-0 比卡片還低一階，只給「凹進去」的元素用。目前比 --bg 還深，是暫定值：
+     它只出現在卡片（--surface-1）上，要看的是 --surface-0 → --surface-1 這一階＝1.13。 */
+  --surface-0: #101012;
+  --surface-1: #1b1b1f;
+  --surface-2: #242429;
+  --surface-3: #2e2e35;
+  --border-strong: #3c3c46;
   /* 頁頂暈光：body 背景的第一層，只在頁面頂端一圈微微提亮，讓 --bg 不是一整片死平的灰。
      是 <image>（漸層）不是顏色，所以只能放在 background-image 那一層，不能拿去當 color。
      ⚠️ 縱向半徑一定要是固定長度（40rem → 在 448px 處淡完），不能寫百分比：`html` 沒有背景，
@@ -127,11 +124,11 @@
      fallback 都是同一族）。
      疊放順序有意義：inset 高光在最上、下緣硬邊次之、外圈柔影在最外。 */
   --hair: rgb(255 255 255 / 12%);
-  /* 實體厚度（2026-09-23 骰桌）：面的下緣那條硬邊的顏色與厚度。紫底上 rgb(0 0 0 / 35%) 會
-     糊成一片髒灰，改用一個比 --bg 更深的紫（--ink）；厚度從 2px 加到 3px，面才「站得起來」。
+  /* 實體厚度：面的下緣那條硬邊的顏色與厚度。--ink 是一個比 --bg 更深的實色
+     （半透明黑疊在面上會糊成一片髒灰）；厚度 3px，面才「站得起來」。
      ⚠️ --depth 一定要是 token：元件裡寫 `0 3px 0` 會被 tokens.test.ts 的裸 px 檢查放過
      （box-shadow 不在掃描名單），然後 --face-lift 的 calc 就跟它對不上。 */
-  --ink: #0f0c1c;
+  --ink: #0a0a0c;
   --depth: 3px;
   --face: inset 0 1px 0 var(--hair), inset 0 0 0 1px rgb(255 255 255 / 3%), 0 var(--depth) 0 var(--ink), var(--shadow-2);
   --face-lift: inset 0 1px 0 var(--hair), inset 0 0 0 1px rgb(255 255 255 / 3%), 0 calc(var(--depth) + var(--p-lift)) 0 var(--ink), var(--shadow-3);
@@ -145,13 +142,13 @@
   --face-float: inset 0 1px 0 var(--hair), var(--shadow-3);
   /* 實體按鍵兩組（spec §4.3）。主按鈕＝金色鍵帽：字色對底色 8.34:1；--btn-pri-edge 是鍵帽下緣的
      厚度色（取代 --ink，金色鍵帽底下接深墨色會像一條黑縫）、--btn-pri-line 是框線。
-     次按鈕＝深紫鍵帽，厚度沿用 --ink。
+     次按鈕＝深灰鍵帽（--surface-3 → --surface-2 的值），厚度沿用 --ink。
      ⚠️ 金色只給主按鈕與選中狀態（spec §8）——一頁最多一顆 .btn-pri。 */
   --btn-pri-bg: linear-gradient(#ffe39a, #f5bc48);
   --btn-pri-fg: #3a2604;
   --btn-pri-edge: #8a5c12;
   --btn-pri-line: #b98422;
-  --btn-alt-bg: linear-gradient(#3a3060, #2c2549);
+  --btn-alt-bg: linear-gradient(#2e2e35, #242429);
 
   /* 微互動的節奏（2026-08-26 PR ⑥ 依 Yuki 在動效實驗室定的值調整）。
      跟 --slide-ms 是兩回事：那個是換頁，這幾個是 hover／按壓／進場這種即時回饋。
@@ -212,7 +209,7 @@
   --ls-label: 0.1em;
 
   /* 全站唯一的鍵盤焦點框，見底下的 :focus-visible 規則。 */
-  --ring: 2px solid var(--gold);
+  --ring: 2px solid var(--fg);
   --ring-offset: 2px;
 
   /* 中文與內文：只用系統堆疊，不自架字型檔（CJK 字型體積過大）。 */

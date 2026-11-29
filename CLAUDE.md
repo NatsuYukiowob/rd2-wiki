@@ -226,7 +226,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 | 按鈕 | `--btn-pri-bg/fg/edge/line`、`--btn-alt-bg` |
 
 - **表面分層**：靜態頁的面 `--surface-1`；浮在畫布上的 chrome `--surface-2`；hover／選中 `--surface-3`；
-  `--surface-0` 只給凹進去的元素（比卡片低一階，**不是**比 `--bg` 深）。
+  `--surface-0` 只給凹進去的元素（比卡片低一階）。
 - **面的質感只用 `--face-*`，元件裡不准自己疊 box-shadow**：`--face` 靜止、`--face-lift` hover、
   `--face-float` 浮層（不帶下緣硬邊）。hover 抬升一律 `var(--p-lift)`，不寫死 `translateY`。
 - ⚠️ **`--fs-xs`（12px）的中文不准加 `font-weight: 600`**；粗體中文最小 `--fs-sm`。
