@@ -330,9 +330,11 @@
   display: grid;
   place-items: center;
   /* 凹槽：中間亮一點的徑向漸層＋上緣內陰影＝「凹進盤面的一格」（spec §5）。
-     前一行是不支援徑向漸層時的純色。框是透明不是拿掉：.drop-target 靠 border-color 畫金框。 */
-  background: var(--surface-0);
-  background: radial-gradient(circle at 50% 40%, var(--surface-1), var(--surface-0) 75%);
+     前一行是不支援徑向漸層時的純色。框是透明不是拿掉：.drop-target 靠 border-color 畫金框。
+     ⚠️ 兩個色標都要從底板（--ink）上浮得出來：邊緣那一階對底板 1.15，再低一階（--surface-0）
+     只有 1.04，整個盤會糊成一塊平板、空格要靠裡面的骰子才認得出來。下限 1.1 由 tokens.test.ts 守。 */
+  background: var(--surface-1);
+  background: radial-gradient(circle at 50% 40%, var(--surface-2), var(--surface-1) 75%);
   box-shadow: inset 0 1px 3px rgb(0 0 0 / 55%), inset 0 -1px 0 var(--hair);
   border: 1px solid transparent;
   border-radius: var(--r-md);
