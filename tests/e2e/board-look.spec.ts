@@ -38,12 +38,14 @@ test('BL2. 工具列：分享圖是主按鈕、其餘是次按鈕；8px 圓角�
   await page.goto('/board');
   const look = (sel: string) => page.locator(sel).evaluate(el => {
     const s = getComputedStyle(el);
-    return { img: s.backgroundImage, bg: s.backgroundColor, color: s.color, radius: s.borderTopLeftRadius, shadow: s.boxShadow };
+    return { img: s.backgroundImage, bg: s.backgroundColor, color: s.color, radius: s.borderTopLeftRadius, shadow: s.boxShadow, border: s.borderTopColor };
   });
   const pri = await look('#board-export');
   expect(pri.img, '主按鈕還有漸層').toBe('none');
-  expect(pri.bg, '主按鈕的底不是 --fg').toBe(await tokenColor(page, '--fg'));
-  expect(pri.color, '主按鈕字色不是 --bg').toBe(await tokenColor(page, '--bg'));
+  // 主按鈕跟次按鈕同一個底，差別只在框：主按鈕的框是最亮的 --fg（決策：不要整塊白底）。
+  expect(pri.bg, '主按鈕的底不是 --surface-2').toBe(await tokenColor(page, '--surface-2'));
+  expect(pri.color, '主按鈕字色不是 --fg').toBe(await tokenColor(page, '--fg'));
+  expect(pri.border, '主按鈕的框不是 --fg').toBe(await tokenColor(page, '--fg'));
   expect(pri.radius).toBe('8px');
   expect(pri.shadow, '主按鈕有影子，石墨的按鈕是平的').toBe('none');
   for (const id of ['#board-clear', '#board-hide-pips']) {
@@ -51,6 +53,7 @@ test('BL2. 工具列：分享圖是主按鈕、其餘是次按鈕；8px 圓角�
     expect(alt.img, `${id} 還有漸層`).toBe('none');
     expect(alt.bg, `${id} 的底不是 --surface-2`).toBe(await tokenColor(page, '--surface-2'));
     expect(alt.color, `${id} 字色`).toBe(await tokenColor(page, '--fg'));
+    expect(alt.border, `${id} 的框跟主按鈕一樣亮，分不出哪顆是主按鈕`).not.toBe(pri.border);
     expect(alt.radius).toBe('8px');
     expect(alt.shadow, `${id} 有影子`).toBe('none');
   }
