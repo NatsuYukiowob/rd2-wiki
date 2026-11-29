@@ -232,7 +232,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   `--border` 只給 `--bg` 與 `--surface-1`。改之前量元素實際落在哪個面，不要照選擇器猜。
 - **介面沒有強調色**：選中、目前分頁、主按鈕都靠明暗（`--fg`／`--muted`／亮一階的面）。金色只留給畫布的選取與前置鏈；
   還提到 `--gold` 的檔案被 `tests/styles/gold.test.ts` 鎖成名單（完全相等，註解裡提到也算），清掉一頁就從名單刪一行。
-- **連結＝`--fg`＋一條淡底線**（`base.css`）；不是內文的連結（卡片、導覽列、`.btn`）在自己的規則裡 `text-decoration: none`。
+- **連結＝`--fg`＋一條 `--muted` 的底線**（`base.css`，底線是唯一的記號，不能再淡，ST11）；不是內文的連結（卡片、導覽列、`.btn`）在自己的規則裡 `text-decoration: none`。
 - ⚠️ **`--fs-xs`（12px）的中文不准加 `font-weight: 600`**；粗體中文最小 `--fs-sm`。
 - 標題個性＝`font-weight: 700`＋`letter-spacing: 0.02em`（`base.css`；頁首 `.page-head` 是 800），**不用拉丁 display face 排標題**。
 - **`--font-num`**（自架 Manrope 拉丁 subset，只給 `.meta`／`.stat-v`／`.game-id`／`.nav-updated`）：
