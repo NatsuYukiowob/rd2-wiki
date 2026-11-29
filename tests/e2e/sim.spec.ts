@@ -1033,9 +1033,11 @@ test('S31. 工具列是 .btn、復原重做是圖示且停用看得出來；詳�
   await tapNode(page, '1301');
   const cta = page.locator('#sim-detail .cta');
   await expect(cta).toHaveCount(1);
-  const c = await cta.evaluate(el => ({ cls: el.className, bg: getComputedStyle(el).backgroundColor, w: el.getBoundingClientRect().width, pw: el.parentElement!.getBoundingClientRect().width }));
+  const c = await cta.evaluate(el => ({ cls: el.className, bg: getComputedStyle(el).backgroundColor, border: getComputedStyle(el).borderTopColor, w: el.getBoundingClientRect().width, pw: el.parentElement!.getBoundingClientRect().width }));
   expect(c.cls).toContain('btn-pri');
-  expect(c.bg, '行動鈕的底不是 --fg').toBe(await resolveColor(page, '--fg'));
+  // 主按鈕＝跟次按鈕同底、框是最亮的 --fg（外觀在 components.css 的 `.btn-pri`）。
+  expect(c.bg, '行動鈕的底不是 --surface-2').toBe(await resolveColor(page, '--surface-2'));
+  expect(c.border, '行動鈕的框不是 --fg').toBe(await resolveColor(page, '--fg'));
   expect(c.w, '行動鈕沒有撐滿側欄寬度').toBeGreaterThan(c.pw * 0.9);
   // 已取得的節點（READY 點一下就取得）＝破壞性的「取消此節點」：次按鈕。
   await tapNode(page, READY);

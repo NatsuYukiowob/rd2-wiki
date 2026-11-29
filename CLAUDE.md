@@ -271,7 +271,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 | `.row-card` | `.event-card-link`／`.battle-item` | 按壓縮放只給 `a.row-card` |
 | `.chip` ＋ `.filter-bar` | 篩選鈕與沾頂篩選列 | 沒選是透明底、選中是底與框各亮一階；篩選列不自成面板、四邊不畫線，但**底色不能拿掉**（沾頂時卡片會透出來，ST5）。`/tree` 的分支跳轉鈕也是 `.chip`（不套 `.filter-bar`，浮在畫布上所以自己給底色） |
 | `.pill` | `.stat-pill` | 框線是**透明**不是拿掉（寬度不准變，C8） |
-| `.btn` ＋ `.btn-pri`／`.btn-alt` | 動作按鈕 | 純色、沒有厚度；主按鈕是 `--fg` 底 `--bg` 字，**一頁最多一顆 `.btn-pri`**；`[aria-pressed]`＝底與框各亮一階 |
+| `.btn` ＋ `.btn-pri`／`.btn-alt` | 動作按鈕 | 純色、沒有厚度；主按鈕跟次按鈕同底、框是 `--fg`、字加粗（決策：不要整塊白底），**一頁最多一顆 `.btn-pri`**；`[aria-pressed]`＝底與框各亮一階 |
 | `.seg` | 分段切換 | 選中＝底亮一階；每顆的框一直是透明的（不是 0）；外高＝一顆獨立按鈕（B52） |
 | `.step` | 「‹ 值 ›」步進 | 名字在 `aria-label`；內距刻意小（B52） |
 | `.panel` | 側欄與浮在內容旁的面 | 浮層（`#dice-picker`、`#dice-card`）不用它 |

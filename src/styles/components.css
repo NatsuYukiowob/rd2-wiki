@@ -105,11 +105,11 @@ a.row-card:active {
 .btn-alt {
   background: var(--surface-2);
 }
-/* 主按鈕＝字的顏色當底、底的顏色當字（對比 15.6）：整頁最亮的一塊，不需要別的強調色。 */
+/* 主按鈕＝跟次按鈕同一個底，框用最亮的 --fg、字加粗（決策：不要整塊白底，太搶）。
+   跟開著的切換鈕（框 --muted、底亮一階）分得出來：主按鈕的底不變、框更亮。 */
 .btn-pri {
-  background: var(--fg);
+  background: var(--surface-2);
   border-color: var(--fg);
-  color: var(--bg);
   font-weight: 700;
 }
 .btn:not(:disabled, [aria-disabled='true']):hover {
