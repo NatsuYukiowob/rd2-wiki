@@ -56,7 +56,7 @@ body {
   flex-direction: column;
   margin: 0;
   min-height: 100vh;
-  background: var(--bg-glow) no-repeat, var(--bg);
+  background: var(--bg);
   color: var(--fg);
   font-family: var(--font);
   line-height: 1.6;

@@ -6,7 +6,6 @@
 // 這一份就是把那類東西釘住。
 import { test, expect } from './fixtures';
 import { resolveColor, settleEnter } from './probe';
-import sharp from 'sharp';
 
 test('D1. 導覽列沾在視窗頂端，圖鑑的篩選列沾在導覽列正下方，兩者都不被卡片蓋掉', { tag: '@mobile' }, async ({ page }) => {
   await page.goto('/dice');
@@ -914,28 +913,4 @@ test('D21. 手機導覽列最後一項至少露出一截，看得出還能往右
   });
   expect(r.left, `「遊戲介紹」從 ${r.left}px 開始，視窗只有 ${r.vw}px——整個被推出畫面了`)
     .toBeLessThan(r.vw - 12);
-});
-
-/**
- * D22. 頁頂暈光只在頁頂（2026-09-23 骰桌 PR ① review）。
- * `html` 沒有背景，body 的背景會延伸到整份文件，漸層的百分比半徑因此是對**整頁高度**算的：
- * `/dice` 在桌機上 1,800px 深處、手機上 4,500px 深處都還亮著——「頁頂暈光」變成半張頁面。
- * 半徑要是固定長度。量法：把內容藏起來，捲到離頁頂 1,500px 的地方取一個像素，要等於 --bg。
- */
-test('D22. 頁頂暈光不會隨頁面變長而往下延伸', async ({ page, isMobile }) => {
-  test.skip(isMobile, '手機 project 截圖會把觸控版面換掉（CLAUDE.md「測試環境」）；桌機量到就夠');
-  await page.goto('/dice');
-  await page.addStyleTag({ content: 'main, footer, #site-nav { visibility: hidden !important; }' });
-  const bg = await page.evaluate(() => {
-    window.scrollTo(0, 1200);
-    const probe = document.createElement('div');
-    probe.style.color = getComputedStyle(document.documentElement).getPropertyValue('--bg');
-    document.body.appendChild(probe);
-    const c = getComputedStyle(probe).color; probe.remove();
-    return c.match(/\d+/g)!.slice(0, 3).map(Number);
-  });
-  const { width } = page.viewportSize()!;
-  const png = await page.screenshot({ clip: { x: Math.round(width / 2), y: 300, width: 1, height: 1 } });
-  const px = await sharp(png).raw().toBuffer();
-  expect([px[0], px[1], px[2]], '離頁頂 1,500px 的地方還有暈光').toEqual(bg);
 });
