@@ -2615,12 +2615,11 @@ test('B50. 合作版面：兩盤與隊伍列逐項對齊、分隔線在兩盤之
   // 按鈕不認得 aria-pressed——`true` 與 `false` 畫出來逐像素相同。畫面上因此完全看不出現在是
   // 哪個模式、隊友那一盤套的是哪一段局外加成（「不含」與「全滿」會讓卡片數字差到 2.5 倍），
   // 而每一條既有的 aria-pressed 斷言都照樣是綠的。
-  // ⚠️ 底色與框色**兩半都要驗**：選中的視覺是「--surface-3 的底 ＋ --gold 的框」，而金框是更顯眼
-  // 的那一半（截圖上一眼認出來的就是它）。只驗底色的話，把 border-color 那一項刪掉仍然全綠，
-  // 而畫面上的選中提示會弱化成一階幾乎看不出來的底色差。
+  // ⚠️ 底色與字色**兩半都要驗**：選中的視覺是「亮一階的底 ＋ 主文字色的字」，沒選的是透明底配次要文字色。
+  // 只驗底色的話，把 color 那一項刪掉仍然全綠，而畫面上的選中提示會弱化成一階幾乎看不出來的底色差。
   const skin = (sel: string) => page.locator(sel).evaluate(el => {
     const cs = getComputedStyle(el);
-    return { bg: cs.backgroundColor, border: cs.borderTopColor };
+    return { bg: cs.backgroundColor, color: cs.color };
   });
   for (const [on, off, what] of [
     ['#board-coop-mode button[data-coop="on"]', '#board-coop-mode button[data-coop="off"]', '模式切換'],
@@ -2632,7 +2631,7 @@ test('B50. 合作版面：兩盤與隊伍列逐項對齊、分隔線在兩盤之
     const pressed = await skin(on);
     const idle = await skin(off);
     expect(pressed.bg, `${what}：按下與沒按下的底色一樣，看不出選了哪一顆`).not.toBe(idle.bg);
-    expect(pressed.border, `${what}：按下與沒按下的框色一樣（金框那一半掉了）`).not.toBe(idle.border);
+    expect(pressed.color, `${what}：按下與沒按下的字色一樣（亮字那一半掉了）`).not.toBe(idle.color);
   }
 });
 

@@ -86,6 +86,15 @@ test('CL3. 分支跳轉鈕是 .chip＋常亮的分支色點；手機 320px 五�
   const fg = await tokenColor(page, '--fg');
   for (const c of await btns.evaluateAll(els => els.map(el => getComputedStyle(el).color)))
     expect(c, '跳轉鈕的字是 --muted，看起來像沒開的篩選').toBe(fg);
+  if (!isMobile) {
+    // 滑過去要有回饋：字本來就是 --fg，`.chip:hover` 改字色那一條在這裡看不出來，所以框要亮一階。
+    const first = btns.first();
+    const idle = await first.evaluate(el => getComputedStyle(el).borderTopColor);
+    await first.hover();
+    await expect.poll(() => first.evaluate(el => getComputedStyle(el).borderTopColor), { message: '跳轉鈕滑過去沒有任何變化' })
+      .toBe(await tokenColor(page, '--muted'));
+    expect(idle).not.toBe(await tokenColor(page, '--muted'));
+  }
   if (isMobile) {
     const fit = await page.locator('#branch-chips').evaluate(el => ({
       over: el.scrollWidth - el.clientWidth,

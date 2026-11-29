@@ -55,14 +55,15 @@ test('BL2. 工具列：分享圖是主按鈕、其餘是次按鈕；8px 圓角�
     expect(alt.shadow, `${id} 有影子`).toBe('none');
   }
 
-  // 「隱藏星數」開著＝底色亮一階（選中狀態），框還是同一條；沒有金色。
+  // 「隱藏星數」開著＝底與框各亮一階（選中狀態，跟篩選鈕同一組）；沒有金色。
+  // 兩半都要驗：只有底色那一階（1.15）的話，開著跟滑過去（brightness 1.1）幾乎分不出來。
   await page.locator('#board-hide-pips').click();
   await expect(page.locator('#board-hide-pips')).toHaveAttribute('aria-pressed', 'true');
   const on = await page.locator('#board-hide-pips').evaluate(el => {
     const s = getComputedStyle(el); return { bg: s.backgroundColor, border: s.borderTopColor, color: s.color };
   });
   expect(on.bg, '隱藏星數開著時底色不是 --surface-3').toBe(await tokenColor(page, '--surface-3'));
-  expect(on.border, '隱藏星數開著時框色').toBe(await tokenColor(page, '--border-strong'));
+  expect(on.border, '隱藏星數開著時框沒有跟著亮一階').toBe(await tokenColor(page, '--muted'));
   expect(on.color).toBe(await tokenColor(page, '--fg'));
 });
 

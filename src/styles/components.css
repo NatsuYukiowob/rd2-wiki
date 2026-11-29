@@ -115,9 +115,11 @@ a.row-card:active {
 .btn:not(:disabled, [aria-disabled='true']):hover {
   filter: brightness(1.1);
 }
-/* 開著的切換鈕（aria-pressed，例如「隱藏星數」）＝選中狀態：底色亮一階，框不變。 */
+/* 開著的切換鈕（aria-pressed，例如「隱藏星數」、詞彙頁的分類）＝選中狀態：底與框各亮一階，跟 `.chip` 選中同一組。
+   ⚠️ 框那一半不能省：只有底色那一階的話，開著跟滑過去（brightness 1.1）幾乎分不出來。框寬不變所以尺寸不跳。 */
 .btn[aria-pressed='true'] {
   background: var(--surface-3);
+  border-color: var(--muted);
   color: var(--fg);
 }
 .btn:not(:disabled, [aria-disabled='true']):active {

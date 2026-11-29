@@ -79,7 +79,15 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-2);
+  /* 標題底下那條線由這一列畫：h2 是 flex 子項、只有字那麼寬，線留在它身上會比右邊的附註短一截。 */
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
   margin: var(--space-5) 0 var(--space-3);
+}
+
+.reward-mode-heading > .sec-title {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .reward-mode-heading > h2,
