@@ -76,8 +76,9 @@
   color: var(--muted);
 }
 
+/* 整列都可以點，這一行只是補充說明，不搶標題。 */
 .event-more {
-  color: var(--gold);
+  color: var(--muted);
 }
 
 /* --- 一場活動（/events/<id>）--- */

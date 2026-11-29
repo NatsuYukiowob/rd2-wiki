@@ -16,9 +16,6 @@ const ALLOWED = [
   'src/scripts/board-export.ts',
   // 各頁自己的金色，跟著那一頁的改版清；清掉一個就從這裡刪一行。
   'src/styles/detail.css',
-  'src/styles/battle.css',
-  'src/styles/events.css',
-  'src/styles/rewards.css',
   'src/styles/board.css',
   'src/pages/tree.astro',
   'src/pages/sim.astro',
