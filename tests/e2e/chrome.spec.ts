@@ -60,9 +60,9 @@ test('D3. 目前分頁標 aria-current，而且沒有把下拉選單的箭頭吃
   await expect(page.locator('.nav-menu-items a[href="/guide/keywords/"][aria-current="page"]')).toHaveCount(1);
 
   // ⚠️ 這一段是 2026-08-22 實際發生過的 bug 的守門。
-  // 目前分頁的金線一度也畫在 ::after 上，跟下拉箭頭撞在同一個偽元素——而箭頭那條選擇器
-  // 具體度比較高，於是 content 仍是 ▾、卻吃到金線那條的絕對定位，箭頭被拉成一條金色橫槓
-  // 掉到導覽列外面。金線必須待在 ::before。
+  // 目前分頁的標記線一度也畫在 ::after 上，跟下拉箭頭撞在同一個偽元素——而箭頭那條選擇器
+  // 具體度比較高，於是 content 仍是 ▾、卻吃到標記線那條的絕對定位，箭頭被拉成一條橫槓
+  // 掉到導覽列外面。標記線必須待在 ::before。
   const pseudo = await summary.evaluate(el => ({
     afterContent: getComputedStyle(el, '::after').content,
     beforeContent: getComputedStyle(el, '::before').content,
@@ -75,8 +75,15 @@ test('D3. 目前分頁標 aria-current，而且沒有把下拉選單的箭頭吃
   await expect(icon, '下拉箭頭不見了').toHaveCount(1);
   await expect(icon).toBeVisible();
   expect(await icon.evaluate(el => getComputedStyle(el).position), '下拉箭頭被拉出正常排版').toBe('static');
-  expect(pseudo.beforeContent, '目前分頁的金線沒畫出來').toBe('""');
-  expect(pseudo.beforeBg).toBe(await resolveColor(page, '--gold'));
+  expect(pseudo.beforeContent, '目前分頁的標記線沒畫出來').toBe('""');
+  expect(pseudo.beforeBg, '標記線不是 --fg').toBe(await resolveColor(page, '--fg'));
+  // 字色：目前分頁是 --fg，其餘是 --muted（導覽列裡沒有強調色，靠明暗分）。
+  await page.goto('/dice');
+  const [fg, muted] = [await resolveColor(page, '--fg'), await resolveColor(page, '--muted')];
+  const color = (sel: string) => page.locator(sel).evaluate(el => getComputedStyle(el).color);
+  expect(await color('#site-nav a[href="/dice/"]'), '目前分頁的字不是 --fg').toBe(fg);
+  expect(await color('#site-nav a[href="/tree/"]'), '不是目前分頁的連結不是 --muted').toBe(muted);
+  expect(await color('#site-nav .brand'), '品牌字不是 --fg').toBe(fg);
 });
 
 test('D4. 骰子卡頂緣是所屬分支的顏色，五系各驗一張', async ({ page }) => {
@@ -215,18 +222,18 @@ test('D10. 錨點跳轉只加一次導覽列的偏移量', async ({ page }) => {
   expect(gap, `目標卡片離導覽列 ${gap}px，偏移量被加了不只一次`).toBeLessThanOrEqual(24);
 });
 
-test('D11. 下拉選單的目前分頁：金線與金字都要有', async ({ page }) => {
+test('D11. 下拉選單的目前分頁：標記線與亮字都要有', async ({ page }) => {
   // `#site-nav .nav-menu > summary { color: var(--fg) }` 的具體度 (1,1,1) 贏過
-  // `#site-nav [aria-current='page']` 的 (1,1,0)，於是「遊戲介紹」拿得到金線卻拿不到金字
+  // `#site-nav [aria-current='page']` 的 (1,1,0)，於是「遊戲介紹」拿得到標記線卻拿不到亮字
   // ——又一次「兩條規則各贏一半」（2026-08-22 review 抓到）。
   await page.goto('/guide/keywords');
   const summary = page.locator('#site-nav .nav-menu > summary');
   await expect(summary).toHaveAttribute('aria-current', 'page');
-  const gold = await resolveColor(page, '--gold');
-  expect(await summary.evaluate(el => getComputedStyle(el).color), '目前分頁的下拉標題沒有轉金色').toBe(gold);
-  // 反向：不在 /guide 底下時就不該是金色，否則上面那條「永遠金色」也會過。
+  const [fg, muted] = [await resolveColor(page, '--fg'), await resolveColor(page, '--muted')];
+  expect(await summary.evaluate(el => getComputedStyle(el).color), '目前分頁的下拉標題不是 --fg').toBe(fg);
+  // 反向：不在 /guide 底下時是 --muted，否則上面那條「永遠是 --fg」也會過。
   await page.goto('/dice');
-  expect(await summary.evaluate(el => getComputedStyle(el).color)).not.toBe(gold);
+  expect(await summary.evaluate(el => getComputedStyle(el).color), '不是目前分頁的下拉標題不是 --muted').toBe(muted);
 });
 
 test('D12. 篩選切換鈕換行時列與列之間有縫，而且焦點框不被分組裁掉', async ({ page }) => {
@@ -727,6 +734,7 @@ test('D19. 窄螢幕：「遊戲介紹」的下拉浮在導覽列外面，每一
       navScrollTopMax: document.querySelector('.nav-links')!.scrollHeight - document.querySelector('.nav-links')!.clientHeight,
       overflow: getComputedStyle(navEl).overflow,
       blur: getComputedStyle(navEl).backdropFilter,
+      bg: getComputedStyle(navEl).backgroundColor,
     };
   });
   // ⚠️ 不可以只看 getBoundingClientRect：被祖先 overflow 裁掉的元素照樣回報完整尺寸
@@ -736,8 +744,9 @@ test('D19. 窄螢幕：「遊戲介紹」的下拉浮在導覽列外面，每一
   expect(r.menuTop, '下拉沒有落在導覽列下方').toBeGreaterThanOrEqual(r.navBottom - 1);
   expect(r.navScrollTopMax, '導覽列被下拉撐出垂直捲動（又被關進捲動盒了）').toBeLessThanOrEqual(2);
   expect(r.overflow).toBe('visible');
-  // 外層不再是捲動盒，模糊保留在 nav 自己。
-  expect(r.blur, '手機版導覽列的模糊不見了').toContain('blur');
+  // 導覽列是不透明的底色，沒有模糊：內容不會從它後面透出來。
+  expect(r.blur, '導覽列還帶著模糊').toBe('none');
+  expect(r.bg, '導覽列的底不是不透明的 --bg').toBe(await resolveColor(page, '--bg'));
 });
 
 /**
