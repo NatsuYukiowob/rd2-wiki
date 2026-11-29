@@ -109,10 +109,10 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
 - **決策：數值面板是純 CSS（`.dice-stats:has(input:checked)` ＋ radio），不要改成 JS**（理由見 `DiceCard.astro`
   註解：文字進 HTML、不跳版、一組 radio 一個 Tab 停留點）。不變量：
   - radio `name` 帶節點 id（`stat-mode-${node.id}`），否則全頁變同一組。C10 守。
-  - `@supports not (selector(:has(*)))` 只留基礎值、收掉切換鈕。
+  - `@supports not (selector(:has(*)))` 只留基礎值、收掉檔位分頁。
   - 固定項目只印一份（`.stat-fixed`，`isFixed()`）。
   - 四個值疊在同一 grid 格（`.stat-v { display: inline-grid }` ＋ `grid-area: 1/1` ＋ `visibility`），**不可改回
-    `display: none`**——那是 pill 寬度穩定的唯一來源，改了會撐高同列鄰居。**C8 掃全部卡片 × 四檔位**；量高度
+    `display: none`**——那是數值格寬度穩定的唯一來源（切檔時數值左緣不跳、折不折行不隨檔位變）。**C8 掃全部卡片 × 四檔位**；量高度
     不要用 `toBe`（浮點尾數）。
 - 圖鑑卡片是 `DiceCard.astro`，刻意不重用 `/tree` 的 `nodeViewHtml()`。這幾頁建置期直接讀 `data/`，不吃
   `tree.json` 的 gzip 預算。

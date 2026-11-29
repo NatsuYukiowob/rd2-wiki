@@ -101,18 +101,18 @@ const modeName = `stat-mode-${node.id}`;
             ))}
           </ul>
           {stats.note && <p class="stat-note">{stats.note}</p>}
-          {/* 切換鈕排在數值下面（Yuki 指定）。`:has()` 是往上找的，所以 DOM 順序不受選擇器
+          {/* 檔位分頁排在數值下面（決策，不要搬到上面）。`:has()` 是往上找的，所以 DOM 順序不受選擇器
                牽制，視覺順序＝DOM 順序＝焦點順序，三者一致。 */}
           <div class="stat-modes" role="group" aria-label={`${node.name} 的數值模式`}>
             {STAT_MODES.map((m, i) => (
-              <label class="chip chip-xs">
+              <label class="stat-tab">
                 <input type="radio" name={modeName} value={m.key} checked={i === 0} />
                 {m.label}
               </label>
             ))}
-            {/* 按住才顯示：pill 的數值後面接上局內強化再升 1 級的增減（客戶端 *_UpAdd）。放開就收，
+            {/* 按住才顯示：數值旁邊浮出局內強化再升 1 級的增減（客戶端 *_UpAdd）。放開就收，
                  不留狀態。按住的判定在 dice.astro 的腳本（data-holding），CSS `:active` 是沒有 JS 時的後備。 */}
-            <button type="button" class="chip chip-xs stat-up-btn">局內升級</button>
+            <button type="button" class="btn btn-alt btn-xs stat-up-btn">局內升級</button>
           </div>
         </div>
       )

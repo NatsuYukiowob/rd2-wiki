@@ -103,7 +103,7 @@ test('ST3b. 按住圖鑑卡片裡的檔位切換鈕，整張卡片不跟著縮',
   test.skip(isMobile, '桌機量到就夠：:active 的規則兩邊一樣');
   await page.goto('/dice');
   const card = page.locator('.dice-card').first();
-  const chip = card.locator('.chip-xs').nth(1);
+  const chip = card.locator('.stat-tab').nth(1);
   const box = (await chip.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();

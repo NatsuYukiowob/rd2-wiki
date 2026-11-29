@@ -191,11 +191,63 @@
   color: var(--muted);
   font-size: var(--fs-xs);
 }
+/* 檔位分頁：一排底線分頁，尾端是「局內升級」。骨子裡是一組 radio（一個 Tab 停留點、方向鍵換檔），
+   外觀只有字與一條 2px 底線：沒選的底線透明、字 --muted，選中的兩樣都是 --fg。
+   整排底下那條 --border 是軌道，畫成背景而不是框線：分頁的底線才能直接壓在它上面，不必靠負 margin。 */
 .stat-modes {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  align-items: flex-end;
+  gap: 0 var(--space-3);
   margin-top: var(--space-2);
+  background: linear-gradient(var(--border), var(--border)) bottom / 100% 1px no-repeat;
+}
+.stat-tab {
+  position: relative;
+  padding: var(--space-1) 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.9;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--t-fast) var(--e-out),
+    border-color var(--t-fast) var(--e-out);
+}
+/* ⚠️ radio 蓋滿整顆分頁、透明：不准 display: none／visibility: hidden（會掉出 Tab 順序與無障礙樹）。 */
+.stat-tab input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.stat-tab:has(input:checked) {
+  border-bottom-color: var(--fg);
+  color: var(--fg);
+}
+@media (hover: hover) {
+  .stat-tab:hover {
+    color: var(--fg);
+  }
+}
+.stat-tab:has(input:focus-visible) {
+  outline: var(--ring);
+  outline-offset: var(--ring-offset);
+}
+/* 高對比：透明的底線會被系統畫成實線，四顆看起來都像選中。沒選的明寫成底色，選中的用 Highlight。 */
+@media (forced-colors: active) {
+  .stat-tab {
+    border-bottom-color: Canvas;
+  }
+  .stat-tab:has(input:checked) {
+    border-bottom-color: Highlight;
+    color: Highlight;
+  }
 }
 /* 「局內升級」按住時，浮在 pill 右上角的 +150 小標。**絕對定位、不佔版面**（Yuki 2026-09-28 指定）
    ——跟著文字流的話 pill 一變寬就可能多擠出一列，同一排的卡片會被一起撐高。定位基準是 .stat-pill。
@@ -227,8 +279,10 @@
 .dice-stats:has(.stat-up-btn:active) .stat-up {
   display: block;
 }
-/* 長按不要跳出選字／系統選單，否則手機上按不住。 */
+/* 排在分頁列尾端。長按不要跳出選字／系統選單，否則手機上按不住。 */
 .stat-up-btn {
+  margin-left: auto;
+  margin-bottom: var(--space-1);
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -364,6 +418,9 @@
 @media (prefers-reduced-motion: reduce) {
   .dice-card,
   .dice-card .slide-anim {
+    transition: none;
+  }
+  .stat-tab {
     transition: none;
   }
   .card-term-back {
