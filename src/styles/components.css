@@ -252,13 +252,61 @@ a.row-card:active {
 }
 
 /* --- 首頁 --- */
-/* 六張入口：桌機 3×2、窄一點 2×3、手機一欄。minmax 的下限決定斷點，不用 media query。
-   auto-fill 而不是 auto-fit，理由同 `.guide-cards.is-content` 的註解。 */
+/* 主視覺：左邊標題＋標語＋兩顆按鈕，右邊骰子樹縮圖；≤720px 疊成一欄，縮圖在文字下面。 */
+.home-top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+.home-tagline {
+  margin: var(--space-3) 0 var(--space-5);
+  color: var(--muted);
+  font-size: var(--fs-lg);
+  line-height: 1.7;
+}
+.home-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+}
+/* 主視覺的按鈕比工具列上的大一階：它們是這一頁的主角，不是一排操作裡的一顆。 */
+.home-cta .btn {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-base);
+}
+.home-intro #version-info {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+/* 骰子樹縮圖（幾何來自 src/lib/home-tree.ts）。外框是共用的 .card。 */
+.home-tree {
+  display: block;
+  padding: var(--space-3);
+}
+/* ⚠️ 只選直屬的那張圖：說明文字裡之後若放進別的 <svg>，寫成 `.home-tree svg` 會把它撐成整張卡片寬。 */
+.home-tree > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* 說明文字在圖的下面、正常排版（不疊在圖上）：名字長一點或字放大時自己換行，不會壓到最底下的節點。 */
+.home-tree-cap {
+  display: block;
+  margin: var(--space-1) var(--space-1) 0;
+  font-size: var(--fs-sm);
+  text-align: right;
+}
+
+/* 四張入口卡：桌機一列、≤720px 兩欄。張數固定是四，所以直接寫欄數——`auto-fill` 在桌機會多出
+   空欄把卡片擠在左邊，`auto-fit` 在中間寬度會變成三張一列、第四張獨佔一列。 */
 .home-links {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-3);
-  margin: var(--space-5) 0;
+  margin: var(--space-6) 0 var(--space-5);
 }
 /* 首頁入口卡與遊戲介紹索引卡是同一種東西，共用一份宣告（分開寫過，兩邊逐字相同）。 */
 :is(.home-card, .guide-card) {
@@ -273,10 +321,36 @@ a.row-card:active {
   font-size: var(--fs-base);
   color: var(--fg);
 }
+/* 標題前面的圖示：一小塊墊片托著，跟標題同一列。 */
+.home-card-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  padding: var(--space-1);
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  color: var(--fg);
+  font-size: var(--fs-lg);
+}
 .home-card p {
   margin: 0;
   color: var(--muted);
   font-size: var(--fs-sm);
+}
+@media (max-width: 720px) {
+  .home-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+  .home-tagline {
+    font-size: var(--fs-base);
+  }
+  .home-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-card {
+    padding: var(--space-3);
+  }
 }
 .home-repo {
   margin: var(--space-2) 0 0;

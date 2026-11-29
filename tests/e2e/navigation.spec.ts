@@ -52,8 +52,11 @@ for (const [width, height] of [[390, 844], [430, 932]]) {
     await page.keyboard.press('Escape');
     await expect(details).not.toHaveAttribute('open');
     await expect(summary).toBeFocused();
-    // 使用首頁固定的非互動版本段落，而非猜測 viewport 底部座標（可能命中 GitHub 連結）。
-    const outside = page.locator('#version-info');
+    // 使用首頁固定的非互動元素，而非猜測 viewport 底部座標（可能命中 GitHub 連結）。
+    // 挑更新日誌的標題：它在主視覺下面，捲到視口底部時不會被展開的下拉面板蓋住
+    // （版本段落在主視覺裡，就在面板正下方，點不到）。
+    const outside = page.locator('.home-changelog .sec-title');
+    await expect(outside).toHaveCount(1);
     await expect(outside.locator('a, button, input, select, textarea, [role="button"]')).toHaveCount(0);
     await outside.evaluate(n => n.scrollIntoView({ block: 'end' }));
     const homeUrl = page.url();
