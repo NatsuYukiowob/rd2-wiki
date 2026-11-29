@@ -26,7 +26,7 @@ export const DEFAULT_THEME: Theme = {
   surface1: '#1b1b1f',
   borderStrong: '#3c3c46',
   font: "'Noto Sans TC', 'Microsoft JhengHei', sans-serif",
-  fontNum: "'Baloo 2', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif",
+  fontNum: "'Manrope', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif",
   labelPx: 12, // --fs-xs: 0.75rem，用預設 16px 根字級換算
   shadow: 'rgb(0 0 0 / 48%)',
 };
