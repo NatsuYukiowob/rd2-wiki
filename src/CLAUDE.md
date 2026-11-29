@@ -114,6 +114,13 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
   - 四個值疊在同一 grid 格（`.stat-v { display: inline-grid }` ＋ `grid-area: 1/1` ＋ `visibility`），**不可改回
     `display: none`**——那是數值格寬度穩定的唯一來源（切檔時數值左緣不跳、折不折行不隨檔位變）。**C8 掃全部卡片 × 四檔位**；量高度
     不要用 `toBe`（浮點尾數）。
+- **數值面板的外觀**（class 名沿用 `stat-pill`／`stat-pills`，測試與腳本綁著，不改名）：
+  - 一項一列：名稱靠左、數值靠右，沒有底、框、影子；名稱與數值都不折行（ST12、C8）。
+  - 檔位是底線分頁（`.stat-tab`，骨子裡仍是那組 radio）：選中＝`--fg` 底線與字，沒選＝透明底線＋`--muted`。
+    透明底線在高對比模式會被畫成實線，所以 `dice.css` 有自己的 `forced-colors` 區塊（C14–C16）。
+  - 卡片分三段，分隔線只有兩條：`header` 的底線與 `.stat-modes` 的底線（同時是分頁的軌道）；`.dice-stats` 自己不畫。
+  - 「局內升級」按住時的 `+N` 小標**絕對定位**在目前檔位那個 `[data-m]` 的左邊，不佔版面：按住前後版面一個像素都不准動，
+    也不准壓到同一列的名稱（C7b 掃全部卡片 × 四檔）。按住的判定在 `dice.astro` 的腳本，CSS `:active` 只是沒有 JS 時的後備。
 - 圖鑑卡片是 `DiceCard.astro`，刻意不重用 `/tree` 的 `nodeViewHtml()`。這幾頁建置期直接讀 `data/`，不吃
   `tree.json` 的 gzip 預算。
 
