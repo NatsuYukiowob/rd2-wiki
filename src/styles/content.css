@@ -124,7 +124,6 @@
   background: var(--surface-1);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  box-shadow: var(--shadow-1);
   /* ⚠️ 這裡**不要**再補 scroll-margin-top。導覽列的偏移已經由 `html` 的
      `scroll-padding-top` 給了，兩邊同時寫等於加兩次——實測目標卡片停在 nav 下方 74px
      而不是預期的 12px（2026-08-22 review 抓到）。偏移只能有一個來源。 */

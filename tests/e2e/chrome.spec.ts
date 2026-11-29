@@ -407,6 +407,7 @@ test('D14. 減少動態的規則拆到各檔之後沒有漏掉任何一條', asy
     { path: '/dice', selector: '.dice-card', branch: true },
     { path: '/', selector: '.home-card', branch: false },
     { path: '/guide', selector: '.guide-card', branch: false },
+    { path: '/events', selector: '.event-card-link', branch: false },
   ] as const;
   const strong = await (async () => { await page.goto('/'); return resolveColor(page, '--border-strong'); })();
   for (const c of HOVER_CASES) {

@@ -200,6 +200,23 @@ test('ST6. 列式卡片圓角 12px、沒有影子', async ({ page }) => {
     expect(s.radius, `${sel} 圓角`).toBe('12px');
     expect(s.shadow, `${sel} 有影子，石墨的列卡是平的`).toBe('none');
   }
+  // 詞條卡靜止時也是平的（被錨點指到時的外圈另算，這裡不帶 hash）。
+  await page.goto('/guide/keywords');
+  expect(await page.locator('.kw-entry').first().evaluate(el => getComputedStyle(el).boxShadow), '詞條卡靜止時有影子').toBe('none');
+});
+
+test('ST13. 整張可點的卡片不帶連結的底線：共用的 .card／.row-card 本體就關掉，不靠各頁自己補', async ({ page }) => {
+  for (const [path, sel] of [['/', 'a.home-card'], ['/guide', 'a.guide-card'], ['/events', 'a.event-card-link']] as const) {
+    await page.goto(path);
+    expect(await page.locator(sel).first().evaluate(el => getComputedStyle(el).textDecorationLine), `${path} 的 ${sel} 有底線`).toBe('none');
+  }
+  // 新頁面只掛共用 class 的卡片：塞一張進去量。
+  const bare = await page.evaluate(() => ['card', 'row-card'].map(cls => {
+    const a = document.createElement('a'); a.href = '#'; a.className = cls; a.textContent = 'x';
+    document.querySelector('main')!.append(a);
+    const out = getComputedStyle(a).textDecorationLine; a.remove(); return out;
+  }));
+  expect(bare, '只掛 .card／.row-card 的連結有底線').toEqual(['none', 'none']);
 });
 
 test('ST12. 圖鑑卡片的數值是一項一列：名稱靠左、數值靠右，沒有底、沒有框、沒有影子', { tag: '@mobile' }, async ({ page }) => {
@@ -259,6 +276,10 @@ test('ST14. 戰術、活動、獎勵頁沒有金色的字與框：選中的分�
   expect(on, '選中的分類鈕').toEqual({ color: fg, bg: s3, border: muted });
   expect(off.border, '沒選的分類鈕框色跟選中的一樣').not.toBe(muted);
   expect((await look('.reward-task-list li > strong')).color, '任務獎勵數字不是 --fg').toBe(fg);
+  // 面板（--surface-1）裡的分隔線用 --border；--border-strong 只給落在 --surface-2 上的線。
+  const line = await resolveColor(page, '--border');
+  expect(await page.locator('.reward-task-day-heading').first().evaluate(el => getComputedStyle(el).borderBottomColor), '每日任務標題的分隔線').toBe(line);
+  expect(await page.locator('.reward-summary-kind + .reward-summary-kind').first().evaluate(el => getComputedStyle(el).borderTopColor), '總計兩類之間的分隔線').toBe(line);
 
   await page.goto('/events');
   expect((await look('.event-more')).color, '活動卡的「查看內容」不是 --muted').toBe(muted);
