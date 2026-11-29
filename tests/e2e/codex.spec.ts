@@ -491,10 +491,17 @@ test('C8. 切檔只換數字：每張卡片的數值區塊高度在四個檔位�
       const block = c.querySelector('.stat-pills');
       if (block === null) continue;
       measured++;
-      // 一項一列：名稱與數值都不折行，所以每一列的高度就是一行字。折成兩行＝卡片太窄放不下。
+      // 一項一列：名稱與數值都不折行，所以每一列的高度就是一行字。
+      // ⚠️ 光量高度擋不到真正會壞的樣子：兩邊都是 nowrap，放不下時不是變高，而是數值被擠出右緣、
+      // 被卡片的 overflow: hidden 裁掉。所以另外量幾何：數值不超出數值區塊、名稱不壓到數值。
+      // ⚠️ 右緣要跟區塊（ul）比，不能跟這一列（li）比：li 是 grid 項目，內容放不下時它自己會跟著變寬。
+      const edge = block.getBoundingClientRect().right;
       for (const li of block.querySelectorAll<HTMLElement>('.stat-pill')) {
         const line = parseFloat(getComputedStyle(li).lineHeight);
-        if (li.getBoundingClientRect().height > line * 1.5)
+        const row = li.getBoundingClientRect();
+        const k = li.querySelector('.stat-k')!.getBoundingClientRect();
+        const v = li.querySelector('.stat-v')!.getBoundingClientRect();
+        if (row.height > line * 1.5 || v.right > edge + 0.5 || k.right > v.left)
           wrapped.push(`${c.querySelector('h3')?.textContent}／${li.querySelector('.stat-k')?.textContent}`);
       }
       const first = c.querySelector('.stat-v') as HTMLElement | null;
@@ -520,7 +527,7 @@ test('C8. 切檔只換數字：每張卡片的數值區塊高度在四個檔位�
   expect(result.measured, `應該掃到 ${dice.length} 張卡片（每顆骰子一張）`).toBe(dice.length);
   expect(result.anyValueChanged, '四個檔位應該真的有值不一樣，否則這條在量一個不會動的東西').toBe(true);
   expect(result.bad, '數值區塊高度隨檔位改變的卡片').toEqual([]);
-  expect(result.wrapped, '折成兩行的數值列').toEqual([]);
+  expect(result.wrapped, '放不下的數值列（折行、數值超出右緣、或名稱壓到數值）').toEqual([]);
 });
 
 test('C9. 不隨骰點或強化改變的項目，切到別的檔會淡下去', async ({ page }) => {
@@ -609,6 +616,14 @@ test('C14. 檔位分頁：選中的是 --fg 底線與 --fg 字，沒選的是透
   expect(btn.bg, '局內升級的底不是 --surface-2').toBe(s2);
   expect(btn.border, '局內升級的框不是 --border-strong').toBe(strong);
   expect(btn.size, '局內升級的字級跟分頁不一樣').toBe((await tabs())[0]!.size);
+
+  // 點擊範圍：分頁的字很短（「基礎」只有兩個字寬），分頁之間的空隙也要點得到，不是死區。
+  const hit = await card.locator('.stat-modes label').first().evaluate(el => {
+    const r = el.getBoundingClientRect();
+    const at = document.elementFromPoint(r.right + 3, r.top + r.height / 2);
+    return at?.matches('.stat-tab input') ?? false;
+  });
+  expect(hit, '分頁右邊 3px 的空隙點不到任何一個分頁').toBe(true);
 });
 
 test('C15. 檔位分頁的鍵盤：一個 Tab 停留點、方向鍵換檔、看得到焦點框', async ({ page }) => {
