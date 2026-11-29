@@ -288,7 +288,7 @@ describe('import 順序＝層疊順序', () => {
  * 九個 token 值時，這六條就是靠這條測試被抓出來的。
  *
  * ⚠️ 反例驗證（2026-08-26 實跑）：把 board-export.ts 的 `--bg` fallback 改回 `#2f2942`，
- * 這條立刻紅並指出 `--bg fallback #2f2942 ≠ tokens.css 的 #17161a`。
+ * 這條立刻紅並指出 `--bg fallback #2f2942 ≠ tokens.css 的 --bg`。
  */
 describe('board-export 的色票 fallback', () => {
   it('八條 fallback 跟 tokens.css 的值一字不差', () => {
@@ -461,6 +461,53 @@ describe('進場動畫的常數', () => {
       expect(src, `${file} 沒有寫 --i，進場 stagger 會整頁同時浮出`).toContain('--i:');
       expect(src, `${file} 在模板裡夾了上限——那件事只准在 base.css 的 min() 做`)
         .not.toMatch(/Math\.min\([^)]*\)/);
+    }
+  });
+});
+
+/**
+ * 石墨色階的對比下限。面與字的值是看著樣本挑的，之後微調很容易在不知不覺間把階梯擠平、
+ * 或把次要文字壓到讀不清楚：`--muted` 疊在 `--surface-3`（hover／選中的面）上只比 4.5 高一點。
+ * 這裡守三件事：面由暗到亮的順序、主文字對四個面、次要文字對四個面。
+ * `--surface-0` 是凹進去的面，允許跟 `--bg` 同值，所以第一階用 ≤。
+ */
+describe('石墨色階的對比', () => {
+  const tokens = stripComments(readFileSync(TOKENS_FILE, 'utf8'));
+  const defined = new Map(
+    [...tokens.matchAll(/^\s{2}(--[a-z0-9-]+):\s*([^;]+);/gm)].map(m => [m[1]!, m[2]!.trim()]),
+  );
+  /** WCAG 2 相對亮度；只吃 #rrggbb。 */
+  const luminance = (token: string): number => {
+    const hex = defined.get(token);
+    expect(hex, `${token} 不是 #rrggbb（拿到 ${hex}）`).toMatch(/^#[0-9a-f]{6}$/i);
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex!.slice(i, i + 2), 16) / 255)
+      .map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+  };
+  const contrast = (a: string, b: string): number => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (hi! + 0.05) / (lo! + 0.05);
+  };
+  const FACES = ['--bg', '--surface-1', '--surface-2', '--surface-3'];
+
+  it('面由暗到亮：--surface-0 ≤ --bg < --surface-1 < --surface-2 < --surface-3', () => {
+    expect(luminance('--surface-0'), '--surface-0 比 --bg 亮，凹進去的面變成凸出來的')
+      .toBeLessThanOrEqual(luminance('--bg'));
+    for (let i = 1; i < FACES.length; i++) {
+      expect(luminance(FACES[i]!), `${FACES[i]} 沒有比 ${FACES[i - 1]} 亮`)
+        .toBeGreaterThan(luminance(FACES[i - 1]!));
+    }
+  });
+
+  it('--fg 對四個面都 ≥ 7', () => {
+    for (const face of FACES) {
+      expect(contrast('--fg', face), `--fg 疊在 ${face} 上`).toBeGreaterThanOrEqual(7);
+    }
+  });
+
+  it('--muted 對四個面都 ≥ 4.5', () => {
+    for (const face of FACES) {
+      expect(contrast('--muted', face), `--muted 疊在 ${face} 上`).toBeGreaterThanOrEqual(4.5);
     }
   });
 });
