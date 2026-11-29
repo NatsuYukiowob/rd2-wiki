@@ -132,11 +132,13 @@ test('ST4. 首頁 6 張入口依序排好，320px 不撐出橫捲；有 GitHub �
   expect(overflow, '320px 下首頁撐出橫捲').toBeLessThanOrEqual(0);
 });
 
-test('ST4b. 靜態頁的可見文字裡沒有文字箭頭 → ←，改成 SVG 圖示', async ({ page }) => {
+test('ST4b. 靜態頁的可見文字裡沒有文字箭頭 → ←；連結後面也不畫箭頭圖示（首頁除外）', async ({ page }) => {
   for (const path of ['/', '/guide', '/guide/keywords', '/dice', '/events', '/events/chuseok-2026', '/no-such-page']) {
     await page.goto(path);
     const text = await page.locator('main, section').first().innerText();
     expect(text, `${path} 還有文字箭頭`).not.toMatch(/[→←]/);
+    // 決策：連結靠底線（或整張卡可點）表示自己，後面不再接箭頭。首頁的箭頭跟著首頁那一步處理。
+    if (path !== '/') expect(await page.locator('.icon-trail').count(), `${path} 的連結後面還有箭頭圖示`).toBe(0);
   }
   // /dice 卡片裡點開關鍵字，「在骰子樹搜尋」那條是 JS 生出來的，上面掃不到。
   await page.goto('/dice');
@@ -146,7 +148,7 @@ test('ST4b. 靜態頁的可見文字裡沒有文字箭頭 → ←，改成 SVG �
   const search = card.locator('.card-term-search').first();
   await expect(search).toBeVisible();
   expect(await search.innerText()).not.toMatch(/→/);
-  await expect(search.locator('svg.icon')).toHaveCount(1);
+  await expect(search.locator('svg.icon'), '「在骰子樹搜尋」後面還有箭頭圖示').toHaveCount(0);
 });
 
 test('ST5. 篩選鈕：8px 圓角、選中＝亮一階的底與框、沒選是透明底；選中的色點有該分支色的光暈、沒選中的沒有；/tactic 與 /rift-shop 晶片之間有間距', async ({ page }) => {
@@ -281,8 +283,8 @@ test('ST4c. 箭頭圖示只在靠文字那一側留間距：返回箭頭在前�
   });
   await page.goto('/events/chuseok-2026');
   expect(await margins('.event-back a .icon'), '「← 活動」的返回箭頭').toEqual(['0px', '4px']);
-  await page.goto('/dice');
-  expect(await margins('.card-link .icon'), '「在骰子樹查看前置鏈 →」的箭頭').toEqual(['4px', '0px']);
+  await page.goto('/');
+  expect(await margins('a > .icon-trail'), '首頁連結後面的前進箭頭').toEqual(['4px', '0px']);
 });
 
 // ST2：畫布頁的主標題是視覺隱藏的（畫面上的「標題」是畫布本身），所以不走 ST1——ST1 要求

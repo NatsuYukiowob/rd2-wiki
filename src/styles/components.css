@@ -617,5 +617,5 @@ a.row-card:active {
 /* 文字後面（或前面）接一個箭頭圖示時的間距。用 margin 不用 gap：這些連結是行內元素。
    哪一側由圖示自己的 class 決定（見 icons.ts 的 `extra`），⚠️ 不要改回 :first-child／:last-child
    ——它們不計文字節點，「圖示＋文字」裡圖示兩者都是，兩側都會多 4px（E2E ST4c）。 */
-:is(a, .note, .event-more) > .icon-trail { margin-inline-start: var(--space-1); }
+a > .icon-trail { margin-inline-start: var(--space-1); }
 a > .icon-lead { margin-inline-end: var(--space-1); }
