@@ -587,10 +587,9 @@ a.row-card:active {
   margin: 0 0 var(--space-5);
   /* 不自成面板，只是一列：左右不留內距，晶片跟頁面內容的左緣對齊。
      ⚠️ 底色不能拿掉：它沾在導覽列底下，沒有底的話捲動中的卡片會從晶片之間透出來。
-     底下那條線是它沾頂時跟卡片之間唯一的分界。 */
+     四邊都不畫線（決策，ST5）。 */
   padding: var(--space-3) 0;
   background: var(--bg);
-  border-bottom: 1px solid var(--border);
 }
 .filter-count {
   margin: 0 0 0 auto;
