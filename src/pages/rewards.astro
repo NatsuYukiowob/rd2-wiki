@@ -110,8 +110,8 @@ const totalsByMode = new Map(catalog.modes.map(mode => [mode.id, modeRewardTotal
                     <span>{mode.requirementLabel}</span><span>獎勵內容</span>
                   </div>
                   <ol class="reward-list reward-milestone-list" aria-label={`${mode.name}獎勵階段`}>
-                    {sortedRewardTiers(mode.tiers).map((tier, index) => (
-                      <li class="reward-tier reward-reference-row row-card" style={`--i:${index}`} data-reward-tier data-requirement={tier.requirement}>
+                    {sortedRewardTiers(mode.tiers).map(tier => (
+                      <li class="reward-tier reward-reference-row row-card" data-reward-tier data-requirement={tier.requirement}>
                         <strong class="reward-requirement">{tier.requirement.toLocaleString('en-US')}</strong>
                         <ul class="reward-grants" aria-label="獎勵內容">
                           {tier.rewards.map(reward => (

@@ -122,15 +122,11 @@ test('ST3b. 按住圖鑑卡片裡的檔位切換鈕，整張卡片不跟著縮',
 
 const HOME_ENTRIES = ['/tree/', '/dice/', '/board/', '/sim/', '/events/', '/guide/'];
 
-test('ST4. 首頁 6 張入口依序排好、stagger 連號，320px 不撐出橫捲；有 GitHub 原始碼連結', async ({ page }) => {
+test('ST4. 首頁 6 張入口依序排好，320px 不撐出橫捲；有 GitHub 原始碼連結', async ({ page }) => {
   await page.goto('/');
   const cards = page.locator('.home-links .home-card');
   await expect(cards).toHaveCount(6);
-  const info = await cards.evaluateAll(els => els.map(el => ({
-    href: el.getAttribute('href'), i: (el as HTMLElement).style.getPropertyValue('--i').trim(),
-  })));
-  expect(info.map(x => x.href)).toEqual(HOME_ENTRIES);
-  expect(info.map(x => x.i), '進場 stagger 的 --i 要 0–5 連號').toEqual(['0', '1', '2', '3', '4', '5']);
+  expect(await cards.evaluateAll(els => els.map(el => el.getAttribute('href')))).toEqual(HOME_ENTRIES);
 
   const repo = page.locator('a[href="https://github.com/NatsuYukiowob/rd2-wiki"]');
   await expect(repo).toHaveCount(1);

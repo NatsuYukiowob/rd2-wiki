@@ -26,9 +26,9 @@ const rowCount = (ev: GameEvent) => ev.sections.reduce((n, s) => n + s.rows.leng
     </p>
 
     <div class="event-index">
-      {events.map((ev, i) => (
+      {events.map(ev => (
         // 整張卡片是一個連結（同 `.guide-card`）：點哪裡都進得去，不必去瞄那個箭頭。
-        <a class="event-card-link row-card" href={`/events/${ev.id}/`} style={`--i:${i}`}>
+        <a class="event-card-link row-card" href={`/events/${ev.id}/`}>
           {ev.screenshots?.[0] && (
             <img
               class="event-thumb"

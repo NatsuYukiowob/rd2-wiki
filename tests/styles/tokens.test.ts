@@ -171,11 +171,6 @@ describe('版面級距', () => {
       '--sim-panel-w', // sim.astro 自己在 body 上設：桌機側欄寬度，#sim-panel 與工具列的 max-width 共用
       '--sim-search-w', '--sim-search-open-w', // sim.astro 的桌機工具列：搜尋框收合／展開寬度，展開時的負 margin 由這兩個算
       '--branch', // .dice-card[data-branch=…] 自己設，見 components.css 的分支色條
-      // 進場動畫的序號，由 Astro 在建置時寫成每張卡片的 inline style（index.astro／
-      // guide/index.astro／DiceCard.astro）。⚠️ base.css 引用它時**一定要帶預設值**
-      // （`var(--i, 0)`）：漏掉 --i 的卡片會讓整條 animation-delay 變成 invalid，
-      // 那張卡片的 both 填充跟著失效，畫面上是「有一張卡片沒有淡入」——沒有任何東西會報錯。
-      '--i',
     ]);
 
     const missing = new Set<string>();
@@ -405,62 +400,19 @@ describe('過場曲線', () => {
 });
 
 /**
- * 進場動畫的三個常數不准散開（2026-08-26 PR ⑥）。
- *
- * 「夾住 stagger 上限」這件事牽到三個地方：CSS 的 `min(var(--i), var(--p-stagger-max))`、
- * Base.astro 移除 `data-enter` 的 setTimeout、以及 tokens.css 的定義。任何一邊自己寫死
- * 數字，畫面都還是好的——只有「最後幾張卡片還沒浮出來就被關掉動畫」這種很難察覺的症狀。
+ * 卡片進場動畫整套拿掉了（石墨改版）。它牽到 CSS、Base.astro 的兩支腳本與每個模板的 inline
+ * `--i`，漏刪任何一處畫面都還是好的，只是留下沒人讀的屬性與規則。
  */
-describe('進場動畫的常數', () => {
-  const BASE_CSS = `${STYLE_DIR}/base.css`;
-  const LAYOUT = 'src/layouts/Base.astro';
-
-  it('stagger 上限只有 tokens.css 一份，CSS 與 Base.astro 都是讀它', () => {
-    const tokens = stripComments(readFileSync(TOKENS_FILE, 'utf8'));
-    expect(tokens, 'tokens.css 沒有定義 --p-stagger-max').toMatch(/^\s{2}--p-stagger-max:/m);
-
-    const base = stripComments(readFileSync(BASE_CSS, 'utf8'));
-    // ⚠️ 不是找「有沒有提到 --p-stagger-max」，是找「延遲有沒有夾」——只寫
-    // `calc(var(--i) * var(--p-stagger))` 一樣會過前一條斷言，但 /dice 最後一張要等 3.64 秒。
-    expect(base, 'base.css 的 animation-delay 沒有夾上限，/dice 第 41 張要等 3.64 秒')
-      .toMatch(/animation-delay:\s*calc\(\s*min\(\s*var\(--i[^)]*\),\s*var\(--p-stagger-max\)\s*\)/);
-
-    // ⚠️ 只比對變數名，不要把讀取函式的名字寫死成 `cssNum(`——2026-08-26 把它換成
-    // src/lib/css-ms.ts 的 cssMs/cssNumber 時這條就紅了，而它其實沒有壞。
-    // 真正要守的是「這兩個值是從 CSS 讀的、不是在 JS 裡寫死數字」，所以比對的形狀是
-    // 「某個函式呼叫帶著這個變數名」。
-    const layout = readFileSync(LAYOUT, 'utf8');
-    for (const name of ['--p-stagger-max', '--t-slow', '--p-stagger']) {
-      expect(layout, `Base.astro 移除 data-enter 的時間沒有從 CSS 讀 ${name}`)
-        .toMatch(new RegExp(`\\w+\\(\\s*'${name}'`));
-    }
-    // ⚠️ 時間類的那兩個一定要走 cssMs()：壓縮後的 CSS 是 `.44s` 不是 `440ms`，裸的
-    // parseFloat 會讀成 0.44（見 src/lib/css-ms.ts 與 E2E 的 D17c）。
-    for (const name of ['--t-slow', '--p-stagger']) {
-      expect(layout, `Base.astro 讀 ${name} 沒有走 cssMs()`).toContain(`cssMs('${name}'`);
-    }
+describe('進場動畫已整套拿掉', () => {
+  const read = (f: string) => readFileSync(f, 'utf8');
+  it('樣式與版型裡沒有 rise、data-enter', () => {
+    expect(read(`${STYLE_DIR}/base.css`)).not.toMatch(/@keyframes\s+rise|data-enter/);
+    expect(read('src/layouts/Base.astro')).not.toContain('data-enter');
   });
-
-  it('base.css 引用 --i 一定要帶預設值', () => {
-    // --i 是 inline style 給的，不在 :root。少了預設值時，沒拿到 --i 的元素會讓整條
-    // animation-delay 變成 invalid at computed-value time，`both` 的填充跟著失效——
-    // 畫面上是「有一張卡片沒有淡入」，不報錯、沒有任何測試會說話。
-    const base = stripComments(readFileSync(BASE_CSS, 'utf8'));
-    const refs = [...base.matchAll(/var\(--i([^)]*)\)/g)].map(m => m[1]!.trim());
-    expect(refs.length, 'base.css 沒有引用 --i——進場 stagger 不見了').toBeGreaterThan(0);
-    for (const r of refs) {
-      expect(r, `base.css 有一處 var(--i) 沒帶預設值（寫成 var(--i, 0)）`).toMatch(/^,\s*\d+$/);
-    }
-  });
-
-  it('模板不自己夾 index——夾的動作只在 CSS', () => {
-    // 三個模板寫 --i 的地方各一個。夾在模板裡的話上限就有兩份，而且改 token 不會跟著動。
-    for (const file of ['src/pages/index.astro', 'src/pages/guide/index.astro',
-                        'src/components/DiceCard.astro']) {
-      const src = readFileSync(file, 'utf8');
-      expect(src, `${file} 沒有寫 --i，進場 stagger 會整頁同時浮出`).toContain('--i:');
-      expect(src, `${file} 在模板裡夾了上限——那件事只准在 base.css 的 min() 做`)
-        .not.toMatch(/Math\.min\([^)]*\)/);
+  it('模板不再寫 --i', () => {
+    for (const f of ['src/pages/index.astro', 'src/pages/guide/index.astro', 'src/pages/events/index.astro',
+      'src/pages/rewards.astro', 'src/pages/dice.astro', 'src/components/DiceCard.astro']) {
+      expect(read(f), `${f} 還在寫 --i`).not.toMatch(/--i\s*:/);
     }
   });
 });

@@ -35,8 +35,8 @@ const latestDataInRecent = latestDataEntry !== undefined && recent.includes(late
         { href: '/sim/', title: '骰子樹模擬器', desc: '在骰子樹上逐顆解鎖、調等級，算出整套規劃要花多少、手上還差多少。' },
         { href: '/events/', title: '活動', desc: '遊戲裡辦過的期間限定活動，逐場列出完整內容。' },
         { href: '/guide/', title: '遊戲介紹', desc: '骰子描述裡那些帶 # 的官方標記是什麼意思。' },
-      ].map((c, i) => (
-        <a class="home-card card" href={c.href} style={`--i:${i}`}>
+      ].map(c => (
+        <a class="home-card card" href={c.href}>
           <h2>{c.title}<Fragment set:html={ICONS.arrow} /></h2>
           <p>{c.desc}</p>
         </a>
