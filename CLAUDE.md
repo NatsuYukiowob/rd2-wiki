@@ -231,8 +231,9 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   凹進去的槽（`.board-cell`）有自己的內陰影。
 - **框線跟著它落在哪個面上選**：落在 `--surface-2` 上的一律 `--border-strong`（`--border` 疊上去等於沒畫，D23 守）；
   `--border` 只給 `--bg` 與 `--surface-1`。改之前量元素實際落在哪個面，不要照選擇器猜。
-- **介面沒有強調色**：選中、目前分頁、主按鈕都靠明暗（`--fg`／`--muted`／亮一階的面）。金色只留給畫布的選取與前置鏈；
-  還提到 `--gold` 的檔案被 `tests/styles/gold.test.ts` 鎖成名單（完全相等，註解裡提到也算），清掉一頁就從名單刪一行。
+- **介面沒有強調色**：選中、目前分頁、主按鈕都靠明暗（`--fg`／`--muted`／亮一階的面）。金色只留給畫布的選取與前置鏈，
+  以及首頁縮圖裡亮著的那條鏈（畫布的縮影）；還提到 `--gold` 的檔案被 `tests/styles/gold.test.ts` 鎖成名單（完全相等，註解裡提到也算），
+  清掉一頁就從名單刪一行。`components.css` 在名單上只為了首頁縮圖，同一支測試另外把它鎖在兩條規則。
 - **連結＝`--fg`＋一條 `--muted` 的底線**（`base.css`，底線是唯一的記號，不能再淡，ST11）；不是內文的連結（卡片、導覽列、`.btn`）在自己的規則裡 `text-decoration: none`。
 - **連結後面不接箭頭圖示**（決策）：內文連結靠底線、整張可點的卡片靠 hover 的框，都不再另外畫箭頭（ST4b 守；`ICONS` 裡也沒有前進箭頭了）。開頭的返回圖示（`ICONS.back`）不算。
 - ⚠️ **`--fs-xs`（12px）的中文不准加 `font-weight: 600`**；粗體中文最小 `--fs-sm`。
@@ -286,7 +287,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 | `base.css` | 全站重置＋`.sr-only` |
 | `chrome.css` | 導覽列 `#site-nav`（含下拉） |
 | `content.css` | 靜態內容頁 `.page`、`#hit-counter`、詞彙頁 `.kw-*` |
-| `components.css` | 共用元件、`.filter-bar`、`--branch` 供應者、`.branch-dot`、首頁與遊戲介紹卡片 |
+| `components.css` | 共用元件、`.filter-bar`、`--branch` 供應者、`.branch-dot`、首頁（主視覺、骰子樹縮圖、入口卡）與遊戲介紹卡片 |
 | `detail.css` | `/tree` 的 `#detail` |
 | `canvas.css` | 畫布**容器**（`/tree`、`/sim`）；畫布**內容**的外觀在 `src/lib/canvas/theme.ts` |
 | `dice.css` | `/dice` 圖鑑 |
