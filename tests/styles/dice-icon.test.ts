@@ -38,9 +38,16 @@ describe('dice.css 沒有 :has() 時的退化路徑', () => {
 
   it('含 :has() 的選擇器不跟別的選擇器寫在同一條規則：整份清單會一起失效', () => {
     // 選擇器清單裡有一個不認得的，瀏覽器丟掉的是整條規則。
-    const mixed = [...css.matchAll(/(^|\})\s*([^{}@/]+)\{/g)]
-      .map(m => m[2]!.trim())
-      .filter(sel => sel.includes(',') && sel.split(/,\s*\n?/).some(x => x.includes(':has(')) && sel.split(/,\s*\n?/).some(x => !x.includes(':has(')));
+    // 先拿掉註解：規則前面有註解時，註解裡的 `/` 會讓下面的選擇器比對整條跳過
+    // （dice.css 幾乎每條規則前面都有註解）。
+    const bare = css.replace(/\/\*[\s\S]*?\*\//g, '');
+    const selectors = [...bare.matchAll(/([^{}@;]+)\{/g)].map(m => m[1]!.trim()).filter(Boolean);
+    expect(selectors.length, '一條選擇器都沒掃到，正則過期了').toBeGreaterThan(50);
+    expect(selectors.some(sel => sel.includes(':has(')), '掃到的選擇器裡沒有 :has()').toBe(true);
+    const mixed = selectors.filter(sel => {
+      const parts = sel.split(',').map(x => x.trim());
+      return parts.length > 1 && parts.some(x => x.includes(':has(')) && parts.some(x => !x.includes(':has('));
+    });
     expect(mixed).toEqual([]);
   });
 });
