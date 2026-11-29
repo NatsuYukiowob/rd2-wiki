@@ -149,7 +149,7 @@
 .tactic-options > summary {
   padding: var(--space-3);
   cursor: pointer;
-  color: var(--gold);
+  color: var(--fg);
 }
 
 .tactic-options > .battle-list {

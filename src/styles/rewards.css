@@ -1,15 +1,6 @@
 /* --- 獎勵系統（/rewards，純瀏覽）--- */
 /* 共用外觀只取 `.panel`、`.row-card`、`.btn` 與 `.currency-icon`；此檔只排 rewards 版面。 */
 
-.reward-data-note {
-  margin: 0 0 var(--space-5);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--gold);
-  border-radius: var(--r-md);
-  background: var(--surface-1);
-  color: var(--muted);
-}
-
 .reward-mode-select {
   display: none;
 }
@@ -53,10 +44,10 @@
 }
 
 .reward-mode-button[aria-pressed='true'] {
-  border-color: var(--gold);
+  /* 跟選中的 .chip 同一組：底亮一階、框 --muted。 */
+  border-color: var(--muted);
   background: var(--surface-3);
-  background: color-mix(in srgb, var(--gold) 12%, var(--surface-2));
-  color: var(--gold);
+  color: var(--fg);
   font-weight: 700;
 }
 
@@ -235,7 +226,7 @@
 }
 
 .reward-task-list li > strong {
-  color: var(--gold);
+  color: var(--fg);
   font-family: var(--font-num);
   white-space: nowrap;
 }

@@ -241,6 +241,40 @@ test('ST12. 圖鑑卡片的數值是一項一列：名稱靠左、數值靠右�
   expect(seg.stats, '數值區塊自己又畫了一條線').toBe('0px');
 });
 
+test('ST14. 戰術、活動、獎勵頁沒有金色的字與框：選中的分類跟選中的晶片同一組顏色', async ({ page }) => {
+  await page.goto('/rewards');   // token 要在站內的頁面上才解得出來
+  const [fg, muted, s3, gold] = [
+    await resolveColor(page, '--fg'), await resolveColor(page, '--muted'), await resolveColor(page, '--surface-3'),
+    await resolveColor(page, '--gold'),
+  ];
+  // 量顏色不必看得見：收合的 <details>、沒選中的分頁裡的元素一樣有 computed style。
+  const look = (sel: string) => page.locator(sel).first().evaluate(el => {
+    const c = getComputedStyle(el); return { color: c.color, bg: c.backgroundColor, border: c.borderTopColor };
+  });
+
+  const on = await look('.reward-mode-button[aria-pressed="true"]');
+  const off = await look('.reward-mode-button[aria-pressed="false"]');
+  expect(on, '選中的分類鈕').toEqual({ color: fg, bg: s3, border: muted });
+  expect(off.border, '沒選的分類鈕框色跟選中的一樣').not.toBe(muted);
+  expect((await look('.reward-task-list li > strong')).color, '任務獎勵數字不是 --fg').toBe(fg);
+
+  await page.goto('/events');
+  expect((await look('.event-more')).color, '活動卡的「查看內容」不是 --muted').toBe(muted);
+
+  await page.goto('/tactic');
+  expect((await look('.tactic-options > summary')).color, '戰術子選項的標題不是 --fg').toBe(fg);
+
+  // 這三頁掃一遍：沒有任何元素的字、框、底是金色。
+  for (const path of ['/rewards', '/events', '/tactic', '/boss', '/rift-shop', '/relic', '/season']) {
+    await page.goto(path);
+    const hits = await page.evaluate(g => [...document.querySelectorAll('main *')].filter(el => {
+      const c = getComputedStyle(el);
+      return [c.color, c.backgroundColor, c.borderTopColor, c.borderBottomColor, c.borderLeftColor].includes(g);
+    }).map(el => `${el.tagName.toLowerCase()}.${el.className}`).slice(0, 5), gold);
+    expect(hits, `${path} 還有金色的元素`).toEqual([]);
+  }
+});
+
 test('ST4c. 箭頭圖示只在靠文字那一側留間距：返回箭頭在前（右側留）、前進箭頭在後（左側留）', async ({ page }) => {
   const margins = (sel: string) => page.locator(sel).first().evaluate(el => {
     const s = getComputedStyle(el); return [s.marginLeft, s.marginRight];
