@@ -11,10 +11,6 @@
 // 另外四個檔（detail／canvas／dice／board）由用得到的頁面自己 import，
 // 而且必須寫在該頁 `import Base` 那一行之後——寫在前面的話頁面級 <link> 會排到
 // Base 前面，頁面級規則如果需要蓋過 Base 級同具體度的規則，順序反了就會靜靜地輸掉。
-// （`.chip-xs` 是這個陷阱的真實案例：拆檔規劃時它一度要被分進 `dice.css`——原始
-// global.css 裡它離 `.chip` 300 多行、緊貼著骰子卡片那段——但兩者具體度相同又
-// 套在同一顆按鈕上（`class="chip chip-xs"`），勝負全看檔案順序，所以最後刻意跟
-// `.chip` 一起留在 `components.css`，不讓兩者的相對順序去賭哪個頁面先載哪個檔。）
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/chrome.css';

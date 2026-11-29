@@ -95,6 +95,12 @@ a.row-card:active {
 .btn-alt {
   background: var(--surface-2);
 }
+/* 小號：塞在卡片裡當輔助控制項用（/dice 的「局內升級」）。排在 .btn 之後才贏得過它的內距與字級。 */
+.btn-xs {
+  padding: 0 var(--space-2);
+  font-size: var(--fs-xs);
+  line-height: 1.9;
+}
 /* 主按鈕＝跟次按鈕同一個底，框用最亮的 --fg、字加粗（決策：不要整塊白底，太搶）。
    跟開著的切換鈕（框 --muted、底亮一階）分得出來：主按鈕的底不變、框更亮。 */
 .btn-pri {
@@ -487,14 +493,6 @@ a.row-card:active {
 :is(.dice-card, .chip)[data-branch='magic'] { --branch: var(--magic); }
 :is(.dice-card, .chip)[data-branch='order'] { --branch: var(--order); }
 :is(.dice-card, .chip)[data-branch='chaos'] { --branch: var(--chaos); }
-/* 卡片裡的切換鈕比篩選列的小一階：一張卡片上要塞四顆，而它是輔助控制項不是主角。
-   ⚠️ `.chip-xs` 跟 `.chip` 具體度相同 (0,1,0)，只靠在檔案裡排在 `.chip` 之後才贏：不要搬到別的檔
-   或移到 `.chip` 之前，否則字級與內距會被 `.chip` 蓋回去，零錯誤零警告。 */
-.chip-xs {
-  padding: 0 var(--space-2);
-  font-size: var(--fs-xs);
-  line-height: 1.9;
-}
 
 /* --- 遊戲介紹索引 --- */
 .guide-cards {

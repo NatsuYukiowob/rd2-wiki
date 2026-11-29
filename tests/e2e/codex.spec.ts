@@ -522,6 +522,72 @@ test('C11. 沒有 JS 時檔位照樣切得動（整塊是純 CSS）', async ({ b
   await ctx.close();
 });
 
+test('C14. 檔位分頁：選中的是 --fg 底線與 --fg 字，沒選的是透明底線與 --muted 字；局內升級是小號次按鈕', { tag: '@mobile' }, async ({ page }) => {
+  await page.goto('/dice');
+  const card = page.locator('.dice-card').filter({ hasText: '火骰子' }).first();
+  const [fg, muted, s2, strong] = [
+    await resolveColor(page, '--fg'), await resolveColor(page, '--muted'),
+    await resolveColor(page, '--surface-2'), await resolveColor(page, '--border-strong'),
+  ];
+  const tabs = () => card.locator('.stat-modes label').evaluateAll(els => els.map(el => {
+    const c = getComputedStyle(el);
+    return {
+      on: (el.querySelector('input') as HTMLInputElement).checked,
+      line: c.borderBottomColor, lineW: c.borderBottomWidth, color: c.color, bg: c.backgroundColor,
+      sides: [c.borderTopWidth, c.borderRightWidth, c.borderLeftWidth], size: c.fontSize,
+    };
+  }));
+  const check = async (which: number): Promise<void> => {
+    // 字色與底線有過場，等它落定再比。
+    await expect.poll(async () => (await tabs())[which]!.color, { message: '選中的分頁字色不是 --fg' }).toBe(fg);
+    const t = await tabs();
+    expect(t.length, '應該有四個檔位').toBe(4);
+    for (const [i, tab] of t.entries()) {
+      expect(tab.on, `第 ${i} 顆的選中狀態不對`).toBe(i === which);
+      expect(tab.lineW, '分頁底線不是 2px').toBe('2px');
+      expect(tab.sides, '分頁除了底線還有別的框').toEqual(['0px', '0px', '0px']);
+      expect(tab.bg, '分頁有底色').toBe('rgba(0, 0, 0, 0)');
+      expect(tab.line, i === which ? '選中的底線不是 --fg' : '沒選的底線不是透明').toBe(i === which ? fg : 'rgba(0, 0, 0, 0)');
+      if (i !== which) await expect.poll(async () => (await tabs())[i]!.color, { message: '沒選的分頁字色不是 --muted' }).toBe(muted);
+    }
+  };
+  await check(0);
+  await card.locator('.stat-modes input[value="dice7"]').check();
+  await check(1);
+
+  const btn = await card.locator('.stat-up-btn').evaluate(el => {
+    const c = getComputedStyle(el);
+    return { cls: el.className, bg: c.backgroundColor, border: c.borderTopColor, size: c.fontSize };
+  });
+  expect(btn.cls, '局內升級不是次按鈕').toContain('btn-alt');
+  expect(btn.bg, '局內升級的底不是 --surface-2').toBe(s2);
+  expect(btn.border, '局內升級的框不是 --border-strong').toBe(strong);
+  expect(btn.size, '局內升級的字級跟分頁不一樣').toBe((await tabs())[0]!.size);
+});
+
+test('C15. 檔位分頁的鍵盤：一個 Tab 停留點、方向鍵換檔、看得到焦點框', async ({ page }) => {
+  await page.goto('/dice');
+  const card = page.locator('.dice-card').filter({ hasText: '火骰子' }).first();
+  await card.locator('.stat-modes input[value="base"]').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(card.locator('.stat-modes input[value="dice7"]')).toBeChecked();
+  await expect(card.locator('.stat-modes input[value="dice7"]')).toBeFocused();
+  const outline = await card.locator('.stat-modes label').nth(1).evaluate(el => getComputedStyle(el).outlineStyle);
+  expect(outline, '用鍵盤換到的分頁沒有焦點框').not.toBe('none');
+  await page.keyboard.press('Tab');
+  await expect(card.locator('.stat-up-btn'), 'Tab 沒有離開這組分頁（四顆 radio 應該只有一個停留點）').toBeFocused();
+});
+
+test('C16. 高對比：選中的檔位分頁跟沒選的分得出來', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/dice');
+  const lines = await page.locator('.dice-card').first().locator('.stat-modes label')
+    .evaluateAll(els => els.map(el => getComputedStyle(el).borderBottomColor));
+  expect(lines.length).toBe(4);
+  expect(lines[0], '高對比模式下選中與沒選的底線同色').not.toBe(lines[1]);
+  expect(new Set(lines.slice(1)).size, '沒選的三顆應該同色').toBe(1);
+});
+
 test('C12. 卡片頂緣的分支色線：真的畫得出來，翻到關鍵字頁也不會被蓋掉', { tag: '@mobile' }, async ({ page }) => {
   // 那條線是 `.dice-card::after`（PR ④）。偽元素在 DOM 裡沒有節點，`toBeVisible()` 之類
   // 的斷言一條都用不上——只有量像素會說話。
