@@ -15,21 +15,10 @@
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-3) var(--space-4);
-  /* 半透明＋模糊：捲動時底下的內容從導覽列後面透出來一點，看得出來它是浮在上面的一層，
-     而不是把頁面切掉一條。不透明度留 88% 以上，文字對比才夠。 */
-  /* 前一行是 fallback：不支援 color-mix 的引擎會丟掉後一行，若沒有 fallback，沾頂的導覽列
-     會變成全透明、內容直接從它後面穿過去。 */
-  background: var(--surface-2);
-  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
-  /* 只寫無前綴：-webkit- 那行由 CSS 壓縮器照 astro.config.mjs 的 cssTarget 補（Safari 18 以前要）。
-     兩行都手寫的話壓縮器只留後寫的那行。 */
-  backdrop-filter: blur(10px);
-  /* 底線走 --gold 35%，不是 --border：導覽列是全站唯一一條橫貫畫面的線，用中性邊框色
-     時它只是「內容到這裡為止」，換成暗金之後它才是站台自己的一條邊。35% 是上限——
-     再高就會跟 .brand 與 [aria-current] 的金色搶，那兩個才是要被讀到的東西。
-     前一行是 fallback，理由同上面 background 那一對。 */
+  /* 不透明的頁面底色，底下一條細線：它跟頁面是同一個面，只靠那條線分開。
+     ⚠️ 一定要不透明：它沾在頂端，內容會從後面捲過去。 */
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
-  border-bottom: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
 }
 
 /* 桌機維持原來的 flex 項目；手機才建立獨立的水平捲動層。 */
@@ -37,18 +26,18 @@
   display: contents;
 }
 
-/* 導覽列的連結預設不是金色。全部都金色的時候「你在哪一頁」就沒有地方講了——金色留給
-   站名與目前所在的那一頁，其餘用一般文字色，hover 才轉金。 */
+/* 導覽列裡沒有強調色，「你在哪一頁」靠明暗講：連結是次要文字色，
+   站名、目前所在的那一頁與 hover 是主文字色。 */
 #site-nav a {
   position: relative;
-  color: var(--fg);
+  color: var(--muted);
   text-decoration: none;
   font-weight: 600;
   transition: color var(--t-fast) var(--e-out);
 }
 
 #site-nav a:hover {
-  color: var(--gold);
+  color: var(--fg);
   text-decoration: none;
 }
 
@@ -56,11 +45,11 @@
   display: inline-flex;
   align-items: center;
   /* 手機版只剩圖示（見 720px 那段）時，這個盒子會縮成圖示的 20px 高、被 nav 的
-     align-items: center 置中，top 跟其他項目差 2.8px——aria-current 的金線（::before，貼底）
+     align-items: center 置中，top 跟其他項目差 2.8px——aria-current 的標記線（::before，貼底）
      也跟著錯位。撐滿列高就跟文字項目同高（D9 量的就是各項 top 一致）。 */
   align-self: stretch;
   gap: var(--space-2);
-  color: var(--gold);
+  color: var(--fg);
 }
 
 /* 品牌標比字大一點才讀得出是個骰面；1.25em 在導覽列 16px 上是 20px。 */
@@ -117,8 +106,7 @@
 
 /* 手機維持水平導覽，但只有主要連結捲動；原生 details 在捲動盒之外。
    overflow-x:auto 會讓同盒子的 overflow-y:visible 算成 auto，不能拿它避免裁切。
-   外層 sticky nav 保留模糊與 visible overflow，面板不再依賴 fixed 逃離捲動盒，
-   也不依賴 WebKit 對 backdrop-filter / fixed descendant 的處理差異。 */
+   外層 sticky nav 保留 visible overflow，面板不依賴 fixed 逃離捲動盒。 */
 @media (max-width: 720px) {
   #site-nav {
     overflow: visible;
@@ -148,20 +136,19 @@
   }
 }
 
-/* 目前所在的分頁：金色字＋壓在導覽列下框線上的一條金線。
-   `bottom` 要正好等於 nav 的下內距加那 1px 框線，金線才會蓋在框線上，而不是浮在半空。 */
+/* 目前所在的分頁：主文字色＋壓在導覽列下框線上的一條標記線。
+   `bottom` 要正好等於 nav 的下內距加那 1px 框線，標記線才會蓋在框線上，而不是浮在半空。 */
 /* ⚠️ 選擇器要把 `.nav-menu > summary` 一起列進來。只寫 `#site-nav [aria-current='page']`
    的具體度是 (1,1,0)，輸給 `#site-nav .nav-menu > summary` 的 (1,1,1)——下拉的「遊戲介紹」
-   會拿到金線卻拿不到金字，又是一次「兩條規則各贏一半」（2026-08-22 review 抓到，
-   實測 computed color 仍是 --fg）。 */
+   會拿到標記線卻拿不到亮字，又是一次「兩條規則各贏一半」。 */
 #site-nav [aria-current='page'],
 #site-nav .nav-menu > summary[aria-current='page'] {
-  color: var(--gold);
+  color: var(--fg);
 }
 
-/* 金線畫在 ::before。2026-08-22 它一度畫在 ::after，跟當時用 ::after 畫的下拉 ▾ 撞在一起，
-   箭頭被拉成一條金色橫槓掉到導覽列外面。箭頭 2026-09-23 起改成 summary 裡的 SVG，::after
-   空出來了，但金線仍留在 ::before（D3 守）。 */
+/* 標記線畫在 ::before。它一度畫在 ::after，跟當時用 ::after 畫的下拉 ▾ 撞在一起，
+   箭頭被拉成一條橫槓掉到導覽列外面。箭頭後來改成 summary 裡的 SVG，::after
+   空出來了，但標記線仍留在 ::before（D3 守）。 */
 #site-nav [aria-current='page']::before {
   content: '';
   position: absolute;
@@ -169,7 +156,7 @@
   bottom: calc(var(--space-3) * -1 - 1px);
   left: 0;
   height: 2px;
-  background: var(--gold);
+  background: var(--fg);
   border-radius: var(--r-pill);
 }
 
@@ -184,7 +171,7 @@
   list-style: none;
   cursor: pointer;
   font-weight: 600;
-  color: var(--fg);
+  color: var(--muted);
   user-select: none;
   transition: color var(--t-fast) var(--e-out);
 }
@@ -199,7 +186,7 @@
   color: var(--muted);
 }
 #site-nav .nav-menu > summary:hover {
-  color: var(--gold);
+  color: var(--fg);
 }
 #site-nav .nav-menu-items {
   position: absolute;
@@ -214,7 +201,7 @@
   max-height: calc(100dvh - var(--nav-h, 3rem) - var(--space-5));
   overflow-y: auto;
   padding: var(--space-1);
-  background: var(--surface-2);
+  background: var(--surface-1);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-md);
   /* 跟 #detail 同一種東西（浮在內容上的面），用同一個配方。 */
@@ -232,11 +219,11 @@
 }
 #site-nav .nav-menu-items a:hover,
 #site-nav .nav-menu-items a:focus-visible {
-  background: var(--surface-3);
+  background: var(--surface-2);
   color: var(--fg);
   text-decoration: none;
 }
-/* 下拉選單裡的目前分頁不畫底線槓（那條槓是給導覽列那一列用的），只留金色字。 */
+/* 下拉選單裡的目前分頁不畫底線槓（那條槓是給導覽列那一列用的），只留亮字。 */
 #site-nav .nav-menu-items [aria-current='page']::before {
   content: none;
 }
