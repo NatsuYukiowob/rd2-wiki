@@ -227,6 +227,18 @@ test('ST12. 圖鑑卡片的數值是一項一列：名稱靠左、數值靠右�
     expect(li.kColor, '名稱不是 --muted').toBe(muted);
   }
   expect(new Set(r.map(li => li.top)).size, '不是一項一列（有兩項排在同一列）').toBe(r.length);
+
+  // 卡片分三段（頭／數值／文字），各用一條 --border 細線分開：頭的底線，與檔位分頁列的底線。
+  // 數值區塊自己不再畫線（否則分頁列底下會疊出兩條）。
+  const border = await resolveColor(page, '--border');
+  const card = page.locator('.dice-card').first();
+  const seg = await card.evaluate(c => {
+    const line = (sel: string): string => { const s = getComputedStyle(c.querySelector(sel)!); return `${s.borderBottomWidth} ${s.borderBottomStyle} ${s.borderBottomColor}`; };
+    return { head: line('header'), tabs: line('.stat-modes'), stats: getComputedStyle(c.querySelector('.dice-stats')!).borderBottomWidth };
+  });
+  expect(seg.head, '卡片頭底下沒有分隔線').toBe(`1px solid ${border}`);
+  expect(seg.tabs, '檔位分頁列底下沒有分隔線').toBe(`1px solid ${border}`);
+  expect(seg.stats, '數值區塊自己又畫了一條線').toBe('0px');
 });
 
 test('ST4c. 箭頭圖示只在靠文字那一側留間距：返回箭頭在前（右側留）、前進箭頭在後（左側留）', async ({ page }) => {
