@@ -36,7 +36,7 @@
    /tactic 沒有分組，它的分群是靠篩選器做的。
    ⚠️ 這個 h2 出現之後 /boss 的 Boss 名稱降成 h3；`.battle-name` 兩頁共用同一條規則，
    所以名稱的字級不會因為標籤換了而跟著變（那正是用 class 而不是選 h2/h3 的理由）。
-   外觀（菱形、flex、字級）在 components.css 的 `.sec-title`，這裡只留跟清單的間距。 */
+   外觀（底線、flex、字級）在 components.css 的 `.sec-title`，這裡只留跟清單的間距。 */
 .battle-group-head {
   /* 上緣跟前一組拉開一整階，下緣只留一小段——標題要黏在它管的那份清單上，
      不然兩組之間看起來像三個等距的區塊，分不出標題屬於上面還是下面。 */
@@ -187,7 +187,7 @@
   list-style: none;
 }
 
-/* 格子的面、框、hover 抬升、按壓與減少動態全部來自 components.css 的 `a.row-card`，這裡只管排版。
+/* 格子的面、框、hover、按壓與減少動態全部來自 components.css 的 `a.row-card`，這裡只管排版。
    li 是 grid 讓 <a> 撐滿整格：名稱在窄螢幕換成兩行時，同一列的格子才會等高。 */
 .relic-grid > li {
   display: grid;

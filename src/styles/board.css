@@ -18,6 +18,9 @@
   margin: var(--space-6) 0 var(--space-3);
   width: fit-content;
   margin-inline: auto;
+  /* 不要 `.sec-title` 的底線：這顆只有字那麼寬、又是置中的，線會變成字底下一小截。 */
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 /* 頁首跟骰盤同一條對齊軸（2026-09-23 骰桌 PR ③）：h1 與導言收成骰盤的寬度、置中，文字仍靠左
    ——左緣於是正好落在骰盤左緣，不再是「標題貼頁面左邊、底下的內容置中」兩條軸。
@@ -38,7 +41,7 @@
    三顆按鈕文字固定、用 aria-pressed 表達選中（同「隱藏星數」），切換不改變寬度。
    沒有存檔的提示（#offgame-nosave）是它的最後一個子元素、跟按鈕同一行；放不下時（手機 320px）
    換到下一行、各行置中——那是預期的，不是跑版。 */
-/* 三列的按鈕外觀在 components.css 的 `.seg`（2026-09-23）；這裡只留三列共用的版面（置中、換行、字級）。
+/* 三列的按鈕外觀在 components.css 的 `.seg`；這裡只留三列共用的版面（置中、換行、字級）。
    ⚠️ 三列都要包 `.seg`——漏一列的話那一列的按鈕退回瀏覽器預設的灰鈕，而預設按鈕不認得
    aria-pressed，B50 守這件事。 */
 :is(#board-coop-mode, #offgame-mode, #partner-offgame-mode) {
@@ -375,7 +378,7 @@
 /* 工具列跟著骰盤本體置中：它是浮在骰盤正下方的一列按鈕，骰盤本身已經置中，工具列留在
    左邊會顯得跟上面那塊對不齊。justify-content 不影響 #board-tools 自己的框大小
    （B3d／B8d 驗的是尺寸，不是位置），所以跟「按下前後尺寸不變」不衝突。
-   按鈕外觀在 components.css 的 `.btn`（2026-09-23）；「隱藏星數」開著是金框，框寬不變所以尺寸不跳。 */
+   按鈕外觀在 components.css 的 `.btn`；「隱藏星數」開著是底與框各亮一階，框寬不變所以尺寸不跳。 */
 #board-tools {
   display: flex;
   flex-wrap: wrap;

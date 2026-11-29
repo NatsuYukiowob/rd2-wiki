@@ -27,8 +27,8 @@ const MODES = [
   .mode-switch > a[aria-current='page'] {
     color: var(--fg);
   }
-  /* 選中外觀跟 `.seg > button[aria-pressed='true']` 同一組（金框＋金色混底），只是畫在獨立元素上，
-     才能單獨命名給 View Transitions 移動。 */
+  /* 選中外觀畫在獨立元素上，才能單獨命名給 View Transitions 移動。
+     ⚠️ 它還是金框＋金色混底，跟 `.seg > button[aria-pressed='true']`（亮一階的底）不是同一組。 */
   .mode-thumb {
     position: absolute;
     inset: 0;

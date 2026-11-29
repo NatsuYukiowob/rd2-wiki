@@ -50,7 +50,7 @@ interface Props {
 const { title, noIndex = false, description: pageDescription, viewTransition = false } = Astro.props;
 
 /**
- * 目前所在的分頁，給導覽列標 `aria-current="page"`（金色字＋底下一條金線）。
+ * 目前所在的分頁，給導覽列標 `aria-current="page"`（主文字色＋底下一條標記線）。
  *
  * 兩邊的尾斜線都先剝掉再比：瀏覽器上的路徑是 `/dice/`，dev server 也收 `/dice`。
  * 站內連結一律帶尾斜線（＝canonical 與 sitemap 的寫法，不帶的話正式站每次都先 308 一次）。

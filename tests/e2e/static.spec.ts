@@ -263,3 +263,21 @@ test('ST9. 產出的 CSS 沒被壓縮器改寫成舊瀏覽器讀不懂的寫法�
   expect(css).toContain('@media');
   expect(css.match(/@media[^{]*\bwidth\s*[<>]/g) ?? [], '@media 被改寫成 range 語法').toEqual([]);
 });
+
+test('ST10. 段落標題的底線撐滿它那一列，不是只有字那麼寬', { tag: '@mobile' }, async ({ page }) => {
+  // .sec-title 的線畫在 h2 自己身上，h2 不是整列寬的時候（flex 子項、width: fit-content）線就只剩字那麼寬，
+  // 同一頁會有長有短。那種標題要嘛把線交給外層那一列畫，要嘛不畫。
+  for (const path of ALL_PAGES) {
+    await page.goto(path);
+    const short = await page.locator('.sec-title').evaluateAll(els => els
+      .filter(el => el.getClientRects().length > 0 && parseFloat(getComputedStyle(el).borderBottomWidth) > 0)
+      .map(el => {
+        const parent = el.parentElement!;
+        const cs = getComputedStyle(parent);
+        const inner = parent.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        return { text: el.textContent!.trim().slice(0, 12), width: el.getBoundingClientRect().width, inner };
+      })
+      .filter(r => r.width < r.inner - 1));
+    expect(short, `${path} 有段落標題的底線比它那一列短`).toEqual([]);
+  }
+});

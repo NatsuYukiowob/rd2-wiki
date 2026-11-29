@@ -146,7 +146,7 @@ const TYPES = Object.entries(TYPE_ZH);
     border-bottom: 1px solid var(--border-strong);
     border-right: 1px solid var(--border-strong);
     border-bottom-right-radius: var(--r-md);
-    /* 浮在畫布上的東西要有陰影（--face-float：上緣高光＋浮起的陰影，不帶下緣硬邊——它沒有坐在任何平面上）。 */
+    /* 浮在畫布上的東西要有陰影（--face-float）。 */
     box-shadow: var(--face-float);
   }
 
@@ -255,6 +255,10 @@ const TYPES = Object.entries(TYPE_ZH);
   :is(#branch-nav, #branch-chips) .chip {
     background: var(--surface-1);
     color: var(--fg);
+  }
+  /* 字本來就是 --fg，`.chip:hover` 改字色那一條在這裡看不出來：滑過去改成框亮一階。 */
+  :is(#branch-nav, #branch-chips) .chip:hover {
+    border-color: var(--muted);
   }
   :is(#branch-nav, #branch-chips) .branch-dot {
     opacity: 1;
