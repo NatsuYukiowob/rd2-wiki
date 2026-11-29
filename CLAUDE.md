@@ -231,7 +231,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   `--face-float` 浮層（不帶下緣硬邊）。hover 抬升一律 `var(--p-lift)`，不寫死 `translateY`。
 - ⚠️ **`--fs-xs`（12px）的中文不准加 `font-weight: 600`**；粗體中文最小 `--fs-sm`。
 - 標題個性＝`font-weight: 700`＋`letter-spacing: 0.02em`（`base.css`），**不用拉丁 display face 排標題**。
-- **`--font-num`**（自架 Baloo 2 拉丁 subset，只給 `.meta`／`.stat-v`／`.game-id`／`.nav-updated`）：
+- **`--font-num`**（自架 Manrope 拉丁 subset，只給 `.meta`／`.stat-v`／`.game-id`／`.nav-updated`）：
   後面必須接上 `--font` 全部成員；字型路徑走 `/fonts/`（`public/assets/` 在 `.gitignore`）；`.game-id` 的
   `font-family` 要明寫（會被 `code` 搶走）；刻意不補 `font-weight: 500`。重跑 subset 照 `public/fonts/README.md`
   （`tokens.test.ts` 驗 ≤ 30KB，E2E D15b 驗純拉丁節點只用一種字型）。
