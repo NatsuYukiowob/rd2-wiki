@@ -33,6 +33,8 @@
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   color: var(--fg);
+  /* 整張是連結的卡片（a.card）不要內文連結的底線。 */
+  text-decoration: none;
   /* transform 走 --t-press、框色走 --t-fast：按下去的回饋要比顏色變化更即時。
      ⚠️ 不要在 :active 裡寫 `transition-duration: var(--t-press)`
      ——那是**單值**，會把同一份清單裡每一個屬性的長度一起覆寫掉。 */
@@ -44,7 +46,6 @@
 .card:hover,
 a.card:focus-visible {
   border-color: var(--branch, var(--border-strong));
-  text-decoration: none;
 }
 /* 按下去的回饋**只給整張是連結的卡片**（a.card）：/dice 的卡片裡有四顆檔位切換鈕，
    按其中一顆整張卡片跟著縮會像按錯東西（E2E ST3b）。 */
@@ -58,6 +59,7 @@ a.card:active {
   background: var(--surface-1);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
+  text-decoration: none;
   transition:
     border-color var(--t-fast) var(--e-out),
     transform var(--t-press) var(--e-out);
