@@ -28,20 +28,22 @@ test('CL1. #detail 是 .panel（桌機浮動卡片、手機抽屜仍然歸零）
     return { cls: el.className, bg: c.backgroundColor, radius: c.borderTopLeftRadius, border: c.borderTopColor, shadow: c.boxShadow };
   });
   expect(s.cls).toContain('panel');
-  expect(s.bg, '#detail 不是 --surface-2').toBe(await tokenColor(page, '--surface-2'));
+  expect(s.bg, '#detail 不是 --surface-1').toBe(await tokenColor(page, '--surface-1'));
   if (isMobile) {
     // tree.astro 的手機抽屜規則 (1,0,0) 要贏 .panel (0,1,0)：全寬貼底的抽屜不該有圓角與陰影。
     expect(s.radius, '手機抽屜的圓角沒有歸零').toBe('0px');
     expect(s.shadow).toBe('none');
   } else {
     expect(s.radius, '#detail 不是 --r-lg').toBe('12px');
-    // --border 疊在 --surface-2 上只有 1.08，面板的框要用亮一階的那條（全站規則見 chrome.spec 的 D23）。
+    // 面板的框用亮一階的那條：它浮在畫布上，框要比卡片的清楚。
     expect(s.border, '#detail 框色不是 --border-strong').toBe(await tokenColor(page, '--border-strong'));
-    expect(s.shadow, '#detail 沒有 --face-float 的上緣高光').toContain('inset');
+    expect(s.shadow, '#detail 沒有 --face-float 的陰影').not.toBe('none');
+    expect(s.shadow, '#detail 還帶著上緣高光，石墨的面沒有亮邊').not.toContain('inset');
   }
-  // #toolbar：陰影換成 --face-float（帶 inset 高光），不是裸的 --shadow-2。
-  expect(await page.locator('#toolbar').evaluate(el => getComputedStyle(el).boxShadow), '#toolbar 沒有 --face-float')
-    .toContain('inset');
+  // #toolbar：浮在畫布上，有 --face-float 的陰影、沒有亮邊。
+  const toolbarShadow = await page.locator('#toolbar').evaluate(el => getComputedStyle(el).boxShadow);
+  expect(toolbarShadow, '#toolbar 沒有 --face-float').not.toBe('none');
+  expect(toolbarShadow, '#toolbar 還帶著上緣高光').not.toContain('inset');
 });
 
 test('CL2. #filters-toggle 是 .btn：10px 圓角、實體厚度；有篩選時金點亮、寬度不跳', async ({ page }) => {

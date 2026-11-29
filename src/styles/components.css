@@ -6,11 +6,10 @@
    頁面檔只留「這一頁才有」的版面差異（欄寬、間距、內距）。
    ========================================================================== */
 
-/* 頁首：每頁唯一的 h1。900 字重＋往下 2px 的 --ink 字影＝「壓印在桌面上的字」。
-   系統中文字型不一定有 900，退回 700 也成立（字影才是主要的差別）。 */
+/* 頁首：每頁唯一的 h1。比 h2／h3 的 700 再重一階，沒有其他裝飾。
+   系統中文字型不一定有 800，退回 700 也成立。 */
 .page-head {
-  font-weight: 900;
-  text-shadow: 0 var(--space-h) 0 var(--ink);
+  font-weight: 800;
 }
 
 /* 區塊標題：金色菱形＋標題（＋可選的附註，沿用各頁自己的 class，例如 .battle-group-note）。
@@ -46,73 +45,50 @@
 }
 
 /* 直式卡片：首頁入口、遊戲介紹索引、/dice 圖鑑。
-   頭部是一段從分支色淡出的漸層（高 3rem）——系色只出現在卡片頭與圓點（spec §8）。
-   沒有分支的卡片退回 --edge（畫布上邊的紫），不用 --gold：金色只給主按鈕與選中狀態。
-   ⚠️ 漸層畫在**背景**上：/dice 的 `.card-term` 覆蓋層開著時會把它蓋掉，那時分支識別由
-   `.dice-card::after` 的頂緣色條撐（z-index 2，dice.css）。
-   ⚠️ 第一行 background 是 color-mix 的 fallback（不支援的引擎整條宣告作廢、退回純色面）。 */
+   純色的面加一條框，沒有影子。分支的顏色只在 hover 的框線、色點、
+   與 /dice 卡片頂緣的色條（`.dice-card::after`，dice.css）出現。 */
 .card {
   background: var(--surface-1);
-  background:
-    linear-gradient(
-      color-mix(in srgb, var(--branch, var(--edge)) 32%, transparent),
-      transparent var(--space-7)
-    ) no-repeat,
-    var(--surface-1);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  box-shadow: var(--face);
   color: var(--fg);
-  /* transform 走 --t-press、色與影走 --t-fast（2026-08-26 PR ⑥）：位移是「這東西在動」，
-     要比顏色變化更即時。⚠️ 不要在 :active 裡寫 `transition-duration: var(--t-press)`
+  /* transform 走 --t-press、框色走 --t-fast：按下去的回饋要比顏色變化更即時。
+     ⚠️ 不要在 :active 裡寫 `transition-duration: var(--t-press)`
      ——那是**單值**，會把同一份清單裡每一個屬性的長度一起覆寫掉。 */
   transition:
     border-color var(--t-fast) var(--e-out),
-    box-shadow var(--t-fast) var(--e-out),
     transform var(--t-press) var(--e-out);
 }
+/* hover 只把框線亮一階，不位移、不加影子。有分支的卡片亮它的分支色。 */
 .card:hover,
 a.card:focus-visible {
-  border-color: var(--branch, var(--gold));
-  box-shadow: var(--face-lift);
-  transform: translateY(calc(-1 * var(--p-lift)));
+  border-color: var(--branch, var(--border-strong));
   text-decoration: none;
 }
 /* 按下去的回饋**只給整張是連結的卡片**（a.card）：/dice 的卡片裡有四顆檔位切換鈕，
-   按其中一顆整張卡片跟著縮會像按錯東西（E2E ST3b）。
-   ⚠️ 具體度要贏 :hover，靠寫在後面；transform 要同時寫抬升與縮放（理由見舊版註解：只寫
-   scale 會蓋掉 translateY，按下去先掉回原位再縮）。影子收回 --face。 */
+   按其中一顆整張卡片跟著縮會像按錯東西（E2E ST3b）。 */
 a.card:active {
-  box-shadow: var(--face);
-  transform: translateY(calc(-1 * var(--p-lift))) scale(var(--p-press));
+  transform: scale(var(--p-press));
 }
 
 /* 列式卡片：/events 索引、/tactic、/boss、/rift-shop 的一列一條。跟 .card 同一個面，
-   但沒有卡片頭（列上沒有分支可言），hover 只換框色與影子；整列是連結的才抬升（a.row-card）。 */
+   hover 只換框色；整列是連結的按下去才縮（a.row-card）。 */
 .row-card {
   background: var(--surface-1);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  box-shadow: var(--face);
   transition:
     border-color var(--t-fast) var(--e-out),
-    box-shadow var(--t-fast) var(--e-out),
     transform var(--t-press) var(--e-out);
 }
 .row-card:hover {
   border-color: var(--border-strong);
-  box-shadow: var(--face-lift);
-}
-a.row-card:hover {
-  transform: translateY(calc(-1 * var(--p-lift)));
 }
 a.row-card:active {
-  box-shadow: var(--face);
-  transform: translateY(calc(-1 * var(--p-lift))) scale(var(--p-press));
+  transform: scale(var(--p-press));
 }
 
 /* 凹槽：底色比所在的面低一階（--surface-0）、上緣內陰影、沒有框。
-   方向跟 --face 的 --hair 正好相反，兩者一起看才成立：卡片往前凸、pill 往後凹。
    ⚠️ 框線是**透明**不是拿掉：`border: 0` 會讓每顆 pill 窄 2px，而 /dice 的 pill 會 wrap，
    寬度一變就可能多擠出一列、把同一列的卡片一起撐高（C8 守的那件事）。
    ⚠️ 框的寬度與樣式寫在頁面檔（dice.css 的 `.stat-pill`），那邊只能用長寫：頁面檔比這裡
@@ -120,7 +96,7 @@ a.row-card:active {
 .pill {
   background: var(--surface-0);
   border-color: transparent;
-  box-shadow: inset 0 1px 3px rgb(0 0 0 / 55%), inset 0 -1px 0 var(--hair);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 55%);
 }
 
 /* 實體按鈕（2026-09-23 骰桌 PR ③）：鍵帽＝漸層面＋上緣 --hair 高光＋下緣 --depth 的硬邊。
@@ -300,11 +276,10 @@ a.row-card:active {
   cursor: default;
 }
 
-/* 面板（2026-09-23 骰桌 PR ③）：側欄與浮在內容旁的資訊面。--face-float 不帶下緣硬邊——
-   它沒有「坐在」任何平面上（理由同 tokens.css 的 --face-float）。
-   /board 的明細先用；PR ④ 的 /sim 側欄與 /tree 詳情卡跟著套。 */
+/* 面板：側欄與浮在內容旁的資訊面（/board 明細、/sim 側欄、/tree 詳情卡）。
+   跟卡片同一個面，靠亮一階的框與 --face-float 的陰影跟底下分開。 */
 .panel {
-  background: var(--surface-2);
+  background: var(--surface-1);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-lg);
   box-shadow: var(--face-float);
@@ -622,10 +597,7 @@ a.row-card:active {
   .chip .branch-dot {
     transition: none;
   }
-  .card:hover,
-  a.card:focus-visible,
   a.card:active,
-  a.row-card:hover,
   a.row-card:active,
   .btn-alt:not(:disabled, [aria-disabled='true']):active,
   .btn-pri:not(:disabled, [aria-disabled='true']):active,

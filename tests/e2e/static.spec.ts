@@ -1,4 +1,5 @@
 import { test, expect } from './fixtures';
+import { resolveColor } from './probe';
 
 /**
  * 骰桌 PR ②（2026-09-23）：靜態頁共用元件。
@@ -50,15 +51,15 @@ test('ST1b. /dice 的數值 pill 全部掛著 .pill', async ({ page }) => {
   expect(await page.locator('.stat-pill.pill').count()).toBe(all);
 });
 
-test('ST2. 頁首 h1 是 900 字重帶 --ink 字影；段落標題前面是一顆旋轉 45° 的金色菱形、沒有左邊金線', async ({ page }) => {
+test('ST2. 頁首 h1 是 800 字重、沒有字影；段落標題前面是一顆旋轉 45° 的金色菱形、沒有左邊金線', async ({ page }) => {
   for (const path of ['/', '/guide/keywords', '/boss', '/events/chuseok-2026']) {
     await page.goto(path);
     const h1 = await page.locator('h1.page-head').evaluate(el => {
       const s = getComputedStyle(el);
       return { weight: s.fontWeight, shadow: s.textShadow };
     });
-    expect(h1.weight, `${path} h1 字重`).toBe('900');
-    expect(h1.shadow, `${path} h1 沒有字影`).not.toBe('none');
+    expect(h1.weight, `${path} h1 字重`).toBe('800');
+    expect(h1.shadow, `${path} h1 還帶著字影`).toBe('none');
 
     const sec = await page.locator('.sec-title').first().evaluate(el => {
       const b = getComputedStyle(el, '::before');
@@ -86,21 +87,19 @@ test('ST2b. /rift-shop 篩掉的階級，它的段落標題真的消失（.sec-t
   await expect(page.locator(`.battle-group-head[data-grade="${grade}"]`)).toBeHidden();
 });
 
-test('ST3. 卡片頭有分支色漸層：/dice 各系不同、首頁與遊戲介紹用中性紫；圓角 12px', async ({ page }) => {
-  await page.goto('/dice');
-  const heads = await page.evaluate(() => {
-    const bg = (sel: string) => getComputedStyle(document.querySelector(sel)!).backgroundImage;
-    return { nature: bg('.dice-card[data-branch="nature"]'), chaos: bg('.dice-card[data-branch="chaos"]'),
-      radius: getComputedStyle(document.querySelector('.dice-card')!).borderTopLeftRadius };
-  });
-  expect(heads.nature, '/dice 卡片沒有頭部漸層').toContain('linear-gradient');
-  expect(heads.nature, '自然與渾沌的卡片頭同色——分支色沒接上').not.toBe(heads.chaos);
-  expect(heads.radius).toBe('12px');
-
-  for (const [path, sel] of [['/', '.home-card'], ['/guide', '.guide-card']] as const) {
+test('ST3. 卡片是純色的面：沒有頭部漸層、沒有影子；圓角 12px', async ({ page }) => {
+  for (const [path, sel] of [['/dice', '.dice-card[data-branch="nature"]'], ['/dice', '.dice-card[data-branch="chaos"]'],
+    ['/', '.home-card'], ['/guide', '.guide-card']] as const) {
     await page.goto(path);
-    const bg = await page.locator(sel).first().evaluate(el => getComputedStyle(el).backgroundImage);
-    expect(bg, `${sel} 沒有頭部漸層`).toContain('linear-gradient');
+    const surface = await resolveColor(page, '--surface-1');
+    const c = await page.locator(sel).first().evaluate(el => {
+      const cs = getComputedStyle(el);
+      return { image: cs.backgroundImage, color: cs.backgroundColor, shadow: cs.boxShadow, radius: cs.borderTopLeftRadius };
+    });
+    expect(c.image, `${sel} 的底還有漸層`).toBe('none');
+    expect(c.color, `${sel} 的底不是 --surface-1`).toBe(surface);
+    expect(c.shadow, `${sel} 有影子，石墨的卡片是平的`).toBe('none');
+    expect(c.radius, `${sel} 圓角`).toBe('12px');
   }
 });
 
@@ -178,14 +177,14 @@ test('ST5. 篩選鈕：8px 圓角、選中＝金框、選中的色點有該分�
   }
 });
 
-test('ST6. 列式卡片圓角 12px、有實體厚度；數值 pill 沒有可見邊框、是凹槽', async ({ page }) => {
+test('ST6. 列式卡片圓角 12px、沒有影子；數值 pill 沒有可見邊框、是凹槽', async ({ page }) => {
   for (const [path, sel] of [['/events', '.event-card-link'], ['/boss', '.battle-item']] as const) {
     await page.goto(path);
     const s = await page.locator(sel).first().evaluate(el => {
       const c = getComputedStyle(el); return { radius: c.borderTopLeftRadius, shadow: c.boxShadow };
     });
     expect(s.radius, `${sel} 圓角`).toBe('12px');
-    expect(s.shadow, `${sel} 沒有實體厚度`).toMatch(/0px 3px 0px 0px/);
+    expect(s.shadow, `${sel} 有影子，石墨的列卡是平的`).toBe('none');
   }
   await page.goto('/dice');
   const pill = await page.locator('.stat-pill').first().evaluate(el => {

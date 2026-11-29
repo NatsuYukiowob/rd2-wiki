@@ -23,6 +23,7 @@
 import { readFileSync } from 'node:fs';
 import { test, expect, type Page } from './fixtures';
 import { readTree } from '../helpers/read-tree';
+import { resolveColor } from './probe';
 
 /** `window.__tree` 的形狀（見 src/lib/canvas/debug-api.ts）。 */
 interface SimPaintState {
@@ -951,12 +952,14 @@ test('S30. 側欄是 .panel 的面但仍貼邊；工具列的面是 --face-float
   const s = await panel.evaluate(el => {
     const c = getComputedStyle(el);
     return {
-      cls: el.className, shadow: c.boxShadow,
+      cls: el.className, shadow: c.boxShadow, bg: c.backgroundColor,
       tl: c.borderTopLeftRadius, bl: c.borderBottomLeftRadius, top: c.borderTopWidth, left: c.borderLeftWidth,
     };
   });
   expect(s.cls).toContain('panel');
-  expect(s.shadow, '側欄沒有 --face-float 的上緣高光').toContain('inset');
+  expect(s.bg, '側欄不是 --surface-1').toBe(await resolveColor(page, '--surface-1'));
+  expect(s.shadow, '側欄沒有 --face-float 的陰影').not.toBe('none');
+  expect(s.shadow, '側欄還帶著上緣高光，石墨的面沒有亮邊').not.toContain('inset');
   if (isMobile) {
     // 抽屜：上兩角圓、只有上框。
     expect(s.tl).toBe('12px');
@@ -970,8 +973,9 @@ test('S30. 側欄是 .panel 的面但仍貼邊；工具列的面是 --face-float
     expect(s.top).toBe('0px');
   }
   await openTools(page);
-  expect(await page.locator('#sim-toolbar').evaluate(el => getComputedStyle(el).boxShadow), '#sim-toolbar 沒有 --face-float')
-    .toContain('inset');
+  const toolbarShadow = await page.locator('#sim-toolbar').evaluate(el => getComputedStyle(el).boxShadow);
+  expect(toolbarShadow, '#sim-toolbar 沒有 --face-float').not.toBe('none');
+  expect(toolbarShadow, '#sim-toolbar 還帶著上緣高光').not.toContain('inset');
 });
 
 test('S31. 工具列是 .btn、復原重做是圖示且停用看得出來；詳情的行動鈕是金色主按鈕；手機 sheet 的把手不是 .btn', { tag: '@mobile' }, async ({ page, isMobile }) => {
