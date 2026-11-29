@@ -153,22 +153,29 @@ test('ST4b. 靜態頁的可見文字裡沒有文字箭頭 → ←，改成 SVG �
   await expect(search.locator('svg.icon')).toHaveCount(1);
 });
 
-test('ST5. 篩選鈕：8px 圓角、選中＝金框、選中的色點有該分支色的光暈、沒選中的沒有；/tactic 與 /rift-shop 晶片之間有間距', async ({ page }) => {
+test('ST5. 篩選鈕：8px 圓角、選中＝亮一階的底與框、沒選是透明底；選中的色點有該分支色的光暈、沒選中的沒有；/tactic 與 /rift-shop 晶片之間有間距', async ({ page }) => {
   await page.goto('/dice');
   const r = await page.evaluate(() => {
     const probe = (v: string) => { const i = document.createElement('i'); i.style.color = `var(${v})`; document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
     const on = document.querySelector('#codex-filters .chip[data-branch="nature"]')!;
-    return { gold: probe('--gold'), nature: probe('--nature'),
+    return { onBorder: probe('--muted'), onBg: probe('--surface-3'), fg: probe('--fg'), nature: probe('--nature'),
       radius: getComputedStyle(on).borderTopLeftRadius, border: getComputedStyle(on).borderTopColor,
+      bg: getComputedStyle(on).backgroundColor, color: getComputedStyle(on).color, shadow: getComputedStyle(on).boxShadow,
       dotShadow: getComputedStyle(on.querySelector('.branch-dot')!).boxShadow };
   });
   expect(r.radius).toBe('8px');
-  expect(r.border, '選中的篩選鈕不是金框').toBe(r.gold);
+  expect(r.border, '選中的篩選鈕的框不是 --muted').toBe(r.onBorder);
+  expect(r.bg, '選中的篩選鈕的底不是 --surface-3').toBe(r.onBg);
+  expect(r.color, '選中的篩選鈕的字不是 --fg').toBe(r.fg);
+  expect(r.shadow, '選中的篩選鈕還有內發光').toBe('none');
   expect(r.dotShadow, '選中的色點沒有分支色光暈').toContain(r.nature);
 
   await page.uncheck('#codex-filters input[value="nature"]');
   await expect.poll(() => page.locator('#codex-filters .chip[data-branch="nature"] .branch-dot')
     .evaluate(el => getComputedStyle(el).boxShadow)).toBe('none');
+  // 沒選中：透明底（底色有 --t-med 的過場，要等它停）。
+  await expect.poll(() => page.locator('#codex-filters .chip[data-branch="nature"]')
+    .evaluate(el => getComputedStyle(el).backgroundColor), { message: '沒選中的篩選鈕不是透明底' }).toBe('rgba(0, 0, 0, 0)');
 
   for (const path of ['/tactic', '/rift-shop']) {
     await page.goto(path);

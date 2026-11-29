@@ -300,18 +300,17 @@ test('C6. 篩選切換鈕外觀是按鈕、骨子裡仍是 checkbox：鍵盤操�
   const outline = await chip.evaluate(el => getComputedStyle(el).outlineStyle);
   expect(outline, '鍵盤焦點時整顆鈕沒有外框').not.toBe('none');
 
-  // 選中與否要看得出來：開著的鈕是金框，「哪一系」由色點的分支色光暈承擔
-  // （2026-09-23 骰桌：舊版是邊框走分支色）。
+  // 選中與否要看得出來：開著的鈕框亮一階（--muted）、底亮起來，「哪一系」由色點的分支色光暈承擔。
   await page.keyboard.press(' ');
   await expect(nature).toBeChecked();
-  const [gold, branch] = [await resolveColor(page, '--gold'), await resolveColor(page, '--nature')];
+  const [onBorder, branch] = [await resolveColor(page, '--muted'), await resolveColor(page, '--nature')];
   // ⚠️ 一定要 poll。邊框色有 120ms 的過場，按完 Space 立刻讀會讀到中途的混色
   // （實測 rgb(151,79,97)，介於 --border 與 --nature 之間），寫成一次性斷言會偶爾紅。
   await expect
     .poll(() => chip.evaluate(el => getComputedStyle(el).borderTopColor), {
-      message: '開啟中的切換鈕不是金框',
+      message: '開啟中的切換鈕的框不是 --muted',
     })
-    .toBe(gold);
+    .toBe(onBorder);
   await expect
     .poll(() => chip.locator('.branch-dot').evaluate(el => getComputedStyle(el).boxShadow), {
       message: '開啟中的切換鈕色點沒有分支色光暈',
