@@ -5,6 +5,10 @@ import { treeData as data } from '../lib/tree-data';
 import changelogRaw from '../../data/changelog.json';
 import type { Changelog } from '../lib/changelog';
 import { ICONS } from '../lib/icons';
+import { buildHomeTree } from '../lib/home-tree';
+import { computeSelection } from '../lib/selection';
+import tablesRaw from '../../data/passive-upgrade-cost.json';
+import type { PassiveUpgradeCost } from '../lib/types';
 
 const changelog = changelogRaw as Changelog;
 // 首頁只放最新 3 筆。更久以前的東西對「這個站最近有沒有在動」沒有幫助，卻會把首頁撐長，
@@ -22,41 +26,82 @@ const latestDataStamp = latestDataEntry?.data;
 // 戳記，不需要再另外補一次；`.includes` 比對的是同一個物件參照（recent 是 entries 的
 // slice，find 也是掃同一個 entries），不是內容相等。
 const latestDataInRecent = latestDataEntry !== undefined && recent.includes(latestDataEntry);
+
+// 主視覺的骰子樹縮圖：建置期從樹的資料畫（src/lib/home-tree.ts），亮著一條示範前置鏈——
+// 「點一顆節點、整條前置鏈亮起來」是這個站最核心的功能，首頁第一眼就該看到它長什麼樣子。
+// 示範的是原子骰子：鏈夠長、會轉彎，README 的截圖拍的也是它。鏈本身用 computeSelection()，
+// 跟 /tree 點下去亮的是同一份，不在這裡另外走一次邊。
+const SPOT_ID = '2004';
+const spot = data.nodes.find(n => n.id === SPOT_ID);
+if (!spot) throw new Error(`首頁示範節點 ${SPOT_ID} 不在資料裡`);
+const chain = computeSelection(SPOT_ID, data, tablesRaw as unknown as PassiveUpgradeCost).chain;
+const thumb = buildHomeTree(data, chain);
 ---
 
 <Base title="首頁" description="Random Dice 2 非官方玩家攻略站：骰子樹、骰子圖鑑、骰盤與骰子樹模擬器，以及戰術、怪物、活動與獎勵資料。">
   <section class="page home-hero">
-    <h1 class="page-head">Random Dice 2 wiki</h1>
+    <div class="home-top">
+      <div class="home-intro">
+        <h1 class="page-head">Random Dice 2 wiki</h1>
+        <p class="home-tagline">
+          點一顆節點，整條前置鏈亮起來，要花多少核心與金幣一次算給你。{diceCount} 顆骰子的數值與覺醒也都查得到。
+        </p>
+        {/* 骰子樹與圖鑑是這個站的兩個主要入口，放成按鈕；其餘入口在下面的卡片。
+             一頁最多一顆 .btn-pri，給骰子樹。 */}
+        <p class="home-cta">
+          <a class="btn btn-pri" href="/tree/">打開骰子樹</a>
+          <a class="btn btn-alt" href="/dice/">骰子圖鑑</a>
+        </p>
+
+        {/* 遊戲版本是玩家在遊戲裡看得到的號碼，更新日期是這個站最後一次跟上游對過資料的日子。
+             兩個都讀自資料正本（<svg> 的 data-game-version／data-updated），不寫死在頁面上——
+             寫死的版本號一定會忘記跟著改。
+
+             ⚠️ 資源包版本（meta.gameBundle）**刻意不顯示**（2026-08-22 Yuki 指定）：那是「這份
+             資料抄自哪一版遊戲資源包」，只有維護資料的人在意，玩家看了只會多一個看不懂的號碼。
+             它仍然存在於資料正本與 data/changelog.json 裡，規則 20 照樣拿它擋 CI，只是不上頁面。
+
+             ⚠️ id 是 tests/e2e/tree.spec.ts 的 T 抓的目標。那條測試原本抓的是 `section`，
+             首頁一多一個區塊就會踩到 Playwright 的 strict mode；選擇器綁版面結構本來就撐不住
+             版面改動，所以改綁這個 id。 */}
+        <p id="version-info" class="muted">
+          遊戲版本v{data.meta.gameVersion}（更新於 {data.meta.updated}）
+        </p>
+      </div>
+
+      {/* 整張縮圖是一個連到 /tree/ 的連結。⚠️ 刻意不帶 `?node=`：首頁不連出帶參數的網址變體
+           （跟 canonical 不同的網址越少越好）。圖是裝飾（aria-hidden），連結的名字就是底下那行看得見的
+           說明文字——不另外寫 aria-label：寫成「打開骰子樹」會跟旁邊的按鈕同名，讀屏連聽兩次。 */}
+      <a class="home-tree card" href="/tree/">
+        <svg viewBox={thumb.viewBox} aria-hidden="true" focusable="false">
+          <path class="ht-edge" d={thumb.dim} />
+          {thumb.lit && <path class="ht-lit" d={thumb.lit} />}
+          {thumb.groups.map(g => (
+            <g class="ht-nodes" data-branch={g.branch}>
+              {g.nodes.map(n => n.square
+                ? <rect class={n.lit ? 'ht-on' : undefined} x={n.x - n.r} y={n.y - n.r} width={n.r * 2} height={n.r * 2} rx="7" />
+                : <circle class={n.lit ? 'ht-on' : undefined} cx={n.x} cy={n.y} r={n.r} />)}
+            </g>
+          ))}
+          {thumb.hub && <circle class="ht-hub" cx={thumb.hub.x} cy={thumb.hub.y} r={thumb.hub.r} />}
+        </svg>
+        <span class="home-tree-cap">{spot.name}的前置鏈：{chain.size} 個節點</span>
+      </a>
+    </div>
+
     <div class="home-links">
       {[
-        { href: '/tree/', title: '骰子樹', desc: '可平移縮放的全樹畫布，點節點看前置鏈與累計解鎖成本。' },
-        { href: '/dice/', title: '骰子圖鑑', desc: `${diceCount} 顆骰子的基本效果、7 骰點覺醒與數值，一頁看完。` },
-        { href: '/board/', title: '骰盤', desc: '把骰子擺上骰盤，看每一格的面板數值與盤面加成。' },
-        { href: '/sim/', title: '骰子樹模擬器', desc: '在骰子樹上逐顆解鎖、調等級，算出整套規劃要花多少、手上還差多少。' },
-        { href: '/events/', title: '活動', desc: '遊戲裡辦過的期間限定活動，逐場列出完整內容。' },
-        { href: '/guide/', title: '遊戲介紹', desc: '骰子描述裡那些帶 # 的官方標記是什麼意思。' },
+        { href: '/board/', icon: ICONS.board, title: '骰盤', desc: '把骰子擺上骰盤，看每一格的面板數值與盤面加成。' },
+        { href: '/sim/', icon: ICONS.sim, title: '骰子樹模擬器', desc: '逐顆解鎖、調等級，算出整套規劃要花多少、手上還差多少。' },
+        { href: '/events/', icon: ICONS.events, title: '活動', desc: '遊戲裡辦過的期間限定活動，逐場列出完整內容。' },
+        { href: '/guide/', icon: ICONS.guide, title: '遊戲介紹', desc: '戰術、怪物、神器、賽季，還有骰子描述裡那些帶 # 的官方標記。' },
       ].map(c => (
         <a class="home-card card" href={c.href}>
-          <h2>{c.title}<Fragment set:html={ICONS.arrow} /></h2>
+          <h2><span class="home-card-icon" set:html={c.icon} />{c.title}</h2>
           <p>{c.desc}</p>
         </a>
       ))}
     </div>
-
-    {/* 遊戲版本是玩家在遊戲裡看得到的號碼，更新日期是這個站最後一次跟上游對過資料的日子。
-         兩個都讀自資料正本（<svg> 的 data-game-version／data-updated），不寫死在頁面上——
-         寫死的版本號一定會忘記跟著改。
-
-         ⚠️ 資源包版本（meta.gameBundle）**刻意不顯示**（2026-08-22 Yuki 指定）：那是「這份
-         資料抄自哪一版遊戲資源包」，只有維護資料的人在意，玩家看了只會多一個看不懂的號碼。
-         它仍然存在於資料正本與 data/changelog.json 裡，規則 20 照樣拿它擋 CI，只是不上頁面。
-
-         ⚠️ id 是 tests/e2e/tree.spec.ts 的 T 抓的目標。那條測試原本抓的是 `section`，
-         首頁一多一個區塊就會踩到 Playwright 的 strict mode；選擇器綁版面結構本來就撐不住
-         版面改動，所以改綁這個 id。 */}
-    <p id="version-info" class="muted">
-      遊戲版本v{data.meta.gameVersion}（更新於 {data.meta.updated}）
-    </p>
 
     {/* 原始碼連結（2026-09-23 Yuki 要求：全站原本沒有任何一處連到 repo）。 */}
     <p class="home-repo">

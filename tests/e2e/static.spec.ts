@@ -115,21 +115,110 @@ test('ST3b. 按住圖鑑卡片裡的檔位切換鈕，整張卡片不跟著縮',
   expect([m[0], m[3]], `按住卡片裡的切換鈕時整張卡片被縮放了（${t}）`).toEqual([1, 1]);
 });
 
-const HOME_ENTRIES = ['/tree/', '/dice/', '/board/', '/sim/', '/events/', '/guide/'];
+// 骰子樹與圖鑑是主視覺裡的兩顆按鈕，其餘四個入口是卡片。兩份清單合起來＝首頁該有的全部入口。
+const HOME_CTA = ['/tree/', '/dice/'];
+const HOME_CARDS = ['/board/', '/sim/', '/events/', '/guide/'];
 
-test('ST4. 首頁 6 張入口依序排好，320px 不撐出橫捲；有 GitHub 原始碼連結', async ({ page }) => {
+/** 首頁上「字被裁掉」的元素：內容比盒子寬就是被裁或撐出去了。回傳被裁的選擇器清單。 */
+const clippedOnHome = (page: import('@playwright/test').Page): Promise<string[]> => page.evaluate(() => {
+  const out: string[] = [];
+  for (const sel of ['.home-card h2', '.home-card p', '.home-tagline', '.home-cta a.btn', '.home-tree-cap', '#version-info']) {
+    document.querySelectorAll<HTMLElement>(sel).forEach((el, i) => {
+      if (el.scrollWidth > el.clientWidth + 1) out.push(`${sel}[${i}] ${el.scrollWidth}>${el.clientWidth}`);
+    });
+  }
+  return out;
+});
+
+test('ST4. 首頁主視覺兩顆按鈕＋4 張入口卡依序排好，320／280px 不撐出橫捲、字不被裁；有 GitHub 原始碼連結', async ({ page }) => {
   await page.goto('/');
+  const cta = page.locator('.home-cta a.btn');
+  expect(await cta.evaluateAll(els => els.map(el => el.getAttribute('href')))).toEqual(HOME_CTA);
+  await expect(page.locator('.btn-pri'), '一頁最多一顆 .btn-pri').toHaveCount(1);
+  await expect(page.locator('.home-cta a.btn-pri'), '主按鈕是骰子樹').toHaveAttribute('href', '/tree/');
+
   const cards = page.locator('.home-links .home-card');
-  await expect(cards).toHaveCount(6);
-  expect(await cards.evaluateAll(els => els.map(el => el.getAttribute('href')))).toEqual(HOME_ENTRIES);
+  await expect(cards).toHaveCount(HOME_CARDS.length);
+  const info = await cards.evaluateAll(els => els.map(el => ({ href: el.getAttribute('href'), style: el.getAttribute('style') ?? '' })));
+  expect(info.map(x => x.href)).toEqual(HOME_CARDS);
+  expect(info.filter(x => x.style.includes('--i')), '進場動畫已經拿掉，卡片不該再帶 --i').toEqual([]);
+  await expect(page.locator('.home-card .home-card-icon svg.icon'), '每張入口卡標題前面一個圖示').toHaveCount(HOME_CARDS.length);
 
   const repo = page.locator('a[href="https://github.com/NatsuYukiowob/rd2-wiki"]');
   await expect(repo).toHaveCount(1);
   await expect(repo).toBeVisible();
+  await expect(page.locator('#version-info'), '版本戳記搬進主視覺後仍只有一份').toHaveCount(1);
+  await expect(page.locator('#version-info')).toBeVisible();
 
-  await page.setViewportSize({ width: 320, height: 700 });
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(overflow, '320px 下首頁撐出橫捲').toBeLessThanOrEqual(0);
+  for (const width of [320, 280]) {
+    await page.setViewportSize({ width, height: 700 });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `${width}px 下首頁撐出橫捲`).toBeLessThanOrEqual(0);
+    expect(await clippedOnHome(page), `${width}px 下首頁有字被裁`).toEqual([]);
+  }
+});
+
+test('ST4e. 首頁的骰子樹縮圖：節點一顆不少、前置鏈亮著、桌機在文字右邊而手機在文字下面', { tag: '@mobile' }, async ({ page, isMobile }) => {
+  // 縮圖是建置期從樹的資料畫的。拿 /tree 畫布自己回報的節點數來對，而不是在這裡寫死一個數字：
+  // 遊戲改版加節點時兩邊一起變，只有「縮圖漏畫」才會紅。
+  await page.goto('/tree/');
+  await page.waitForFunction(() => (window as unknown as { __tree?: unknown }).__tree !== undefined);
+  const total = await page.evaluate(() => (window as unknown as { __tree: { count(): { nodes: number } } }).__tree.count().nodes);
+  expect(total, '/tree 沒回報節點數（正向控制）').toBeGreaterThan(200);
+
+  await page.goto('/');
+  const thumb = page.locator('a.home-tree');
+  await expect(thumb).toHaveCount(1);
+  await expect(thumb).toHaveAttribute('href', '/tree/');
+  await expect(thumb, '縮圖是共用的 .card').toHaveClass(/(^| )card( |$)/);
+  await expect(thumb.locator('.ht-nodes > *')).toHaveCount(total);
+  const lit = await thumb.locator('.ht-nodes > .ht-on').count();
+  expect(lit, '示範前置鏈一顆都沒亮').toBeGreaterThan(3);
+  const d = await thumb.locator('path.ht-lit').getAttribute('d');
+  expect(d ?? '', '亮起來的線段是空的').toMatch(/^M\d/);
+  // 說明文字照實寫幾個節點，跟亮著的數量是同一個數。
+  await expect(thumb.locator('.home-tree-cap')).toContainText(`${lit} 個節點`);
+  // 連結的名字就是那行看得見的說明，不能跟旁邊「打開骰子樹」的按鈕同名（讀屏會連聽兩次同一句）。
+  await expect(thumb).toHaveAccessibleName(new RegExp(`${lit} 個節點`));
+  await expect(page.getByRole('link', { name: '打開骰子樹' })).toHaveCount(1);
+
+  const [intro, tree, vw] = await Promise.all([
+    page.locator('.home-intro').boundingBox(), thumb.boundingBox(), page.evaluate(() => document.documentElement.clientWidth)]);
+  expect(tree!.width, '縮圖沒有尺寸').toBeGreaterThan(200);
+  expect(tree!.x + tree!.width, '縮圖超出視口').toBeLessThanOrEqual(vw + 0.5);
+  const [svg, cap] = await Promise.all([thumb.locator('> svg').boundingBox(), thumb.locator('.home-tree-cap').boundingBox()]);
+  expect(cap!.y, '說明文字疊到圖上了').toBeGreaterThanOrEqual(svg!.y + svg!.height - 0.5);
+  const tops = await page.locator('.home-links .home-card').evaluateAll(els => els.map(el => el.getBoundingClientRect().top));
+  if (isMobile) {
+    expect(tree!.y, '手機：縮圖要在文字下面').toBeGreaterThanOrEqual(intro!.y + intro!.height);
+    expect(Math.abs(tops[0]! - tops[1]!), '手機：入口卡兩欄，前兩張同一列').toBeLessThan(0.5);
+    expect(tops[2]!, '手機：第三張換到下一列').toBeGreaterThan(tops[0]! + 1);
+  } else {
+    expect(intro!.x + intro!.width, '桌機：文字欄與縮圖相交').toBeLessThanOrEqual(tree!.x + 0.5);
+    expect(intro!.y < tree!.y + tree!.height && tree!.y < intro!.y + intro!.height, '桌機：文字欄與縮圖不在同一列').toBe(true);
+    expect(Math.max(...tops) - Math.min(...tops), '桌機：四張入口卡排成一列').toBeLessThan(0.5);
+  }
+});
+
+test('ST4f. 首頁在平板寬度不擠壞：不橫捲、文字欄與縮圖不相交、字不被裁、卡片標題最多折兩行', async ({ page }) => {
+  // 兩個 project 的視口是 1280 與 412，中間這一段沒有人跑：入口卡固定欄數＋主視覺兩欄，
+  // 最容易在這裡擠成一行一個字。
+  for (const width of [721, 768, 900, 1000]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const m = await page.evaluate(() => {
+      const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      const [a, b] = [r('.home-intro'), r('a.home-tree')];
+      const apart = a.right <= b.left + 0.5 || b.right <= a.left + 0.5 || a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5;
+      const tall = [...document.querySelectorAll<HTMLElement>('.home-card h2')]
+        .filter(h => h.getBoundingClientRect().height > parseFloat(getComputedStyle(h).lineHeight) * 2.2).length;
+      return { overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, apart, tall };
+    });
+    expect(m.overflow, `${width}px 下首頁撐出橫捲`).toBeLessThanOrEqual(0);
+    expect(m.apart, `${width}px 下文字欄與縮圖疊在一起`).toBe(true);
+    expect(await clippedOnHome(page), `${width}px 下首頁有字被裁`).toEqual([]);
+    expect(m.tall, `${width}px 下有入口卡的標題折超過兩行`).toBe(0);
+  }
 });
 
 test('ST4b. 靜態頁的可見文字裡沒有文字箭頭 → ←；連結後面也不畫箭頭圖示（首頁除外）', async ({ page }) => {
@@ -348,10 +437,16 @@ test('ST8. 320px 與 280px：靜態頁不撐出橫捲，卡片左右留白對稱
       await page.goto(path);
       const m = await page.evaluate(() => {
         const cw = document.documentElement.clientWidth;
-        const rects = [...document.querySelectorAll('.card, .kw-entry, .guide-card')]
-          .map(el => el.getBoundingClientRect()).filter(r => r.width > 0);
+        const cards = [...document.querySelectorAll<HTMLElement>('.card, .kw-entry, .guide-card')]
+          .map(el => ({ el, r: el.getBoundingClientRect() })).filter(c => c.r.width > 0);
         // 右緣留白比左緣少超過半像素＝卡片頂到螢幕邊或被裁（/dice 在 320px 曾經右邊 0、左邊 16）。
-        const lopsided = rects.filter(r => cw - r.right < r.left - 0.5).length;
+        // 左緣取的是「同一列最左邊那張」的：首頁入口卡在窄畫面是兩欄，右欄那張自己的左緣在畫面中間。
+        // 一列只有一張時（其他頁）就是它自己，跟逐張比完全一樣——不要改成全頁取最小值，
+        // 那樣別處一張貼齊左緣的卡片會把門檻拉到 0，被裁的那張就放行了。
+        // 「同一列」看版面位置（同一個容器、同一個 offsetTop），不看 rect.top（同列可能差半像素）。
+        const rowLeft = (c: { el: HTMLElement }): number => Math.min(...cards
+          .filter(o => o.el.parentElement === c.el.parentElement && o.el.offsetTop === c.el.offsetTop).map(o => o.r.left));
+        const lopsided = cards.filter(c => cw - c.r.right < rowLeft(c) - 0.5).length;
         return { overflow: document.documentElement.scrollWidth - cw, lopsided };
       });
       expect(m.overflow, `${width}px ${path} 撐出橫捲`).toBeLessThanOrEqual(0);
