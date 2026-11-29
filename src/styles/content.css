@@ -1,8 +1,7 @@
 /*
- * 首頁訪客計數器（S2：金色等寬數字）。
+ * 首頁訪客計數器（等寬數字）。
  *
- * 只用既有變數，不新增 CSS 變數也不新增字型檔——--gold 已經是全站唯一的強調色
- * （連結、前置鏈高亮都是它），等寬字型堆疊 code/pre 早就定義過。
+ * 只用既有變數，不新增 CSS 變數也不新增字型檔——等寬字型堆疊 code/pre 早就定義過。
  *
  * ⚠️ 失敗時用 visibility 而不是 display: none。display: none 會把已經佔好位的區塊
  * 收掉、footer 往上跳，而「失敗」是 astro dev、E2E、以及 deploy job 補上 checkout 之前
@@ -31,7 +30,7 @@
   font-size: var(--fs-2xl);
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--gold);
+  color: var(--fg);
   /* 等寬數字：數值變動時字寬不變，版面不會左右抽動。 */
   font-variant-numeric: tabular-nums;
   /* 數字回填前先把位子撐開，填進去的那一刻不會位移。 */
@@ -131,8 +130,8 @@
      而不是預期的 12px（2026-08-22 review 抓到）。偏移只能有一個來源。 */
 }
 .kw-entry:target {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 1px var(--gold);
+  border-color: var(--fg);
+  box-shadow: 0 0 0 1px var(--fg);
 }
 .kw-entry h3 {
   display: flex;
