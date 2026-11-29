@@ -249,26 +249,23 @@
     color: Highlight;
   }
 }
-/* 「局內升級」按住時，浮在 pill 右上角的 +150 小標。**絕對定位、不佔版面**（Yuki 2026-09-28 指定）
-   ——跟著文字流的話 pill 一變寬就可能多擠出一列，同一排的卡片會被一起撐高。定位基準是 .stat-pill。
+/* 「局內升級」按住時，浮在數值左邊的 +150 小標。**絕對定位、不佔版面**（決策，不要改成跟著文字流）
+   ——按住的時候版面一個像素都不准動（C7b）。定位基準是目前檔位那個 [data-m]：它靠右縮在數值的寬度上，
+   所以小標永遠緊貼在看得見的那個數值左邊；列的中間（名稱與數值之間）本來就是空的。
    只有目前檔位那個 [data-m] 裡的小標看得見（其他三個整個 visibility: hidden，連帶子孫一起）。
-   ⚠️ 不加粗：delta 是官方原文，會帶「倍」這種中文單位，--fs-xs ＋ 600 的中文會糊成一條線。 */
-.stat-pill {
+   ⚠️ 不加粗：delta 是官方原文，會帶「倍」這種中文單位，--fs-xs ＋ 600 的中文會糊成一條線。
+   ⚠️ 字型不另外指定：繼承 .stat-v 的 --font-num（D15b 要求這一格只用一種字型）。 */
+.stat-v > [data-m] {
   position: relative;
 }
 .stat-up {
   display: none;
   position: absolute;
-  top: 0;
-  right: var(--space-2);
-  z-index: 1;
-  transform: translateY(-75%);
-  padding: 0 var(--space-2);
-  border: 1px solid var(--gold);
-  border-radius: var(--r-pill);
-  background: var(--surface-2);
-  box-shadow: var(--shadow-1);
-  color: var(--gold);
+  top: 50%;
+  right: 100%;
+  transform: translateY(-50%);
+  margin-right: var(--space-2);
+  color: var(--bonus);
   font-size: var(--fs-xs);
   font-weight: normal;
   line-height: 1.4;

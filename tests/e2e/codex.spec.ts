@@ -362,7 +362,7 @@ test('C7. 每顆骰子的四個檔位數值全部是伺服器輸出的 HTML', as
   expect(html, '吞噬骰子的目標是正規化過的「範圍內」').toContain('範圍內');
 });
 
-test('C7b. 「局內升級」按住時 pill 右上角浮出每級增減、不佔版面，放開就收', { tag: '@mobile' }, async ({ page, isMobile }) => {
+test('C7b. 「局內升級」按住時數值左邊浮出每級增減、不佔版面，放開就收', { tag: '@mobile' }, async ({ page, isMobile }) => {
   await page.goto('/dice');
   const card = page.locator('#n1005');   // 風骰子：攻擊力 +100、攻擊速度 -0.025s
   const up = (label: string) => card.locator('.stat-pill', { hasText: label }).locator('.stat-v > [data-m]:visible .stat-up');
@@ -371,7 +371,7 @@ test('C7b. 「局內升級」按住時 pill 右上角浮出每級增減、不佔
   await expect(card.locator('.stat-up:visible')).toHaveCount(0);
   const box = (await btn.boundingBox())!;
   const pt = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-  // 量「卡片內」的版面：pill 區塊相對卡片的位置與尺寸、卡片本身的尺寸。卡片的絕對 y 會被
+  // 量「卡片內」的版面：數值區塊相對卡片的位置與尺寸、卡片本身的尺寸。卡片的絕對 y 會被
   // 進場動畫與桌機 hover 浮起（2px）帶著動，跟小標佔不佔版面無關，不拿來比。
   // ⚠️ 兩個矩形要在同一幀量（一次 evaluate）：分兩次 boundingBox() 的話，中間那一幀卡片還在動就會差幾 px。
   const layout = () => card.evaluate(c => {
@@ -393,12 +393,26 @@ test('C7b. 「局內升級」按住時 pill 右上角浮出每級增減、不佔
   await press();
   await expect(up('攻擊力')).toHaveText('+100');
   await expect(up('攻擊速度')).toHaveText('-0.025s');
-  // 不佔版面：pill 區塊與整張卡片的尺寸一個像素都不變
+  // 不佔版面：數值區塊與整張卡片的尺寸一個像素都不變
   expect(await layout()).toEqual(before);
-  // 浮在 pill 上方：小標的頂緣高於 pill 的頂緣
-  const atkPill = (await card.locator('.stat-pill').first().boundingBox())!;
-  const badge = (await up('攻擊力').boundingBox())!;
-  expect(badge.y).toBeLessThan(atkPill.y);
+  // 小標在同一列、緊貼在數值左邊：純文字，--bonus 色，沒有框也沒有影子。
+  const look = await up('攻擊力').evaluate(el => {
+    const c = getComputedStyle(el);
+    const b = el.getBoundingClientRect();
+    const v = el.closest('[data-m]')!.firstChild!;
+    const r = document.createRange(); r.selectNodeContents(v);
+    const t = r.getBoundingClientRect();
+    return {
+      color: c.color, shadow: c.boxShadow, borders: [c.borderTopWidth, c.borderRightWidth, c.borderBottomWidth, c.borderLeftWidth],
+      badge: { l: b.left, r: b.right, t: b.top, b: b.bottom }, text: { l: t.left, t: t.top, b: t.bottom },
+    };
+  });
+  expect(look.color, '小標不是 --bonus').toBe(await resolveColor(page, '--bonus'));
+  expect(look.shadow, '小標還有影子').toBe('none');
+  expect(look.borders, '小標還有框').toEqual(['0px', '0px', '0px', '0px']);
+  expect(look.badge.r, '小標沒有排在數值左邊').toBeLessThanOrEqual(look.text.l + 0.5);
+  expect(look.text.l - look.badge.r, '小標離數值太遠').toBeLessThan(16);
+  expect(Math.min(look.badge.b, look.text.b) - Math.max(look.badge.t, look.text.t), '小標跟數值不在同一列').toBeGreaterThan(0);
   await lift();
   await expect(card.locator('.stat-up:visible')).toHaveCount(0);
 
@@ -408,7 +422,39 @@ test('C7b. 「局內升級」按住時 pill 右上角浮出每級增減、不佔
     await press();
     await expect(up('攻擊速度')).toHaveText('-0.0036s');
     await lift();
+    await card.locator('.stat-modes input[value="base"]').check();
   }
+
+  // 列的中間夠不夠放：全部卡片 × 四個檔位，小標不可以壓到同一列的名稱，也不可以超出數值區塊。
+  // 直接掛 data-holding（按住的判定本身上面驗過了），不逐張用滑鼠按。
+  const sweep = await page.evaluate(() => {
+    const modes = ['base', 'dice7', 'lv15', 'lv15dice7'];
+    const bad: string[] = [];
+    let seen = 0;
+    for (const c of document.querySelectorAll('.dice-card')) {
+      const stats = c.querySelector('.dice-stats');
+      if (stats === null) continue;
+      stats.setAttribute('data-holding', '');
+      const block = stats.querySelector('.stat-pills')!.getBoundingClientRect();
+      for (const m of modes) {
+        (stats.querySelector(`.stat-modes input[value="${m}"]`) as HTMLInputElement).checked = true;
+        for (const li of stats.querySelectorAll('.stat-pill')) {
+          const up = li.querySelector(`.stat-v > [data-m="${m}"] .stat-up`);
+          if (up === null) continue;
+          seen++;
+          const u = up.getBoundingClientRect();
+          const k = li.querySelector('.stat-k')!.getBoundingClientRect();
+          if (u.left < k.right + 4 || u.left < block.left)
+            bad.push(`${c.querySelector('h3')?.textContent}／${li.querySelector('.stat-k')?.textContent}／${m}：${up.textContent}`);
+        }
+      }
+      (stats.querySelector('.stat-modes input[value="base"]') as HTMLInputElement).checked = true;
+      stats.removeAttribute('data-holding');
+    }
+    return { bad, seen };
+  });
+  expect(sweep.seen, '一個小標都沒掃到，選擇器對不上').toBeGreaterThan(100);
+  expect(sweep.bad, '小標壓到名稱（或超出數值區塊）的列').toEqual([]);
 });
 
 test('C8. 切檔只換數字：每張卡片的數值區塊高度在四個檔位全都不動，也沒有任何一列折成兩行', { tag: '@mobile' }, async ({ page }) => {
