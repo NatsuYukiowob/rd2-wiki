@@ -225,7 +225,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 | 排印 | `--font`、`--font-num`、`--ls-label` |
 
 - **表面分層**：卡片、面板、下拉 `--surface-1`；次按鈕與面裡再亮一階的東西 `--surface-2`；選中 `--surface-3`；
-  `--surface-0` 只給凹進去的元素（比卡片低一階）。導覽列與篩選列是不透明的 `--bg`，只靠一條底線分開。
+  `--surface-0` 只給凹進去的元素（比卡片低一階）。導覽列與篩選列是不透明的 `--bg`；導覽列底下有一條線，篩選列不畫線。
 - **共用元件的面是純色**（`.card`／`.row-card`／`.btn`／`.seg`／`.chip`）：沒有漸層、亮邊、厚度，靜止時沒有 box-shadow；
   hover 是框線亮一階，**不位移**。`--face-float` 只給浮在內容或畫布上的面（面板、下拉、工具列）；
   凹進去的槽（`.pill`、`.board-cell`）有自己的內陰影。
@@ -269,7 +269,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 | `.sec-title` | 段落 `<h2>` | 底下一條細線，前面沒有裝飾；h2 不是整列寬時（flex 子項、`fit-content`）線交給外層那一列畫或不畫（ST10） |
 | `.card` | `.home-card`／`.guide-card`／`.dice-card` | 按壓縮放**只給 `a.card`** |
 | `.row-card` | `.event-card-link`／`.battle-item` | 按壓縮放只給 `a.row-card` |
-| `.chip` ＋ `.filter-bar` | 篩選鈕與沾頂篩選列 | 沒選是透明底、選中是底與框各亮一階；篩選列不自成面板，但**底色不能拿掉**（沾頂時卡片會透出來）。`/tree` 的分支跳轉鈕也是 `.chip`（不套 `.filter-bar`，浮在畫布上所以自己給底色） |
+| `.chip` ＋ `.filter-bar` | 篩選鈕與沾頂篩選列 | 沒選是透明底、選中是底與框各亮一階；篩選列不自成面板、四邊不畫線，但**底色不能拿掉**（沾頂時卡片會透出來，ST5）。`/tree` 的分支跳轉鈕也是 `.chip`（不套 `.filter-bar`，浮在畫布上所以自己給底色） |
 | `.pill` | `.stat-pill` | 框線是**透明**不是拿掉（寬度不准變，C8） |
 | `.btn` ＋ `.btn-pri`／`.btn-alt` | 動作按鈕 | 純色、沒有厚度；主按鈕是 `--fg` 底 `--bg` 字，**一頁最多一顆 `.btn-pri`**；`[aria-pressed]`＝底與框各亮一階 |
 | `.seg` | 分段切換 | 選中＝底亮一階；每顆的框一直是透明的（不是 0）；外高＝一顆獨立按鈕（B52） |

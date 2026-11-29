@@ -178,6 +178,15 @@ test('ST5. 篩選鈕：8px 圓角、選中＝亮一階的底與框、沒選是�
     const gap = await page.locator('.filter-bar [role="group"]').first().evaluate(el => getComputedStyle(el).columnGap);
     expect(gap, `${path} 的晶片黏在一起`).not.toBe('normal');
   }
+
+  // 篩選列只是一列：不透明的底（沾頂時卡片不透出來），四邊都不畫線。
+  await page.goto('/dice');
+  const bar = await page.locator('.filter-bar').evaluate(el => {
+    const cs = getComputedStyle(el);
+    return { bg: cs.backgroundColor, widths: [cs.borderTopWidth, cs.borderRightWidth, cs.borderBottomWidth, cs.borderLeftWidth] };
+  });
+  expect(bar.widths, '篩選列畫了框線').toEqual(['0px', '0px', '0px', '0px']);
+  expect(bar.bg, '篩選列的底不是 --bg（沾頂時卡片會透出來）').toBe(await resolveColor(page, '--bg'));
 });
 
 test('ST6. 列式卡片圓角 12px、沒有影子；數值 pill 沒有可見邊框、是凹槽', async ({ page }) => {
