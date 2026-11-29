@@ -59,7 +59,7 @@
 }
 /* 分隔線走框線不走 <hr>：<hr> 是一個佔一整列的區塊元素，並排之後它會橫跨兩欄。 */
 #detail .node-body > .chain {
-  border-left: 1px solid var(--border);
+  border-left: 1px solid var(--border-strong);
   padding-left: var(--space-4);
 }
 /* 兩欄之後，每一欄第一個元素的上邊界外距會讓兩欄的第一行對不齊（h3 有預設 margin-top，
