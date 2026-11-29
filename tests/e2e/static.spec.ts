@@ -212,12 +212,17 @@ test('ST4f. 首頁在平板寬度不擠壞：不橫捲、文字欄與縮圖不�
       const apart = a.right <= b.left + 0.5 || b.right <= a.left + 0.5 || a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5;
       const tall = [...document.querySelectorAll<HTMLElement>('.home-card h2')]
         .filter(h => h.getBoundingClientRect().height > parseFloat(getComputedStyle(h).lineHeight) * 2.2).length;
-      return { overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, apart, tall };
+      // 按鈕要留在文字欄裡：文字欄是 overflow: visible 的格子，按鈕比欄寬時會畫到右邊的縮圖上，
+      // 而文字欄自己的矩形不變，上面那條「兩矩形不相交」看不出來。
+      const outside = [...document.querySelectorAll('.home-cta a.btn')].map(b => b.getBoundingClientRect())
+        .filter(b => b.right > a.right + 0.5 || b.left < a.left - 0.5).length;
+      return { overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, apart, tall, outside };
     });
     expect(m.overflow, `${width}px 下首頁撐出橫捲`).toBeLessThanOrEqual(0);
     expect(m.apart, `${width}px 下文字欄與縮圖疊在一起`).toBe(true);
     expect(await clippedOnHome(page), `${width}px 下首頁有字被裁`).toEqual([]);
     expect(m.tall, `${width}px 下有入口卡的標題折超過兩行`).toBe(0);
+    expect(m.outside, `${width}px 下有按鈕超出文字欄`).toBe(0);
   }
 });
 
