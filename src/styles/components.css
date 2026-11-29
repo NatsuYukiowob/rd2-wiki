@@ -99,10 +99,8 @@ a.row-card:active {
   box-shadow: inset 0 1px 3px rgb(0 0 0 / 55%);
 }
 
-/* 實體按鈕（2026-09-23 骰桌 PR ③）：鍵帽＝漸層面＋上緣 --hair 高光＋下緣 --depth 的硬邊。
-   按下去縮一下、把硬邊收掉——「鍵被按進去了」。配色分兩種：.btn-pri（金，一頁最多一顆）、.btn-alt。
-   ⚠️ 硬邊用 box-shadow 不用 border-bottom：border 會改變盒子高度，按下去收掉時整條工具列跳 3px
-   （B3d／B8d 量的就是工具列尺寸）。
+/* 按鈕：純色的面加一條框，沒有影子；按下去縮一下。
+   配色分兩種：.btn-pri（最亮的那一顆，一頁最多一顆）、.btn-alt。
    ⚠️ 不要在 :active 裡寫 transition-duration（單值會覆寫整份清單，理由見 .card）。 */
 .btn {
   display: inline-flex;
@@ -111,7 +109,7 @@ a.row-card:active {
   gap: var(--space-1);
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--border-strong);
-  border-radius: var(--r-btn);
+  border-radius: var(--r-md);
   color: var(--fg);
   font: inherit;
   font-size: var(--fs-sm);
@@ -119,46 +117,35 @@ a.row-card:active {
   cursor: pointer;
   transition:
     transform var(--t-press) var(--e-out),
-    box-shadow var(--t-press) var(--e-out),
     filter var(--t-fast) var(--e-out);
 }
 .btn-alt {
   background: var(--surface-2);
-  background: var(--btn-alt-bg);
-  box-shadow: inset 0 1px 0 var(--hair), 0 var(--depth) 0 var(--ink);
 }
+/* 主按鈕＝字的顏色當底、底的顏色當字（對比 15.6）：整頁最亮的一塊，不需要別的強調色。 */
 .btn-pri {
-  background: var(--gold);
-  background: var(--btn-pri-bg);
-  border-color: var(--btn-pri-line);
-  color: var(--btn-pri-fg);
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
   font-weight: 700;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), 0 var(--depth) 0 var(--btn-pri-edge);
 }
 .btn:not(:disabled, [aria-disabled='true']):hover {
   filter: brightness(1.1);
 }
-/* 開著的切換鈕（aria-pressed，例如「隱藏星數」）＝選中狀態，跟 .chip 的選中同一組：金框＋金色混底。 */
+/* 開著的切換鈕（aria-pressed，例如「隱藏星數」）＝選中狀態：底色亮一階，框不變。 */
 .btn[aria-pressed='true'] {
-  border-color: var(--gold);
   background: var(--surface-3);
-  background: color-mix(in srgb, var(--gold) 16%, var(--surface-2));
+  color: var(--fg);
 }
-/* ⚠️ 寫在 :hover 與 [aria-pressed] 之後：同具體度，後到者勝。 */
-.btn-alt:not(:disabled, [aria-disabled='true']):active {
-  box-shadow: inset 0 1px 0 var(--hair), 0 0 0 var(--ink);
-  transform: scale(var(--p-press));
-}
-.btn-pri:not(:disabled, [aria-disabled='true']):active {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), 0 0 0 var(--btn-pri-edge);
+.btn:not(:disabled, [aria-disabled='true']):active {
   transform: scale(var(--p-press));
 }
 .btn:is(:disabled, [aria-disabled='true']) {
   opacity: 0.5;
   cursor: default;
 }
-/* 高對比模式：漸層與厚度都會消失，框線是唯一的輪廓；選中改用 Highlight 讓它跟沒選中分得出來
-   （系統色換掉作者的框色之後，金框與一般框會變成同一個 ButtonBorder）。 */
+/* 高對比模式：底色會被系統換掉，框線是唯一的輪廓；選中改用 Highlight 讓它跟沒選中分得出來
+   （選中只靠底色亮一階，系統色一換就看不出來）。 */
 @media (forced-colors: active) {
   .btn {
     border-color: ButtonBorder;
@@ -175,18 +162,17 @@ a.row-card:active {
   }
 }
 
-/* 分段切換（2026-09-23 骰桌 PR ③）：一條凹槽裡並排幾顆互斥的鈕，選中那顆是金框鍵帽。
+/* 分段切換：一條凹槽裡並排幾顆互斥的鈕，選中那顆底色亮起來。
    骨子裡是 `<button aria-pressed>`（/board 的狀態機綁在這上面），不是 radio。
-   ⚠️ 沒選中的框是 transparent 不是 0：選中換成金框時寬度才不跳（BL3）。
+   ⚠️ 每顆都有一條透明的框（不是 0）：高對比模式要靠它畫出輪廓，寬度也因此不隨選中改變（BL3）。
    ⚠️ aria-disabled 不是 :disabled，hover／按壓要自己排除（/board 沒有 /sim 存檔時的「我的 /sim」）。
-   也收 `<a>`：/tree ⇄ /sim 的模式切換（ModeSwitch.astro）是換頁，選中那顆不帶 href，金框由它自己的滑塊畫。 */
+   也收 `<a>`：/tree ⇄ /sim 的模式切換（ModeSwitch.astro）是換頁，選中那顆不帶 href，選中的面由它自己的滑塊畫。 */
 .seg {
   display: inline-flex;
   gap: var(--space-h);
   padding: var(--space-h);
-  border-radius: var(--r-btn);
+  border-radius: var(--r-md);
   background: var(--surface-0);
-  box-shadow: inset 0 1px 3px rgb(0 0 0 / 55%), inset 0 -1px 0 var(--hair);
 }
 /* ⚠️ 直向內距是 --space-h 不是 --space-1：凹槽自己上下各有 --space-h，兩者加起來＝一顆獨立按鈕的
    --space-1——整條切換列的外高跟換成 .seg 之前一樣。/board 320px 的首屏是量到剩 1–2px 的
@@ -194,7 +180,7 @@ a.row-card:active {
 .seg > :is(button, a) {
   padding: var(--space-h) var(--space-3);
   border: 1px solid transparent;
-  border-radius: calc(var(--r-btn) - var(--space-h));
+  border-radius: calc(var(--r-md) - var(--space-h));
   background: none;
   color: var(--muted);
   font: inherit;
@@ -212,9 +198,7 @@ a.row-card:active {
   color: var(--fg);
 }
 .seg > button[aria-pressed='true'] {
-  border-color: var(--gold);
   background: var(--surface-3);
-  background: color-mix(in srgb, var(--gold) 16%, var(--surface-2));
   color: var(--fg);
 }
 .seg > a:not([href]) {
@@ -599,8 +583,7 @@ a.row-card:active {
   }
   a.card:active,
   a.row-card:active,
-  .btn-alt:not(:disabled, [aria-disabled='true']):active,
-  .btn-pri:not(:disabled, [aria-disabled='true']):active,
+  .btn:not(:disabled, [aria-disabled='true']):active,
   .seg > button:not([aria-disabled='true']):active,
   .seg > a[href]:active,
   .step > button:not(:disabled):active,

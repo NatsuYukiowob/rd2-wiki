@@ -46,7 +46,7 @@ test('CL1. #detail 是 .panel（桌機浮動卡片、手機抽屜仍然歸零）
   expect(toolbarShadow, '#toolbar 還帶著上緣高光').not.toContain('inset');
 });
 
-test('CL2. #filters-toggle 是 .btn：10px 圓角、實體厚度；有篩選時金點亮、寬度不跳', async ({ page }) => {
+test('CL2. #filters-toggle 是 .btn：8px 圓角、純色沒有厚度；有篩選時金點亮、寬度不跳', async ({ page }) => {
   await page.goto('/tree');
   const btn = page.locator('#filters-toggle');
   const look = () => btn.evaluate(el => {
@@ -55,9 +55,9 @@ test('CL2. #filters-toggle 是 .btn：10px 圓角、實體厚度；有篩選時�
   });
   const idle = await look();
   expect(idle.cls).toContain('btn-alt');
-  expect(idle.radius).toBe('10px');
-  expect(idle.img, '不是次按鈕的紫色漸層').toContain('linear-gradient');
-  expect(idle.shadow, '沒有實體厚度').toMatch(/0px 3px 0px 0px/);
+  expect(idle.radius).toBe('8px');
+  expect(idle.img, '次按鈕還有漸層').toBe('none');
+  expect(idle.shadow, '次按鈕有影子，石墨的按鈕是平的').toBe('none');
 
   // 有篩選生效：金點亮起、寬度不變（O2 守的同一件事，換成 .btn 之後再釘一次）。
   // 用搜尋框觸發（同 O2）：先開面板再點晶片會撞上面板的展開過場——晶片還在移動、被畫布

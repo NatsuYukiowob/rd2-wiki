@@ -978,7 +978,7 @@ test('S30. 側欄是 .panel 的面但仍貼邊；工具列的面是 --face-float
   expect(toolbarShadow, '#sim-toolbar 還帶著上緣高光').not.toContain('inset');
 });
 
-test('S31. 工具列是 .btn、復原重做是圖示且停用看得出來；詳情的行動鈕是金色主按鈕；手機 sheet 的把手不是 .btn', { tag: '@mobile' }, async ({ page, isMobile }) => {
+test('S31. 工具列是 .btn、復原重做是圖示且停用看得出來；詳情的行動鈕是主按鈕；手機 sheet 的把手不是 .btn', { tag: '@mobile' }, async ({ page, isMobile }) => {
   await openSim(page);
   await openTools(page);
   const btns = page.locator('#sim-toolbar button:not(#sim-sheet-close)');
@@ -990,15 +990,15 @@ test('S31. 工具列是 .btn、復原重做是圖示且停用看得出來；詳�
     await expect(page.locator(`${id} > svg.icon`)).toHaveCount(1);
     await expect(page.locator(id)).toHaveAttribute('aria-label', /.+/);
   }
-  // 長相：可按的工具列鈕是 .btn-alt 的紫色鍵帽（漸層、--r-btn、下緣厚度）。只驗 class 的話，
+  // 長相：可按的工具列鈕是 .btn-alt（純色、--r-md、沒有影子）。只驗 class 的話，
   // 有人寫回 `#sim-toolbar button { background…; border-radius… }` 會安靜地蓋掉 .btn 而照樣綠。
   const key = await page.locator('#sim-reset').evaluate(el => {
     const c = getComputedStyle(el);
     return { img: c.backgroundImage, radius: c.borderTopLeftRadius, shadow: c.boxShadow };
   });
-  expect(key.img, '工具列鈕沒有次按鈕的紫色漸層').toContain('linear-gradient');
-  expect(key.radius, '工具列鈕不是 --r-btn').toBe('10px');
-  expect(key.shadow, '工具列鈕沒有實體厚度').toMatch(/0px 3px 0px 0px/);
+  expect(key.img, '工具列鈕還有漸層').toBe('none');
+  expect(key.radius, '工具列鈕不是 --r-md').toBe('8px');
+  expect(key.shadow, '工具列鈕有影子').toBe('none');
   // 停用：開頁時沒有歷史可以復原。看得出來（opacity < 1）、按不動（transform 維持 none）。
   const undo = page.locator('#sim-undo');
   await expect(undo).toBeDisabled();
@@ -1028,16 +1028,16 @@ test('S31. 工具列是 .btn、復原重做是圖示且停用看得出來；詳�
   }
 
   // 詳情的行動鈕：點一顆可取得的節點會直接取得，所以主按鈕要用「還不能取得」的 1301 看——
-  // 它的行動鈕是金色的「一鍵點亮到這裡」（S20 用同一顆：離 1001 夠近，手機抽屜升起也點得到）。
+  // 它的行動鈕是主按鈕「一鍵點亮到這裡」（S20 用同一顆：離 1001 夠近，手機抽屜升起也點得到）。
   await closeTools(page);
   await tapNode(page, '1301');
   const cta = page.locator('#sim-detail .cta');
   await expect(cta).toHaveCount(1);
-  const c = await cta.evaluate(el => ({ cls: el.className, img: getComputedStyle(el).backgroundImage, w: el.getBoundingClientRect().width, pw: el.parentElement!.getBoundingClientRect().width }));
+  const c = await cta.evaluate(el => ({ cls: el.className, bg: getComputedStyle(el).backgroundColor, w: el.getBoundingClientRect().width, pw: el.parentElement!.getBoundingClientRect().width }));
   expect(c.cls).toContain('btn-pri');
-  expect(c.img, '行動鈕沒有金色漸層').toContain('linear-gradient');
+  expect(c.bg, '行動鈕的底不是 --fg').toBe(await resolveColor(page, '--fg'));
   expect(c.w, '行動鈕沒有撐滿側欄寬度').toBeGreaterThan(c.pw * 0.9);
-  // 已取得的節點（READY 點一下就取得）＝破壞性的「取消此節點」：次按鈕，不是金色。
+  // 已取得的節點（READY 點一下就取得）＝破壞性的「取消此節點」：次按鈕。
   await tapNode(page, READY);
   await expect(page.locator('#sim-detail .cta.danger')).toHaveCount(1);
   expect(await page.locator('#sim-detail .cta.danger').evaluate(el => el.className)).toContain('btn-alt');

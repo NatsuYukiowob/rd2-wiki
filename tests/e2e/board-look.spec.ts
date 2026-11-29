@@ -34,47 +34,39 @@ test('BL1. /board 頁首是 .page-head、小標是 .sec-title；頁首左緣與�
   expect(Math.abs(h1 - grid), `頁首左緣 ${h1} 與骰盤左緣 ${grid} 不在同一條對齊軸上`).toBeLessThanOrEqual(1);
 });
 
-test('BL2. 工具列：分享圖是金色主按鈕、其餘是次按鈕；10px 圓角、3px 實體厚度；按住只縮放並收掉厚度', { tag: '@mobile' }, async ({ page, isMobile }) => {
+test('BL2. 工具列：分享圖是主按鈕、其餘是次按鈕；8px 圓角、沒有厚度；開著的切換鈕底色亮一階', { tag: '@mobile' }, async ({ page }) => {
   await page.goto('/board');
   const look = (sel: string) => page.locator(sel).evaluate(el => {
     const s = getComputedStyle(el);
-    return { img: s.backgroundImage, color: s.color, radius: s.borderTopLeftRadius, shadow: s.boxShadow };
+    return { img: s.backgroundImage, bg: s.backgroundColor, color: s.color, radius: s.borderTopLeftRadius, shadow: s.boxShadow };
   });
   const pri = await look('#board-export');
-  expect(pri.img, '分享圖按鈕沒有金色漸層').toContain('linear-gradient');
-  expect(pri.color, '主按鈕字色不是 --btn-pri-fg').toBe(await tokenColor(page, '--btn-pri-fg'));
-  expect(pri.radius).toBe('10px');
-  expect(pri.shadow, '主按鈕沒有實體厚度').toMatch(/0px 3px 0px 0px/);
+  expect(pri.img, '主按鈕還有漸層').toBe('none');
+  expect(pri.bg, '主按鈕的底不是 --fg').toBe(await tokenColor(page, '--fg'));
+  expect(pri.color, '主按鈕字色不是 --bg').toBe(await tokenColor(page, '--bg'));
+  expect(pri.radius).toBe('8px');
+  expect(pri.shadow, '主按鈕有影子，石墨的按鈕是平的').toBe('none');
   for (const id of ['#board-clear', '#board-hide-pips']) {
     const alt = await look(id);
-    expect(alt.img, `${id} 不是次按鈕的紫色漸層`).toContain('linear-gradient');
+    expect(alt.img, `${id} 還有漸層`).toBe('none');
+    expect(alt.bg, `${id} 的底不是 --surface-2`).toBe(await tokenColor(page, '--surface-2'));
     expect(alt.color, `${id} 字色`).toBe(await tokenColor(page, '--fg'));
-    expect(alt.radius).toBe('10px');
+    expect(alt.radius).toBe('8px');
+    expect(alt.shadow, `${id} 有影子`).toBe('none');
   }
 
-  // 「隱藏星數」開著＝金框（選中狀態），關著不是。
-  const border = () => page.locator('#board-hide-pips').evaluate(el => getComputedStyle(el).borderTopColor);
-  const gold = await tokenColor(page, '--gold');
-  expect(await border()).not.toBe(gold);
+  // 「隱藏星數」開著＝底色亮一階（選中狀態），框還是同一條；沒有金色。
   await page.locator('#board-hide-pips').click();
   await expect(page.locator('#board-hide-pips')).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(border, { message: '隱藏星數開著時不是金框' }).toBe(gold);
-
-  if (isMobile) return; // 按住的量法用滑鼠；觸控的 :active 規則是同一條。
-  const btn = page.locator('#board-export');
-  // ⚠️ 工具列在 1280×720 的視窗外，page.mouse 用的是原始座標、不會自己捲動。
-  await btn.scrollIntoViewIfNeeded();
-  const box = (await btn.boundingBox())!;
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.mouse.down();
-  await page.waitForTimeout(150);
-  const held = await look('#board-export');
-  await page.mouse.move(0, 0);
-  await page.mouse.up();
-  expect(held.shadow, '按住時厚度沒有收掉').not.toMatch(/0px 3px 0px 0px/);
+  const on = await page.locator('#board-hide-pips').evaluate(el => {
+    const s = getComputedStyle(el); return { bg: s.backgroundColor, border: s.borderTopColor, color: s.color };
+  });
+  expect(on.bg, '隱藏星數開著時底色不是 --surface-3').toBe(await tokenColor(page, '--surface-3'));
+  expect(on.border, '隱藏星數開著時框色').toBe(await tokenColor(page, '--border-strong'));
+  expect(on.color).toBe(await tokenColor(page, '--fg'));
 });
 
-test('BL2b. 按住時整顆按鈕縮放（不是只有厚度變）', async ({ page, isMobile }) => {
+test('BL2b. 按住時整顆按鈕縮放', async ({ page, isMobile }) => {
   test.skip(isMobile, '滑鼠量法');
   await page.goto('/board');
   const btn = page.locator('#board-clear');
@@ -90,16 +82,22 @@ test('BL2b. 按住時整顆按鈕縮放（不是只有厚度變）', async ({ pa
   expect(m[0], `按住時沒有縮放（${t}）`).toBeLessThan(1);
 });
 
-test('BL3. 三列切換鈕是 .seg：凹槽容器、選中＝金框、切換不改寬度；沒有存檔的「我的 /sim」無回饋；高對比下選中分得出來', { tag: '@mobile' }, async ({ page, isMobile }) => {
+test('BL3. 三列切換鈕是 .seg：凹槽容器、選中＝底色亮一階、切換不改寬度；沒有存檔的「我的 /sim」無回饋；高對比下選中分得出來', { tag: '@mobile' }, async ({ page, isMobile }) => {
   await page.goto('/board');
-  const gold = await tokenColor(page, '--gold');
   const muted = await tokenColor(page, '--muted');
   await expect(page.locator('#board-coop-mode .seg, #offgame-mode .seg, #partner-offgame-mode .seg')).toHaveCount(3);
   const radius = await page.locator('#offgame-mode .seg').evaluate(el => getComputedStyle(el).borderTopLeftRadius);
-  expect(radius).toBe('10px');
+  expect(radius).toBe('8px');
+  expect(await page.locator('#offgame-mode .seg').evaluate(el => getComputedStyle(el).boxShadow), '.seg 有影子').toBe('none');
 
   const border = (sel: string) => page.locator(sel).evaluate(el => getComputedStyle(el).borderTopColor);
-  expect(await border('#board-coop-mode button[data-coop="off"]'), '選中的不是金框').toBe(gold);
+  // 選中靠底色，不靠框：兩顆的框都是透明（寬度才不跳），選中那顆底是 --surface-3、字是 --fg。
+  expect(await border('#board-coop-mode button[data-coop="off"]'), '選中的框應該是透明').toBe('rgba(0, 0, 0, 0)');
+  const pressed = await page.locator('#board-coop-mode button[data-coop="off"]').evaluate(el => {
+    const s = getComputedStyle(el); return { bg: s.backgroundColor, color: s.color };
+  });
+  expect(pressed.bg, '選中的底不是 --surface-3').toBe(await tokenColor(page, '--surface-3'));
+  expect(pressed.color, '選中的字不是 --fg').toBe(await tokenColor(page, '--fg'));
   expect(await border('#board-coop-mode button[data-coop="on"]'), '沒選中的框應該是透明').toBe('rgba(0, 0, 0, 0)');
 
   const width = (sel: string) => page.locator(sel).evaluate(el => el.getBoundingClientRect().width);
