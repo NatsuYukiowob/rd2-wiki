@@ -50,7 +50,7 @@ export function groupOfColor(color: string): GlossaryGroup | undefined {
 }
 
 /**
- * 官方色碼 → 關鍵字在畫面上的字色。#9B6BFF 疊在卡片面上只有 4.31（--surface-1）／3.68（--surface-2），
+ * 官方色碼 → 關鍵字在畫面上的字色。#9B6BFF 疊在卡片面上只有 4.86（--surface-1）／4.37（--surface-2），
  * 小字的 AA 門檻是 4.5，所以那一組改印提亮的版本；其他組原樣。
  * ⚠️ 在**產生**渲染資料的地方換（`buildGlossary()`、`displayGlossary()`、build-data 的 `meta.glossary`），
  * 不在各頁渲染時換——渲染點有七處，漏一處就是那一頁對比不足而畫面看不出來。
