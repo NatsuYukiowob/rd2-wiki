@@ -274,13 +274,20 @@ test('ST4h. 高對比模式下縮圖的顏色不被系統改掉：五系分得�
   expect.soft(await css('a.home-tree', 'background-color'), '縮圖的底被系統換掉了').toBe(plain);
 });
 
-test('ST4b. 靜態頁的可見文字裡沒有文字箭頭 → ←；連結後面也不畫箭頭圖示（首頁除外）', async ({ page }) => {
+test('ST4b. 靜態頁的可見文字裡沒有文字箭頭 → ←；連結後面也不畫箭頭圖示', async ({ page }) => {
   for (const path of ['/', '/guide', '/guide/keywords', '/dice', '/events', '/events/chuseok-2026', '/no-such-page']) {
     await page.goto(path);
     const text = await page.locator('main, section').first().innerText();
     expect(text, `${path} 還有文字箭頭`).not.toMatch(/[→←]/);
-    // 決策：連結靠底線（或整張卡可點）表示自己，後面不再接箭頭。首頁的箭頭跟著首頁那一步處理。
-    if (path !== '/') expect(await page.locator('.icon-trail').count(), `${path} 的連結後面還有箭頭圖示`).toBe(0);
+    // 決策：連結靠底線（或整張卡可點）表示自己，後面不再接箭頭。
+    // 量的是結構（連結的最後一個子節點是圖示、而且前面還有別的內容），不是某個 class：
+    // 前進箭頭的 class 已經跟圖示一起刪了，認 class 的話換一個圖示接在後面就擋不到。
+    const trailing = await page.locator('main a').evaluateAll(as => as.filter(a => {
+      const kids = [...a.childNodes].filter(n => n.nodeType !== Node.TEXT_NODE || n.textContent!.trim() !== '');
+      return kids.length > 1 && kids[kids.length - 1] instanceof SVGElement;
+    }).map(a => a.textContent!.trim().slice(0, 20)));
+    expect(trailing, `${path} 的連結後面還有箭頭圖示`).toEqual([]);
+    expect(await page.locator('main a').count(), `${path} 的 main 裡一條連結都沒掃到（正向控制）`).toBeGreaterThan(0);
   }
   // /dice 卡片裡點開關鍵字，「在骰子樹搜尋」那條是 JS 生出來的，上面掃不到。
   await page.goto('/dice');
@@ -447,14 +454,12 @@ test('ST14. 戰術、活動、獎勵頁沒有金色的字與框：選中的分�
   }
 });
 
-test('ST4c. 箭頭圖示只在靠文字那一側留間距：返回箭頭在前（右側留）、前進箭頭在後（左側留）', async ({ page }) => {
+test('ST4c. 返回箭頭在文字前面，只在靠文字那一側（右側）留間距', async ({ page }) => {
   const margins = (sel: string) => page.locator(sel).first().evaluate(el => {
     const s = getComputedStyle(el); return [s.marginLeft, s.marginRight];
   });
   await page.goto('/events/chuseok-2026');
   expect(await margins('.event-back a .icon'), '「← 活動」的返回箭頭').toEqual(['0px', '4px']);
-  await page.goto('/');
-  expect(await margins('a > .icon-trail'), '首頁連結後面的前進箭頭').toEqual(['4px', '0px']);
 });
 
 // ST2：畫布頁的主標題是視覺隱藏的（畫面上的「標題」是畫布本身），所以不走 ST1——ST1 要求

@@ -17,6 +17,10 @@ describe('ICONS', () => {
     expect(Object.keys(ICONS)).toEqual(expect.arrayContaining(['board', 'sim', 'events', 'guide']));
   });
 
+  it('前進箭頭已經整個拿掉：連結後面不接箭頭（決策），不要加回', () => {
+    expect(Object.keys(ICONS)).not.toContain('arrow');
+  });
+
   for (const [name, markup] of entries) {
     it(`${name}：單一 <svg class="icon">、aria-hidden、不可聚焦`, () => {
       const { document } = parseHTML(`<div>${markup}</div>`);
@@ -24,10 +28,10 @@ describe('ICONS', () => {
       expect(root.children.length).toBe(1);
       const svg = root.firstElementChild!;
       expect(svg.tagName.toLowerCase()).toBe('svg');
-      // 第一個 class 一定是 icon（尺寸由 .icon 給）；額外的只准是標明文字側的 icon-lead／icon-trail。
+      // 第一個 class 一定是 icon（尺寸由 .icon 給）；額外的只准是標明「在文字前面」的 icon-lead。
       const [first, ...extra] = svg.getAttribute('class')!.split(' ');
       expect(first).toBe('icon');
-      for (const c of extra) expect(['icon-lead', 'icon-trail']).toContain(c);
+      for (const c of extra) expect(c).toBe('icon-lead');
       expect(svg.getAttribute('aria-hidden')).toBe('true');
       expect(svg.getAttribute('focusable')).toBe('false');
       expect(svg.getAttribute('viewBox')).toMatch(/^0 0 \d+ \d+$/);
