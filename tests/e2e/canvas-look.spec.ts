@@ -96,6 +96,12 @@ test('CL3. 分支跳轉鈕是 .chip＋常亮的分支色點；手機 320px 五�
     expect(idle).not.toBe(await tokenColor(page, '--muted'));
   }
   if (isMobile) {
+    // 觸控沒有「滑過去」：點過的那顆會一直留在 :hover，框要是跟著亮，看起來就像被選中了。
+    const first = btns.first();
+    const idle = await first.evaluate(el => getComputedStyle(el).borderTopColor);
+    await first.tap();
+    await page.waitForTimeout(300);
+    expect(await first.evaluate(el => getComputedStyle(el).borderTopColor), '點過的跳轉鈕框一直亮著，像被選中').toBe(idle);
     const fit = await page.locator('#branch-chips').evaluate(el => ({
       over: el.scrollWidth - el.clientWidth,
       right: el.lastElementChild!.getBoundingClientRect().right,

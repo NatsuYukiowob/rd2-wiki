@@ -332,6 +332,10 @@
 .reward-reference-heading h3 {
   margin: 0;
 }
+/* 這一列是 flex，h3 只有字那麼寬：帶底線的標題要撐滿整列，線才不會只剩字底下一截。 */
+.reward-reference-heading > .sec-title {
+  flex: 1;
+}
 
 .reward-reference-image {
   inline-size: var(--space-7);
