@@ -203,11 +203,12 @@
 }
 /* ⚠️ radio 蓋滿整顆分頁、透明：不准 display: none／visibility: hidden（會掉出 Tab 順序與無障礙樹）。
    左右各多蓋半個間距：分頁的字很短（「基礎」兩個字寬），分頁之間的空隙也要點得到，不留死區。
-   ⚠️ 寬度不寫 100%：那會把它釘回分頁自己的寬度，inset 往外伸的那一段就沒了。 */
+   ⚠️ 寬度明寫「分頁寬＋一個間距」，不靠 left／right 把它撐開：表單控制項有自己的固有寬度，
+   `width: auto` 配左右 inset 不保證每個引擎都會伸展（伸不開的話只蓋到分頁開頭那十幾 px）。 */
 .stat-tab input {
   position: absolute;
-  inset: 0 calc(var(--space-3) / -2);
-  width: auto;
+  inset: 0 auto 0 calc(var(--space-3) / -2);
+  width: calc(100% + var(--space-3));
   height: 100%;
   margin: 0;
   opacity: 0;

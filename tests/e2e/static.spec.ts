@@ -227,7 +227,7 @@ test('ST4g. 首頁縮圖是一塊凹下去的純色面：五系的點是分支�
   test.skip(isMobile, '顏色兩邊同一份規則，桌機量就夠');
   await page.goto('/');
   const c = Object.fromEntries(await Promise.all(
-    ['--surface-0', '--muted', '--border', '--border-strong', '--gold', ...BRANCHES.map(b => `--${b}`)]
+    ['--surface-0', '--surface-2', '--muted', '--border', '--border-strong', '--gold', ...BRANCHES.map(b => `--${b}`)]
       .map(async v => [v, await resolveColor(page, v)] as const)));
   const thumb = page.locator('a.home-tree');
   const css = (sel: string, prop: string) =>
@@ -250,28 +250,46 @@ test('ST4g. 首頁縮圖是一塊凹下去的純色面：五系的點是分支�
   // 亮著的節點除了金框，裡面仍是自己的分支色（示範鏈在 engineering）。
   expect(await css('.ht-nodes[data-branch="engineering"] > .ht-on', 'fill'), '亮著的節點裡面不是分支色').toBe(c['--engineering']);
 
+  // 入口卡的圖示墊片是「面裡再亮一階」：--surface-2。--surface-3 留給選中。
+  expect(await css('.home-card-icon', 'background-color'), '圖示墊片不是 --surface-2').toBe(c['--surface-2']);
+
   await thumb.hover();
   await expect.poll(() => css('a.home-tree', 'border-top-color'), { message: 'hover 時框沒有亮一階' }).toBe(c['--border-strong']);
 });
 
-test('ST4h. 高對比模式下縮圖的顏色不被系統改掉：五系分得出來，亮著的鏈跟沒亮的線不同色', async ({ page, isMobile }) => {
+test('ST4h. 高對比模式下縮圖的顏色不被系統改掉，連結的焦點框仍是系統色', async ({ page, isMobile }) => {
   test.skip(isMobile, '顏色兩邊同一份規則，桌機量就夠');
-  await page.emulateMedia({ forcedColors: 'active' });
+  // 淺色的系統主題最容易出事：頁面的底變成白的，沿用站台自己的淺色焦點框就看不見了。
+  await page.emulateMedia({ forcedColors: 'active', colorScheme: 'light' });
   await page.goto('/');
   const css = (sel: string, prop: string) =>
     page.locator(sel).first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
-  expect.soft(await css('a.home-tree', 'forced-color-adjust'), '縮圖沒有排除在系統重新著色之外').toBe('none');
+  // 不讓系統重新著色的只有那張圖，不是整個連結：連結的框、說明字、焦點框都該跟著系統走。
+  expect.soft(await css('a.home-tree > svg', 'forced-color-adjust'), '縮圖沒有排除在系統重新著色之外').toBe('none');
+  expect.soft(await css('a.home-tree', 'forced-color-adjust'), '整個連結都被排除了（焦點框會沿用站台的顏色）').toBe('auto');
   // Chromium 目前不會改 SVG 圖形的 fill／stroke，下面兩條在它上面拿掉規則也不會紅；留著是給照規範改的引擎。
-  // 在 Chromium 上真正會紅的是第一條與最後一條（底被換成系統底色）。
   const fills = await Promise.all(BRANCHES.map(b => css(`.ht-nodes[data-branch="${b}"] > :not(.ht-on)`, 'fill')));
   expect.soft(new Set(fills).size, `五系的點被改成同一個顏色了：${fills.join(' ')}`).toBe(BRANCHES.length);
   expect.soft(await css('path.ht-lit', 'stroke'), '亮著的鏈跟沒亮的線變成同一個顏色').not.toBe(await css('path.ht-edge', 'stroke'));
-  // 底也要自己保住：系統把底換成 Canvas（可能是白的）的話，深色上才看得清楚的點會糊掉。
+  // 圖自己保住深色的底：系統把連結的底換成 Canvas（這裡是白的），深色上才看得清楚的點會糊掉。
   const plain = await page.evaluate(() => {
     const probe = document.createElement('span'); probe.style.color = 'var(--surface-0)'; probe.style.forcedColorAdjust = 'none';
     document.body.appendChild(probe); const v = getComputedStyle(probe).color; probe.remove(); return v;
   });
-  expect.soft(await css('a.home-tree', 'background-color'), '縮圖的底被系統換掉了').toBe(plain);
+  expect.soft(await css('a.home-tree > svg', 'background-color'), '縮圖的底被系統換掉了').toBe(plain);
+
+  // 焦點框：跟旁邊的主按鈕同一個（系統給的）顏色。
+  const ring = async (sel: string) => {
+    await page.locator(sel).first().focus();
+    return page.locator(sel).first().evaluate(el => {
+      const cs = getComputedStyle(el);
+      return { visible: el.matches(':focus-visible'), style: cs.outlineStyle, color: cs.outlineColor };
+    });
+  };
+  const [btn, thumb] = [await ring('.home-cta a.btn-pri'), await ring('a.home-tree')];
+  expect.soft(btn.visible && thumb.visible, '程式聚焦沒有觸發 :focus-visible（正向控制）').toBe(true);
+  expect.soft(thumb.style, '縮圖連結聚焦時沒有焦點框').not.toBe('none');
+  expect.soft(thumb.color, '縮圖連結的焦點框不是系統色（淺色主題下會看不見）').toBe(btn.color);
 });
 
 test('ST4b. 靜態頁的可見文字裡沒有文字箭頭 → ←；連結後面也不畫箭頭圖示', async ({ page }) => {
@@ -280,12 +298,19 @@ test('ST4b. 靜態頁的可見文字裡沒有文字箭頭 → ←；連結後面
     const text = await page.locator('main, section').first().innerText();
     expect(text, `${path} 還有文字箭頭`).not.toMatch(/[→←]/);
     // 決策：連結靠底線（或整張卡可點）表示自己，後面不再接箭頭。
-    // 量的是結構（連結的最後一個子節點是圖示、而且前面還有別的內容），不是某個 class：
-    // 前進箭頭的 class 已經跟圖示一起刪了，認 class 的話換一個圖示接在後面就擋不到。
-    const trailing = await page.locator('main a').evaluateAll(as => as.filter(a => {
-      const kids = [...a.childNodes].filter(n => n.nodeType !== Node.TEXT_NODE || n.textContent!.trim() !== '');
-      return kids.length > 1 && kids[kids.length - 1] instanceof SVGElement;
-    }).map(a => a.textContent!.trim().slice(0, 20)));
+    // 量的是結構，不是某個 class（前進箭頭的 class 已經跟圖示一起刪了）：連結裡任何一層，只要
+    // 最後一個有內容的子節點是圖示（或只包著圖示的殼）而且它前面還有別的內容，就算「後面接了圖示」。
+    // 標題裡的、包在 <span> 裡的都算；開頭的返回箭頭與卡片標題前面的圖示不算。
+    const trailing = await page.locator('a').evaluateAll(as => {
+      const real = (n: Node) => n.nodeType !== Node.TEXT_NODE || n.textContent!.trim() !== '';
+      const iconish = (n: Node): boolean => n instanceof SVGElement
+        || (n instanceof HTMLElement && [...n.childNodes].filter(real).length > 0 && [...n.childNodes].filter(real).every(iconish));
+      return as.filter(a => [a, ...a.querySelectorAll<HTMLElement>('*')].some(el => {
+        if (el instanceof SVGElement || el.closest('svg')) return false;
+        const kids = [...el.childNodes].filter(real);
+        return kids.length > 1 && iconish(kids[kids.length - 1]!);
+      })).map(a => a.textContent!.trim().slice(0, 20));
+    });
     expect(trailing, `${path} 的連結後面還有箭頭圖示`).toEqual([]);
     expect(await page.locator('main a').count(), `${path} 的 main 裡一條連結都沒掃到（正向控制）`).toBeGreaterThan(0);
   }

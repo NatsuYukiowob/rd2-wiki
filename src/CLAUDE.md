@@ -35,13 +35,15 @@
 - 縮圖的連結是 `/tree/`，不帶 `?node=`（首頁不連出跟 canonical 不同的網址變體；ST4e 斷言的就是這個 href，要改兩邊一起改）。
   連結的名字是底下那行看得見的說明文字，不另寫 `aria-label`（寫成「打開骰子樹」會跟旁邊的按鈕同名）。
 - **縮圖的顏色**：底是凹下去的 `--surface-0`、純色不疊光暈；五系的點是分支色（`--branch` 的供應者列了 `.ht-nodes`）；
-  **亮著的那條鏈是全站介面裡唯一的金色**——它是畫布的縮影，跟 `/tree` 選取時同一個顏色。`tests/styles/gold.test.ts`
-  把 `components.css` 裡的金色鎖在 `.ht-lit` 與 `.ht-nodes > .ht-on` 兩條規則，別的共用元件不准跟著用。
+  **亮著的那條鏈是共用元件（`components.css`）裡唯一的金色**——它是畫布的縮影，跟 `/tree` 選取時同一個顏色。
+  `tests/styles/gold.test.ts` 把這個檔裡的金色鎖在 `.ht-lit` 與 `.ht-nodes > .ht-on` 兩條規則，別的共用元件不准跟著用。
+  （其他頁自己還沒清掉的金色列在同一支測試的名單上，跟著各頁改版清。）
 - 縮圖的選擇器寫 `.home-tree > svg`（直屬），說明文字裡之後若放進別的 `<svg>` 才不會被撐成整張卡片寬。
 - 入口卡張數固定，欄數直接寫（桌機一列、≤720px 兩欄），不用 `auto-fill`／`auto-fit`（理由在 `components.css`）。
   增減入口要一起改 `static.spec.ts` 的 `HOME_CTA`／`HOME_CARDS`。
-- 縮圖在高對比模式下整塊 `forced-color-adjust: none`（顏色就是內容），同畫布頁的做法。Chromium 只會把底換成系統底色、
-  不動 SVG 的 fill／stroke，所以 ST4h 在它上面真正守的是「沒被重新著色」與底色兩條。
+- 高對比模式下**只有那張圖**（`.home-tree > svg`）`forced-color-adjust: none` 並自己帶深色的底（顏色就是內容），
+  同畫布頁的做法。**不要排除整個連結**：焦點框會沿用站台的淺色，在淺色的系統主題上看不見。Chromium 本來就不動
+  SVG 圖形的 fill／stroke，所以 ST4h 在它上面真正守的是圖的底色與焦點框是不是系統色。
 - **動首頁上半部先看 `navigation.spec.ts` 點的是誰**：NAV 測「點外面關閉下拉」點的是更新日誌的標題；版本那一行在主視覺裡，
   下拉展開時被面板蓋住，不能拿來點。
 - E2E：**ST4**（按鈕、入口卡、320／280 不橫捲）、**ST4e**（縮圖節點數對 `/tree`、亮著的鏈、桌機並排／手機上下）、

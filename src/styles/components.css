@@ -301,8 +301,8 @@ a.row-card:active {
   stroke: var(--border-strong);
   stroke-width: 4;
 }
-/* 亮著的前置鏈是畫布的縮影，跟 /tree 選取時同一個顏色。全站介面只有這條線與下面亮著的節點外框
-   用這個顏色（tests/styles/gold.test.ts 鎖住這兩條規則），其他地方不要跟著用。 */
+/* 亮著的前置鏈是畫布的縮影，跟 /tree 選取時同一個顏色。這個檔（共用元件）裡只有這條線與下面
+   亮著的節點外框用這個顏色（tests/styles/gold.test.ts 鎖住這兩條規則），別的共用元件不要跟著用。 */
 .ht-lit {
   stroke: var(--gold);
   stroke-width: 9;
@@ -334,12 +334,15 @@ a.row-card:active {
   text-align: right;
 }
 
-/* 縮圖的顏色就是內容（哪一系、哪一條鏈亮著）：高對比模式下系統會把底換成自己的底色（可能是白的），
-   規範上 fill／stroke 也在會被改掉的名單裡，五系與亮著的鏈就看不清楚了。比照畫布頁的 #canvas-host，
-   整塊不讓系統重新著色。 */
+/* 縮圖的顏色就是內容（哪一系、哪一條鏈亮著）：高對比模式下連結的底會被換成系統的底色（可能是白的），
+   深色上才看得清楚的點就糊掉了。所以那張圖自己不讓系統重新著色、自己帶深色的底，比照畫布頁的 #canvas-host。
+   ⚠️ 只排除圖，不排除整個連結：連結的框、說明字、焦點框要跟著系統走——整個連結都排除的話，
+   焦點框沿用站台的淺色，在淺色的系統主題上看不見（E2E ST4h）。 */
 @media (forced-colors: active) {
-  .home-tree {
+  .home-tree > svg {
     forced-color-adjust: none;
+    border-radius: var(--r-sm);
+    background: var(--surface-0);
   }
 }
 
@@ -364,14 +367,14 @@ a.row-card:active {
   font-size: var(--fs-base);
   color: var(--fg);
 }
-/* 標題前面的圖示：一小塊墊片托著，跟標題同一列。 */
+/* 標題前面的圖示：一小塊墊片托著，跟標題同一列。墊片是「面裡再亮一階」，不是選中的那一階。 */
 .home-card-icon {
   display: inline-grid;
   flex: none;
   place-items: center;
   padding: var(--space-1);
   border-radius: var(--r-sm);
-  background: var(--surface-3);
+  background: var(--surface-2);
   color: var(--fg);
   font-size: var(--fs-lg);
 }
