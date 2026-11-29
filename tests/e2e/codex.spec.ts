@@ -380,7 +380,6 @@ test('C7b. 「局內升級」按住時 pill 右上角浮出每級增減、不佔
     const p = c.querySelector('.stat-pills')!.getBoundingClientRect();
     return { cardW: a.width, cardH: a.height, dx: p.x - a.x, dy: p.y - a.y, w: p.width, h: p.height };
   });
-  await expect(page.locator('html[data-enter]')).toHaveCount(0);   // 進場動畫收尾（Base.astro 約 1 秒後移除）
   const before = await layout();
   const cdp = isMobile ? await page.context().newCDPSession(page) : null;
   const press = async () => {

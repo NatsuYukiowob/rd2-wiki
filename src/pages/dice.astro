@@ -107,11 +107,10 @@ const BRANCHES = Object.entries(BRANCH_ZH);
     {/* 卡片名稱是 h3；h1 底下沒有這一層的話標題清單會從 h1 跳到 h3。視覺上不需要它（篩選列就是這一區的頭）。 */}
     <h2 class="sr-only">骰子列表</h2>
     <div id="codex-grid" class="codex-grid">
-      {nodes.map((node, i) => (
+      {nodes.map(node => (
         <DiceCard
           node={node}
           gameId={gameIds.get(node.id)}
-          enterIndex={i}
           index={index}
           whitelist={whitelist}
           glossary={glossary}

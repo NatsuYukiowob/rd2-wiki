@@ -29,10 +29,10 @@ test('GI1. 總覽卡片與「遊戲介紹」下拉一一對應、資料計數、
     await page.setViewportSize({ width, height: 900 });
     const boxes = await content.locator('.guide-card').evaluateAll(cards => cards.map(card => {
       const rect = card.getBoundingClientRect();
-      return { width: rect.width, left: rect.left, index: getComputedStyle(card).getPropertyValue('--i') };
+      return { width: rect.width, left: rect.left };
     }));
     expect(Math.max(...boxes.map(box => box.width)) - Math.min(...boxes.map(box => box.width))).toBeLessThan(0.5);
-    expect(boxes.map(box => Number(box.index))).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(boxes.length).toBe(8);
     if (isMobile) expect(boxes.every(box => Math.abs(box.left - boxes[0]!.left) < 0.5)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }

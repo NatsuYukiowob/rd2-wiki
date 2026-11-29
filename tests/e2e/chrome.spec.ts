@@ -402,11 +402,6 @@ test('D14. 減少動態的規則拆到各檔之後沒有漏掉任何一條', asy
   for (const c of HOVER_CASES) {
     await page.emulateMedia({ reducedMotion: null });
     await page.goto(c.path);
-    // ⚠️ 一定要等進場動畫收掉再量（2026-08-26 code review 抓到）。`[data-enter]` 期間
-    // `animation: rise … both` 的結束值會壓過 `:hover` 的 transform，讀到的是
-    // `matrix(1, 0, 0, 1, 0, 0)`——那不是字串 'none'，所以底下的**正向控制照樣通過**，
-    // 而它通過的是動畫的填充值不是 hover。把 `.dice-card:hover { transform }` 整條刪掉，
-    // 這個 case 仍然全綠。三個 path 都要等：/ 與 /guide 的卡片同樣掛著進場動畫。
     await settleEnter(page);
     const el = page.locator(c.selector).first();
     await expect.soft(el, `${c.path} 上找不到 ${c.selector}`).toBeAttached();
@@ -632,126 +627,6 @@ test('D16. 導覽列的「上次更新」日期走 Manrope', async ({ page, isMo
 });
 
 /**
- * D17. 進場動畫：staggered、夾得住上限、跑完會自己關掉、reduce 之下整組不跑。
- *
- * 四件事各自壞掉時畫面都還能看，所以四條都要驗：
- *  (一) 沒夾上限 → /dice 最後一張卡片要等（張數 − 1）× --p-stagger 才浮出來（幾十張就是好幾秒）。
- *  (二) `data-enter` 沒被移除 → /dice 用 `[hidden]` 篩選，卡片切回來時 animation 會**重播**。
- *  (三) reduce 之下沒關掉 → 使用者會看到一頁慢慢補齊的空白格，比動畫本身更糟。
- *  (四) 動畫根本沒掛上 → 上面三條全部「通過」，因為它們驗的都是「不要有」。所以每一條
- *       都先做正向控制。
- */
-test('D17. 卡片進場是 staggered 的，延遲夾得住上限，跑完自己關掉', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: null });
-  // ⚠️ 用 domcontentloaded 不是 load：`data-enter` 大約一秒後就被腳本移掉了，等 load
-  // （含每張卡片的圖）很可能已經來不及。
-  await page.goto('/dice', { waitUntil: 'domcontentloaded' });
-
-  const read = (n: number) => page.locator('.dice-card').nth(n).evaluate(el => {
-    const cs = getComputedStyle(el);
-    return { name: cs.animationName, delay: cs.animationDelay, fill: cs.animationFillMode };
-  });
-
-  // 正向控制：動畫真的掛上去了，底下三條才有意義。
-  const first = await read(0);
-  expect(first.name, '第一張卡片沒有進場動畫——底下三條都會變成「不要有」的空斷言').toBe('rise');
-  expect(first.fill, 'fill-mode 不是 both，帶延遲的卡片在延遲跑完前不會停在起點').toBe('both');
-  expect(first.delay, '第一張卡片不該有延遲').toBe('0s');
-
-  const stagger = await page.evaluate(() =>
-    parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--p-stagger')));
-  const max = await page.evaluate(() =>
-    parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--p-stagger-max')));
-  const ms = (delay: string) => Math.round(parseFloat(delay) * 1000);
-
-  expect(ms((await read(1)).delay), '第二張卡片的延遲不是一階 --p-stagger').toBe(stagger);
-  // 夾上限：第 max 張與最後一張必須是同一個延遲。最後一張用數的，不寫死——加一顆骰子就不再是最後一張。
-  const capped = stagger * max;
-  const last = (await page.locator('.dice-card').count()) - 1;
-  expect(last, '卡片數不夠多，量不到「夾住上限」').toBeGreaterThan(max);
-  expect(ms((await read(max)).delay), `第 ${max} 張的延遲不是上限值`).toBe(capped);
-  expect(ms((await read(last)).delay),
-    `最後一張（第 ${last + 1} 張）的延遲沒有被夾住（上限應該是 ${capped}ms）——不夾的話它要等 ${last * stagger}ms`)
-    .toBe(capped);
-
-  // 跑完之後 data-enter 要消失，否則 [hidden] 篩選切回來時動畫會重播。
-  await expect.poll(
-    () => page.evaluate(() => document.documentElement.hasAttribute('data-enter')),
-    { timeout: 5000, message: 'data-enter 一直沒被移除，/dice 篩選切回來時卡片會重播進場' },
-  ).toBe(false);
-  expect((await read(0)).name, 'data-enter 移掉之後卡片還掛著動畫').toBe('none');
-});
-
-/**
- * D17c. `data-enter` 不准在動畫還沒跑完就被拿掉。
- *
- * D17 只驗「它最後有被拿掉」，**拿掉的時機對不對完全沒有守**。2026-08-26 code review 抓到
- * 一個只在**建置產物**裡發生的 bug：`Base.astro` 用裸的 `parseFloat` 讀 `--t-slow`，而 Astro
- * 的 CSS 壓縮把 `440ms` 改寫成 `.44s`——`parseFloat('.44s')` 是 **0.44**，計時器因此短了整整
- * 一個動畫長度。實測那一格 **41 張卡片有 36 張的 rise 還沒跑完**，規則一消失它們直接跳到終點。
- * `astro dev` 不壓縮，所以本機開發與任何靜態檢查都看不出來。
- *
- * ⚠️ 這條要在頁面裡逐幀取樣，不能事後 `page.evaluate` 量一次：`data-enter` 消失之後
- * `getAnimations()` 就回空陣列，什麼都量不到了。
- */
-test('D17c. data-enter 是在全部卡片的進場動畫跑完之後才被拿掉', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: null });
-  await page.addInitScript(() => {
-    (window as unknown as { __enterLog: unknown[] }).__enterLog = [];
-    const log = (window as unknown as { __enterLog: unknown[] }).__enterLog;
-    const t0 = performance.now();
-    const tick = () => {
-      const has = document.documentElement.hasAttribute('data-enter');
-      const rise = document.getAnimations()
-        .filter(a => (a as CSSAnimation).animationName === 'rise');
-      log.push({ t: Math.round(performance.now() - t0), has, n: rise.length,
-        unfinished: rise.filter(a => a.playState !== 'finished').length });
-      if (has || performance.now() - t0 < 3000) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
-  await page.goto('/dice', { waitUntil: 'domcontentloaded' });
-  await expect.poll(
-    () => page.evaluate(() => document.documentElement.hasAttribute('data-enter')),
-    { timeout: 6000, message: 'data-enter 一直沒被移除' },
-  ).toBe(false);
-
-  type Frame = { t: number; has: boolean; n: number; unfinished: number };
-  const log = await page.evaluate(
-    () => (window as unknown as { __enterLog: Frame[] }).__enterLog,
-  ) as Frame[];
-  const held = log.filter(f => f.has);
-  // 正向控制：真的取樣到「動畫還掛著」的畫面，而且卡片數是 46（1.1.6 扭曲骰子 +1、1.2.1 無限冶煉骰子 +1）——取樣器沒跑或選擇器過期時
-  // 底下那條會是「空陣列的最後一筆」而永遠通過。
-  expect(held.length, '一格都沒取樣到 data-enter 還在的狀態，這條斷言等於沒守')
-    .toBeGreaterThan(3);
-  const last = held[held.length - 1]!;
-  expect(last.n, `取樣到的 rise 動畫只有 ${last.n} 個，不是 46 張卡片`).toBe(46);
-  expect(last.unfinished,
-    `data-enter 在 ${last.t}ms 被拿掉，但那一刻還有 ${last.unfinished} 張卡片的進場動畫沒跑完，`
-    + '它們會直接跳到終點。八成是 Base.astro 沒用 cssMs() 讀長度（壓縮後的 CSS 是 .44s 不是 440ms）')
-    .toBe(0);
-});
-
-test('D17b. 減少動態：進場整組不跑，而且卡片是看得見的', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/dice', { waitUntil: 'domcontentloaded' });
-  const s = await page.locator('.dice-card').nth(20).evaluate(el => {
-    const cs = getComputedStyle(el);
-    return { name: cs.animationName, opacity: cs.opacity };
-  });
-  // 關動畫的寫法若是「長度歸零」而不是 `animation: none`，`both` 仍然成立，帶延遲的卡片會
-  // 停在 opacity: 0，使用者看到的是一頁慢慢補齊的空白格。**攔住那個寫法的是這一條**
-  // （animation-duration: 0s 之下 animationName 仍然是 rise，2026-08-26 反例實跑確認）。
-  expect(s.name, 'reduce 之下進場動畫沒關掉').toBe('none');
-  // 底下這條是結果面的保險，不是上面那條的替代品：它驗的是「使用者真的看得到卡片」。
-  // ⚠️ 老實說今天它抓不到任何上面那條抓不到的東西——opacity: 0 只存在於 keyframes 裡，
-  // 動畫一關就不可能留下。留著是因為「reduce 之下整頁不准是空白」這個性質值得有一條寫死的
-  // 斷言，將來起點若改成寫在元素上（**不要那樣做**，見 base.css 的說明）它就是唯一的防線。
-  expect(s.opacity, 'reduce 之下卡片停在透明').toBe('1');
-});
-
-/**
  * D18. 按下去要有回饋（2026-08-26 PR ⑥）。這張 PR 之前全站**一條 :active 規則都沒有**，
  * 手機上從按下去到頁面反應之間完全沒有任何回應。
  *
@@ -808,9 +683,6 @@ test('D18. 按住時縮一下，放開回原狀；reduce 之下整組關掉', { 
   for (const c of CASES) {
     await page.emulateMedia({ reducedMotion: null });
     await page.goto(c.path);
-    // ⚠️ 等進場動畫收掉再測：那段期間 animation 的 both 填充會壓過 :active 的 transform。
-    await expect.poll(() => page.evaluate(() => !document.documentElement.hasAttribute('data-enter')),
-      { timeout: 5000 }).toBe(true);
     await openIfNeeded((c as { open?: string }).open);
 
     const normal = await pressed(c.selector);

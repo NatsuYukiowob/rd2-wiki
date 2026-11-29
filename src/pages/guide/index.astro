@@ -45,8 +45,8 @@ const cards = [
     <p class="lede">遊戲裡的名詞、戰術、怪物、商店、神器、賽季、活動與獎勵。</p>
 
     <div class="guide-cards is-content">
-      {cards.map((card, i) => (
-        <a class="guide-card card" href={card.href} style={`--i:${i}`}>
+      {cards.map(card => (
+        <a class="guide-card card" href={card.href}>
           {'colors' in card && card.colors && (
             <span class="guide-swatch" aria-hidden="true">
               {card.colors.map(c => <span style={`background:${c}`}></span>)}
