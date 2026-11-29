@@ -13,7 +13,6 @@ import seasonsRaw from '../../../data/seasons.json';
 import eventsRaw from '../../../data/events.json';
 import rewardsRaw from '../../../data/rewards.json';
 import type { Boss, GlossaryRecord, Tactic, TreeData } from '../../lib/types';
-import { ICONS } from '../../lib/icons';
 
 const tree = data as unknown as TreeData;
 const keywords = keywordsRaw as Record<string, GlossaryRecord>;
@@ -54,7 +53,7 @@ const cards = [
           )}
           <h2>{card.title}</h2>
           <p>{card.intro}</p>
-          <p class="note">{card.count} {card.unit}<Fragment set:html={ICONS.arrow} /></p>
+          <p class="note">{card.count} {card.unit}</p>
         </a>
       ))}
     </div>

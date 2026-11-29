@@ -10,7 +10,6 @@ import '../../styles/events.css';
 import eventsRaw from '../../../data/events.json';
 import { eventIcon, periodText } from '../../lib/events';
 import type { GameEvent } from '../../lib/types';
-import { ICONS } from '../../lib/icons';
 
 const events = eventsRaw as GameEvent[];
 
@@ -55,7 +54,7 @@ const rowCount = (ev: GameEvent) => ev.sections.reduce((n, s) => n + s.rows.leng
                   <Fragment set:html={eventIcon(c.kind)} />{c.name}
                 </span>
               ))}
-              <span class="event-more">{rowCount(ev)} 項內容<Fragment set:html={ICONS.arrow} /></span>
+              <span class="event-more">{rowCount(ev)} 項內容</span>
             </p>
           </div>
         </a>

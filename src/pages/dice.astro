@@ -303,7 +303,6 @@ const BRANCHES = Object.entries(BRANCH_ZH);
       search.className = 'card-term-search';
       search.href = `/tree/?q=${encodeURIComponent(term)}`;
       search.textContent = `在骰子樹搜尋 #${term}`;
-      search.insertAdjacentHTML('beforeend', ICONS.arrow);
       view.append(search);
     }
     return view;
