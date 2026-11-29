@@ -288,11 +288,11 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: var(--space-1);
-  /* 盤外框（2026-09-23 骰桌）：格子是凹進去的槽，盤面本身是一塊 --ink 的底板，四周留一圈
+  /* 盤外框（2026-09-23 骰桌）：格子是凹進去的槽，盤面本身是一塊 --surface-0 的底板，四周留一圈
      --space-1 當框。圓角＝格子的 --r-md ＋ 框寬，內外兩圈弧度才同心。
      ⚠️ padding 算在 max-width 裡（全站 box-sizing: border-box），骰盤外寬不變、格子各窄一點。 */
   padding: var(--space-1);
-  background: var(--ink);
+  background: var(--surface-0);
   border-radius: calc(var(--r-md) + var(--space-1));
   max-width: var(--board-w);
   margin-inline: auto;
@@ -331,11 +331,11 @@
   place-items: center;
   /* 凹槽：中間亮一點的徑向漸層＋上緣內陰影＝「凹進盤面的一格」（spec §5）。
      前一行是不支援徑向漸層時的純色。框是透明不是拿掉：.drop-target 靠 border-color 畫金框。
-     ⚠️ 兩個色標都要從底板（--ink）上浮得出來：邊緣那一階對底板 1.15，再低一階（--surface-0）
-     只有 1.04，整個盤會糊成一塊平板、空格要靠裡面的骰子才認得出來。下限 1.1 由 tokens.test.ts 守。 */
+     ⚠️ 兩個色標都要從底板（--surface-0）上浮得出來：邊緣那一階對底板 1.11。格子跟底板同一階的話
+     整個盤會糊成一塊平板、空格要靠裡面的骰子才認得出來。下限 1.1 由 tokens.test.ts 守。 */
   background: var(--surface-1);
   background: radial-gradient(circle at 50% 40%, var(--surface-2), var(--surface-1) 75%);
-  box-shadow: inset 0 1px 3px rgb(0 0 0 / 55%), inset 0 -1px 0 var(--hair);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 55%);
   border: 1px solid transparent;
   border-radius: var(--r-md);
   cursor: pointer;
