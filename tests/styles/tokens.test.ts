@@ -510,4 +510,20 @@ describe('石墨色階的對比', () => {
       expect(contrast('--muted', face), `--muted 疊在 ${face} 上`).toBeGreaterThanOrEqual(4.5);
     }
   });
+
+  // 骰盤格是擺在底板上的一格格槽：格子的底色對底板低於 1.1 時，整個盤看起來是一塊平板，
+  // 空格在哪裡要靠裡面的骰子才看得出來。量的是 board.css 實際用到的 token，不是寫死兩個名字，
+  // 所以底板或格子換 token 時這條會跟著量新的那一對。
+  it('/board 骰盤格的每個底色對底板 ≥ 1.1', () => {
+    const css = cssSource(`${STYLE_DIR}/board.css`);
+    const plate = /#board-grid, #partner-grid \{[^}]*?background:\s*var\((--[a-z0-9-]+)\)/.exec(css)?.[1];
+    const cell = /\.board-cell \{([^}]*)\}/.exec(css)?.[1] ?? '';
+    const faces = new Set([...cell.matchAll(/background:[^;]*;/g)]
+      .flatMap(d => [...d[0].matchAll(/var\((--[a-z0-9-]+)\)/g)].map(m => m[1]!)));
+    expect(plate, '在 board.css 找不到 #board-grid 的底色 token').toBeDefined();
+    expect(faces.size, '在 board.css 找不到 .board-cell 的底色 token').toBeGreaterThan(0);
+    for (const face of faces) {
+      expect(contrast(face, plate!), `${face}（骰盤格）疊在 ${plate}（底板）上`).toBeGreaterThanOrEqual(1.1);
+    }
+  });
 });
