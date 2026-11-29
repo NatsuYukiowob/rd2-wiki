@@ -86,27 +86,29 @@ test('D3. 目前分頁標 aria-current，而且沒有把下拉選單的箭頭吃
   expect(await color('#site-nav .brand'), '品牌字不是 --fg').toBe(fg);
 });
 
-test('D4. 骰子卡頂緣是所屬分支的顏色，五系各驗一張', async ({ page }) => {
-  // 2026-08-26 之前這條量的是 `border-left`；分支色條那時改到頂緣的 `.dice-card::after`
-  // （Yuki 拍板拿掉左緣那條），所以這裡改量偽元素的漸層。
-  // ⚠️ 順便守「左緣不准再長回來」：兩條同色的線圍成「⌐」正是被拿掉的東西，只驗頂緣的話
-  // 有人把 border-left 加回去這條照樣綠。
+test('D4. 骰子卡四邊都是中性的框，分支只由名稱前的色點講，五系各驗一張', async ({ page }) => {
+  // 頂緣與左緣都曾經掛過分支色條，都拿掉了（決策：不要加回）。兩邊一起守：只驗其中一邊的話，
+  // 另一邊長回來這條照樣綠。
+  // 色點那一段是正向控制兼功能斷言：色條拿掉之後它是卡片上唯一的分支記號，掉色的話卡片就
+  // 完全分不出是哪一系。
   await page.goto('/dice');
+  const border = await resolveColor(page, '--border');
   for (const branch of ['nature', 'engineering', 'magic', 'order', 'chaos']) {
     const card = page.locator(`.dice-card[data-branch="${branch}"]`).first();
     await expect(card, `${branch} 沒有任何骰子卡`).toHaveCount(1);
-    const style = await card.evaluate(el => ({
-      top: getComputedStyle(el, '::after').backgroundImage,
-      topH: getComputedStyle(el, '::after').height,
-      leftW: getComputedStyle(el).borderLeftWidth,
-      leftColor: getComputedStyle(el).borderLeftColor,
-    }));
-    const expected = await resolveColor(page, `--${branch}`);
-    expect(style.top, `${branch} 的頂緣色線不是分支色（讀到 ${style.top}）`).toContain(expected);
-    expect(style.topH, `${branch} 的頂緣色線沒有高度`).toBe('3px');
-    expect(style.leftW, '左緣的分支色條長回來了（2026-08-26 拿掉的）').toBe('1px');
-    expect(style.leftColor, '左緣的分支色條長回來了（2026-08-26 拿掉的）')
-      .toBe(await resolveColor(page, '--border'));
+    const style = await card.evaluate(el => {
+      const cs = getComputedStyle(el);
+      return {
+        after: getComputedStyle(el, '::after').content,
+        widths: [cs.borderTopWidth, cs.borderRightWidth, cs.borderBottomWidth, cs.borderLeftWidth],
+        colors: [cs.borderTopColor, cs.borderRightColor, cs.borderBottomColor, cs.borderLeftColor],
+        dot: getComputedStyle(el.querySelector('.branch-dot')!).backgroundColor,
+      };
+    });
+    expect(style.after, `${branch} 的卡片頂緣又畫了分支色條（::after）`).toBe('none');
+    expect(style.widths, `${branch} 的卡片有一邊的框不是 1px（分支色條長回來了？）`).toEqual(['1px', '1px', '1px', '1px']);
+    expect(style.colors, `${branch} 的卡片有一邊的框不是 --border`).toEqual([border, border, border, border]);
+    expect(style.dot, `${branch} 的色點不是分支色`).toBe(await resolveColor(page, `--${branch}`));
   }
 });
 
