@@ -23,7 +23,7 @@
      （兩軸都是非 visible 才是合法組合——只設 overflow-x 的話 overflow-y 會被算成 auto。） */
   overflow-x: hidden;
   overflow-y: auto;
-  /* 面（--surface-2、框、--r-lg、--face-float）在 components.css 的 `.panel`（2026-09-23 骰桌 PR ④），
+  /* 面（底色、框、--r-lg、--face-float）在 components.css 的 `.panel`，
      這裡只留定位與尺寸。⚠️ 不要在這裡再寫 background／border／border-radius／box-shadow：
      (1,0,0) 會安靜地壓過 `.panel`。手機抽屜的歸零在 tree.astro 的 720px 媒體查詢裡。 */
   padding: var(--space-3);

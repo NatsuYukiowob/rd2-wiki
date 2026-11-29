@@ -216,21 +216,25 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 | 組 | token |
 |---|---|
 | 間距 | `--space-h/1..7`（4px 網格，`--space-h` 是唯一半階） |
-| 圓角 | `--r-xs/sm/md/lg/btn/pill`（`--r-btn` 只給 `.btn`／`.seg`） |
+| 圓角 | `--r-xs/sm/md/lg/pill`（按鈕、分段、晶片 `--r-md`；卡片與面板 `--r-lg`） |
 | 字級 | `--fs-xs/sm/md/base/lg/xl/2xl/3xl` |
 | 表面 | `--surface-0/1/2/3`、`--border-strong` |
 | 陰影 | `--shadow-1/2/3`、`--ring` |
-| 動效 | `--t-fast/press/med/slow`、`--e-out/in-out/spring`、`--p-lift/press/stagger/stagger-max/glow` |
-| 面的質感 | `--hair`、`--ink`、`--depth`、`--face`／`--face-lift`／`--face-float` |
+| 動效 | `--t-fast/press/med`、`--e-out/in-out/spring`、`--p-press` |
+| 浮層的影子 | `--face-float` |
 | 排印 | `--font`、`--font-num`、`--ls-label` |
-| 按鈕 | `--btn-pri-bg/fg/edge/line`、`--btn-alt-bg` |
 
-- **表面分層**：靜態頁的面 `--surface-1`；浮在畫布上的 chrome `--surface-2`；hover／選中 `--surface-3`；
-  `--surface-0` 只給凹進去的元素（比卡片低一階）。
-- **面的質感只用 `--face-*`，元件裡不准自己疊 box-shadow**：`--face` 靜止、`--face-lift` hover、
-  `--face-float` 浮層（不帶下緣硬邊）。hover 抬升一律 `var(--p-lift)`，不寫死 `translateY`。
+- **表面分層**：卡片、面板、下拉 `--surface-1`；次按鈕與面裡再亮一階的東西 `--surface-2`；選中 `--surface-3`；
+  `--surface-0` 只給凹進去的元素（比卡片低一階）。導覽列與篩選列是不透明的 `--bg`，只靠一條底線分開。
+- **面是純色**：沒有漸層、亮邊、厚度；只有浮層（面板、下拉）帶 `--face-float`，元件裡不准自己疊 box-shadow。
+  hover 是框線亮一階，**不位移**。
+- **框線跟著它落在哪個面上選**：`--bg`／`--surface-1` 上用 `--border`，`--surface-2` 上一律 `--border-strong`（D23）。
+  改之前量元素實際落在哪個面，不要照選擇器猜。
+- **介面沒有強調色**：選中、目前分頁、主按鈕都靠明暗（`--fg`／`--muted`／亮一階的面）。金色只留給畫布的選取與前置鏈；
+  還提到 `--gold` 的檔案被 `tests/styles/gold.test.ts` 鎖成名單（完全相等，註解裡提到也算），清掉一頁就從名單刪一行。
+- **連結＝`--fg`＋一條淡底線**（`base.css`）；不是內文的連結（卡片、導覽列、`.btn`）在自己的規則裡 `text-decoration: none`。
 - ⚠️ **`--fs-xs`（12px）的中文不准加 `font-weight: 600`**；粗體中文最小 `--fs-sm`。
-- 標題個性＝`font-weight: 700`＋`letter-spacing: 0.02em`（`base.css`），**不用拉丁 display face 排標題**。
+- 標題個性＝`font-weight: 700`＋`letter-spacing: 0.02em`（`base.css`；頁首 `.page-head` 是 800），**不用拉丁 display face 排標題**。
 - **`--font-num`**（自架 Manrope 拉丁 subset，只給 `.meta`／`.stat-v`／`.game-id`／`.nav-updated`）：
   後面必須接上 `--font` 全部成員；字型路徑走 `/fonts/`（`public/assets/` 在 `.gitignore`）；`.game-id` 的
   `font-family` 要明寫（會被 `code` 搶走）；刻意不補 `font-weight: 500`。重跑 subset 照 `public/fonts/README.md`
@@ -241,15 +245,11 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   ⚠️ `--t-med`／`--slide-ms` **長度不准動**（`tree-canvas.ts` 用 `cssMs()` 讀成常數），只換曲線安全。
 - **按壓**＝`transform: scale(var(--p-press))`；⚠️ **不要在 `:active` 裡寫 `transition-duration`**（單值覆寫整份清單）；
   停用的按鈕要 `:not(:disabled)`（用 `aria-disabled` 停用的要連它一起排除，見 `.btn`）。
-- **進場動畫**：`[data-enter]` 由 `Base.astro` `<head>` 的同步 `is:inline` script 掛上、頁尾 `setTimeout` 移除
-  （兩端都不能省、**不能改用 `animationend`**、**不寫成伺服器輸出的 `<html data-enter>`**）；`--i` 的上限只在 CSS 夾，
-  模板不准 `Math.min`。載入後約一秒 hover 不抬起是已知且接受的。
-- **JS 讀 CSS 時間一律 `cssMs()`／`cssNumber()`**（`src/lib/css-ms.ts`），**不准裸 `parseFloat`**（建置會把 `440ms` 壓成 `.44s`）。
-- **E2E 量卡片幾何前先 `settleEnter(page)`**（`tests/e2e/probe.ts`）：`[data-enter]` 期間 `animation … both` 的結束值
-  會壓過 `:hover` 的 transform，hover 抬升的斷言會驗到動畫填充值而永遠通過（D14 的正向控制這樣假綠過）。
+- **沒有進場動畫**（決策：整套拿掉，不要加回；`tokens.test.ts`「進場動畫已整套拿掉」守）。
+- **JS 讀 CSS 時間一律 `cssMs()`**（`src/lib/css-ms.ts`），**不准裸 `parseFloat`**（建置會把 `440ms` 壓成 `.44s`）。
 - **減少動態的規則每個 CSS 檔自帶一個 `@media (prefers-reduced-motion: reduce)`**（`/tree` 的在 `tree.astro`），
   不寫全域 `*{transition-duration:0.01ms}`（會關掉傳達資訊的 opacity）。⚠️ **覆寫選擇器要跟被覆寫那條一模一樣、
-  `:is()` 包法也一樣**，否則具體度低一階而輸掉（D18）。`tokens.css` 的 reduce 區塊是唯一改 token 的（`--face-lift`，理由在該處）。
+  `:is()` 包法也一樣**，否則具體度低一階而輸掉（D18）。
 - **畫布頁的高對比**：canvas 像素不會被系統重新著色，`#canvas-host` 在 forced-colors 下 `forced-color-adjust: none`
   ＋`background: var(--bg)` 保住深色底；裡面的 `.tree-a11y` 接回 `auto`（焦點牌用系統色）。CL4–CL6 守。
 - ⚠️ **`:has()` 與 `color-mix()` 都要有退化路徑**：`forced-colors` 區塊、`color-mix()` 前一行純色 fallback。
@@ -264,13 +264,13 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 | class | 掛在哪 | 判準 |
 |---|---|---|
 | `.page-head` | 每頁唯一的 `<h1>` | 掛在 h1 本身，不是容器 |
-| `.sec-title` | 段落 `<h2>` | 金色菱形 `::before` |
+| `.sec-title` | 段落 `<h2>` | 底下一條細線，前面沒有裝飾 |
 | `.card` | `.home-card`／`.guide-card`／`.dice-card` | 按壓縮放**只給 `a.card`** |
-| `.row-card` | `.event-card-link`／`.battle-item` | 抬升只給 `a.row-card` |
-| `.chip` ＋ `.filter-bar` | 篩選鈕與沾頂篩選列 | `/tree` 的分支跳轉鈕也是 `.chip`（不套 `.filter-bar`） |
+| `.row-card` | `.event-card-link`／`.battle-item` | 按壓縮放只給 `a.row-card` |
+| `.chip` ＋ `.filter-bar` | 篩選鈕與沾頂篩選列 | 沒選是透明底、選中是底與框各亮一階；篩選列不自成面板，但**底色不能拿掉**（沾頂時卡片會透出來）。`/tree` 的分支跳轉鈕也是 `.chip`（不套 `.filter-bar`，浮在畫布上所以自己給底色） |
 | `.pill` | `.stat-pill` | 框線是**透明**不是拿掉（寬度不准變，C8） |
-| `.btn` ＋ `.btn-pri`／`.btn-alt` | 動作按鈕 | 硬邊是 box-shadow 不是 border；**一頁最多一顆 `.btn-pri`**；`[aria-pressed]`＝金框 |
-| `.seg` | 分段切換 | 沒選中的框是透明不是 0；外高＝一顆獨立按鈕（B52） |
+| `.btn` ＋ `.btn-pri`／`.btn-alt` | 動作按鈕 | 純色、沒有厚度；主按鈕是 `--fg` 底 `--bg` 字，**一頁最多一顆 `.btn-pri`**；`[aria-pressed]`＝底亮一階 |
+| `.seg` | 分段切換 | 選中＝底亮一階；每顆的框一直是透明的（不是 0）；外高＝一顆獨立按鈕（B52） |
 | `.step` | 「‹ 值 ›」步進 | 名字在 `aria-label`；內距刻意小（B52） |
 | `.panel` | 側欄與浮在內容旁的面 | 浮層（`#dice-picker`、`#dice-card`）不用它 |
 
@@ -313,7 +313,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   **不准 `display: none`／`visibility: hidden`**（C6）。分組用 `<div role="group" aria-label>`，**不用 `<fieldset><legend>`**（D12）。
   切換鈕列距由 `line-height` 給，**不准 `margin-bottom`**（P）。
 - **導覽列偏移只能有一個來源**：`html { scroll-padding-top }`，元素不准再加 `scroll-margin-top`（D10）。
-- ⚠️ **`[aria-current='page']` 的金線畫在 `::before`**（`::after` 是下拉 ▾）；選擇器要把 `.nav-menu > summary` 一起列（D3、D11）。
+- ⚠️ **`[aria-current='page']` 的標記線畫在 `::before`**（不要搬到 `::after`）；選擇器要把 `.nav-menu > summary` 一起列（D3、D11）。
 - ⚠️ `.dice-card` 的分支色條是頂緣 `::after`（`z-index: 2`，要贏過 `.card-term` 覆蓋層，C12）。
 - ⚠️ `body` 是 flex column 時 `main` 寫 `width: 100%; margin-inline: auto`，不寫 `margin: 0 auto`。
 - ⚠️ **`.sr-only` 一律 clip-path**；拿掉可見文字時不要把 live region 一起拿掉。
