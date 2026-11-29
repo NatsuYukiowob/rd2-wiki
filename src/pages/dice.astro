@@ -135,7 +135,7 @@ const BRANCHES = Object.entries(BRANCH_ZH);
   import { ICONS } from '../lib/icons.js';
 
   // --- 局內升級（按住顯示） ---
-  // 卡片上的 `.stat-up-btn` 按住時，pill 數值後面接上再升 1 級的增減（樣式在 dice.css 的 .stat-up）。
+  // 卡片上的 `.stat-up-btn` 按住時，數值左邊浮出再升 1 級的增減（樣式在 dice.css 的 .stat-up）。
   // CSS 的 `:active` 只是沒有 JS 時的後備：手機瀏覽器的觸控不一定套 `:active`（iOS 要有觸控監聽、
   // Chromium 要等手勢判定），所以這裡用 pointer 事件自己掛 data-holding。鍵盤：空白鍵／Enter 按住同理。
   // 事件委派掛在 document 上一份，不是 41 張卡片各一份。

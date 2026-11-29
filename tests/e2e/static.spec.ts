@@ -247,17 +247,24 @@ test('ST12. 圖鑑卡片的數值是一項一列：名稱靠左、數值靠右�
   }
   expect(new Set(r.map(li => li.top)).size, '不是一項一列（有兩項排在同一列）').toBe(r.length);
 
-  // 卡片分三段（頭／數值／文字），各用一條 --border 細線分開：頭的底線，與檔位分頁列的底線。
-  // 數值區塊自己不再畫線（否則分頁列底下會疊出兩條）。
+  // 卡片分三段（頭／數值／文字），各用一條 --border 細線分開：頭的底線，與數值區塊的底線。
+  // 分頁列自己不畫線：窄卡片上「局內升級」會折到第二行，線畫在分頁列的話選中的底線就浮在半空。
   const border = await resolveColor(page, '--border');
   const card = page.locator('.dice-card').first();
   const seg = await card.evaluate(c => {
     const line = (sel: string): string => { const s = getComputedStyle(c.querySelector(sel)!); return `${s.borderBottomWidth} ${s.borderBottomStyle} ${s.borderBottomColor}`; };
-    return { head: line('header'), tabs: line('.stat-modes'), stats: getComputedStyle(c.querySelector('.dice-stats')!).borderBottomWidth };
+    return { head: line('header'), stats: line('.dice-stats'), tabs: getComputedStyle(c.querySelector('.stat-modes')!).borderBottomWidth };
   });
   expect(seg.head, '卡片頭底下沒有分隔線').toBe(`1px solid ${border}`);
-  expect(seg.tabs, '檔位分頁列底下沒有分隔線').toBe(`1px solid ${border}`);
-  expect(seg.stats, '數值區塊自己又畫了一條線').toBe('0px');
+  expect(seg.stats, '數值區塊底下沒有分隔線').toBe(`1px solid ${border}`);
+  expect(seg.tabs, '分頁列自己又畫了一條線').toBe('0px');
+  // 沒有數值面板的卡片（元件支援 stats: null）：頭的線底下要留得出空，不是讓下一行貼上去。
+  const gap = await card.evaluate(c => {
+    c.querySelector('.dice-stats')!.remove();
+    const head = c.querySelector('header')!;
+    return head.nextElementSibling!.getBoundingClientRect().top - head.getBoundingClientRect().bottom;
+  });
+  expect(gap, '沒有數值面板時，頭的分隔線底下太擠').toBeGreaterThanOrEqual(8);
 });
 
 test('ST14. 戰術、活動、獎勵頁沒有金色的字與框：選中的分類跟選中的晶片同一組顏色', async ({ page }) => {
@@ -287,7 +294,7 @@ test('ST14. 戰術、活動、獎勵頁沒有金色的字與框：選中的分�
   await page.goto('/tactic');
   expect((await look('.tactic-options > summary')).color, '戰術子選項的標題不是 --fg').toBe(fg);
 
-  // 這三頁掃一遍：沒有任何元素的字、框、底是金色。
+  // 這幾頁掃一遍：沒有任何元素的字、框、底是金色。
   for (const path of ['/rewards', '/events', '/tactic', '/boss', '/rift-shop', '/relic', '/season']) {
     await page.goto(path);
     const hits = await page.evaluate(g => [...document.querySelectorAll('main *')].filter(el => {

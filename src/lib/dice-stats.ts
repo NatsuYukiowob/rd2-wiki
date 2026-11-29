@@ -28,7 +28,7 @@ export const STAT_MODES: readonly { key: StatMode; label: string }[] = [
 /**
  * 這一項在指定檔位的值。
  *
- * 固定項目（官方強化表沒收錄的）在每一檔都回基礎值，而不是回 undefined——切檔時 pill 的
+ * 固定項目（官方強化表沒收錄的）在每一檔都回基礎值，而不是回 undefined——切檔時數值列的
  * 數量與順序必須完全不變，中間空一顆在畫面上跟「資料掉了」長得一模一樣。
  */
 export function statValue(stat: DiceStat, mode: StatMode): string {
@@ -49,7 +49,7 @@ export function isFixed(stat: DiceStat): boolean {
 }
 
 /**
- * pill 的 hover 提示：骰點軸的成長規則。固定項目沒有規則可寫，回 null。
+ * 數值列的 hover 提示：骰點軸的成長規則。固定項目沒有規則可寫，回 null。
  *
  * ⚠️ 強化軸刻意不寫在這裡：它由卡片上「局內升級」按鈕按住時顯示（levelStep()），
  * 同一份 spGrowth 印兩處，改格式時就得記得改兩處。
@@ -79,7 +79,7 @@ const INTERVAL_STEP_DECIMALS = 4;
 
 /**
  * 局內 SP 強化再升 1 級，這一項在指定檔位加減多少（「+150」「-0.025s」）；固定項目與「無變化」回 null。
- * 卡片上「局內升級」按鈕按住時接在 pill 的數值後面。
+ * 卡片上「局內升級」按鈕按住時浮在數值左邊。
  *
  * 值直接取 spGrowth——它就是客戶端 `DefenderTable`／`DefenderSkillTable`／`ProjectileAbilityTable`
  * 的 `*_UpAdd` 欄（2026-09-28 拿 1.1.2 解包表逐項對過）。⚠️ **不要改成從四檔反推**：上游給了原值
