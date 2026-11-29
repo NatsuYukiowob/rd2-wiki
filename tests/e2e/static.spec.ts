@@ -281,3 +281,18 @@ test('ST10. 段落標題的底線撐滿它那一列，不是只有字那麼寬',
     expect(short, `${path} 有段落標題的底線比它那一列短`).toEqual([]);
   }
 });
+
+test('ST11. 內文連結認得出來：底線是 --muted（不是跟框線一樣淡），滑過去變 --fg', async ({ page }) => {
+  // 連結的字色跟內文一樣，底線是唯一的記號。底線用框線那一階（對底約 1.6）的話，畫面上等於沒有底線。
+  await page.goto('/about');
+  const link = page.locator('main article p a').first();
+  const deco = () => link.evaluate(el => {
+    const cs = getComputedStyle(el);
+    return { line: cs.textDecorationLine, color: cs.textDecorationColor };
+  });
+  const idle = await deco();
+  expect(idle.line).toContain('underline');
+  expect(idle.color, '連結的底線不是 --muted').toBe(await resolveColor(page, '--muted'));
+  await link.hover();
+  await expect.poll(async () => (await deco()).color, { message: '滑過去底線沒有變亮' }).toBe(await resolveColor(page, '--fg'));
+});

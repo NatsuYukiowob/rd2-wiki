@@ -65,12 +65,13 @@ body {
   line-height: 1.6;
 }
 
-/* 連結＝主文字色＋一條淡的底線，hover 時底線亮起來。沒有強調色。
+/* 連結＝主文字色＋一條底線，hover 時底線亮起來。沒有強調色。
+   ⚠️ 字色跟內文一樣，底線是唯一的記號：不能用框線那一階（對底約 1.6，畫面上等於沒有底線）。
    不是內文的連結（卡片、導覽列、按鈕）在各自的規則裡把底線拿掉。 */
 a {
   color: var(--fg);
   text-decoration: underline;
-  text-decoration-color: var(--border-strong);
+  text-decoration-color: var(--muted);
   text-underline-offset: 0.2em;
 }
 
