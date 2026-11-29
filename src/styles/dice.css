@@ -17,10 +17,10 @@
   padding: var(--space-3);
   /* 面、邊框、圓角、過場與 hover 在 components.css 的 `.card`。 */
 }
-/* 頂緣 3px 的屬性色漸層——這是卡片上**唯一**的分支色（Yuki 2026-08-26 拍板拿掉左緣色條，
-   兩條同色的線圍成「⌐」太吵，留上面那條就夠）。
-   fallback 走 --gold：資料若冒出第六個分支，`--branch` 解不出來，這條線會是金色而不是
-   消失或變黑。
+/* 頂緣 3px 的屬性色漸層——這是卡片上**唯一**的分支色條（決策：不要左緣那一條，
+   兩條同色的線圍成「⌐」太吵）。
+   fallback 走 --border-strong：資料若冒出第六個分支，`--branch` 解不出來，這條線會是一條
+   中性的灰線，而不是消失或變黑。
    ⚠️ z-index 要 2：`.card-term`（關鍵字就地視圖）是 `inset:0; z-index:1` 的覆蓋層，
    不給 2 的話翻到關鍵字頁時這條線會被蓋掉，看起來像卡片換了一張。
    ⚠️ pointer-events: none：它橫跨整張卡片的頂緣，會吃掉標題列的點擊。
@@ -32,18 +32,21 @@
   z-index: 2;
   height: 3px;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--branch, var(--gold)), transparent 70%);
+  background: linear-gradient(90deg, var(--branch, var(--border-strong)), transparent 70%);
 }
 .dice-card[hidden] {
   display: none; /* 篩選用；這裡要真的收掉版面，跟 /tree 的淡出是兩回事（那裡要保留位置） */
 }
 /* ⚠️ 不要用 `.dice-card > header`：卡片本文 2026-08-22 被包進 .dice-card-main（過場要能整塊
    transform），子代選擇器會直接失效，圖示與名稱從並排掉成上下堆疊，而且沒有任何測試會說話。 */
+/* 卡片分三段：頭／數值／文字，各用一條 --border 細線分開。頭的線在這裡，數值那段的線是
+   檔位分頁列的底線（.stat-modes），不另外畫，否則分頁列底下會疊出兩條。 */
 .dice-card header {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
 }
 .dice-card header img {
   flex: none;
@@ -90,7 +93,7 @@
 }
 .dice-card .upgrade {
   margin: var(--space-1) 0;
-  color: var(--gold);
+  color: var(--fg);
   font-size: var(--fs-sm);
 }
 .dice-card .upgrade .cond,
@@ -120,7 +123,7 @@
    的理由。
    ========================================================================== */
 .dice-stats {
-  margin: var(--space-3) 0 var(--space-2);
+  margin: var(--space-3) 0;
 }
 .stat-pills {
   display: grid;
@@ -193,17 +196,19 @@
 }
 /* 檔位分頁：一排底線分頁，尾端是「局內升級」。骨子裡是一組 radio（一個 Tab 停留點、方向鍵換檔），
    外觀只有字與一條 2px 底線：沒選的底線透明、字 --muted，選中的兩樣都是 --fg。
-   整排底下那條 --border 是軌道，畫成背景而不是框線：分頁的底線才能直接壓在它上面，不必靠負 margin。 */
+   整排底下那條 --border 是軌道，同時是卡片「數值／文字」兩段之間的分隔線。分頁往下挪 1px（top），
+   讓自己的底線壓在軌道上；不用負 margin（裸數值過不了 tokens.test）。 */
 .stat-modes {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 0 var(--space-3);
   margin-top: var(--space-2);
-  background: linear-gradient(var(--border), var(--border)) bottom / 100% 1px no-repeat;
+  border-bottom: 1px solid var(--border);
 }
 .stat-tab {
   position: relative;
+  top: 1px;
   padding: var(--space-1) 0;
   border-bottom: 2px solid transparent;
   color: var(--muted);
@@ -239,9 +244,11 @@
   outline: var(--ring);
   outline-offset: var(--ring-offset);
 }
-/* 高對比：透明的底線會被系統畫成實線，四顆看起來都像選中。沒選的明寫成底色，選中的用 Highlight。 */
+/* 高對比：透明的底線會被系統畫成實線，四顆看起來都像選中。沒選的明寫成底色，選中的用 Highlight。
+   分頁退回原位（top: 0）：沒選的底線是不透明的底色，壓在軌道上會把軌道蓋出一段一段的缺口。 */
 @media (forced-colors: active) {
   .stat-tab {
+    top: 0;
     border-bottom-color: Canvas;
   }
   .stat-tab:has(input:checked) {

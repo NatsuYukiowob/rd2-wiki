@@ -15,7 +15,6 @@ const ALLOWED = [
   'src/lib/canvas/theme.ts',
   'src/scripts/board-export.ts',
   // 各頁自己的金色，跟著那一頁的改版清；清掉一個就從這裡刪一行。
-  'src/styles/dice.css',
   'src/styles/detail.css',
   'src/styles/battle.css',
   'src/styles/events.css',
