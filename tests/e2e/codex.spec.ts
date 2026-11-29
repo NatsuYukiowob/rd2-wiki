@@ -553,10 +553,15 @@ test('C12. 卡片頂緣的分支色線：真的畫得出來，翻到關鍵字頁
   };
 
   // 正向控制：沒有這一段，下面那條在「根本沒畫那條線」時也會綠（兩次都找不到，但只斷言
-  // 第二次的話就看不出差別）。門檻 40 是三個通道的曼哈頓距離，容得下反鋸齒與漸層起點的
-  // 一點點混色，但容不下「整條線不存在」（那裡會是 --surface-1，距離 200 以上）。
+  // 第二次的話就看不出差別）。門檻是三個通道的曼哈頓距離，容得下反鋸齒與漸層起點的
+  // 一點點混色，但容不下「整條線不存在」。
+  //
+  // ⚠️ 色線是往透明走的漸層，量到的顏色會混進卡片底色，所以這個數字跟著底色走：實測
+  // 正面 31、翻頁後 41（那時游標停在卡片上，量到的是抬起來之後的那一列）；色線被蓋掉
+  // 或整條不存在時是 349。門檻取 60：離兩邊都遠，換底色時不必跟著調。
+  const NEAR = 60;
   const before = await near();
-  expect(before, `卡片正面就找不到 --${branch} 的頂緣色線，這條測試等於沒守`).toBeLessThan(40);
+  expect(before, `卡片正面就找不到 --${branch} 的頂緣色線，這條測試等於沒守`).toBeLessThan(NEAR);
 
   // 翻到 #關鍵字 的就地視圖，等過場停下來再量。
   await card.locator('a.kw-link').first().click();
@@ -564,7 +569,7 @@ test('C12. 卡片頂緣的分支色線：真的畫得出來，翻到關鍵字頁
   await page.waitForTimeout(400); // --slide-ms 是 280ms
   const after = await near();
   expect(after, `翻到關鍵字頁之後頂緣色線被 .card-term 蓋掉了（::after 的 z-index 沒贏）`)
-    .toBeLessThan(40);
+    .toBeLessThan(NEAR);
 
   // 它橫跨整張卡片的頂緣，不能吃掉底下的點擊。
   expect(await card.evaluate(el => getComputedStyle(el, '::after').pointerEvents)).toBe('none');
