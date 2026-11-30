@@ -972,10 +972,81 @@ test('S30. 側欄是 .panel 的面但仍貼邊；工具列的面是 --face-float
     expect(s.left).toBe('1px');
     expect(s.top).toBe('0px');
   }
+  // 側欄裡分段的線落在 --surface-1 上：用 --border，不是面板外框那條亮的。
+  const totalLine = await page.locator('#sim-totals .sim-total-row.is-total').evaluate(el => {
+    const c = getComputedStyle(el);
+    return [c.borderBottomWidth, c.borderBottomColor];
+  });
+  expect(totalLine[0], '總計底下的線不見了（正向控制）').toBe('1px');
+  expect(totalLine[1], '側欄裡的分隔線不是 --border').toBe(await resolveColor(page, '--border'));
   await openTools(page);
-  const toolbarShadow = await page.locator('#sim-toolbar').evaluate(el => getComputedStyle(el).boxShadow);
-  expect(toolbarShadow, '#sim-toolbar 沒有 --face-float').not.toBe('none');
-  expect(toolbarShadow, '#sim-toolbar 還帶著上緣高光').not.toContain('inset');
+  const toolbar = await page.locator('#sim-toolbar').evaluate(el => {
+    const c = getComputedStyle(el);
+    return { bg: c.backgroundColor, shadow: c.boxShadow };
+  });
+  expect(toolbar.bg, '#sim-toolbar 跟側欄不是同一階（--surface-1）').toBe(await resolveColor(page, '--surface-1'));
+  expect(toolbar.shadow, '#sim-toolbar 沒有 --face-float').not.toBe('none');
+  expect(toolbar.shadow, '#sim-toolbar 還帶著上緣高光').not.toContain('inset');
+});
+
+test('S32. 選單、對話框、提示都是中性的面；搜尋框有字時框亮一階', { tag: '@mobile' }, async ({ page, isMobile }) => {
+  await openSim(page);
+  const s1 = await resolveColor(page, '--surface-1');
+  const transparent = /^rgba\(.*, 0\)$/;
+
+  // 提示：沒有內容時不留一塊空殼浮在畫布上。
+  const toast = page.locator('#sim-toast');
+  const toastLook = () => toast.evaluate(el => {
+    const c = getComputedStyle(el);
+    return { bg: c.backgroundColor, color: c.color, shadow: c.boxShadow, radius: c.borderTopLeftRadius };
+  });
+  const empty = await toastLook();
+  expect(empty.bg, '沒有提示時還畫著底').toMatch(transparent);
+  expect(empty.shadow, '沒有提示時還留著陰影').toBe('none');
+
+  // 對話框不必打開：底色是寫在元素上的，收著也量得到。
+  expect(await page.locator('#sim-image-dialog').evaluate(el => getComputedStyle(el).backgroundColor), '匯出圖的對話框不是 --surface-1').toBe(s1);
+
+  await openTools(page);
+  await page.locator('#sim-limit-toggle').click();
+  const menu = page.locator('#sim-limit-menu');
+  await expect(menu).toBeVisible();
+  expect(await menu.evaluate(el => getComputedStyle(el).backgroundColor), '下拉選單不是 --surface-1').toBe(s1);
+  // 選單的面是 --surface-1，輸入框要凹下去（--surface-0）才看得出來是一格。
+  const field = await page.locator('#sim-limit-core').evaluate(el => {
+    const c = getComputedStyle(el);
+    return { bg: c.backgroundColor, border: c.borderTopColor, radius: c.borderTopLeftRadius };
+  });
+  expect(field.bg, '數字輸入框的底不是 --surface-0').toBe(await resolveColor(page, '--surface-0'));
+  expect(field.border, '數字輸入框的框不是 --border').toBe(await resolveColor(page, '--border'));
+  expect(field.radius, '數字輸入框不是 --r-md').toBe('8px');
+  await page.keyboard.press('Escape');
+
+  if (!isMobile) {
+    // 桌機的搜尋框平常收成放大鏡，字看不到：有字且沒聚焦時框亮一階，提示搜尋還在作用。聚焦時讓位給焦點框。
+    const search = page.locator('#sim-search');
+    const border = () => search.evaluate(el => getComputedStyle(el).borderTopColor);
+    const idle = await border();
+    expect(idle, '沒字時搜尋框的框不是 --border').toBe(await resolveColor(page, '--border'));
+    await search.fill('原子');
+    expect(await border(), '聚焦時框不該亮').toBe(idle);
+    await page.locator('#sim-panel h2').first().click();
+    expect(await border(), '有字且沒聚焦時框沒有亮一階').toBe(await resolveColor(page, '--muted'));
+    await search.fill('');
+    await page.locator('#sim-panel h2').first().click();
+    expect(await border(), '清空之後框還亮著').toBe(idle);
+  }
+
+  // 觸發一則提示（同 S19：沒勾初始骰子就走 5201 的路徑）。
+  if (isMobile) await closeTools(page);
+  await tapNode(page, '5201');
+  await page.locator('#sim-detail [data-path]').click();
+  await expect(toast).toContainText('請先在「初始骰子」勾選');
+  const shown = await toastLook();
+  expect(shown.bg, '提示的底不是 --surface-3').toBe(await resolveColor(page, '--surface-3'));
+  expect(shown.color, '提示的字不是 --fg').toBe(await resolveColor(page, '--fg'));
+  expect(shown.radius, '提示不是 --r-md').toBe('8px');
+  expect(shown.shadow, '提示浮在畫布上，要有 --face-float').not.toBe('none');
 });
 
 test('S31. 工具列是 .btn、復原重做是圖示且停用看得出來；詳情的行動鈕是主按鈕；手機 sheet 的把手不是 .btn', { tag: '@mobile' }, async ({ page, isMobile }) => {
