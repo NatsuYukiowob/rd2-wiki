@@ -222,6 +222,10 @@ test('BL8. 盤面的三種高亮不用金色：落點是白框、加成來源是
   expect(s.shadow, '來源格的內框不是 --muted').toContain(muted);
   expect(s.fv, '前提：這一格有鍵盤焦點').toBe(true);
   expect([s.style, s.outline], '來源格同時是焦點格時，焦點框被換掉了').toEqual(['solid', fg]);
+  // 真正會跟焦點框搶 outline 的是目標格的虛線（.buff-dst 的具體度高過 :focus-visible），所以焦點格也掛上目標格再量一次。
+  await cell.evaluate(el => el.classList.add('buff-dst'));
+  const both = await cell.evaluate(el => { const c = getComputedStyle(el); return [c.outlineStyle, c.outlineColor]; });
+  expect(both, '目標格同時是焦點格時，焦點框被綠色虛線換掉了').toEqual(['solid', fg]);
 
   const other = page.locator('#board-grid .board-cell').nth(8);
   await other.evaluate(el => el.classList.add('buff-dst'));
@@ -269,6 +273,18 @@ test('BL6. 高對比：加成來源格（.buff-src）的內框仍然看得見', 
   expect(after.content, '高對比下來源格沒有任何框').not.toBe('none');
   expect(after.style).toBe('solid');
   expect(after.width).toBeGreaterThan(0);
+});
+
+test('BL6b. 高對比：拖曳落點跟其他格子分得出來', async ({ page }) => {
+  // 落點靠框色與底色表示，高對比會把這兩樣都換成系統色：不另外指定的話，指標底下那一格跟旁邊長得一樣。
+  await page.goto('/board');
+  await page.emulateMedia({ forcedColors: 'active' });
+  const look = (i: number) => page.locator('#board-grid .board-cell').nth(i).evaluate(el => {
+    const s = getComputedStyle(el);
+    return `${s.borderTopColor}|${s.borderTopStyle}|${s.outlineStyle}|${s.outlineColor}`;
+  });
+  await page.locator('#board-grid .board-cell').first().evaluate(el => el.classList.add('drop-target'));
+  expect(await look(0), '高對比下落點跟一般格子長得一樣').not.toBe(await look(1));
 });
 
 test('BL7. 「產生分享圖」產生中（aria-disabled）看得出不能按：半透明、hover 不變亮', async ({ page }) => {
