@@ -269,7 +269,7 @@ test('ST4h. 高對比模式下縮圖的顏色不被系統改掉，連結的焦�
   await page.goto('/');
   const css = (sel: string, prop: string) =>
     page.locator(sel).first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
-  // 不讓系統重新著色的只有那張圖，不是整個連結：連結的框、說明字、焦點框都該跟著系統走。
+  // 不讓系統重新著色的只有那張圖，不是整個連結：連結的框、焦點框都該跟著系統走。
   expect.soft(await css('a.home-tree > svg', 'forced-color-adjust'), '縮圖沒有排除在系統重新著色之外').toBe('none');
   expect.soft(await css('a.home-tree', 'forced-color-adjust'), '整個連結都被排除了（焦點框會沿用站台的顏色）').toBe('auto');
   // Chromium 目前不會改 SVG 圖形的 fill／stroke，下面兩條在它上面拿掉規則也不會紅；留著是給照規範改的引擎。

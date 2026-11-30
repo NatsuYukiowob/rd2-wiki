@@ -1059,11 +1059,17 @@ test('S50. 合計列的標籤不折行（數字再長也是標籤一行、數字
   await page.addInitScript(s => { try { localStorage.setItem('rd2-sim-v1', s); } catch { /* 私密視窗 */ } }, save);
   await openSim(page);
   // 行數用 Range 的矩形數量算：dt 是 flex 項目，高度會被旁邊的 dd 撐開，量高度看不出字有沒有折。
+  // 只數文字節點：dd 裡的貨幣圖示有 vertical-align，它的矩形 top 跟同一行的字不同，一起數的話單行也會算成兩行。
   const lines = await page.locator('#sim-totals .sim-total-row').evaluateAll(rows => rows.map(row => {
     const count = (el: Element) => {
-      const r = document.createRange();
-      r.selectNodeContents(el);
-      return new Set([...r.getClientRects()].map(q => Math.round(q.top))).size;
+      const tops = new Set<number>();
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const r = document.createRange();
+        r.selectNodeContents(n);
+        for (const q of r.getClientRects()) tops.add(Math.round(q.top));
+      }
+      return tops.size;
     };
     return { label: row.querySelector('dt')!.textContent, dt: count(row.querySelector('dt')!), dd: count(row.querySelector('dd')!) };
   }));
