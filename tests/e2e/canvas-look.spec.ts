@@ -136,6 +136,40 @@ test('CL3. 分支跳轉鈕是 .chip＋常亮的分支色點；手機 320px 五�
   }
 });
 
+test('CL7. 詳情面板沒有金色，裡面的分隔線是 --border，滑過的底色走 token', { tag: '@mobile' }, async ({ page, isMobile }) => {
+  const fg = await (async () => { await page.goto('/tree/?node=2004'); return tokenColor(page, '--fg'); })();
+  await expect(page.locator('#detail .cost')).toBeVisible();
+  expect(await page.locator('#detail .cost').evaluate(el => getComputedStyle(el).color), '前置鏈的成本數字不是 --fg').toBe(fg);
+  // 兩欄之間（手機是上下兩段之間）的線落在 --surface-1 上：用 --border，不是面板外框那條亮的。
+  const sep = await page.locator('#detail .node-body > .chain').evaluate(el => {
+    const c = getComputedStyle(el);
+    return { left: [c.borderLeftWidth, c.borderLeftColor], top: [c.borderTopWidth, c.borderTopColor] };
+  });
+  const line = isMobile ? sep.top : sep.left;
+  expect(line[0], '分隔線不見了（正向控制）').toBe('1px');
+  expect(line[1], '面板裡的分隔線不是 --border').toBe(await tokenColor(page, '--border'));
+  if (!isMobile) {
+    const close = page.locator('#detail .view-close');
+    await close.hover();
+    expect(await close.evaluate(el => getComputedStyle(el).backgroundColor), '關閉鈕滑過的底不是 --surface-2').toBe(await tokenColor(page, '--surface-2'));
+    // 有框的那一列：底亮成 --surface-2 的同時框要跟著亮一階（--border 疊在 --surface-2 上等於沒畫，D23）。
+    const row = page.locator('#detail .awakening-link');
+    await row.hover();
+    const r = await row.evaluate(el => {
+      const c = getComputedStyle(el);
+      return { bg: c.backgroundColor, top: c.borderTopColor, left: c.borderLeftColor };
+    });
+    expect(r.bg, '覺醒列滑過的底不是 --surface-2').toBe(await tokenColor(page, '--surface-2'));
+    expect(r.top, '覺醒列滑過時框沒有亮一階').toBe(await tokenColor(page, '--border-strong'));
+    expect(r.left, '覺醒列左緣的顏色被 hover 蓋掉了').toBe(await tokenColor(page, '--support'));
+  }
+  // 「練滿 N 級累計」只有可升級的節點才印：1101 是一顆 15 級的玩家被動。
+  await page.goto('/tree/?node=1101');
+  const up = page.locator('#detail .upgrade');
+  await expect(up, '這顆節點沒有印練滿花費，換一顆（正向控制）').toHaveCount(1);
+  expect(await up.evaluate(el => getComputedStyle(el).color), '練滿花費不是 --fg').toBe(fg);
+});
+
 /**
  * CL4–CL6：Windows 高對比（forced-colors）下的畫布頁（2026-09-24 review P4）。
  * ⚠️ 畫布像素不會被系統重新著色，所以畫布配色只在它設計時假設的深色底上讀得到；系統色只換得了

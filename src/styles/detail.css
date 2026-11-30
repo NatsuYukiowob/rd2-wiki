@@ -59,7 +59,7 @@
 }
 /* 分隔線走框線不走 <hr>：<hr> 是一個佔一整列的區塊元素，並排之後它會橫跨兩欄。 */
 #detail .node-body > .chain {
-  border-left: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border);
   padding-left: var(--space-4);
 }
 /* 兩欄之後，每一欄第一個元素的上邊界外距會讓兩欄的第一行對不齊（h3 有預設 margin-top，
@@ -71,7 +71,7 @@
   margin-bottom: var(--space-2);
 }
 #detail .cost {
-  color: var(--gold);
+  color: var(--fg);
   /* ⚠️ 不能再往下降：這是粗體中文（「核心」「金幣」），小字粗體中文的橫筆畫在沒有真 CJK
      bold 字面的環境會連成一條橫線（見 CLAUDE.md）。--fs-base 是安全的下限。 */
   font-size: var(--fs-base);
@@ -166,7 +166,7 @@
 #detail .view-close:hover,
 #detail .view-back:focus-visible,
 #detail .view-close:focus-visible {
-  background: rgb(255 255 255 / 10%);
+  background: var(--surface-2);
   color: var(--fg);
 }
 
@@ -203,13 +203,15 @@
 }
 #detail .kw-search:hover,
 #detail .kw-search:focus-visible {
-  background: rgb(255 255 255 / 10%);
+  /* 底亮成 --surface-2 時框跟著亮一階：--border 疊在 --surface-2 上等於沒畫。 */
+  border-color: var(--border-strong);
+  background: var(--surface-2);
 }
 
-/* 練滿累計花費：跟「等級上限」同一組資訊，但它是錢，用成本色跟 meta 區分開。 */
+/* 練滿累計花費：跟「等級上限」同一組資訊，但它是錢，字色比 meta 亮一階來區分。 */
 #detail .upgrade {
   margin: var(--space-1) 0 0;
-  color: var(--gold);
+  color: var(--fg);
   font-size: var(--fs-sm);
 }
 #detail .upgrade .cond {
@@ -241,7 +243,10 @@
 }
 #detail .awakening-link:hover,
 #detail .awakening-link:focus-visible {
-  background: rgb(255 255 255 / 6%);
+  /* 同 .kw-search：框跟著底亮一階，左緣那條覺醒的顏色留著。 */
+  border-color: var(--border-strong);
+  border-left-color: var(--support);
+  background: var(--surface-2);
 }
 #detail .awakening-link .cond {
   color: var(--muted);
