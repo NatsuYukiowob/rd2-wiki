@@ -142,11 +142,13 @@ describe('drawStatic', () => {
     expect(calls.some(c => c.op === 'fillText' && c.args[0] === '12/50')).toBe(true);
   });
   // 牌寬跟著字走：數字字型換過之後「100/100」比固定的 32 寬，字會戳出框外。
-  // 假 ctx 的 measureText 是「字數 × 8」，所以 12/50 是 40、1/2 是 24。
+  // 這條自己換一個「字數 × 6」的 measureText：12/50 是 30（加內距 38，比下限寬）、1/2 是 18（加內距 26，比下限窄）。
+  // 用預設的「字數 × 8」的話 1/2 加內距剛好 32，拿掉下限也照樣綠。
   it('/sim 等級牌：寬度＝max(32, 字寬＋左右各 4)，以節點為中心；底色是 --surface-3', () => {
     const [long, short] = scene.nodes.filter(n => n.id === '1201' || n.id === '1101');
     expect(long && short, '場景裡找不到這兩顆節點（正向控制）').toBeTruthy();
     const { ctx, calls } = fakeCtx();
+    (ctx as unknown as { measureText: (s: string) => { width: number } }).measureText = s => ({ width: s.length * 6 });
     const sim = {
       owned: new Set(['1201', '1101']), available: new Set<string>(), selected: null,
       linked: new Set<string>(), active: new Set<string>(), ready: new Set<string>(),
@@ -161,8 +163,8 @@ describe('drawStatic', () => {
       expect(p, `${id} 的牌子沒有以節點為中心`).toBeTruthy();
       return p!.args[2];
     };
-    expect(widthOf('1201'), '「12/50」（假字寬 40）的牌子').toBe(48);
-    expect(widthOf('1101'), '「1/2」（假字寬 24）的牌子不得比 32 窄').toBe(32);
+    expect(widthOf('1201'), '「12/50」（假字寬 30）的牌子').toBe(38);
+    expect(widthOf('1101'), '「1/2」（假字寬 18）的牌子不得比 32 窄').toBe(32);
     // 牌子的底：畫 roundRect 之後緊接的那次 fill 用的顏色。
     const i = calls.findIndex(c => c.op === 'roundRect');
     const fill = calls.slice(i).find(c => c.op === 'fill')!;

@@ -230,7 +230,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   hover 是框線亮一階，**不位移**。`--face-float` 只給浮在內容或畫布上的面（面板、下拉、工具列）；
   骰盤格（`.board-cell`）也是平的，落在 `--surface-0` 的底板上。
 - **框線跟著它落在哪個面上選**：落在 `--surface-2` 上的一律 `--border-strong`（`--border` 疊上去等於沒畫，D23 守）；
-  `--border` 只給 `--bg` 與 `--surface-1`。改之前量元素實際落在哪個面，不要照選擇器猜。
+  `--border` 只給 `--bg`、`--surface-1`，以及凹進去的 `--surface-0`（搜尋框、數字輸入框）。改之前量元素實際落在哪個面，不要照選擇器猜。
 - **介面沒有強調色**：選中、目前分頁、主按鈕都靠明暗（`--fg`／`--muted`／亮一階的面）。金色只留給畫布的選取與前置鏈，
   以及首頁縮圖裡亮著的那條鏈（畫布的縮影）；還提到 `--gold` 的檔案被 `tests/styles/gold.test.ts` 鎖成名單（完全相等，註解裡提到也算）：
   只剩 token 的定義、畫布讀它的 `theme.ts`、首頁縮圖所在的 `components.css`（同一支測試另外把它鎖在兩條規則）。各頁自己的樣式不准再用，名單不該變長。

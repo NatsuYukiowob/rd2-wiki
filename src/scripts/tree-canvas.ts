@@ -926,7 +926,7 @@ function hasActiveFilter(): boolean {
  *
  * 2026-08-22 換了表達方式：原本是工具列上一句「符合 N 個節點」＋清除鈕，但它夾在搜尋框與
  * 篩選鈕中間，工具列寬度會跟著篩選狀態伸縮（Yuki 回報）。現在改成
- *   - 切換鈕上一顆固定尺寸的金點（`.active`）——收起面板時唯一的線索，寬度不變；
+ *   - 切換鈕上一顆固定尺寸的圓點（`.active`）——收起面板時唯一的線索，寬度不變；
  *   - 清除鈕搬進面板裡，只在有篩選時出現。
  * 兩者都不影響工具列的尺寸。
  */
@@ -935,7 +935,7 @@ function updateFilterStatus(matchCount: number): void {
   const toggle = document.getElementById('filters-toggle');
   toggle?.classList.toggle('active', active);
   // 零命中要看得出來：整張畫布會淡成一片灰，沒有任何東西說「是篩選把它們藏起來的」。
-  // 金點改成警示色是唯一不動到版面的表達方式（工具列的尺寸不准隨篩選狀態改變，見 O2）。
+  // 圓點改成警示色是唯一不動到版面的表達方式（工具列的尺寸不准隨篩選狀態改變，見 O2）。
   toggle?.classList.toggle('none', active && matchCount === 0);
   document.getElementById('filter-clear')?.toggleAttribute('data-idle', !active);
 
