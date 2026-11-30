@@ -307,7 +307,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   `.nav-links` 橫向捲動**，不換行、不縮字、不拿掉入口；「遊戲介紹」`<details>` 留在捲動盒外（D13、D19、
   `tests/e2e/navigation.spec.ts`，`webkit-nav` project 只在 CI 有 WebKit）。點外面關閉聽 `pointerdown` 也聽 `click`。≤720px 品牌只留圖示（`.brand-text` 用 clip-path，
   不能 `display:none`）；**露出半截的最後一項是唯一的「還能滑」線索**，加寬任何一項前先看 D21。
-- **`/tree` 工具列尺寸不准隨篩選狀態改變**：金點 `::before` 一直存在只是透明；`清除篩選` 用 `visibility: hidden` 佔位（O2、O3）。
+- **`/tree` 工具列尺寸不准隨篩選狀態改變**：圓點 `::before` 一直存在只是透明；`清除篩選` 用 `visibility: hidden` 佔位（O2、O3）。
 - **篩選面板開合**：寬度只能 JS 量、鎖 px 再動，**動完拿掉 inline width**，收尾用 `setTimeout` 不用 `transitionend`；
   開關狀態讀模組變數 `filtersOpen` 不讀 class；測試不能假設 `aria-expanded` 翻了幾何就開始變（O3 用 `expect.poll`）；
   `.animating` 期間才 `flex-wrap: nowrap`；Esc／點外面關閉只在 ≤720px；跨斷點用 `matchMedia` change 重設

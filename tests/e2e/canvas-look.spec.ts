@@ -40,13 +40,25 @@ test('CL1. #detail 是 .panel（桌機浮動卡片、手機抽屜仍然歸零）
     expect(s.shadow, '#detail 沒有 --face-float 的陰影').not.toBe('none');
     expect(s.shadow, '#detail 還帶著上緣高光，石墨的面沒有亮邊').not.toContain('inset');
   }
-  // #toolbar：浮在畫布上，有 --face-float 的陰影、沒有亮邊。
-  const toolbarShadow = await page.locator('#toolbar').evaluate(el => getComputedStyle(el).boxShadow);
-  expect(toolbarShadow, '#toolbar 沒有 --face-float').not.toBe('none');
-  expect(toolbarShadow, '#toolbar 還帶著上緣高光').not.toContain('inset');
+  // #toolbar：浮在畫布上，跟面板是同一種面（--surface-1＋亮一階的框＋--face-float）、沒有亮邊。
+  const toolbar = await page.locator('#toolbar').evaluate(el => {
+    const c = getComputedStyle(el);
+    return { bg: c.backgroundColor, border: c.borderBottomColor, shadow: c.boxShadow };
+  });
+  expect(toolbar.bg, '#toolbar 跟面板不是同一階（--surface-1）').toBe(await tokenColor(page, '--surface-1'));
+  expect(toolbar.border, '#toolbar 的框不是 --border-strong').toBe(await tokenColor(page, '--border-strong'));
+  expect(toolbar.shadow, '#toolbar 沒有 --face-float').not.toBe('none');
+  expect(toolbar.shadow, '#toolbar 還帶著上緣高光').not.toContain('inset');
+  // 搜尋框是凹進工具列的槽（--surface-0，旁邊模式切換的凹槽同一階），圓角跟同一列的按鈕一樣。
+  const search = await page.locator('#search').evaluate(el => {
+    const c = getComputedStyle(el);
+    return { bg: c.backgroundColor, radius: c.borderTopLeftRadius };
+  });
+  expect(search.bg, '#search 的底不是 --surface-0').toBe(await tokenColor(page, '--surface-0'));
+  expect(search.radius, '#search 不是 --r-md').toBe('8px');
 });
 
-test('CL2. #filters-toggle 是 .btn：8px 圓角、純色沒有厚度；有篩選時金點亮、寬度不跳', async ({ page }) => {
+test('CL2. #filters-toggle 是 .btn：8px 圓角、純色沒有厚度；有篩選時圓點亮、寬度不跳', async ({ page }) => {
   await page.goto('/tree');
   const btn = page.locator('#filters-toggle');
   const look = () => btn.evaluate(el => {
@@ -59,17 +71,23 @@ test('CL2. #filters-toggle 是 .btn：8px 圓角、純色沒有厚度；有篩�
   expect(idle.img, '次按鈕還有漸層').toBe('none');
   expect(idle.shadow, '次按鈕有影子，石墨的按鈕是平的').toBe('none');
 
-  // 有篩選生效：金點亮起、寬度不變（O2 守的同一件事，換成 .btn 之後再釘一次）。
+  // 有篩選生效：圓點亮起、寬度不變（O2 守的同一件事，換成 .btn 之後再釘一次）。
   // 用搜尋框觸發（同 O2）：先開面板再點晶片會撞上面板的展開過場——晶片還在移動、被畫布
   // 或搜尋框擋住點擊，全套平行跑時 20 次紅 8 次。
   await page.locator('#search').fill('僵硬');
   await expect(btn).toHaveClass(/active/);
   const on = await look();
   expect(Math.abs(on.w - idle.w), `篩選生效後按鈕寬度 ${idle.w} → ${on.w}`).toBeLessThanOrEqual(0.5);
-  // 金點的 background-color 有 --t-fast 過場，剛勾完讀到的是過場中的 rgba()，要等它停。
-  const gold = await tokenColor(page, '--gold');
-  await expect.poll(() => btn.evaluate(el => getComputedStyle(el, '::before').backgroundColor), { message: '金點沒有亮' })
-    .toBe(gold);
+  // 圓點的 background-color 有 --t-fast 過場，剛勾完讀到的是過場中的 rgba()，要等它停。
+  // 介面不用強調色：圓點是 --fg，框亮一階（跟 .btn[aria-pressed] 同一個語言）。
+  const dot = () => btn.evaluate(el => getComputedStyle(el, '::before').backgroundColor);
+  await expect.poll(dot, { message: '圓點沒有亮成 --fg' }).toBe(await tokenColor(page, '--fg'));
+  await expect.poll(() => btn.evaluate(el => getComputedStyle(el).borderTopColor), { message: '有篩選時按鈕的框沒有亮一階' })
+    .toBe(await tokenColor(page, '--muted'));
+  // 清掉篩選：圓點回到透明（它一直都在，只是看不見，見 O2）。
+  await page.locator('#search').fill('');
+  await expect(btn).not.toHaveClass(/active/);
+  await expect.poll(dot, { message: '沒有篩選時圓點還亮著' }).toMatch(/^rgba\(.*, 0\)$/);
 });
 
 test('CL3. 分支跳轉鈕是 .chip＋常亮的分支色點；手機 320px 五顆塞得下', { tag: '@mobile' }, async ({ page, isMobile }) => {
@@ -106,6 +124,13 @@ test('CL3. 分支跳轉鈕是 .chip＋常亮的分支色點；手機 320px 五�
       over: el.scrollWidth - el.clientWidth,
       right: el.lastElementChild!.getBoundingClientRect().right,
     }));
+    // 底部這一列是浮在畫布上的面，跟工具列、面板同一階。
+    const bar = await page.locator('#branch-chips').evaluate(el => {
+      const c = getComputedStyle(el);
+      return { bg: c.backgroundColor, shadow: c.boxShadow };
+    });
+    expect(bar.bg, '#branch-chips 跟面板不是同一階（--surface-1）').toBe(await tokenColor(page, '--surface-1'));
+    expect(bar.shadow, '#branch-chips 沒有 --face-float').not.toBe('none');
     expect(fit.over, '320px 下 #branch-chips 被撐出橫向捲動').toBeLessThanOrEqual(0);
     expect(fit.right, '第五顆超出視窗').toBeLessThanOrEqual(320);
   }

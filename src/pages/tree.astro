@@ -66,7 +66,7 @@ const TYPES = Object.entries(TYPE_ZH);
         </div>
         {/* 「清除篩選」住在面板裡，不在工具列上：它一出現就會改變工具列寬度，而工具列是
              浮在畫布上的，寬度一變整排東西跟著跳（2026-08-22 Yuki 回報）。面板收起時看不到
-             它也沒關係——切換鈕上的金點會說現在有篩選在生效。 */}
+             它也沒關係——切換鈕上的圓點會說現在有篩選在生效。 */}
         <button id="filter-clear" type="button" data-idle>清除篩選</button>
       </div>
     </div>
@@ -142,19 +142,21 @@ const TYPES = Object.entries(TYPE_ZH);
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-2) var(--space-4);
-    background: var(--surface-2);
+    /* 跟詳情面板、下拉選單同一種面：浮在畫布上，--surface-1＋亮一階的框＋--face-float。
+       上面的次按鈕（--surface-2）因此比底亮一階。 */
+    background: var(--surface-1);
     border-bottom: 1px solid var(--border-strong);
     border-right: 1px solid var(--border-strong);
     border-bottom-right-radius: var(--r-md);
-    /* 浮在畫布上的東西要有陰影（--face-float）。 */
     box-shadow: var(--face-float);
   }
 
   #search {
-    background: var(--bg);
+    /* 凹進工具列的槽：--surface-0，跟旁邊模式切換的凹槽同一階。 */
+    background: var(--surface-0);
     color: var(--fg);
     border: 1px solid var(--border);
-    border-radius: var(--r-xs);
+    border-radius: var(--r-md);
     padding: var(--space-2) var(--space-3);
     /* 寬度是讓整條工具列在 1280 寬一行放得下（模式切換＋篩選鈕＋搜尋框＋展開的篩選群組，餘裕約 22px）。
        放寬前先在 1280 量 #toolbar 高度；placeholder 本來就放不完整，寬一點也一樣會截。 */
@@ -215,7 +217,7 @@ const TYPES = Object.entries(TYPE_ZH);
     background: var(--surface-2);
     color: var(--fg);
     border: 1px solid var(--border-strong);
-    border-radius: var(--r-xs);
+    border-radius: var(--r-md);
     padding: var(--space-1) var(--space-2);
     font: inherit;
     font-size: var(--fs-xs);
@@ -275,7 +277,7 @@ const TYPES = Object.entries(TYPE_ZH);
   }
 
   /* 展開／收起篩選面板。2026-08-22 起桌機也有這顆（以前只在手機版顯示，桌機的篩選鈕常駐
-     攤在工具列上）。外觀在 components.css 的 `.btn`（2026-09-23）；這裡只留金點與箭頭需要的間距。 */
+     攤在工具列上）。外觀在 components.css 的 `.btn`（2026-09-23）；這裡只留圓點與箭頭需要的間距。 */
   #filters-toggle {
     gap: var(--space-2);
   }
@@ -301,7 +303,7 @@ const TYPES = Object.entries(TYPE_ZH);
   #filters-toggle[aria-expanded='true']::after {
     transform: rotate(180deg);
   }
-  /* 有篩選在生效時點一顆金點。用固定尺寸的圓點而不是「篩選 (2)」這種文字：文字會改變按鈕
+  /* 有篩選在生效時點一顆圓點。用固定尺寸的圓點而不是「篩選 (2)」這種文字：文字會改變按鈕
      寬度，工具列又會開始跳。面板收起時這是唯一的線索，不能省。
      ⚠️ 圓點**一直都在**，只是平常透明——只在 .active 時才長出來的話，按鈕會寬 16px
      （圓點 8px ＋ gap 8px），工具列與整排篩選鈕又會跟著篩選狀態左右移動（實測 1199→1215）。 */
@@ -315,12 +317,12 @@ const TYPES = Object.entries(TYPE_ZH);
     transition: background-color var(--t-fast) var(--e-out);
   }
   #filters-toggle.active {
-    border-color: var(--gold);
+    border-color: var(--muted);
   }
   #filters-toggle.active::before {
-    background: var(--gold);
+    background: var(--fg);
   }
-  /* 零命中：金點轉成警示色。畫布這時會淡成一片灰，這是唯一不動到工具列尺寸的提示方式。 */
+  /* 零命中：圓點轉成警示色。畫布這時會淡成一片灰，這是唯一不動到工具列尺寸的提示方式。 */
   #filters-toggle.active.none {
     border-color: var(--nature);
   }
@@ -432,10 +434,10 @@ const TYPES = Object.entries(TYPE_ZH);
       right: 0;
       display: flex;
       justify-content: space-around;
-      background: var(--surface-2);
+      background: var(--surface-1);
       padding: var(--space-2);
       border-top: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-3);
+      box-shadow: var(--face-float);
       z-index: 5;
     }
     /* 320px 五顆要塞得下（`.chip` 的 --space-3 內距＋色點在 320px 超出 8px，CL3）。 */
