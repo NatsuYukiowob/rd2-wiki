@@ -28,15 +28,15 @@ const MODES = [
     color: var(--fg);
   }
   /* 選中外觀畫在獨立元素上，才能單獨命名給 View Transitions 移動。
-     ⚠️ 它還是金框＋金色混底，跟 `.seg > button[aria-pressed='true']`（亮一階的底）不是同一組。 */
+     長相跟 `.seg > button[aria-pressed='true']` 同一組值（亮一階的底）。框留 1px 透明：拿掉的話滑塊
+     比隔壁沒選中的那顆（也是 1px 透明框）小一圈。 */
   .mode-thumb {
     position: absolute;
     inset: 0;
     z-index: -1;
-    border: 1px solid var(--gold);
+    border: 1px solid transparent;
     border-radius: inherit;
     background: var(--surface-3);
-    background: color-mix(in srgb, var(--gold) 16%, var(--surface-2));
     view-transition-name: mode-thumb;
   }
   ::view-transition-group(mode-thumb) {

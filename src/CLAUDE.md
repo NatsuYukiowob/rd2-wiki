@@ -99,7 +99,7 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
   離開時存 sessionStorage、帶 `view` 回來時補回（/sim 不認得它們）。
 - ⚠️ **/sim 落地只選取、不走 `activate()`**：那條路徑遇到前置齊了的節點會直接取得、花資源（`arriveFromTree()`）。
   套視角前先 `vp.resize()` 對齊 host 實際尺寸：手機版剛載入時 controller 還沒量到抽屜搬家後的高度，套完會被它的 resize 推走。
-- 金框滑塊靠跨頁 View Transitions：**opt-in 必須是 head 最前面的 inline `<style>`**（Base 的 `viewTransition`），
+- 模式切換的滑塊靠跨頁 View Transitions：**opt-in 必須是 head 最前面的 inline `<style>`**（Base 的 `viewTransition`），
   寫進頁面打包出的外部 CSS 時 Chrome 常常跳過轉場。只命名滑塊與兩個文字（文字的 group 要疊在滑塊上，
   否則滑過去時字被蓋掉），root 不做動畫，手機不命名（/sim 的切換鈕收在 sheet 裡）。去別頁時 `pageswap` 先
   `skipTransition()`，否則目的頁丟 `ViewTransition opt-in disabled`（E2E 的 pageerror 會紅）。

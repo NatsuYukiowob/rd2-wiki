@@ -1,5 +1,6 @@
 import { test, expect, type Page } from './fixtures';
 import { readTree } from '../helpers/read-tree';
+import { resolveColor } from './probe';
 
 // /tree ⇄ /sim 的模式切換（src/components/ModeSwitch.astro、src/lib/mode-switch.ts）。
 // 「視角帶過去」的判準是**可視區中心**對同一個 world 點、倍率（px/unit）相同：/sim 桌機右邊常駐側欄，
@@ -121,4 +122,27 @@ test('MS5. 手機：瀏覽 → 模擬，選取的節點不壓在抽屜底下、�
   });
   expect(nodeBottom, '節點底緣要在抽屜上緣之上').toBeLessThanOrEqual(panelTop);
   expect(ctaBottom).toBeLessThanOrEqual(await page.evaluate(() => innerHeight));
+});
+
+test('MS6. 滑塊是中性的：底 --surface-3、框透明；高對比下跟凹槽分得出來', async ({ page }) => {
+  await page.goto('/tree/');
+  const look = () => page.evaluate(() => {
+    const thumb = getComputedStyle(document.querySelector('.mode-thumb')!);
+    return {
+      bg: thumb.backgroundColor, border: thumb.borderTopColor, bw: thumb.borderTopWidth,
+      groove: getComputedStyle(document.querySelector('.mode-switch')!).backgroundColor,
+      label: getComputedStyle(document.querySelector('.mode-switch > a[aria-current="page"]')!).color,
+    };
+  });
+  const idle = await look();
+  expect(idle.bg, '滑塊的底不是 --surface-3（跟 .seg 選中的那格同一階）').toBe(await resolveColor(page, '--surface-3'));
+  // 框留著 1px 只是透明：拿掉的話滑塊小一圈，跟 .seg 裡沒選中的那顆（1px 透明框）對不齊。
+  expect(idle.bw).toBe('1px');
+  expect(idle.border, '滑塊的框有顏色，介面不用強調色').toMatch(/^rgba\(.*, 0\)$/);
+  expect(idle.label).toBe(await resolveColor(page, '--fg'));
+
+  // 高對比：系統會把底色壓成同一個，滑塊靠自己那條 Highlight 規則才看得出來。
+  await page.emulateMedia({ forcedColors: 'active' });
+  const fc = await look();
+  expect(fc.bg, '高對比下滑塊跟凹槽同色，看不出選了哪一顆').not.toBe(fc.groove);
 });
