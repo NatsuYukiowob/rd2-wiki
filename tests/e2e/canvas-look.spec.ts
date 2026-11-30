@@ -131,6 +131,9 @@ test('CL3. 分支跳轉鈕是 .chip＋常亮的分支色點；手機 320px 五�
     });
     expect(bar.bg, '#branch-chips 跟面板不是同一階（--surface-1）').toBe(await tokenColor(page, '--surface-1'));
     expect(bar.shadow, '#branch-chips 沒有 --face-float').not.toBe('none');
+    // 列上的跳轉鈕比列亮一階，跟上面工具列的按鈕同一種關係；同色的話只剩一圈框。
+    const chipBg = await page.locator('#branch-chips .chip').first().evaluate(el => getComputedStyle(el).backgroundColor);
+    expect(chipBg, '#branch-chips 的跳轉鈕跟它所在的列同色').toBe(await tokenColor(page, '--surface-2'));
     expect(fit.over, '320px 下 #branch-chips 被撐出橫向捲動').toBeLessThanOrEqual(0);
     expect(fit.right, '第五顆超出視窗').toBeLessThanOrEqual(320);
   }

@@ -440,6 +440,10 @@ const TYPES = Object.entries(TYPE_ZH);
       box-shadow: var(--face-float);
       z-index: 5;
     }
+    /* 列上的跳轉鈕比列亮一階（跟工具列上的按鈕同一種關係）；桌機那一排直接浮在畫布上，維持 --surface-1。 */
+    #branch-chips .chip {
+      background: var(--surface-2);
+    }
     /* 320px 五顆要塞得下（`.chip` 的 --space-3 內距＋色點在 320px 超出 8px，CL3）。 */
     #branch-chips .chip {
       padding-inline: var(--space-2);

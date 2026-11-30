@@ -124,21 +124,20 @@ test('MS5. 手機：瀏覽 → 模擬，選取的節點不壓在抽屜底下、�
   expect(ctaBottom).toBeLessThanOrEqual(await page.evaluate(() => innerHeight));
 });
 
-test('MS6. 滑塊是中性的：底 --surface-3、框透明；高對比下跟凹槽分得出來', async ({ page }) => {
+test('MS6. 滑塊是中性的：底 --surface-3、沒有框；高對比下跟凹槽分得出來', async ({ page }) => {
   await page.goto('/tree/');
   const look = () => page.evaluate(() => {
     const thumb = getComputedStyle(document.querySelector('.mode-thumb')!);
     return {
-      bg: thumb.backgroundColor, border: thumb.borderTopColor, bw: thumb.borderTopWidth,
+      bg: thumb.backgroundColor, bw: thumb.borderTopWidth,
       groove: getComputedStyle(document.querySelector('.mode-switch')!).backgroundColor,
       label: getComputedStyle(document.querySelector('.mode-switch > a[aria-current="page"]')!).color,
     };
   });
   const idle = await look();
   expect(idle.bg, '滑塊的底不是 --surface-3（跟 .seg 選中的那格同一階）').toBe(await resolveColor(page, '--surface-3'));
-  // 框留著 1px 只是透明：拿掉的話滑塊小一圈，跟 .seg 裡沒選中的那顆（1px 透明框）對不齊。
-  expect(idle.bw).toBe('1px');
-  expect(idle.border, '滑塊的框有顏色，介面不用強調色').toMatch(/^rgba\(.*, 0\)$/);
+  // 選中只靠亮一階的底。滑塊是 absolute＋inset:0，框畫在盒子裡面、不影響大小，留一條透明的框沒有作用。
+  expect(idle.bw, '滑塊還有框（介面不用強調色，選中只靠底）').toBe('0px');
   expect(idle.label).toBe(await resolveColor(page, '--fg'));
 
   // 高對比：系統會把底色壓成同一個，滑塊靠自己那條 Highlight 規則才看得出來。

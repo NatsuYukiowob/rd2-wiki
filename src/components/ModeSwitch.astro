@@ -28,13 +28,12 @@ const MODES = [
     color: var(--fg);
   }
   /* 選中外觀畫在獨立元素上，才能單獨命名給 View Transitions 移動。
-     長相跟 `.seg > button[aria-pressed='true']` 同一組值（亮一階的底）。框留 1px 透明：拿掉的話滑塊
-     比隔壁沒選中的那顆（也是 1px 透明框）小一圈。 */
+     選中只靠亮一階的底，跟 `.seg > button[aria-pressed='true']` 同一階（--surface-3）。不畫框：
+     滑塊是 absolute＋inset:0，框畫在盒子裡面、不影響大小，留一條透明的也沒有作用。 */
   .mode-thumb {
     position: absolute;
     inset: 0;
     z-index: -1;
-    border: 1px solid transparent;
     border-radius: inherit;
     background: var(--surface-3);
     view-transition-name: mode-thumb;
@@ -69,7 +68,6 @@ const MODES = [
   @media (forced-colors: active) {
     .mode-thumb {
       forced-color-adjust: none;
-      border-color: Highlight;
       background: Highlight;
     }
     .mode-switch > a[aria-current='page'] {
