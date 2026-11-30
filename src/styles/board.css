@@ -291,7 +291,7 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: var(--space-1);
-  /* 盤外框（2026-09-23 骰桌）：格子是凹進去的槽，盤面本身是一塊 --surface-0 的底板，四周留一圈
+  /* 盤外框（2026-09-23 骰桌）：盤面本身是一塊 --surface-0 的底板，格子一格格擺在上面，四周留一圈
      --space-1 當框。圓角＝格子的 --r-md ＋ 框寬，內外兩圈弧度才同心。
      ⚠️ padding 算在 max-width 裡（全站 box-sizing: border-box），骰盤外寬不變、格子各窄一點。 */
   padding: var(--space-1);
@@ -426,6 +426,10 @@
 /* 高對比模式把 box-shadow 整個拿掉，來源格的內框實線就消失了（目標格的虛線 outline 留得住）。
    改用 ::after 的 border 畫同一圈內框：border 在高對比下保留，色用系統的 Highlight（BL6）。 */
 @media (forced-colors: active) {
+  /* 落點靠框色與底色表示，這兩樣在高對比下都被換成系統色，指標底下那一格會跟旁邊長得一樣（BL6b）。
+     改用系統的 Highlight：框換色，再加一圈貼著內緣的 outline 讓它夠粗。排除 :focus-visible 的理由同 .buff-dst。 */
+  .board-cell.drop-target { border-color: Highlight; }
+  .board-cell.drop-target:not(:focus-visible) { outline: var(--space-h) solid Highlight; outline-offset: calc(-1 * var(--space-h)); }
   .board-cell.buff-src::after {
     content: '';
     position: absolute;
