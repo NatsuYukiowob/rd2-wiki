@@ -1049,6 +1049,29 @@ test('S32. 選單、對話框、提示都是中性的面；搜尋框有字時框
   expect(shown.shadow, '提示浮在畫布上，要有 --face-float').not.toBe('none');
 });
 
+test('S33. 合計列的標籤不折行（數字再長也是標籤一行、數字自己換行）', { tag: '@mobile' }, async ({ page }) => {
+  // 自然＋工學兩系全解、能升的都練滿：合計會帶兩種超越核心，一行放不下。
+  const nodes = readTree().nodes.filter(n => n.id.startsWith('1') || n.id.startsWith('2'));
+  const save = JSON.stringify({
+    v: 1, unlocked: nodes.map(n => n.id), initial: [],
+    levels: Object.fromEntries(nodes.filter(n => n.maxLevel > 1).map(n => [n.id, n.maxLevel])),
+  });
+  await page.addInitScript(s => { try { localStorage.setItem('rd2-sim-v1', s); } catch { /* 私密視窗 */ } }, save);
+  await openSim(page);
+  // 行數用 Range 的矩形數量算：dt 是 flex 項目，高度會被旁邊的 dd 撐開，量高度看不出字有沒有折。
+  const lines = await page.locator('#sim-totals .sim-total-row').evaluateAll(rows => rows.map(row => {
+    const count = (el: Element) => {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      return new Set([...r.getClientRects()].map(q => Math.round(q.top))).size;
+    };
+    return { label: row.querySelector('dt')!.textContent, dt: count(row.querySelector('dt')!), dd: count(row.querySelector('dd')!) };
+  }));
+  const total = lines.find(l => l.label === '總計')!;
+  expect(total.dd, '存檔沒有把總計撐到折行，這條量不到東西（正向控制）').toBeGreaterThan(1);
+  for (const l of lines) expect(l.dt, `「${l.label}」被擠成 ${l.dt} 行`).toBe(1);
+});
+
 test('S31. 工具列是 .btn、復原重做是圖示且停用看得出來；詳情的行動鈕是主按鈕；手機 sheet 的把手不是 .btn', { tag: '@mobile' }, async ({ page, isMobile }) => {
   await openSim(page);
   await openTools(page);
