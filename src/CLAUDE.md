@@ -37,7 +37,6 @@
 - **縮圖的顏色**：底是凹下去的 `--surface-0`、純色不疊光暈；五系的點是分支色（`--branch` 的供應者列了 `.ht-nodes`）；
   **亮著的那條鏈是共用元件（`components.css`）裡唯一的金色**——它是畫布的縮影，跟 `/tree` 選取時同一個顏色。
   `tests/styles/gold.test.ts` 把這個檔裡的金色鎖在 `.ht-lit` 與 `.ht-nodes > .ht-on` 兩條規則，別的共用元件不准跟著用。
-  （其他頁自己還沒清掉的金色列在同一支測試的名單上，跟著各頁改版清。）
 - 縮圖的選擇器寫 `.home-tree > svg`（直屬），卡片裡之後若放進別的 `<svg>` 才不會被撐成整張卡片寬。
 - 入口卡張數固定，欄數直接寫（桌機一列、≤720px 兩欄），不用 `auto-fill`／`auto-fit`（理由在 `components.css`）。
   增減入口要一起改 `static.spec.ts` 的 `HOME_CTA`／`HOME_CARDS`。
@@ -279,7 +278,8 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
 - **畫布與 `/tree` 共用 `mountCanvasTree(host, data, { obscurers })`，沒有「這是 /sim」的參數**（`obscurers` 各頁量自己的浮層，量法共用 `src/lib/canvas/obscurers.ts` 的 `visibleRects()`）。差異全部由 `setState({ sim })`（`SimPaint`）
   表達——**不要在 `painter.ts` 開分支，也不要在 `MountOptions` 加旗標**。`/tree` 專屬行為在 `tree-canvas.ts`。
 - 狀態色與邊在 `src/lib/canvas/state.ts`（`nodeAlpha`／`edgeAlpha`／`edgeColor`）；`nodeAlpha()` 裡搜尋淡出要排在
-  選取與未取得**前面**。等級牌是畫的，透明度吃 `nodeAlpha()` 不寫死 1。
+  選取與未取得**前面**。等級牌是畫的，透明度吃 `nodeAlpha()` 不寫死 1；牌寬跟著字走（`BADGE_W` 是下限，「100/100」比它寬），
+  底是 `--surface-3`（`--surface-1` 跟畫布底色分不開）。
 - **決策：「可取得」的節點不發光不變亮**（會誤導成已取得）；下一步只由 `ready` 邊表達。
 - **邊三階**：沒到手暗、兩端都在手上正常亮度（`edgeIsLinked`）、真的走過再加金色（`edgeWasUsed`，前者的子集）。
   `src/lib/sim.ts` 測試守包含關係，畫面由 S18 守。
@@ -302,6 +302,7 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
 - **匯出圖片**：內容版面 `src/lib/sim-image.ts`、畫圖 `src/scripts/sim-export-image.ts`；完整版直接呼叫 `drawStatic()`，
   狀態走 `simPaintFor()` ＋ `exportPaintState()`，**不要為匯出在 `painter.ts` 開分支**，走過的邊只改
   `src/lib/sim-paint.ts`。出圖前 `AssetStore.settled()`；像素要 < `IOS_MAX_CANVAS_AREA`（`sim-image.test.ts`）。S32–S34 守。
+  匯出腳本自己畫的字（標題、分支小標、`Lv.`）不用金色（`gold.test.ts` 守）；完整版裡的金線是 `drawStatic()` 畫的前置鏈，留著。
 - **E2E 挑節點挑「初始就可解鎖」那幾顆**（前置只有起始骰子），座標問 `window.__tree.nodeScreenRect(id)` 再用真滑鼠點；
   安全點擊區兩個方向都要算，且只扣現在真的看得見的遮蔽物（`sim.spec.ts` 註解）。
 

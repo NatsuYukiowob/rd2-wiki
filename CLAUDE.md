@@ -224,7 +224,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 | 浮層的影子 | `--face-float` |
 | 排印 | `--font`、`--font-num`、`--ls-label` |
 
-- **表面分層**：卡片、面板、下拉 `--surface-1`；次按鈕與面裡再亮一階的東西 `--surface-2`；選中 `--surface-3`；
+- **表面分層**：卡片、面板、下拉、浮在畫布上的工具列 `--surface-1`；次按鈕與面裡再亮一階的東西 `--surface-2`；選中 `--surface-3`；
   `--surface-0` 只給凹進去的元素（比卡片低一階）。導覽列與篩選列是不透明的 `--bg`；導覽列底下有一條線，篩選列不畫線。
 - **共用元件的面是純色**（`.card`／`.row-card`／`.btn`／`.seg`／`.chip`）：沒有漸層、亮邊、厚度，靜止時沒有 box-shadow；
   hover 是框線亮一階，**不位移**。`--face-float` 只給浮在內容或畫布上的面（面板、下拉、工具列）；
@@ -232,8 +232,9 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 - **框線跟著它落在哪個面上選**：落在 `--surface-2` 上的一律 `--border-strong`（`--border` 疊上去等於沒畫，D23 守）；
   `--border` 只給 `--bg` 與 `--surface-1`。改之前量元素實際落在哪個面，不要照選擇器猜。
 - **介面沒有強調色**：選中、目前分頁、主按鈕都靠明暗（`--fg`／`--muted`／亮一階的面）。金色只留給畫布的選取與前置鏈，
-  以及首頁縮圖裡亮著的那條鏈（畫布的縮影）；還提到 `--gold` 的檔案被 `tests/styles/gold.test.ts` 鎖成名單（完全相等，註解裡提到也算），
-  清掉一頁就從名單刪一行。`components.css` 在名單上只為了首頁縮圖，同一支測試另外把它鎖在兩條規則。
+  以及首頁縮圖裡亮著的那條鏈（畫布的縮影）；還提到 `--gold` 的檔案被 `tests/styles/gold.test.ts` 鎖成名單（完全相等，註解裡提到也算）：
+  只剩 token 的定義、畫布讀它的 `theme.ts`、首頁縮圖所在的 `components.css`（同一支測試另外把它鎖在兩條規則）。各頁自己的樣式不准再用，名單不該變長。
+  `/sim` 匯出圖是 canvas 畫的、顏色走 `theme` 物件，名單掃不到，同一支測試另有一條擋它自己畫的字用 `theme.gold`。
 - **連結＝`--fg`＋一條 `--muted` 的底線**（`base.css`，底線是唯一的記號，不能再淡，ST11）；不是內文的連結（卡片、導覽列、`.btn`）在自己的規則裡 `text-decoration: none`。
 - **連結後面不接箭頭圖示**（決策）：內文連結靠底線、整張可點的卡片靠 hover 的框，都不再另外畫箭頭（ST4b 守；`ICONS` 裡也沒有前進箭頭了）。開頭的返回圖示（`ICONS.back`）不算。
 - ⚠️ **`--fs-xs`（12px）的中文不准加 `font-weight: 600`**；粗體中文最小 `--fs-sm`。
