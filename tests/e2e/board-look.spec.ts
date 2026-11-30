@@ -229,6 +229,32 @@ test('BL8. 盤面的三種高亮不用金色：落點是白框、加成來源是
   expect([o.style, o.color], '目標格不是綠色虛線').toEqual(['dashed', await tokenColor(page, '--bonus')]);
 });
 
+test('BL9. 格子上的數字不用金色：骰點與指定過的角標是 --fg、未指定的角標是 --muted、強化等級是 --fg', async ({ page }) => {
+  await page.goto('/board');
+  const fg = await tokenColor(page, '--fg');
+  await page.locator('#deck-row .deck-dice[data-slot="0"]').click();
+  await page.locator('.picker-dice[data-dice-id="2503"]').click();   // 齒輪二階：放上去就有角標
+  const src = (await page.locator('#deck-row .deck-dice[data-slot="0"]').boundingBox())!;
+  const dst = (await page.locator('#board-grid .board-cell[data-index="6"]').boundingBox())!;
+  await page.mouse.move(src.x + src.width / 2, src.y + src.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(dst.x + dst.width / 2, dst.y + dst.height / 2, { steps: 12 });
+  await page.mouse.up();
+  const cell = page.locator('#board-grid .board-cell[data-index="6"]');
+  const color = (sel: string) => page.locator(sel).first().evaluate(el => getComputedStyle(el).color);
+  expect(await color('#board-grid .board-cell[data-index="6"] .cell-pips'), '骰點不是 --fg').toBe(fg);
+  expect(await color('#deck-row .sp-value'), '強化等級不是 --fg').toBe(fg);
+  const badge = cell.locator('.cell-badge');
+  await expect(badge, '前提：齒輪二階有角標，而且一開始是未指定').toHaveClass(/\bunset\b/);
+  expect(await badge.evaluate(el => getComputedStyle(el).color), '未指定的角標不是 --muted').toBe(await tokenColor(page, '--muted'));
+  const b = (await badge.boundingBox())!;
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(badge, '前提：按一下角標就指定了').not.toHaveClass(/\bunset\b/);
+  expect(await badge.evaluate(el => getComputedStyle(el).color), '指定過的角標不是 --fg').toBe(fg);
+});
+
 test('BL6. 高對比：加成來源格（.buff-src）的內框仍然看得見', async ({ page }) => {
   // 2026-09-24 review：.buff-src 只靠 box-shadow 畫內框，forced-colors 會把 box-shadow 拿掉——
   // 卡片開著時「誰加成了這一格」在高對比下整個看不到（目標格的虛線 outline 留得住）。
