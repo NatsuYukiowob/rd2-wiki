@@ -458,8 +458,9 @@ a.row-card:active {
   align-items: center;
   gap: var(--space-1);
   padding: var(--space-1) var(--space-3);
-  /* 沒選：透明底，只有一條框。它會落在頁面底色上，也會落在工具列（--surface-2）上，
-     所以框用亮一階的那條（疊 --surface-2 仍有 1.42）。 */
+  /* 沒選：透明底，只有一條框。它會落在頁面底色上，也會落在工具列（--surface-1）上；
+     有自己底色的用法（`/tree` 手機分支列上的跳轉鈕是 --surface-2）也共用這條框，
+     所以用亮一階的那條（疊 --surface-2 仍有 1.42）。 */
   background: transparent;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-md);
