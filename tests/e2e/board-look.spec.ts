@@ -156,7 +156,7 @@ test('BL4. 骰點與強化的步進鈕是 SVG 圖示，不是 ◀ ▶ 文字；�
   await expect(page.locator('#deck-row .step')).toHaveCount(10);
 });
 
-test('BL5. 明細是 .panel；骰盤格是凹槽（徑向漸層＋內陰影）、底板是 --surface-0', async ({ page }) => {
+test('BL5. 明細是 .panel；骰盤格是平的面加一圈框、底板是 --surface-0', async ({ page }) => {
   await page.goto('/board');
   const panel = await page.locator('#dice-detail .detail-box').evaluate(el => {
     const s = getComputedStyle(el);
@@ -167,14 +167,25 @@ test('BL5. 明細是 .panel；骰盤格是凹槽（徑向漸層＋內陰影）�
   expect(panel.radius).toBe('12px');
   expect(panel.shadow, '明細面板沒有 --face-float').not.toBe('none');
 
-  const cell = await page.locator('#board-grid .board-cell').first().evaluate(el => {
-    const s = getComputedStyle(el);
-    return { img: s.backgroundImage, shadow: s.boxShadow };
-  });
-  expect(cell.img, '骰盤格不是徑向漸層的凹槽').toContain('radial-gradient');
-  expect(cell.shadow, '骰盤格沒有內陰影').toContain('inset');
-  expect(await page.locator('#board-grid').evaluate(el => getComputedStyle(el).backgroundColor), '底板不是 --surface-0')
-    .toBe(await tokenColor(page, '--surface-0'));
+  // 兩盤都量：隊友盤預設藏著，測試平常只碰得到 #board-grid，兩盤的格子卻是同一條規則。
+  for (const grid of ['#board-grid', '#partner-grid']) {
+    if (grid === '#partner-grid') await page.locator('#board-coop-mode [data-coop="on"]').click();
+    const cells = await page.locator(`${grid} .board-cell`).evaluateAll(els => els.map(el => {
+      const s = getComputedStyle(el);
+      return { img: s.backgroundImage, bg: s.backgroundColor, shadow: s.boxShadow, border: s.borderTopColor, bw: s.borderTopWidth };
+    }));
+    expect(cells.length, `${grid} 的格子數`).toBe(15);
+    for (const c of cells) {
+      expect(c.img, `${grid} 的格子還有漸層`).toBe('none');
+      expect(c.shadow, `${grid} 的格子還有陰影`).toBe('none');
+      expect(c.bg, `${grid} 的格子底色不是 --surface-1`).toBe(await tokenColor(page, '--surface-1'));
+      expect(c.border, `${grid} 的格子框不是 --border`).toBe(await tokenColor(page, '--border'));
+      // 框寬是盤面尺寸的一部分（B52 的首屏只剩一兩像素），也是 .drop-target 換框色的管道。
+      expect(c.bw, `${grid} 的格子框寬變了，盤面尺寸會跟著動`).toBe('1px');
+    }
+    expect(await page.locator(grid).evaluate(el => getComputedStyle(el).backgroundColor), `${grid} 的底板不是 --surface-0`)
+      .toBe(await tokenColor(page, '--surface-0'));
+  }
 });
 
 test('BL6. 高對比：加成來源格（.buff-src）的內框仍然看得見', async ({ page }) => {
