@@ -208,7 +208,7 @@ const optional = [...ctx.optional]
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-2) var(--space-3);
-    background: var(--surface-2);
+    background: var(--surface-1);
     border-right: 1px solid var(--border-strong);
     border-bottom: 1px solid var(--border-strong);
     border-bottom-right-radius: var(--r-md);
@@ -220,9 +220,9 @@ const optional = [...ctx.optional]
     padding: var(--space-1) var(--space-2);
     font-size: var(--fs-md);
     color: var(--fg);
-    background: var(--surface-1);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--r-sm);
+    background: var(--surface-0);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
   }
 
   /* 桌機：工具列的內距與搜尋框的高度跟 /tree 的 #toolbar 同一組數字（tree.astro）。瀏覽／模擬切換
@@ -267,9 +267,9 @@ const optional = [...ctx.optional]
       width: calc(var(--sim-search-w) + 2px);
       padding: var(--space-2) 0 var(--space-2) var(--sim-search-w);
       font: inherit;
-      background: var(--bg);
+      background: var(--surface-0);
       border-color: var(--border);
-      border-radius: var(--r-xs);
+      border-radius: var(--r-md);
       cursor: pointer;
     }
     #sim-toolbar #sim-search:focus {
@@ -279,9 +279,9 @@ const optional = [...ctx.optional]
       padding-right: var(--space-3);
       cursor: text;
     }
-    /* 收起來時字看不到：有字的話換金框，提示「搜尋還在作用」（畫布上不符合的節點是淡的）。 */
+    /* 收起來時字看不到：有字的話框亮一階，提示「搜尋還在作用」（畫布上不符合的節點是淡的）。 */
     #sim-toolbar #sim-search:not(:focus, :placeholder-shown) {
-      border-color: var(--gold);
+      border-color: var(--muted);
     }
   }
 
@@ -294,7 +294,7 @@ const optional = [...ctx.optional]
      而且連手機 sheet 的把手（#sim-sheet-close，不是 .btn）一起蓋到。 */
 
   /* 勾了幾顆初始骰子。⚠️ 這個徽章**一直存在**，沒勾時顯示 0 而不是收起來——只在有值時才
-     長出來的話按鈕寬度會隨狀態跳動（同 /tree 金點那條）。 */
+     長出來的話按鈕寬度會隨狀態跳動（同 /tree 篩選鈕的圓點那條）。 */
   .sim-count {
     display: inline-block;
     min-width: 1.4em;
@@ -325,10 +325,10 @@ const optional = [...ctx.optional]
        桌機用不到這個夾制（100vw − 兩側邊距 ≥ 697px > 352px），computed style 不變。 */
     max-width: min(22rem, calc(100vw - var(--space-3) * 2));
     padding: var(--space-3);
-    background: var(--surface-2);
+    background: var(--surface-1);
     border: 1px solid var(--border-strong);
     border-radius: var(--r-md);
-    box-shadow: var(--shadow-3);
+    box-shadow: var(--face-float);
   }
 
   .sim-menu-body .note {
@@ -350,10 +350,10 @@ const optional = [...ctx.optional]
     max-height: calc(100dvh - var(--space-5) * 2);
     padding: var(--space-4);
     color: var(--fg);
-    background: var(--surface-2);
+    background: var(--surface-1);
     border: 1px solid var(--border-strong);
     border-radius: var(--r-lg);
-    box-shadow: var(--shadow-3);
+    box-shadow: var(--face-float);
   }
 
   #sim-image-dialog::backdrop {
@@ -477,7 +477,7 @@ const optional = [...ctx.optional]
     padding-bottom: var(--space-2);
     font-size: var(--fs-base);
     font-weight: 600;
-    border-bottom: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border);
   }
 
   /* 對照持有資源：跟上面三列合計同一種列（.sim-total-row），用一條細線隔開。
@@ -486,7 +486,7 @@ const optional = [...ctx.optional]
   #sim-totals #sim-gap {
     margin: var(--space-2) 0 0;
     padding-top: var(--space-2);
-    border-top: 1px dashed var(--border-strong);
+    border-top: 1px dashed var(--border);
   }
 
   #sim-gap .is-short dd {
@@ -501,7 +501,7 @@ const optional = [...ctx.optional]
   #sim-detail {
     margin-top: var(--space-4);
     padding-top: var(--space-3);
-    border-top: 1px solid var(--border-strong);
+    border-top: 1px solid var(--border);
   }
 
   #sim-detail h3 {
@@ -559,7 +559,7 @@ const optional = [...ctx.optional]
   .sim-level {
     margin-top: var(--space-3);
     padding-top: var(--space-3);
-    border-top: 1px solid var(--border-strong);
+    border-top: 1px solid var(--border);
   }
 
   .sim-level-row {
@@ -627,7 +627,7 @@ const optional = [...ctx.optional]
     background: var(--surface-1);
     border: 1px solid var(--border-strong);
     border-radius: var(--r-lg);
-    box-shadow: var(--shadow-3);
+    box-shadow: var(--face-float);
   }
 
   .sim-modal-head {
@@ -688,11 +688,11 @@ const optional = [...ctx.optional]
     z-index: 30;
     margin: 0;
     padding: var(--space-2) var(--space-4);
-    color: var(--bg);
+    color: var(--fg);
     font-size: var(--fs-md);
-    background: var(--gold);
-    border-radius: var(--r-pill);
-    box-shadow: var(--shadow-2);
+    background: var(--surface-3);
+    border-radius: var(--r-md);
+    box-shadow: var(--face-float);
     transform: translateX(-50%);
     /* 只是告知，不接點擊：它浮在畫布與抽屜上，接了就會吃掉底下那一下（「已取得」的 toast 正好
        蓋在手機抽屜的主按鈕上，2026-09-29 S26 抓到）。 */
@@ -895,7 +895,7 @@ const optional = [...ctx.optional]
     #sim-panel > footer {
       margin-top: var(--space-4);
       padding-top: var(--space-3);
-      border-top: 1px solid var(--border-strong);
+      border-top: 1px solid var(--border);
     }
 
     /* 沒有 JS 時 footer 還留在原處，抽屜（fixed bottom:0）會疊在它上面。
@@ -932,7 +932,7 @@ const optional = [...ctx.optional]
       background: var(--surface-2);
       border: 1px solid var(--border-strong);
       border-radius: var(--r-pill);
-      box-shadow: var(--shadow-3);
+      box-shadow: var(--face-float);
       place-items: center;
       transition: transform var(--t-press) var(--e-out);
     }
