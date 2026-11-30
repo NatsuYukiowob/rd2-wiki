@@ -188,6 +188,47 @@ test('BL5. 明細是 .panel；骰盤格是平的面加一圈框、底板是 --su
   }
 });
 
+test('BL8. 盤面的三種高亮不用金色：落點是白框、加成來源是灰色內框、加成目標是綠色虛線；焦點框不被蓋掉', async ({ page }) => {
+  await page.goto('/board');
+  const fg = await tokenColor(page, '--fg');
+  const muted = await tokenColor(page, '--muted');
+  // 落點：選一顆骰子，從組合列拖到第 3 格上方不放開。
+  await page.locator('#deck-row .deck-dice[data-slot="0"]').click();
+  await page.locator('.picker-dice').first().click();
+  const src = (await page.locator('#deck-row .deck-dice[data-slot="0"]').boundingBox())!;
+  const dst = (await page.locator('#board-grid .board-cell[data-index="3"]').boundingBox())!;
+  await page.mouse.move(src.x + src.width / 2, src.y + src.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(dst.x + dst.width / 2, dst.y + dst.height / 2, { steps: 12 });
+  const drop = page.locator('#board-grid .board-cell.drop-target');
+  await expect(drop, '前提：拖到格子上方時有落點高亮').toHaveCount(1);
+  const d = await drop.evaluate(el => { const s = getComputedStyle(el); return { border: s.borderTopColor, bg: s.backgroundColor }; });
+  expect(d.border, '落點的框不是 --fg').toBe(fg);
+  expect(d.bg, '落點的底不是 --surface-3').toBe(await tokenColor(page, '--surface-3'));
+  await page.mouse.up();
+
+  // 來源／目標：直接掛 class（怎麼掛上去由 board.spec 的 B40 驗），這裡只看長相。
+  // 來源格同時拿到鍵盤焦點：混用輸入時（焦點停在這格、滑鼠點別格開卡片）兩圈會疊在同一格。
+  const cell = page.locator('#board-grid .board-cell').nth(7);
+  await cell.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await cell.evaluate(el => el.classList.add('buff-src'));
+  const s = await cell.evaluate(el => {
+    const c = getComputedStyle(el);
+    return { shadow: c.boxShadow, outline: c.outlineColor, style: c.outlineStyle, fv: el.matches(':focus-visible') };
+  });
+  expect(s.shadow, '來源格沒有內框').toContain('inset');
+  expect(s.shadow, '來源格的內框不是 --muted').toContain(muted);
+  expect(s.fv, '前提：這一格有鍵盤焦點').toBe(true);
+  expect([s.style, s.outline], '來源格同時是焦點格時，焦點框被換掉了').toEqual(['solid', fg]);
+
+  const other = page.locator('#board-grid .board-cell').nth(8);
+  await other.evaluate(el => el.classList.add('buff-dst'));
+  const o = await other.evaluate(el => { const c = getComputedStyle(el); return { color: c.outlineColor, style: c.outlineStyle }; });
+  expect([o.style, o.color], '目標格不是綠色虛線').toEqual(['dashed', await tokenColor(page, '--bonus')]);
+});
+
 test('BL6. 高對比：加成來源格（.buff-src）的內框仍然看得見', async ({ page }) => {
   // 2026-09-24 review：.buff-src 只靠 box-shadow 畫內框，forced-colors 會把 box-shadow 拿掉——
   // 卡片開著時「誰加成了這一格」在高對比下整個看不到（目標格的虛線 outline 留得住）。

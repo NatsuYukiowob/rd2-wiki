@@ -412,14 +412,14 @@
   z-index: 50;
   opacity: 0.85;
 }
-.board-cell.drop-target { border-color: var(--gold); background: var(--surface-3); }
-/* 卡片開著時的盤面加成高亮（src/scripts/board.ts 的 renderHighlights()）：給這顆加成的格子畫內框實線金、
+.board-cell.drop-target { border-color: var(--fg); background: var(--surface-3); }
+/* 卡片開著時的盤面加成高亮（src/scripts/board.ts 的 renderHighlights()）：給這顆加成的格子畫灰色的內框實線（--muted：比外圈的焦點框暗一階，兩圈疊在同一格時分得出來）、
    這顆加成到的格子畫虛線綠框（綠＝卡片括號的「拿到加成」）。兩種畫在不同層（box-shadow／outline），
    同一格兩者都成立時（例：兩顆相鄰的光互相加）兩個都看得到。
    ⚠️ 不動 border：border-color 是拖曳落點 .drop-target 的管道。
    ⚠️ 虛線目標框排除 :focus-visible：它的具體度 (0,2,0) 高過焦點框 (0,1,0)，而混用輸入時（鍵盤焦點停在 B 格、
    滑鼠點 A 格的光——pointerdown 的 preventDefault 讓焦點留在 B）目標格可能正是焦點格，焦點框不能被虛線換掉。 */
-.board-cell.buff-src { box-shadow: inset 0 0 0 var(--space-h) var(--gold); }
+.board-cell.buff-src { box-shadow: inset 0 0 0 var(--space-h) var(--muted); }
 .board-cell.buff-dst:not(:focus-visible) { outline: var(--space-h) dashed var(--bonus); outline-offset: calc(-1 * var(--space-1)); }
 /* 高對比模式把 box-shadow 整個拿掉，來源格的內框實線就消失了（目標格的虛線 outline 留得住）。
    改用 ::after 的 border 畫同一圈內框：border 在高對比下保留，色用系統的 Highlight（BL6）。 */
