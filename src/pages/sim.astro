@@ -464,7 +464,10 @@ const optional = [...ctx.optional]
     font-size: var(--fs-md);
   }
 
+  /* 標籤不准被擠：數字很長時（合計帶到兩種超越核心）dd 會把 dt 擠到剩一個字寬，
+     「總計」直著排成兩行。要換行的是數字那一格。 */
   .sim-total-row dt {
+    flex: none;
     color: var(--muted);
   }
 
