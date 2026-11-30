@@ -288,7 +288,7 @@ a.row-card:active {
   padding: var(--space-3);
   background: var(--surface-0);
 }
-/* ⚠️ 只選直屬的那張圖：說明文字裡之後若放進別的 <svg>，寫成 `.home-tree svg` 會把它撐成整張卡片寬。 */
+/* ⚠️ 只選直屬的那張圖：卡片裡之後若放進別的 <svg>，寫成 `.home-tree svg` 會把它撐成整張卡片寬。 */
 .home-tree > svg {
   display: block;
   width: 100%;
@@ -326,13 +326,6 @@ a.row-card:active {
   stroke-width: 6;
 }
 /* 說明文字在圖的下面、正常排版（不疊在圖上）：名字長一點或字放大時自己換行，不會壓到最底下的節點。 */
-.home-tree-cap {
-  display: block;
-  margin: var(--space-1) var(--space-1) 0;
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  text-align: right;
-}
 
 /* 縮圖的顏色就是內容（哪一系、哪一條鏈亮著）：高對比模式下連結的底會被換成系統的底色（可能是白的），
    深色上才看得清楚的點就糊掉了。所以那張圖自己不讓系統重新著色、自己帶深色的底，比照畫布頁的 #canvas-host。
