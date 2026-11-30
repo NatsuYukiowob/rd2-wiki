@@ -60,7 +60,6 @@ function palette() {
     border: cssVar('--border', '#2a2a31'),
     fg: cssVar('--fg', '#ececf1'),
     muted: cssVar('--muted', '#9b9ba8'),
-    gold: cssVar('--gold', '#ffd66f'),
   };
 }
 
@@ -163,7 +162,7 @@ export async function renderShareImage(input: ExportInput): Promise<HTMLCanvasEl
         ctx.drawImage(img, ir.x, ir.y, ir.w, ir.h);
       }
       if (!input.hidePips) {
-        ctx.fillStyle = COLORS.gold;
+        ctx.fillStyle = COLORS.fg;
         ctx.font = `600 26px ${FONT_STACK}`;
         ctx.textAlign = 'right';
         ctx.fillText(String(p.pips), box.x + box.w - 10, box.y + box.h - 18);
@@ -179,7 +178,7 @@ export async function renderShareImage(input: ExportInput): Promise<HTMLCanvasEl
         ctx.strokeStyle = COLORS.borderStrong;
         ctx.lineWidth = 2;
         ctx.stroke();
-        ctx.fillStyle = COLORS.gold;
+        ctx.fillStyle = COLORS.fg;
         ctx.font = `600 26px ${FONT_STACK}`;
         ctx.textAlign = 'center';
         ctx.fillText(badge.glyph, r.x + r.w / 2, r.y + r.h / 2);
@@ -208,7 +207,7 @@ export async function renderShareImage(input: ExportInput): Promise<HTMLCanvasEl
         const ir = iconRect(box, img.naturalWidth, img.naturalHeight, 0.72);
         ctx.drawImage(img, ir.x, ir.y, ir.w, ir.h);
       }
-      ctx.fillStyle = COLORS.gold;
+      ctx.fillStyle = COLORS.fg;
       ctx.font = `600 22px ${FONT_STACK}`;
       ctx.textAlign = 'right';
       ctx.fillText(String(p.pips), box.x + box.w - 8, box.y + box.h - 14);

@@ -94,11 +94,11 @@
   font-size: var(--fs-sm);
 }
 .pips-value { min-width: 1.5rem; text-align: center; }
-/* 強化值：金色、等寬數字。min-width 要容得下「Lv.15」，否則 Lv.1 → Lv.15 時整條組合列變寬（B15b）。 */
+/* 強化值：等寬數字。min-width 要容得下「Lv.15」，否則 Lv.1 → Lv.15 時整條組合列變寬（B15b）。 */
 .sp-value {
   min-width: 5ch;
   text-align: center;
-  color: var(--gold);
+  color: var(--fg);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -347,11 +347,13 @@
   right: var(--space-1);
   bottom: var(--space-h);
   font-size: var(--fs-sm);
-  color: var(--gold);
+  color: var(--fg);
+  /* 數字壓在骰子圖的角落上，沒有顏色幫忙時靠粗細撐；跟分享圖畫的骰點同一個字重。 */
+  font-weight: 600;
 }
 /* 角標（2b）：7 骰點以下的排序骰子（方向）與齒輪二階（種類）。它是格子按鈕裡的 span、不是另一顆按鈕
    （不巢狀按鈕）——點它的判定在 src/scripts/board.ts 的 endDrag()：pointerdown 落在角標、沒拖動＝循環。
-   「?」＝未指定，用 --muted 跟指定過的金色分開。不受「隱藏星數」影響：方向是擺位資訊，不是星數。 */
+   「?」＝未指定，用 --muted 跟指定過的（--fg）分開。不受「隱藏星數」影響：方向是擺位資訊，不是星數。 */
 .board-cell .cell-badge {
   position: absolute;
   left: var(--space-h);
@@ -361,7 +363,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--r-sm);
   background: var(--surface-2);
-  color: var(--gold);
+  color: var(--fg);
   font-size: var(--fs-sm);
   line-height: 1.5;
   text-align: center;
