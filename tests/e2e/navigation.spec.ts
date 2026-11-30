@@ -17,9 +17,11 @@ for (const [width, height] of [[390, 844], [430, 932]]) {
       n.addEventListener('click', () => events.push(`click:${(n as HTMLDetailsElement).open}`));
       n.addEventListener('toggle', () => events.push(`toggle:${(n as HTMLDetailsElement).open}`));
     });
-    expect(await links.evaluate(n => n.scrollWidth > n.clientWidth)).toBe(true);
+    // 連結列在這兩個寬度塞得下（塞不下的 320px 由 chrome.spec 的 D13 守）；哪天又塞不下了，先捲到底再開下拉，
+    // 下面量的是「捲過之後下拉還在不在原位、點不點得到」。
+    const overflowing = await links.evaluate(n => n.scrollWidth > n.clientWidth);
     await links.evaluate(n => { n.scrollLeft = n.scrollWidth; });
-    expect(await links.evaluate(n => n.scrollLeft)).toBeGreaterThan(0);
+    if (overflowing) expect(await links.evaluate(n => n.scrollLeft), '連結列塞不下卻捲不動').toBeGreaterThan(0);
     await summary.tap();
     await expect(details).toHaveAttribute('open', '');
     const metrics = await panel.evaluate(menu => {

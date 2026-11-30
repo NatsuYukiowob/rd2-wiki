@@ -38,7 +38,7 @@ const PAGES = [
   { request: '/events/rift-sweep-2026', canonical: `${SITE}/events/rift-sweep-2026/`, name: '裂縫大掃除' },
   { request: '/events/exploration-bingo-2026', canonical: `${SITE}/events/exploration-bingo-2026/`, name: '探索賓果活動' },
   { request: '/events/chuseok-2026', canonical: `${SITE}/events/chuseok-2026/`, name: '中秋賞月活動' },
-  { request: '/sim', canonical: `${SITE}/sim/`, name: '骰子樹-模擬器(beta)' },
+  { request: '/sim', canonical: `${SITE}/sim/`, name: '骰子樹模擬器' },
   { request: '/guide', canonical: `${SITE}/guide/`, name: '總覽' },
   { request: '/guide/keywords', canonical: `${SITE}/guide/keywords/`, name: '遊戲名詞' },
   { request: '/about', canonical: `${SITE}/about/`, name: '貢獻' },

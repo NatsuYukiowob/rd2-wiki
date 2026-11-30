@@ -33,12 +33,12 @@
   自己跟上。亮著的前置鏈走 `computeSelection()`，示範節點寫在 `index.astro`。樞紐到起手骰的放射線不在 `edges` 裡，
   幾何那邊另外畫（`tests/lib/home-tree.test.ts` 守線段數）；樞紐與放射線不亮，跟 `/tree` 選了節點時一樣。
 - 縮圖的連結是 `/tree/`，不帶 `?node=`（首頁不連出跟 canonical 不同的網址變體；ST4e 斷言的就是這個 href，要改兩邊一起改）。
-  連結的名字是底下那行看得見的說明文字，不另寫 `aria-label`（寫成「打開骰子樹」會跟旁邊的按鈕同名）。
+  卡片裡沒有看得見的字（決策：縮圖底下不放說明文字），連結的名字由 `aria-label` 給（寫成「打開骰子樹」會跟旁邊的按鈕同名）。
 - **縮圖的顏色**：底是凹下去的 `--surface-0`、純色不疊光暈；五系的點是分支色（`--branch` 的供應者列了 `.ht-nodes`）；
   **亮著的那條鏈是共用元件（`components.css`）裡唯一的金色**——它是畫布的縮影，跟 `/tree` 選取時同一個顏色。
   `tests/styles/gold.test.ts` 把這個檔裡的金色鎖在 `.ht-lit` 與 `.ht-nodes > .ht-on` 兩條規則，別的共用元件不准跟著用。
   （其他頁自己還沒清掉的金色列在同一支測試的名單上，跟著各頁改版清。）
-- 縮圖的選擇器寫 `.home-tree > svg`（直屬），說明文字裡之後若放進別的 `<svg>` 才不會被撐成整張卡片寬。
+- 縮圖的選擇器寫 `.home-tree > svg`（直屬），卡片裡之後若放進別的 `<svg>` 才不會被撐成整張卡片寬。
 - 入口卡張數固定，欄數直接寫（桌機一列、≤720px 兩欄），不用 `auto-fill`／`auto-fit`（理由在 `components.css`）。
   增減入口要一起改 `static.spec.ts` 的 `HOME_CTA`／`HOME_CARDS`。
 - 高對比模式下**只有那張圖**（`.home-tree > svg`）`forced-color-adjust: none` 並自己帶深色的底（顏色就是內容），

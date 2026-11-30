@@ -265,7 +265,7 @@ test('D12. 篩選切換鈕換行時列與列之間有縫，而且焦點框不被
 });
 
 test('D13. 窄螢幕：導覽列自己橫向捲動，不換行也不把整份文件推寬', { tag: '@mobile' }, async ({ page, isMobile }) => {
-  // 2026-08-23 加了第六個入口「骰子樹-模擬器(beta)」之後，六項在 320px 要 389px，塞不下。
+  // 2026-08-23 加了第六個入口之後，六項在 320px 塞不下（那一項後來改名「模擬器」，360px 起又塞得下了，320px 仍然不行）。
   // 裁決（Yuki 指定）是「讓他可以左右拖動即可」——但捲的必須是**導覽列自己**：
   // 讓整份文件橫捲會踩到 /board 的 B13（320／360／390／412 都不得出現橫向捲動），
   // 而 D9 的「永遠一行」也還要成立。
@@ -277,13 +277,20 @@ test('D13. 窄螢幕：導覽列自己橫向捲動，不換行也不把整份文
       const nav = document.getElementById('site-nav')!;
       return {
         docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        navScrollable: nav.querySelector('.nav-links')!.scrollWidth > nav.querySelector('.nav-links')!.clientWidth,
+        overflowing: nav.querySelector('.nav-links')!.scrollWidth > nav.querySelector('.nav-links')!.clientWidth,
+        overflowX: getComputedStyle(nav.querySelector('.nav-links')!).overflowX,
         rows: new Set([...nav.querySelectorAll('.nav-links > a, :scope > a, :scope > .nav-menu > summary')]
           .map(n => Math.round(n.getBoundingClientRect().top))).size,
       };
     });
     expect(r.docOverflow, `寬度 ${w}px 時整份文件出現橫向捲動`).toBeLessThanOrEqual(0);
-    expect(r.navScrollable, `寬度 ${w}px 時導覽列自己捲不動，後面的入口就摸不到了`).toBe(true);
+    // 塞得下的寬度不用捲；塞不下時必須是連結列自己能捲，否則後面的入口摸不到。
+    expect(r.overflowX, `寬度 ${w}px 時連結列不是自己捲動的盒子`).toBe('auto');
+    if (w === 320) {
+      expect(r.overflowing, '320px 應該塞不下（正向控制：少了它，下面那句捲動永遠不會被驗到）').toBe(true);
+      const moved = await page.evaluate(() => { const l = document.querySelector<HTMLElement>('#site-nav .nav-links')!; l.scrollLeft = l.scrollWidth; const x = l.scrollLeft; l.scrollLeft = 0; return x; });
+      expect(moved, '320px 時連結列捲不動，後面的入口就摸不到了').toBeGreaterThan(0);
+    }
     expect(r.rows, `寬度 ${w}px 時導覽列折成 ${r.rows} 列`).toBe(1);
   }
 

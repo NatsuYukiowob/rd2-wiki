@@ -14,7 +14,6 @@ const changelog = changelogRaw as Changelog;
 // 首頁只放最新 3 筆。更久以前的東西對「這個站最近有沒有在動」沒有幫助，卻會把首頁撐長，
 // 把底下的入口推到摺線以下。
 const recent = changelog.entries.slice(0, 3);
-const diceCount = data.nodes.filter(n => n.type === 'dice').length;
 
 // 全分支 review I2：純站台功能的更新（例如這一頁本身、/board）常常排在最前面，卻沒有資料
 // 版本可言——recent 的前 3 筆完全可能一筆帶 data 的都沒有。跟規則 20（src/lib/changelog.ts
@@ -43,9 +42,7 @@ const thumb = buildHomeTree(data, chain);
     <div class="home-top">
       <div class="home-intro">
         <h1 class="page-head">Random Dice 2 wiki</h1>
-        <p class="home-tagline">
-          點一顆節點，整條前置鏈亮起來，要花多少核心與金幣一次算給你。{diceCount} 顆骰子的數值與覺醒也都查得到。
-        </p>
+        <p class="home-tagline">Random Dice 2 非官方 wiki</p>
         {/* 骰子樹與圖鑑是這個站的兩個主要入口，放成按鈕；其餘入口在下面的卡片。
              一頁最多一顆 .btn-pri，給骰子樹。 */}
         <p class="home-cta">
@@ -70,9 +67,9 @@ const thumb = buildHomeTree(data, chain);
       </div>
 
       {/* 整張縮圖是一個連到 /tree/ 的連結。⚠️ 刻意不帶 `?node=`：首頁不連出帶參數的網址變體
-           （跟 canonical 不同的網址越少越好）。圖是裝飾（aria-hidden），連結的名字就是底下那行看得見的
-           說明文字——不另外寫 aria-label：寫成「打開骰子樹」會跟旁邊的按鈕同名，讀屏連聽兩次。 */}
-      <a class="home-tree card" href="/tree/">
+           （跟 canonical 不同的網址越少越好）。圖是裝飾（aria-hidden），卡片裡沒有看得見的字，
+           連結的名字由 aria-label 給——不能寫成「打開骰子樹」：會跟旁邊的按鈕同名，讀屏連聽兩次。 */}
+      <a class="home-tree card" href="/tree/" aria-label={`${spot.name}的前置鏈：${chain.size} 個節點`}>
         <svg viewBox={thumb.viewBox} aria-hidden="true" focusable="false">
           <path class="ht-edge" d={thumb.dim} />
           {thumb.lit && <path class="ht-lit" d={thumb.lit} />}
@@ -85,7 +82,6 @@ const thumb = buildHomeTree(data, chain);
           ))}
           {thumb.hub && <circle class="ht-hub" cx={thumb.hub.x} cy={thumb.hub.y} r={thumb.hub.r} />}
         </svg>
-        <span class="home-tree-cap">{spot.name}的前置鏈：{chain.size} 個節點</span>
       </a>
     </div>
 

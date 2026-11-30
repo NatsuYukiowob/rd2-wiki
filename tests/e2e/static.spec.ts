@@ -122,7 +122,7 @@ const HOME_CARDS = ['/board/', '/sim/', '/events/', '/guide/'];
 /** 首頁上「字被裁掉」的元素：內容比盒子寬就是被裁或撐出去了。回傳被裁的選擇器清單。 */
 const clippedOnHome = (page: import('@playwright/test').Page): Promise<string[]> => page.evaluate(() => {
   const out: string[] = [];
-  for (const sel of ['.home-card h2', '.home-card p', '.home-tagline', '.home-cta a.btn', '.home-tree-cap', '#version-info']) {
+  for (const sel of ['.home-card h2', '.home-card p', '.home-tagline', '.home-cta a.btn', '#version-info']) {
     document.querySelectorAll<HTMLElement>(sel).forEach((el, i) => {
       if (el.scrollWidth > el.clientWidth + 1) out.push(`${sel}[${i}] ${el.scrollWidth}>${el.clientWidth}`);
     });
@@ -136,6 +136,8 @@ test('ST4. 首頁主視覺兩顆按鈕＋4 張入口卡依序排好，320／280p
   expect(await cta.evaluateAll(els => els.map(el => el.getAttribute('href')))).toEqual(HOME_CTA);
   await expect(page.locator('.btn-pri'), '一頁最多一顆 .btn-pri').toHaveCount(1);
   await expect(page.locator('.home-cta a.btn-pri'), '主按鈕是骰子樹').toHaveAttribute('href', '/tree/');
+  // 標語只有一句站名，不放功能說明（功能由下面的按鈕與入口卡自己講）。
+  await expect(page.locator('.home-tagline')).toHaveText('Random Dice 2 非官方 wiki');
 
   const cards = page.locator('.home-links .home-card');
   await expect(cards).toHaveCount(HOME_CARDS.length);
@@ -176,9 +178,10 @@ test('ST4e. 首頁的骰子樹縮圖：節點一顆不少、前置鏈亮著、�
   expect(lit, '示範前置鏈一顆都沒亮').toBeGreaterThan(3);
   const d = await thumb.locator('path.ht-lit').getAttribute('d');
   expect(d ?? '', '亮起來的線段是空的').toMatch(/^M\d/);
-  // 說明文字照實寫幾個節點，跟亮著的數量是同一個數。
-  await expect(thumb.locator('.home-tree-cap')).toContainText(`${lit} 個節點`);
-  // 連結的名字就是那行看得見的說明，不能跟旁邊「打開骰子樹」的按鈕同名（讀屏會連聽兩次同一句）。
+  // 縮圖底下不放說明文字，整張卡片裡沒有看得見的字。
+  await expect(thumb.locator('.home-tree-cap'), '縮圖的說明文字已經拿掉').toHaveCount(0);
+  await expect(thumb, '縮圖裡有看得見的字').toHaveText('');
+  // 連結的名字由 aria-label 給：照實寫幾個節點（跟亮著的數量是同一個數），不能跟旁邊「打開骰子樹」的按鈕同名（讀屏會連聽兩次同一句）。
   await expect(thumb).toHaveAccessibleName(new RegExp(`${lit} 個節點`));
   await expect(page.getByRole('link', { name: '打開骰子樹' })).toHaveCount(1);
 
@@ -186,8 +189,6 @@ test('ST4e. 首頁的骰子樹縮圖：節點一顆不少、前置鏈亮著、�
     page.locator('.home-intro').boundingBox(), thumb.boundingBox(), page.evaluate(() => document.documentElement.clientWidth)]);
   expect(tree!.width, '縮圖沒有尺寸').toBeGreaterThan(200);
   expect(tree!.x + tree!.width, '縮圖超出視口').toBeLessThanOrEqual(vw + 0.5);
-  const [svg, cap] = await Promise.all([thumb.locator('> svg').boundingBox(), thumb.locator('.home-tree-cap').boundingBox()]);
-  expect(cap!.y, '說明文字疊到圖上了').toBeGreaterThanOrEqual(svg!.y + svg!.height - 0.5);
   const tops = await page.locator('.home-links .home-card').evaluateAll(els => els.map(el => el.getBoundingClientRect().top));
   if (isMobile) {
     expect(tree!.y, '手機：縮圖要在文字下面').toBeGreaterThanOrEqual(intro!.y + intro!.height);
@@ -241,9 +242,8 @@ test('ST4g. 首頁縮圖是一塊凹下去的純色面：五系的點是分支�
   expect(await css('a.home-tree', 'background-image'), '縮圖的底還有漸層（中央的光暈已經拿掉）').toBe('none');
   expect(await css('a.home-tree', 'background-color'), '縮圖的底不是 --surface-0').toBe(c['--surface-0']);
   expect(await css('a.home-tree', 'box-shadow'), '縮圖有影子').toBe('none');
-  expect(await css('a.home-tree', 'text-decoration-line'), '縮圖的說明文字被畫了底線').toBe('none');
+  expect(await css('a.home-tree', 'text-decoration-line'), '縮圖連結被畫了底線').toBe('none');
   expect(await css('a.home-tree', 'border-top-color'), '靜止時的框').toBe(c['--border']);
-  expect(await css('.home-tree-cap', 'color'), '說明文字不是 --muted').toBe(c['--muted']);
   expect(await css('path.ht-edge', 'stroke'), '沒亮的線不是中性色').toBe(c['--border-strong']);
   expect(await css('path.ht-edge', 'fill'), '線段被填色了').toBe('none');
   expect(await css('path.ht-lit', 'stroke'), '亮著的線').toBe(c['--gold']);
