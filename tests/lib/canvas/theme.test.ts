@@ -28,7 +28,7 @@ describe('readTheme', () => {
   it('DEFAULT_THEME 的每個色值都跟 tokens.css 一字不差（預設值只在沒有樣式引擎時用到，漂了沒人會發現）', () => {
     const t = tokenValues();
     const pairs: [keyof typeof DEFAULT_THEME, string][] = [
-      ['bg', '--bg'], ['fg', '--fg'], ['edge', '--edge'], ['gold', '--gold'],
+      ['bg', '--bg'], ['fg', '--fg'], ['muted', '--muted'], ['edge', '--edge'], ['gold', '--gold'],
       ['surface1', '--surface-1'], ['surface3', '--surface-3'], ['borderStrong', '--border-strong'],
       ['font', '--font'], ['fontNum', '--font-num'],
     ];
