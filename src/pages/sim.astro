@@ -470,6 +470,11 @@ const optional = [...ctx.optional]
     flex: none;
     color: var(--muted);
   }
+  /* 一段「圖示＋名稱＋數字」不折行：四種貨幣排不下時換在兩段之間。只管側欄，
+     手機把手那一列高度固定、寬度更窄，照舊讓它自己找地方折。 */
+  #sim-totals .sim-cost-part {
+    white-space: nowrap;
+  }
 
   .sim-total-row dd {
     margin: 0;
