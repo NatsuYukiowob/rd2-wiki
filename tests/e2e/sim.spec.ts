@@ -1071,11 +1071,15 @@ test('S50. 合計列的標籤不折行（數字再長也是標籤一行、數字
       }
       return tops.size;
     };
-    return { label: row.querySelector('dt')!.textContent, dt: count(row.querySelector('dt')!), dd: count(row.querySelector('dd')!) };
+    // 每一段「圖示＋名稱＋數字」自己不折行：要換行只能換在兩段之間，名稱跟它的數字不會被拆到兩行。
+    const parts = [...row.querySelectorAll('dd .sim-cost-part')].map(count);
+    return { label: row.querySelector('dt')!.textContent, dt: count(row.querySelector('dt')!), dd: count(row.querySelector('dd')!), parts };
   }));
   const total = lines.find(l => l.label === '總計')!;
   expect(total.dd, '存檔沒有把總計撐到折行，這條量不到東西（正向控制）').toBeGreaterThan(1);
   for (const l of lines) expect(l.dt, `「${l.label}」被擠成 ${l.dt} 行`).toBe(1);
+  expect(total.parts.length, '總計的貨幣段落沒有包成 .sim-cost-part（正向控制）').toBeGreaterThanOrEqual(4);
+  for (const l of lines) expect(l.parts.every(n => n === 1), `「${l.label}」有一段貨幣被拆成兩行：${l.parts}`).toBe(true);
 });
 
 test('S31. 工具列是 .btn、復原重做是圖示且停用看得出來；詳情的行動鈕是主按鈕；手機 sheet 的把手不是 .btn', { tag: '@mobile' }, async ({ page, isMobile }) => {
