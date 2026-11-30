@@ -19,7 +19,6 @@ const ALLOWED = [
   // 首頁縮圖裡亮著的前置鏈（畫布的縮影）。只准下面那條測試列的兩條規則用。
   'src/styles/components.css',
   // 各頁自己的金色，跟著那一頁的改版清；清掉一個就從這裡刪一行。
-  'src/styles/detail.css',
   'src/pages/sim.astro',
 ];
 
