@@ -173,6 +173,12 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
   手機（觸控）版面只在合作模式顯示「隊友的隊伍」「我的隊伍」兩個 h2（`.board-page.coop`，B56）。
 - **「產生分享圖」產生中用 `aria-disabled` 不用 `disabled`**（後者讓焦點掉回 `<body>`，B8f）；`.btn` 的停用外觀
   與 hover／按壓排除都涵蓋 `[aria-disabled='true']`（BL7）。
+- **盤面的長相**（BL5、BL8、BL9 守）：格子是平的 `--surface-1` 加一圈 `--border`，底板 `--surface-0`。**框寬不能拿掉**：
+  拖曳落點靠換框色，盤面尺寸也把那一像素算在內（B52 的首屏只剩一兩像素）。三種高亮各走一個管道，同一格可以同時成立：
+  落點＝`border-color: --fg`＋`--surface-3` 的底；加成來源＝`box-shadow` 內框 `--muted`（比焦點框暗一階，兩圈疊在同一格時分得出來）；
+  加成目標＝`outline` 虛線 `--bonus`（綠是「拿到加成」的意思，跟卡片的括號同一個）。**這一頁沒有金色**：骰點、角標、強化等級都是 `--fg`。
+  ⚠️ **分享圖的格子、骰點、角標跟頁面用同一組 token，但沒有測試替你對**：改頁面的顏色要一起改 `board-export.ts`，
+  它讀的 token 數量由 `tokens.test.ts` 鎖著（多一條少一條都紅）。
 - **骰子圖是「純骰子圖」，跟節點圖平行的另一條資產路徑**：`data/board-icons/` ＋ `data/board-icons.json`，
   `npm run add-icon -- --board <id> <png>` 一次更新兩邊，`tools/lib/icons.ts` 的 `buildBoardIcon()` 轉 webp，規則 21 守；
   頁面查表走 `iconHashOf()`（`src/lib/dice-icon.ts`，少一筆就讓 build 失敗，/dice 同一支）。刻意不套
