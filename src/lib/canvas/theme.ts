@@ -11,6 +11,7 @@ export interface Theme {
   edge: string;
   gold: string;
   surface1: string;
+  surface3: string;
   borderStrong: string;
   font: string;
   fontNum: string;
@@ -24,6 +25,7 @@ export const DEFAULT_THEME: Theme = {
   edge: '#a89ad3',
   gold: '#ffd66f',
   surface1: '#1b1b1f',
+  surface3: '#2e2e35',
   borderStrong: '#3c3c46',
   font: "'Noto Sans TC', 'Microsoft JhengHei', sans-serif",
   fontNum: "'Manrope', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif",
@@ -62,6 +64,7 @@ export function readTheme(root: Element | null): Theme {
     edge: v('--edge', DEFAULT_THEME.edge),
     gold: v('--gold', DEFAULT_THEME.gold),
     surface1: v('--surface-1', DEFAULT_THEME.surface1),
+    surface3: v('--surface-3', DEFAULT_THEME.surface3),
     borderStrong: v('--border-strong', DEFAULT_THEME.borderStrong),
     font: v('--font', DEFAULT_THEME.font),
     fontNum: v('--font-num', DEFAULT_THEME.fontNum),

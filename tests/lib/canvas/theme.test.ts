@@ -29,7 +29,7 @@ describe('readTheme', () => {
     const t = tokenValues();
     const pairs: [keyof typeof DEFAULT_THEME, string][] = [
       ['bg', '--bg'], ['fg', '--fg'], ['edge', '--edge'], ['gold', '--gold'],
-      ['surface1', '--surface-1'], ['borderStrong', '--border-strong'],
+      ['surface1', '--surface-1'], ['surface3', '--surface-3'], ['borderStrong', '--border-strong'],
       ['font', '--font'], ['fontNum', '--font-num'],
     ];
     for (const [key, token] of pairs) {

@@ -31,7 +31,7 @@ export interface Ctx2D extends Pick<CanvasRenderingContext2D,
   // 讓 Pick 出來的型別跟呼叫端打架，所以自己宣告一份最小需要的簽名。
   roundRect(x: number, y: number, w: number, h: number, r: number): void;
 }
-const EDGE_W = 3.2, CHAIN_EDGE_W = 3, BADGE_W = 32, BADGE_H = 16;
+const EDGE_W = 3.2, CHAIN_EDGE_W = 3, BADGE_W = 32, BADGE_H = 16, BADGE_PAD = 4;
 /**
  * 標籤基線相對節點下緣的位移（world 單位）。**匯出是因為它有第二個消費者**：
  * `tools/build-preview-svg.ts` 的 `labelY()` 要把標籤畫在預覽 SVG 上的同一個位置，
@@ -149,11 +149,17 @@ export function drawStatic(ctx: Ctx2D, scene: Scene, view: ViewGeometry, theme: 
       // 的子節點，`.sim-dimmed { opacity: .08 }` 掛在父層、牌子自然跟著淡；canvas 沒有父子
       // 關係，不自己乘就會在搜尋時留下一個滿亮的白框牌子浮在暗節點上、底下什麼都沒有。
       ctx.globalAlpha = nodeAlpha(state, n.id); const y = n.y + n.h / 2 - 2;
-      ctx.fillStyle = theme.surface1; ctx.strokeStyle = theme.borderStrong; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.roundRect(n.x - BADGE_W / 2, y, BADGE_W, BADGE_H, 3); ctx.fill(); ctx.stroke();
+      // 字型要在量字寬之前設。
+      ctx.font = `${theme.labelPx}px ${theme.fontNum}`;
+      const text = `${state.sim.levels.get(n.id) ?? 1}/${max}`;
+      // 牌寬跟著字走，BADGE_W 是下限：「100/100」比它寬，寫死的話字會戳出框外。
+      // 底用比畫布亮兩階的面（--surface-3）：--surface-1 跟畫布底色只差一階，牌子看不出來是一塊牌。
+      const w = Math.max(BADGE_W, ctx.measureText(text).width + BADGE_PAD * 2);
+      ctx.fillStyle = theme.surface3; ctx.strokeStyle = theme.borderStrong; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(n.x - w / 2, y, w, BADGE_H, 3); ctx.fill(); ctx.stroke();
       // 同上（T5）：牌面的數字也自己宣告基線，不吃「剛好前面那支設過」的便車。
-      ctx.font = `${theme.labelPx}px ${theme.fontNum}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = theme.fg;
-      ctx.fillText(`${state.sim.levels.get(n.id) ?? 1}/${max}`, n.x, y + 12);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = theme.fg;
+      ctx.fillText(text, n.x, y + 12);
     }
   }
   ctx.globalAlpha = 1; ctx.restore();
