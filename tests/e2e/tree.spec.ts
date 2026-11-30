@@ -1191,12 +1191,12 @@ test('O. 搜尋命中時鏡頭帶到結果、狀態列說明命中幾個、清�
   await page.goto('/tree?node=4008'); // 陰陽骰子，描述裡有 #陰陽 關鍵字
   await waitTree(page);
   // 「符合 N 個節點」那句 2026-08-22 拿掉了（它夾在搜尋框與篩選鈕中間，工具列寬度會跟著
-  // 篩選狀態伸縮）。現在「有沒有篩選在生效」由切換鈕上的金點講，出路是面板裡的清除鈕。
+  // 篩選狀態伸縮）。現在「有沒有篩選在生效」由切換鈕上的圓點講，出路是面板裡的清除鈕。
   const toggle = page.locator('#filters-toggle');
   const filters = page.locator('#filters');
   const clear = page.locator('#filter-clear');
   // 清除鈕住在面板裡，面板收起時（手機預設）看不到它——那是刻意的取捨：工具列不因篩選狀態
-  // 伸縮，代價是收起時只剩切換鈕上的金點在提示。所以「看不看得到清除鈕」只在面板展開時驗。
+  // 伸縮，代價是收起時只剩切換鈕上的圓點在提示。所以「看不看得到清除鈕」只在面板展開時驗。
   const idle = async () => {
     await expect(toggle).not.toHaveClass(/active/);
     if (await filters.isVisible()) await expect(clear).toBeHidden();
@@ -1238,7 +1238,7 @@ test('O. 搜尋命中時鏡頭帶到結果、狀態列說明命中幾個、清�
   expect(box.left).toBeGreaterThan(0);
   expect(box.left).toBeLessThan(page.viewportSize()!.width);
 
-  // 4) 清除鈕把篩選收乾淨：金點熄掉、清除鈕收起、沒有節點被篩掉、網址不再帶 q
+  // 4) 清除鈕把篩選收乾淨：圓點熄掉、清除鈕收起、沒有節點被篩掉、網址不再帶 q
   if (!(await filters.isVisible())) await toggle.click();
   await clear.click();
   await idle();
