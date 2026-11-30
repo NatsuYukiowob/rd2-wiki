@@ -332,14 +332,11 @@
   position: relative;
   display: grid;
   place-items: center;
-  /* 凹槽：中間亮一點的徑向漸層＋上緣內陰影＝「凹進盤面的一格」（spec §5）。
-     前一行是不支援徑向漸層時的純色。框是透明不是拿掉：.drop-target 靠 border-color 畫金框。
-     ⚠️ 兩個色標都要從底板（--surface-0）上浮得出來：邊緣那一階對底板 1.11。格子跟底板同一階的話
-     整個盤會糊成一塊平板、空格要靠裡面的骰子才認得出來。下限 1.1 由 tokens.test.ts 守。 */
+  /* 平的面加一圈框。框寬不能拿掉：.drop-target 靠 border-color 換框色，盤面尺寸也把這一像素算在內。
+     ⚠️ 底色要從底板（--surface-0）上浮得出來：格子跟底板同一階的話整個盤會糊成一塊平板、
+     空格要靠裡面的骰子才認得出來。下限 1.1 由 tokens.test.ts 守（它用正則認這條規則的選擇器與 background）。 */
   background: var(--surface-1);
-  background: radial-gradient(circle at 50% 40%, var(--surface-2), var(--surface-1) 75%);
-  box-shadow: inset 0 1px 3px rgb(0 0 0 / 55%);
-  border: 1px solid transparent;
+  border: 1px solid var(--border);
   border-radius: var(--r-md);
   cursor: pointer;
   padding: 0;
