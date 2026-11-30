@@ -22,7 +22,6 @@ const ALLOWED = [
   'src/styles/detail.css',
   'src/pages/tree.astro',
   'src/pages/sim.astro',
-  'src/components/ModeSwitch.astro',
 ];
 
 describe('金色的使用範圍', () => {
