@@ -36,4 +36,12 @@ describe('金色的使用範圍', () => {
     const gold = rules.filter(m => m[2]!.includes('--gold')).map(m => m[1]!.trim());
     expect(gold.sort()).toEqual(['.ht-lit', '.ht-nodes > .ht-on']);
   });
+
+  // `/sim` 匯出圖是 canvas 畫的，顏色走 theme 物件而不是 `var(--gold)`，上面那條名單掃不到它。
+  // 完整版裡的金線是 painter 畫的前置鏈（畫布的金色，留著）；匯出腳本自己畫的字不用金色。
+  it('/sim 匯出圖自己畫的標題、分支小標與等級字不用金色', () => {
+    const src = readFileSync('src/scripts/sim-export-image.ts', 'utf8');
+    expect(src, '匯出腳本沒有用到 theme.fg，正則或檔名過期了（正向控制）').toMatch(/theme\.fg\b/);
+    expect(src).not.toMatch(/theme\.gold\b/);
+  });
 });

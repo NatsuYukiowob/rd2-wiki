@@ -55,7 +55,7 @@ function drawHeader(ctx: CanvasRenderingContext2D, theme: Theme, width: number, 
   const x = COMPACT.pad * k;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = theme.gold;
+  ctx.fillStyle = theme.fg;
   ctx.font = `700 ${36 * k}px ${theme.font}`;
   ctx.fillText(IMAGE_TITLE, x, 64 * k);
   ctx.fillStyle = theme.fg;
@@ -82,7 +82,7 @@ export async function renderCompactImage(scene: Scene, sections: CompactSection[
     ctx.fillText('尚未取得任何節點', pad, headerH + 44);
   }
   for (const s of layout.sections) {
-    ctx.fillStyle = theme.gold;
+    ctx.fillStyle = theme.fg;
     ctx.font = `700 26px ${theme.font}`;
     ctx.textAlign = 'left';
     ctx.fillText(s.title, pad, s.y + 36);
@@ -103,7 +103,7 @@ export async function renderCompactImage(scene: Scene, sections: CompactSection[
       ctx.font = `700 ${COMPACT.namePx}px ${theme.font}`;
       ctx.fillText(fitText(c.entry.name, maxW, t => ctx.measureText(t).width), tx, c.entry.level ? c.y + 42 : c.y + c.h / 2 + 8);
       if (c.entry.level) {
-        ctx.fillStyle = theme.gold;
+        ctx.fillStyle = theme.muted;
         ctx.font = `500 20px ${theme.fontNum}`;
         ctx.fillText(c.entry.level, tx, c.y + 72);
       }

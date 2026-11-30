@@ -8,6 +8,7 @@
 export interface Theme {
   bg: string;
   fg: string;
+  muted: string;
   edge: string;
   gold: string;
   surface1: string;
@@ -22,6 +23,7 @@ export interface Theme {
 export const DEFAULT_THEME: Theme = {
   bg: '#141416',
   fg: '#ececf1',
+  muted: '#9b9ba8',
   edge: '#a89ad3',
   gold: '#ffd66f',
   surface1: '#1b1b1f',
@@ -61,6 +63,7 @@ export function readTheme(root: Element | null): Theme {
   return {
     bg: v('--bg', DEFAULT_THEME.bg),
     fg: v('--fg', DEFAULT_THEME.fg),
+    muted: v('--muted', DEFAULT_THEME.muted),
     edge: v('--edge', DEFAULT_THEME.edge),
     gold: v('--gold', DEFAULT_THEME.gold),
     surface1: v('--surface-1', DEFAULT_THEME.surface1),
