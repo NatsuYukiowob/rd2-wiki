@@ -174,6 +174,21 @@
   animation-duration: var(--slide-ms);
   animation-timing-function: var(--e-out);
 }
+/* /tree ⇄ /sim 的模式滑塊與兩個字（ModeSwitch.astro 命名的）只有一邊有的時候＝進出那兩頁，
+   不是在兩頁之間切。舊的不畫：不然它們的快照會浮在目的頁上淡出。新的直接出現：頁面其他部分
+   也是直接出現的。
+   ⚠️ 這幾條要放在全站的 CSS：過場的偽元素吃的是**目的頁**的樣式，從 /tree 去 /board 時
+   目的頁沒有載 ModeSwitch 的 CSS，寫在元件裡「離開」那一半不會生效（MO8 守）。 */
+::view-transition-old(mode-thumb):only-child,
+::view-transition-old(mode-label-tree):only-child,
+::view-transition-old(mode-label-sim):only-child {
+  display: none;
+}
+::view-transition-new(mode-thumb):only-child,
+::view-transition-new(mode-label-tree):only-child,
+::view-transition-new(mode-label-sim):only-child {
+  animation: none;
+}
 /* 連結列塞不下、開始橫捲的寬度：目前分頁的連結可能有一部分在捲動盒外面，而過場的快照不受
    捲動盒裁切，標記會畫到框外（實測 320 寬的 /sim）。這個寬度以下不滑，直接換。
    用 em 是因為連結的寬度跟著字級走。門檻有沒有過期由 MO7 守。 */

@@ -53,6 +53,8 @@ const MODES = [
   ::view-transition-group(mode-label-sim) {
     z-index: 1;
   }
+  /* 進出 /tree、/sim（只有一邊有這三個名字）時它們不該淡出淡入：那幾條規則在 chrome.css，
+     因為過場的偽元素吃的是**目的頁**的樣式，而離開時的目的頁沒有載這個元件的 CSS。 */
   /* 手機不做：/sim 的切換鈕收在底部 sheet 裡（平常看不到），命名的話滑塊會從頂端工具列一路滑出畫面底部。 */
   @media (width <= 720px) {
     .mode-thumb,
@@ -72,14 +74,3 @@ const MODES = [
     }
   }
 </style>
-
-<script>
-  // 滑塊只在 /tree ⇄ /sim 之間（Base 的 viewTransition）。從這兩頁去別頁時，對方沒有 opt-in，
-  // Chrome 會在**目的頁**丟一個未處理的 rejection（「ViewTransition opt-in disabled」，E2E 的
-  // pageerror 監聽會紅）——離開前在這裡先略過。
-  addEventListener('pageswap', e => {
-    if (!e.viewTransition) return;
-    const to = e.activation?.entry.url ? new URL(e.activation.entry.url).pathname : '';
-    if (to !== '/tree/' && to !== '/sim/') e.viewTransition.skipTransition();
-  });
-</script>
