@@ -181,6 +181,17 @@ test('MO7. 連結列會橫捲的窄手機不讓標記滑；會滑的寬度，目
   }
   // 正向控制：320 寬的 /sim，「模擬器」真的有一部分在捲動盒外（這就是那個寬度不滑的原因）。
   expect((await probe('/sim/', 320)).inside).toBe(false);
+  // 三種標記（站名、連結列裡的連結、「遊戲介紹」的 summary）要在同一條水平線上：summary 在捲動盒外面，
+  // 位置只改連結那一邊的話，從 /dice 滑到 /guide 時線會斜著走 1px。
+  const markerBottom = (path: string, width: number) => page.setViewportSize({ width, height: 700 })
+    .then(() => page.goto(path))
+    .then(() => page.locator('#site-nav [aria-current="page"]').first().evaluate(el =>
+      el.getBoundingClientRect().bottom - parseFloat(getComputedStyle(el, '::before').bottom)));
+  for (const width of [390, 1280]) {
+    const [home, link, menu] = [await markerBottom('/', width), await markerBottom('/dice/', width), await markerBottom('/guide/', width)];
+    expect(Math.abs(home - link), `${width}px：站名的標記比連結的低 ${home - link}px`).toBeLessThan(0.1);
+    expect(Math.abs(menu - link), `${width}px：「遊戲介紹」的標記比連結的低 ${menu - link}px`).toBeLessThan(0.1);
+  }
 });
 
 const MODE_NAMES = ['mode-thumb', 'mode-label-tree', 'mode-label-sim'];
