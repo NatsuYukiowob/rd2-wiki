@@ -827,8 +827,8 @@ test('C19. 連按兩顆分支：兩下都生效，卡片從當下的位置接著
   expect(carried.length, '沒有「上一輪還在動、這一輪又要滑」的卡片（正向控制）').toBeGreaterThan(0);
   for (const a of moves) expect(a.drift, `${a.id} 跳了 ${a.drift}px`).toBeLessThanOrEqual(1);
   const perCard = new Map<string, number>();
-  for (const a of anims) perCard.set(a.id, (perCard.get(a.id) ?? 0) + 1);
-  expect([...perCard].filter(([, n]) => n > 1), '同一張卡同時有兩個動畫（上一輪沒取消）').toEqual([]);
+  for (const a of moves) perCard.set(a.id, (perCard.get(a.id) ?? 0) + 1);
+  expect([...perCard].filter(([, n]) => n > 1), '同一張卡同時有兩個滑動的動畫（上一輪沒取消）').toEqual([]);
   await flipSettled(page);
 });
 
@@ -851,7 +851,32 @@ test('C21. 載入時卡片不動；按「全部」開回來時，視窗裡新出
   await flipSettled(page);
 });
 
-test('C22. 捲到中段篩選：滑動中的卡片從沾頂的導覽列與篩選列底下過，不蓋住它們', async ({ page, isMobile }) => {
+test('C23. 連按時，正在淡入的卡片不會突然變成不透明', async ({ page }) => {
+  await page.goto('/dice/');
+  await toggleBranch(page, 0);
+  await flipSettled(page);
+  await toggleBranch(page, 'all');
+  // 淡入凍在三成的地方（不凍的話要賭機器多快），再關掉排在最後面的分支：頁首這幾張的位置不變。
+  const fading = await page.evaluate(() => {
+    const ids: string[] = [];
+    for (const a of document.getAnimations()) {
+      const effect = a.effect as KeyframeEffect | null;
+      const card = effect?.target as HTMLElement | null | undefined;
+      if (!card?.classList.contains('dice-card') || !('opacity' in (effect!.getKeyframes()[0] ?? {}))) continue;
+      a.pause();
+      a.currentTime = Number(effect!.getTiming().duration) * 0.3;
+      ids.push(card.id);
+    }
+    return ids;
+  });
+  expect(fading.length, '沒有正在淡入的卡片（正向控制）').toBeGreaterThan(0);
+  const last = await page.locator('#codex-filters input[name=branch]').count() - 1;
+  await toggleBranch(page, last);
+  const opacity = await page.evaluate(ids => ids.map(id => Number(getComputedStyle(document.getElementById(id)!).opacity)), fading);
+  expect(Math.max(...opacity), `淡到一半的卡片被打斷後直接變實：${opacity.join(', ')}`).toBeLessThan(1);
+});
+
+test('C22. 捲到中段篩選：滑動中的卡片從沾頂的導覽列與篩選列底下過，不蓋住它們', { tag: '@mobile' }, async ({ page, isMobile }) => {
   // 單欄時會動的只有從下面補上來的卡片，起步那一刻不會跟篩選列重疊，這條量不到東西。
   // 疊放順序是同一份 CSS，桌機寬度驗過就夠。
   test.skip(isMobile, '單欄版面沒有「起步時跟篩選列重疊」的卡片');

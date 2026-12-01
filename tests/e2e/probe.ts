@@ -66,8 +66,9 @@ export async function settleViewTransition(page: Page): Promise<void> {
     .some(a => (a.effect as KeyframeEffect | null)?.pseudoElement?.startsWith('::view-transition')));
   const pause = () => new Promise(resolve => setTimeout(resolve, 25));
   // 網址換了不代表過場開始了：新頁第一次繪製之前還沒有過場的動畫，這時就回去的話下一下照樣撞上。
-  // 所以先等它出現（等不到＝這次換頁沒有過場），再等它消失。
-  const appearBy = Date.now() + 400;
+  // 所以先等它出現（等不到＝這次換頁沒有過場），再等它消失。等待上限抓寬：慢的機器第一次繪製可能
+  // 要好幾百毫秒，而等不到的代價只是這一次多等兩秒。
+  const appearBy = Date.now() + 2000;
   while (!(await running()) && Date.now() < appearBy) await pause();
   const deadline = Date.now() + 5000;
   while (await running()) {

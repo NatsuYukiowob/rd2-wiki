@@ -56,9 +56,18 @@ async function readReveal(page: Page, since: number): Promise<Reveal> {
   return handle.jsonValue() as Promise<Reveal>;
 }
 
+/**
+ * 開一頁並等它自己的 `pagereveal` 記完。`pagereveal` 在第一次繪製時才發，不保證早於 `load`：
+ * 不等的話，接下來拿「現在」當分界去讀下一頁的紀錄，可能讀到這一頁晚到的那一筆。
+ */
+async function arrive(page: Page, path: string): Promise<void> {
+  await page.goto(path);
+  await page.waitForFunction(() => (window as unknown as { __reveal?: { done: boolean } }).__reveal?.done === true);
+}
+
 /** 到 `from`，（可選）先做 `before`，點 `selector` 換頁，回傳抵達時的過場紀錄。 */
 async function clickNav(page: Page, from: string, selector: string, before?: () => Promise<void>): Promise<Reveal> {
-  await page.goto(from);
+  await arrive(page, from);
   await before?.();
   const since = Date.now();
   await page.locator(selector).first().click();
@@ -78,26 +87,34 @@ test('MO1. 每一頁都開了跨頁過場，而且宣告是 head 裡第一個 <s
   }
 });
 
-test('MO2. 換頁時只有導覽列的標記在滑：長度 --slide-ms、曲線 --e-out，頁面本身不做動畫', async ({ page }) => {
+test('MO2. 換頁時只有導覽列的標記在滑：長度 --slide-ms、曲線 --e-out，頁面本身不做動畫', { tag: '@mobile' }, async ({ page }) => {
   await watchReveal(page);
   const r = await clickNav(page, '/dice/', '#site-nav a[href="/board/"]');
   expect(r.vt, '/dice → /board 沒有過場').toBe(true);
   expect(r.pseudos).toContain(group('nav-marker'));
-  expect(r.pseudos.filter(p => /-(old|new)\(root\)$/.test(p)), 'root 的新舊快照不該有動畫').toEqual([]);
+  // root 三個偽元素都不該有動畫。group(root) 漏掉的話瀏覽器會替它跑預設的 0.25 秒：畫面上看不出來，
+  // 但過場因此不會提早結束，而過場期間整頁點不到。
+  expect(r.pseudos.filter(p => p.endsWith('(root)')), 'root 不該有動畫').toEqual([]);
   const t = await tokenTiming(page);
   expect(cssTimeMs(r.groups['nav-marker']!.duration)).toBe(t.slideMs);
   expect(r.groups['nav-marker']!.easing).toBe(t.out);
 });
 
-test('MO3. 首頁的標記在站名底下，所以也會滑；404 沒有標記，只有新的那一邊', async ({ page }) => {
+test('MO3. 首頁的標記在站名底下，所以也會滑；404 沒有標記：進出它時標記直接出現或消失，不淡入淡出', async ({ page }) => {
   await watchReveal(page);
   const home = await clickNav(page, '/', '#site-nav a[href="/dice/"]');
   expect(home.pseudos).toEqual(expect.arrayContaining(
     ['::view-transition-old(nav-marker)', '::view-transition-new(nav-marker)']));
-  const lost = await clickNav(page, '/404.html', '#site-nav a[href="/dice/"]');
-  expect(lost.vt).toBe(true);
-  expect(lost.pseudos).toContain('::view-transition-new(nav-marker)');
-  expect(lost.pseudos).not.toContain('::view-transition-old(nav-marker)');
+  // 只有一邊有標記時，頁面其他部分是直接換的，標記也要直接換：沒有任何動畫，過場立刻結束。
+  const fromLost = await clickNav(page, '/404.html', '#site-nav a[href="/dice/"]');
+  expect(fromLost.vt, '404 → /dice 沒有過場').toBe(true);
+  expect(fromLost.pseudos, '404 → /dice：標記淡入了').toEqual([]);
+  await arrive(page, '/dice/');
+  const since = Date.now();
+  await page.evaluate(() => { location.href = '/404.html'; });
+  const toLost = await readReveal(page, since);
+  expect(toLost.vt, '/dice → 404 沒有過場').toBe(true);
+  expect(toLost.pseudos, '/dice → 404：舊標記的殘影在淡出').toEqual([]);
 });
 
 test('MO4. 下拉選單開著時點裡面的頁：過場照常（下拉項目不畫標記，不會跟 summary 的標記同名）', async ({ page }) => {
@@ -143,15 +160,20 @@ test('MO7. 連結列會橫捲的窄手機不讓標記滑；會滑的寬度，目
     .then(() => page.locator('#site-nav .nav-links > [aria-current="page"]').evaluate(el => {
       const link = el.getBoundingClientRect();
       const box = el.parentElement!.getBoundingClientRect();
+      const marker = getComputedStyle(el, '::before');
       return {
-        name: getComputedStyle(el, '::before').getPropertyValue('view-transition-name'),
+        name: marker.getPropertyValue('view-transition-name'),
         inside: link.left >= box.left - 0.5 && link.right <= box.right + 0.5,
+        // 標記線的下緣超出捲動盒多少（`bottom` 是負的＝往連結底下伸出去）。
+        below: link.bottom - parseFloat(marker.bottom) - box.bottom,
       };
     }));
   for (const width of [320, 360, 390]) {
     for (const path of ['/tree/', '/dice/', '/board/', '/sim/']) {
-      const { name, inside } = await probe(path, width);
+      const { name, inside, below } = await probe(path, width);
       expect(name, `${width}px ${path} 的標記名字`).toBe(width < 360 ? 'none' : 'nav-marker');
+      // 上下也一樣：伸出盒外的部分平常被裁掉、過場中卻畫得出來，線的粗細會在換頁前後跳一下。
+      expect(below, `${width}px ${path}：標記線有 ${below}px 在捲動盒下面`).toBeLessThanOrEqual(0.5);
       // 快照不受捲動盒裁切：連結有一部分在盒外的話，過場中標記會畫到框外。導覽列日後變長，
       // 360 也可能塞不下，那時這條會紅，門檻（chrome.css 的 22.5em）要跟著調。
       if (name !== 'none') expect(inside, `${width}px ${path}：目前分頁的連結超出捲動盒`).toBe(true);
@@ -162,6 +184,14 @@ test('MO7. 連結列會橫捲的窄手機不讓標記滑；會滑的寬度，目
 });
 
 const MODE_NAMES = ['mode-thumb', 'mode-label-tree', 'mode-label-sim'];
+
+test('MO10. 標記不滑的寬度（320）：過場裡沒有任何動畫，換頁後馬上點得到', { tag: '@mobile' }, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await watchReveal(page);
+  const r = await clickNav(page, '/dice/', '#site-nav a[href="/board/"]');
+  expect(r.vt, '/dice → /board 沒有過場（正向控制）').toBe(true);
+  expect(r.pseudos, '沒有東西要滑，卻還有動畫在跑').toEqual([]);
+});
 
 test('MO8. 進出 /tree：有過場（標記照滑），但模式滑塊與兩個字不留殘影、也不淡入', async ({ page }) => {
   await watchReveal(page);
@@ -176,7 +206,7 @@ test('MO8. 進出 /tree：有過場（標記照滑），但模式滑塊與兩個
   for (const name of MODE_NAMES) expect(enter.pseudos, `進來時 ${name} 的淡入`).not.toContain(`::view-transition-new(${name})`);
 });
 
-test('MO9. /tree → /sim（按模式鈕）：滑塊照舊回彈，導覽標記同時滑、不回彈', async ({ page, isMobile }) => {
+test('MO9. /tree → /sim（按模式鈕）：滑塊照舊回彈，導覽標記同時滑、不回彈', { tag: '@mobile' }, async ({ page, isMobile }) => {
   test.skip(isMobile, '手機寬度不替模式滑塊命名（/sim 的切換鈕收在 sheet 裡），沒有東西可以量');
   await watchReveal(page);
   const r = await clickNav(page, '/tree/', '.mode-switch a[href]');
