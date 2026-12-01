@@ -156,3 +156,29 @@ test('MO7. 連結列會橫捲的窄手機不讓標記滑；會滑的寬度，目
   // 正向控制：320 寬的 /sim，「模擬器」真的有一部分在捲動盒外（這就是那個寬度不滑的原因）。
   expect((await probe('/sim/', 320)).inside).toBe(false);
 });
+
+const MODE_NAMES = ['mode-thumb', 'mode-label-tree', 'mode-label-sim'];
+
+test('MO8. 進出 /tree：有過場（標記照滑），但模式滑塊與兩個字不留殘影、也不淡入', async ({ page }) => {
+  await watchReveal(page);
+  const leave = await clickNav(page, '/tree/', '#site-nav a[href="/board/"]');
+  expect(leave.vt, '/tree → /board 沒有過場').toBe(true);
+  expect(leave.pseudos).toContain(group('nav-marker'));
+  // 舊頁的滑塊與字只存在於快照裡：有動畫＝它們浮在 /board 上淡出。
+  for (const name of MODE_NAMES) expect(leave.pseudos, `離開時 ${name} 的殘影`).not.toContain(`::view-transition-old(${name})`);
+  const enter = await clickNav(page, '/board/', '#site-nav a[href="/tree/"]');
+  expect(enter.vt, '/board → /tree 沒有過場').toBe(true);
+  // 頁面其他部分是直接出現的，這三樣也要直接出現。
+  for (const name of MODE_NAMES) expect(enter.pseudos, `進來時 ${name} 的淡入`).not.toContain(`::view-transition-new(${name})`);
+});
+
+test('MO9. /tree → /sim（按模式鈕）：滑塊照舊回彈，導覽標記同時滑、不回彈', async ({ page }) => {
+  await watchReveal(page);
+  const r = await clickNav(page, '/tree/', '.mode-switch a[href]');
+  expect(new URL(page.url()).pathname).toBe('/sim/');
+  expect(r.pseudos).toEqual(expect.arrayContaining([group('mode-thumb'), group('nav-marker')]));
+  const t = await tokenTiming(page);
+  expect(cssTimeMs(r.groups['mode-thumb']!.duration)).toBe(t.slideMs);
+  expect(r.groups['mode-thumb']!.easing).toBe(t.spring);
+  expect(r.groups['nav-marker']!.easing).toBe(t.out);
+});
