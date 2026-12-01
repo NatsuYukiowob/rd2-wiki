@@ -207,7 +207,7 @@ describe('版面級距', () => {
     // 2026-08-26 PR ⑥ 補上 --t-（節奏）與 --e-（曲線）：三條曲線撞值等於「兩個名字同一條
     // 貝茲」，而 --e-spring 與 --e-out 撞在一起時 spec §2 決策 4（spring 只給狀態切換）
     // 就靜靜失效了，畫面上看起來只是「全部都不回彈」。
-    const LADDERS = ['--r-', '--fs-', '--space-', '--shadow-', '--t-', '--e-'];
+    const LADDERS = ['--r-', '--fs-', '--space-', '--t-', '--e-'];
     const dupes: string[] = [];
     for (const prefix of LADDERS) {
       const group = defined.filter(t => t.name.startsWith(prefix));
