@@ -128,11 +128,6 @@
   #site-nav .nav-links::-webkit-scrollbar {
     display: none;
   }
-  /* 標記線整條留在捲動盒裡。桌機那條壓在導覽列的下框線上、比連結列多伸出 1px；這裡多出去的 1px
-     會被捲動盒裁掉，而換頁過場的快照不受裁切，線的粗細就會在過場前後跳一下。MO7 守。 */
-  #site-nav .nav-links [aria-current='page']::before {
-    bottom: calc(var(--space-3) * -1);
-  }
   #site-nav > * {
     flex: none;
   }
@@ -166,6 +161,16 @@
   /* 換頁時這條線從舊分頁滑到新分頁（下面那段）。下拉選單裡的目前項目不畫這條線
      （`content: none`），所以同一頁不會有兩個同名的東西；有的話整個過場會被瀏覽器中止（MO4）。 */
   view-transition-name: nav-marker;
+}
+
+/* 手機：標記線整條留在連結列的捲動盒裡。桌機那條壓在導覽列的下框線上、比連結列多伸出 1px；
+   這裡多出去的 1px 會被捲動盒裁掉，而換頁過場的快照不受裁切，線的粗細就會在過場前後跳一下。
+   「遊戲介紹」的 summary 不在捲動盒裡、不會被裁，但要跟著改：三種標記得在同一條水平線上，
+   不然線滑過去時會斜著走。MO7 守。 */
+@media (max-width: 720px) {
+  #site-nav [aria-current='page']::before {
+    bottom: calc(var(--space-3) * -1);
+  }
 }
 
 /* --- 跨頁過場（全站；opt-in 在 Base 的 head）---
