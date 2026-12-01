@@ -1,4 +1,5 @@
 import { test, expect, watchPageErrors } from './fixtures';
+import { settleViewTransition } from './probe';
 
 for (const [width, height] of [[320, 568], [390, 844], [430, 932]]) {
   test(`NAV. ${width}×${height} 觸控、裁切、關閉與跳頁`, { tag: '@mobile' }, async ({ browser }, testInfo) => {
@@ -82,6 +83,8 @@ for (const [width, height] of [[320, 568], [390, 844], [430, 932]]) {
     await expect(fallback.locator('details')).toHaveAttribute('open', '');
     await fallback.locator('.nav-menu-items a[href="/guide/"]').tap();
     await expect(fallback).toHaveURL(/\/guide\/?$/);
+    // 關掉 JS 時要自己等過場跑完才點下一下（原因見 settleViewTransition）。
+    await settleViewTransition(fallback);
     await fallback.locator('summary').tap();
     await fallback.locator('.nav-menu-items a[href="/rewards/"]').tap();
     await expect(fallback).toHaveURL(/\/rewards\/?$/);

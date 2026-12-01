@@ -24,3 +24,49 @@ export async function settleEnter(page: Page): Promise<void> {
   await page.waitForFunction(() => !document.documentElement.hasAttribute('data-enter'),
     undefined, { timeout: 5000 });
 }
+
+/** CSS 的時間字串（`0.28s`／`280ms`）換成毫秒。 */
+export const cssTimeMs = (value: string): number =>
+  Math.round(parseFloat(value) * (value.trim().endsWith('ms') ? 1 : 1000));
+
+/**
+ * 動效 token 的 computed 值：`--slide-ms`（毫秒）、`--e-out`、`--e-spring`。
+ *
+ * ⚠️ 不能直接讀自訂屬性的原字串：建置會改寫它（`dist` 裡是 `--slide-ms:.28s`、
+ * `--e-out:cubic-bezier(.22, 1, .36, 1)`），而 computed style 與 Web Animations 回的是
+ * `0.28s`、`cubic-bezier(0.22, 1, 0.36, 1)`。跟 `resolveColor()` 同一招：掛到探針元素上讓瀏覽器解。
+ */
+export async function tokenTiming(page: Page): Promise<{ slideMs: number; out: string; spring: string }> {
+  const raw = await page.evaluate(() => {
+    const read = (easing: string) => {
+      const probe = document.createElement('span');
+      probe.style.transitionDuration = 'var(--slide-ms)';
+      probe.style.transitionTimingFunction = `var(${easing})`;
+      document.body.appendChild(probe);
+      const cs = getComputedStyle(probe);
+      const got = { duration: cs.transitionDuration, easing: cs.transitionTimingFunction };
+      probe.remove();
+      return got;
+    };
+    return { out: read('--e-out'), spring: read('--e-spring') };
+  });
+  return { slideMs: cssTimeMs(raw.out.duration), out: raw.out.easing, spring: raw.spring.easing };
+}
+
+/**
+ * 等跨頁過場跑完（沒有過場就立刻回來）。
+ *
+ * 只有**關掉 JS 的 context** 需要：過場那 0.28 秒整頁蓋著快照、點不到東西，開著 JS 時 Playwright 的
+ * 動作會自己重試到點得到為止；關掉 JS 時它第一次檢查落在過場中途就再也不恢復，一路卡到逾時
+ * （實測 5/5）。真的使用者不受影響：關 JS、換頁 0.7 秒後用原始滑鼠點，跟開著 JS 一樣點得到。
+ * `page.evaluate` 走 CDP，關掉 JS 也能用。
+ */
+export async function settleViewTransition(page: Page): Promise<void> {
+  const running = () => page.evaluate(() => document.getAnimations()
+    .some(a => (a.effect as KeyframeEffect | null)?.pseudoElement?.startsWith('::view-transition')));
+  const deadline = Date.now() + 5000;
+  while (await running()) {
+    if (Date.now() > deadline) throw new Error('跨頁過場 5 秒還沒跑完');
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+}

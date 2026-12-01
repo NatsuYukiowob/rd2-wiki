@@ -158,6 +158,29 @@
   height: 2px;
   background: var(--fg);
   border-radius: var(--r-pill);
+  /* 換頁時這條線從舊分頁滑到新分頁（下面那段）。下拉選單裡的目前項目不畫這條線
+     （`content: none`），所以同一頁不會有兩個同名的東西；有的話整個過場會被瀏覽器中止（MO4）。 */
+  view-transition-name: nav-marker;
+}
+
+/* --- 跨頁過場（全站；opt-in 在 Base 的 head）---
+   頁面本身直接換，只有具名的小東西在動：這裡的標記線，以及 /tree ⇄ /sim 的模式滑塊
+   （ModeSwitch.astro）。節奏是「俐落」：--slide-ms、--e-out，不回彈。 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(nav-marker) {
+  animation-duration: var(--slide-ms);
+  animation-timing-function: var(--e-out);
+}
+/* 連結列塞不下、開始橫捲的寬度：目前分頁的連結可能有一部分在捲動盒外面，而過場的快照不受
+   捲動盒裁切，標記會畫到框外（實測 320 寬的 /sim）。這個寬度以下不滑，直接換。
+   用 em 是因為連結的寬度跟著字級走。門檻有沒有過期由 MO7 守。 */
+@media (width < 22.5em) {
+  #site-nav [aria-current='page']::before {
+    view-transition-name: none;
+  }
 }
 
 /* --- 導覽列的下拉選單（<details>）--- */
