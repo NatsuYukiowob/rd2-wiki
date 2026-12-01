@@ -114,15 +114,19 @@ test('MO4. 下拉選單開著時點裡面的頁：過場照常（下拉項目不
   expect(content).toBe('none');
 });
 
-test('MO5. 按上一頁回去也有過場，標記照樣滑', async ({ page }) => {
+// ⚠️ 這條量到的是「重新載入那一頁」的上一頁／下一頁，**不是 bfcache 還原**：Playwright 啟動 Chromium 時
+// 關了 bfcache，把那個參數拿掉之後無頭瀏覽器的 `pageshow.persisted` 仍然是 false。bfcache 還原只能真機看。
+test('MO5. 按上一頁、下一頁也有過場，標記照樣滑', async ({ page }) => {
   await watchReveal(page);
   await clickNav(page, '/dice/', '#site-nav a[href="/board/"]');
-  const since = Date.now();
-  await page.goBack();
-  const r = await readReveal(page, since);
-  expect(new URL(page.url()).pathname).toBe('/dice/');
-  expect(r.vt).toBe(true);
-  expect(r.pseudos).toContain(group('nav-marker'));
+  for (const [move, path] of [['goBack', '/dice/'], ['goForward', '/board/']] as const) {
+    const since = Date.now();
+    await page[move]();
+    const r = await readReveal(page, since);
+    expect(new URL(page.url()).pathname).toBe(path);
+    expect(r.vt, `${move} 沒有過場`).toBe(true);
+    expect(r.pseudos, `${move} 的標記`).toContain(group('nav-marker'));
+  }
 });
 
 test('MO6. 減少動態：不開跨頁過場，直接換頁', async ({ page }) => {
@@ -172,7 +176,8 @@ test('MO8. 進出 /tree：有過場（標記照滑），但模式滑塊與兩個
   for (const name of MODE_NAMES) expect(enter.pseudos, `進來時 ${name} 的淡入`).not.toContain(`::view-transition-new(${name})`);
 });
 
-test('MO9. /tree → /sim（按模式鈕）：滑塊照舊回彈，導覽標記同時滑、不回彈', async ({ page }) => {
+test('MO9. /tree → /sim（按模式鈕）：滑塊照舊回彈，導覽標記同時滑、不回彈', async ({ page, isMobile }) => {
+  test.skip(isMobile, '手機寬度不替模式滑塊命名（/sim 的切換鈕收在 sheet 裡），沒有東西可以量');
   await watchReveal(page);
   const r = await clickNav(page, '/tree/', '.mode-switch a[href]');
   expect(new URL(page.url()).pathname).toBe('/sim/');
