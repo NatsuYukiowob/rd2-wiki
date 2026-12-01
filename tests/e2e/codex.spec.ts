@@ -708,33 +708,31 @@ const FLIP_PROBE = `(act) => {
   const before = new Map(cards.filter(c => !c.hidden).map(c => [c, c.getBoundingClientRect()]));
   const running = () => document.getAnimations().filter(a => a.effect && cards.includes(a.effect.target));
   const flying = running().map(a => a.effect.target.id);
+  const scrollBefore = Math.round(scrollY);
   act();
+  // 先讀 scrollY 再量位置：瀏覽器若有還沒套用的捲動調整，要在量之前就落地。
+  const scrollAfter = Math.round(scrollY);
   const anims = running().map(a => {
     const card = a.effect.target, frame = a.effect.getKeyframes()[0] || {}, now = card.getBoundingClientRect(), was = before.get(card);
     return { id: card.id, kind: 'transform' in frame ? 'move' : 'opacity' in frame ? 'enter' : '?',
       duration: a.effect.getTiming().duration, easing: a.effect.getTiming().easing,
       drift: was ? Math.hypot(now.left - was.left, now.top - was.top) : null };
   });
-  return { anims, flying, scrollY: Math.round(scrollY) };
+  // 點之前就在視窗裡、現在還看得到的卡片，此刻在螢幕上離原位最遠多少 px（動畫都還在第 0 毫秒）。
+  const jump = Math.max(0, ...cards.filter(c => !c.hidden && before.has(c)).map(c => {
+    const was = before.get(c), now = c.getBoundingClientRect();
+    return was.bottom > 0 && was.top < innerHeight ? Math.hypot(now.left - was.left, now.top - was.top) : 0;
+  }));
+  return { anims, flying, jump, scrollBefore, scrollY: scrollAfter };
 }`;
 /** `flying`＝點下去之前就還在動的卡片（id）。 */
-type FlipProbe = { anims: CardAnim[]; flying: string[]; scrollY: number };
+type FlipProbe = { anims: CardAnim[]; flying: string[]; jump: number; scrollBefore: number; scrollY: number };
 
-/**
- * 切換第 `index` 顆分支，回傳點下去那一刻的卡片動畫。`'all'`＝按「全部」；
- * `'center'`＝視窗正中央那張卡片所屬的分支（不論幾欄，關掉它視窗裡一定有卡片要補位）。
- */
-const toggleBranch = (page: Page, index: number | 'all' | 'center'): Promise<FlipProbe> => page.evaluate(
-  ([probe, i]) => (0, eval)(probe as string)(() => {
-    if (i === 'all') return document.getElementById('codex-all')!.click();
-    const boxes = [...document.querySelectorAll<HTMLInputElement>('#codex-filters input[name=branch]')];
-    if (i !== 'center') return boxes[i as number]!.click();
-    const middle = [...document.querySelectorAll<HTMLElement>('.dice-card:not([hidden])')].find(card => {
-      const r = card.getBoundingClientRect();
-      return r.top <= innerHeight / 2 && r.bottom >= innerHeight / 2;
-    })!;
-    boxes.find(box => box.value === middle.dataset.branch)!.click();
-  }),
+/** 切換第 `index` 顆分支（`'all'`＝按「全部」），回傳點下去那一刻的卡片動畫。 */
+const toggleBranch = (page: Page, index: number | 'all'): Promise<FlipProbe> => page.evaluate(
+  ([probe, i]) => (0, eval)(probe as string)(() => (i === 'all'
+    ? document.getElementById('codex-all')!
+    : document.querySelectorAll<HTMLInputElement>('#codex-filters input[name=branch]')[i as number]!).click()),
   [FLIP_PROBE, index] as const);
 
 const cardAnimCount = (page: Page) => page.evaluate(() =>
@@ -761,18 +759,29 @@ test('C17. 篩選時視窗裡留下來的卡片滑到新位置：長度 --slide-
   await flipSettled(page);
 });
 
-test('C18. 卡片是從它原本在螢幕上的位置開始滑的（頁首與捲到中段都是）', { tag: '@mobile' }, async ({ page }) => {
-  // 頁首關第一個分支（它的卡片排最前面，底下的往上補）；捲到中段關掉視窗正中央那張卡的分支：
-  // 這時瀏覽器的 scroll anchoring 會在版面更新時改 scrollY，起點要是「卡片原本在螢幕上的位置」
-  // 而不是文件座標。
-  for (const [y, branch] of [[0, 0], [1500, 'center']] as const) {
-    await page.goto('/dice/');
-    await page.evaluate(top => scrollTo(0, top), y);
-    const { anims } = await toggleBranch(page, branch);
-    const moves = anims.filter(a => a.kind === 'move');
-    expect(moves.length, `捲到 ${y}：沒有卡片在滑（正向控制）`).toBeGreaterThan(0);
-    for (const a of moves) expect(a.drift, `捲到 ${y}：${a.id} 的起點離原位 ${a.drift}px`).toBeLessThanOrEqual(1);
-  }
+test('C18. 點下去那一刻沒有卡片跳動：都從原本在螢幕上的位置開始（頁首；捲到中段、瀏覽器調整捲動位置時也是）', { tag: '@mobile' }, async ({ page }) => {
+  // 頁首關第一個分支：它的卡片排最前面，底下的往上補，視窗裡一定有卡片要滑。
+  await page.goto('/dice/');
+  const top = await toggleBranch(page, 0);
+  expect(top.anims.filter(a => a.kind === 'move').length, '頁首：沒有卡片在滑（正向控制）').toBeGreaterThan(0);
+  expect(top.jump, `頁首：有卡片跳了 ${top.jump}px`).toBeLessThanOrEqual(1);
+
+  // 捲到中段關第一個分支：拿掉的卡片全在視窗上方，瀏覽器的 scroll anchoring 會改 scrollY 把畫面留在原地。
+  // 量位置用的是視窗座標，所以起點要跟著對；調整若晚一步才落地，卡片會整批跳一個分支的高度。
+  await page.goto('/dice/');
+  await page.evaluate(() => scrollTo(0, 4500));
+  const mid = await toggleBranch(page, 0);
+  expect(mid.scrollY, '中段：瀏覽器沒有調整捲動位置，這一組量不到東西（正向控制）').not.toBe(mid.scrollBefore);
+  expect(mid.jump, `中段：有卡片跳了 ${mid.jump}px`).toBeLessThanOrEqual(1);
+  // 動畫走了幾幀之後再看一次：調整若是下一幀才補上，這時才看得出來。
+  const later = await page.evaluate(() => new Promise<number>(done => {
+    const cards = [...document.querySelectorAll<HTMLElement>('.dice-card:not([hidden])')];
+    const at = cards.map(c => c.getBoundingClientRect().top);
+    const y = scrollY;
+    requestAnimationFrame(() => requestAnimationFrame(() => done(
+      Math.max(Math.abs(scrollY - y), ...cards.map((c, k) => Math.abs(c.getBoundingClientRect().top - at[k]!))))));
+  }));
+  expect(later, `中段：兩幀之後畫面又動了 ${later}px`).toBeLessThanOrEqual(1);
 });
 
 test('C19. 連按兩顆分支：兩下都生效，卡片從當下的位置接著滑，同一張卡不會疊兩個動畫', { tag: '@mobile' }, async ({ page }) => {
@@ -865,7 +874,8 @@ test('C22. 捲到中段篩選：滑動中的卡片從沾頂的導覽列與篩選
           const [left, right, top, bottom] = [Math.max(r.left, b.left), Math.min(r.right, b.right), Math.max(r.top, b.top), Math.min(r.bottom, b.bottom)];
           if (right - left < 4 || bottom - top < 4) continue;
           const hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
-          return { covered: Boolean(hit && card.contains(hit)), where: `${card.id} @ scrollY ${Math.round(scrollY)}` };
+          const onTop = Boolean(hit && (bar.contains(hit) || document.getElementById('site-nav')!.contains(hit)));
+          return { covered: !onTop, where: `${card.id} @ scrollY ${Math.round(scrollY)}，打到 ${hit?.tagName}.${hit?.className}` };
         }
         return null;
       }, branch);
@@ -873,5 +883,5 @@ test('C22. 捲到中段篩選：滑動中的卡片從沾頂的導覽列與篩選
     }
   }
   expect(found, '找不到一張滑動中、又跟篩選列重疊的卡片（正向控制）').not.toBeNull();
-  expect(found!.covered, `${found!.where}：重疊處打到的是卡片，篩選列被蓋住了`).toBe(false);
+  expect(found!.covered, `${found!.where}：重疊處打到的不是篩選列或導覽列，它們被蓋住了`).toBe(false);
 });
