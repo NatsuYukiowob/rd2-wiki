@@ -219,7 +219,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 | 圓角 | `--r-xs/sm/md/lg/pill`（按鈕、分段、晶片 `--r-md`；卡片與面板 `--r-lg`） |
 | 字級 | `--fs-xs/sm/md/base/lg/xl/2xl/3xl` |
 | 表面 | `--surface-0/1/2/3`、`--border-strong` |
-| 陰影 | `--shadow-1/2/3`、`--ring` |
+| 陰影 | `--shadow-3`、`--ring` |
 | 動效 | `--t-fast/press/med`、`--e-out/in-out/spring`、`--p-press` |
 | 浮層的影子 | `--face-float` |
 | 排印 | `--font`、`--font-num`、`--ls-label` |
