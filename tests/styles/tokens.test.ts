@@ -425,6 +425,18 @@ describe('過場曲線', () => {
     expect(seen, '一條 ::view-transition-* 規則都沒掃到——正則過期了').toBeGreaterThanOrEqual(2);
     expect(bad).toEqual([]);
   });
+
+  /**
+   * 圖鑑篩選的卡片重排是 JS 起的動畫（Element.animate），CSS 的掃描看不到它。
+   * 長度與曲線一樣只准從 token 讀，腳本裡不留第二份數字。
+   */
+  it('圖鑑篩選的動畫從 token 讀長度與曲線，腳本裡沒有第二份', () => {
+    const src = readFileSync('src/pages/dice.astro', 'utf8').replace(/\/\/[^\n]*/g, '');
+    expect(src, '沒有從 --slide-ms 讀長度').toContain("cssMs('--slide-ms'");
+    expect(src, '沒有從 --e-out 讀曲線').toContain("'--e-out'");
+    expect(src).not.toMatch(/cubic-bezier\(/);
+    expect(src).not.toMatch(/duration:\s*\d/);
+  });
 });
 
 /**

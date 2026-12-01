@@ -4,8 +4,8 @@
 // 圖鑑最核心的承諾是「文字進得了 HTML」——那件事在瀏覽器裡看不出差別（有沒有 JS 渲染，
 // 畫面長得一模一樣），只有去讀伺服器回的原始 HTML 才會說話。所以第一條測試刻意用
 // `request.get()` 而不是 `page.goto()`：後者拿到的是 JS 跑完之後的 DOM，驗不到這件事。
-import { test, expect } from './fixtures';
-import { resolveColor, settleEnter } from './probe';
+import { test, expect, type Page } from './fixtures';
+import { resolveColor, settleEnter, tokenTiming } from './probe';
 import { readTree } from '../helpers/read-tree';
 import { KEYWORDS_PATH } from '../../src/lib/glossary-groups';
 
@@ -687,4 +687,191 @@ test('C13. 圖鑑卡片的圖示指向 3D 骰子圖，而且每一張都真的�
     // 3rem 顯示 ＋ 高 DPI 要 2 倍，來源解析度必須撐得住（同規則 7(e) 的判準）。
     expect(Math.max(s.w, s.h), `第 ${i} 張的解析度 ${s.w}×${s.h} 撐不住 3rem 的 2 倍顯示`).toBeGreaterThanOrEqual(96);
   }
+});
+
+// --- 篩選時卡片重排（FLIP：src/lib/flip.ts ＋ dice.astro 的篩選腳本）---
+// 動畫掛在真的卡片上（Element.animate），所以用 getAnimations() 量。點擊與讀取放在同一個 evaluate：
+// 中間隔一次往返的話，讀到的就不是第 0 毫秒的狀態。
+
+interface CardAnim {
+  id: string;
+  kind: 'move' | 'enter' | '?';
+  duration: number;
+  easing: string;
+  /** 這張卡此刻在螢幕上的位置，跟它在點擊前的位置差多少 px（點擊前是藏著的就沒有）。 */
+  drift: number | null;
+}
+
+/** 在頁面裡執行的共用片段：`act` 之前記下每張卡的位置，`act` 之後回傳正在跑的卡片動畫。 */
+const FLIP_PROBE = `(act) => {
+  const cards = [...document.querySelectorAll('.dice-card')];
+  const before = new Map(cards.filter(c => !c.hidden).map(c => [c, c.getBoundingClientRect()]));
+  const running = () => document.getAnimations().filter(a => a.effect && cards.includes(a.effect.target));
+  const flying = running().map(a => a.effect.target.id);
+  act();
+  const anims = running().map(a => {
+    const card = a.effect.target, frame = a.effect.getKeyframes()[0] || {}, now = card.getBoundingClientRect(), was = before.get(card);
+    return { id: card.id, kind: 'transform' in frame ? 'move' : 'opacity' in frame ? 'enter' : '?',
+      duration: a.effect.getTiming().duration, easing: a.effect.getTiming().easing,
+      drift: was ? Math.hypot(now.left - was.left, now.top - was.top) : null };
+  });
+  return { anims, flying, scrollY: Math.round(scrollY) };
+}`;
+/** `flying`＝點下去之前就還在動的卡片（id）。 */
+type FlipProbe = { anims: CardAnim[]; flying: string[]; scrollY: number };
+
+/**
+ * 切換第 `index` 顆分支，回傳點下去那一刻的卡片動畫。`'all'`＝按「全部」；
+ * `'center'`＝視窗正中央那張卡片所屬的分支（不論幾欄，關掉它視窗裡一定有卡片要補位）。
+ */
+const toggleBranch = (page: Page, index: number | 'all' | 'center'): Promise<FlipProbe> => page.evaluate(
+  ([probe, i]) => (0, eval)(probe as string)(() => {
+    if (i === 'all') return document.getElementById('codex-all')!.click();
+    const boxes = [...document.querySelectorAll<HTMLInputElement>('#codex-filters input[name=branch]')];
+    if (i !== 'center') return boxes[i as number]!.click();
+    const middle = [...document.querySelectorAll<HTMLElement>('.dice-card:not([hidden])')].find(card => {
+      const r = card.getBoundingClientRect();
+      return r.top <= innerHeight / 2 && r.bottom >= innerHeight / 2;
+    })!;
+    boxes.find(box => box.value === middle.dataset.branch)!.click();
+  }),
+  [FLIP_PROBE, index] as const);
+
+const cardAnimCount = (page: Page) => page.evaluate(() =>
+  document.getAnimations().filter(a => (a.effect as KeyframeEffect | null)?.target?.classList.contains('dice-card')).length);
+
+/** 等卡片動畫全部跑完，並確認沒有留下位移。 */
+async function flipSettled(page: Page) {
+  await expect.poll(() => cardAnimCount(page), '卡片動畫沒有收掉').toBe(0);
+  const stuck = await page.locator('.dice-card:not([hidden])').evaluateAll(cards =>
+    cards.filter(c => getComputedStyle(c).transform !== 'none' || getComputedStyle(c).opacity !== '1').map(c => c.id));
+  expect(stuck, '動畫結束後還帶著位移或透明度的卡片').toEqual([]);
+}
+
+test('C17. 篩選時視窗裡留下來的卡片滑到新位置：長度 --slide-ms、曲線 --e-out，結束後不留位移', { tag: '@mobile' }, async ({ page }) => {
+  await page.goto('/dice/');
+  const t = await tokenTiming(page);
+  const { anims } = await toggleBranch(page, 0);
+  const moves = anims.filter(a => a.kind === 'move');
+  expect(moves.length, '關掉第一個分支，視窗裡沒有任何卡片在滑（正向控制）').toBeGreaterThan(0);
+  for (const a of anims) {
+    expect(a.duration, `${a.id} 的長度`).toBe(t.slideMs);
+    expect(a.easing, `${a.id} 的曲線`).toBe(t.out);
+  }
+  await flipSettled(page);
+});
+
+test('C18. 卡片是從它原本在螢幕上的位置開始滑的（頁首與捲到中段都是）', { tag: '@mobile' }, async ({ page }) => {
+  // 頁首關第一個分支（它的卡片排最前面，底下的往上補）；捲到中段關掉視窗正中央那張卡的分支：
+  // 這時瀏覽器的 scroll anchoring 會在版面更新時改 scrollY，起點要是「卡片原本在螢幕上的位置」
+  // 而不是文件座標。
+  for (const [y, branch] of [[0, 0], [1500, 'center']] as const) {
+    await page.goto('/dice/');
+    await page.evaluate(top => scrollTo(0, top), y);
+    const { anims } = await toggleBranch(page, branch);
+    const moves = anims.filter(a => a.kind === 'move');
+    expect(moves.length, `捲到 ${y}：沒有卡片在滑（正向控制）`).toBeGreaterThan(0);
+    for (const a of moves) expect(a.drift, `捲到 ${y}：${a.id} 的起點離原位 ${a.drift}px`).toBeLessThanOrEqual(1);
+  }
+});
+
+test('C19. 連按兩顆分支：兩下都生效，卡片從當下的位置接著滑，同一張卡不會疊兩個動畫', { tag: '@mobile' }, async ({ page }) => {
+  await page.goto('/dice/');
+  // 真的滑鼠、隔 60ms：過場期間整頁點不到的做法在這裡會漏掉第二下。
+  const chips = page.locator('#codex-filters label.chip');
+  const [first, second] = [(await chips.nth(0).boundingBox())!, (await chips.nth(1).boundingBox())!];
+  await page.mouse.click(first.x + first.width / 2, first.y + first.height / 2);
+  await page.waitForTimeout(60);
+  await page.mouse.click(second.x + second.width / 2, second.y + second.height / 2);
+  const boxes = page.locator('#codex-filters input[name=branch]');
+  await expect(boxes.nth(0)).not.toBeChecked();
+  await expect(boxes.nth(1)).not.toBeChecked();
+  const off = await boxes.evaluateAll(all => (all as HTMLInputElement[]).slice(0, 2).map(b => b.value));
+  await expect(page.locator('#codex-count')).toHaveText(String(dice.filter(d => !off.includes(d.branch)).length));
+  await flipSettled(page);
+
+  // 第二下落在第一段動畫中途：卡片從那一刻的位置接著滑。
+  // 第一段凍在一半的地方再按第二下，不用「等 100ms」：等多久要看機器，而 --e-out 前段很快，晚一點
+  // 卡片離終點就只剩一兩像素，上一輪的位移有沒有被算進新位置就量不出來（這條曾經因此擋不住順序寫錯）。
+  // 一半：補上來的卡片已經進了視窗（還在視窗外的不會起動畫），離終點還有幾十像素。
+  await page.goto('/dice/');
+  await toggleBranch(page, 0);
+  const frozenFar = await page.evaluate(() => {
+    let far = 0;
+    for (const a of document.getAnimations()) {
+      const effect = a.effect as KeyframeEffect | null;
+      const card = effect?.target;
+      if (!card?.classList.contains('dice-card')) continue;
+      a.pause();
+      a.currentTime = Number(effect!.getTiming().duration) * 0.5;
+      const m = new DOMMatrix(getComputedStyle(card).transform);
+      far = Math.max(far, Math.hypot(m.e, m.f));
+    }
+    return far;
+  });
+  expect(frozenFar, '凍住的卡片離終點不夠遠，量不出順序錯（正向控制）').toBeGreaterThan(20);
+  // 第二下把第一個分支開回來：剛才往上補位、還停在半路的那幾張要掉頭往下。量得到東西的只有
+  // 「上一輪還在動、這一輪又要滑」的卡片；第二下若是關掉另一個分支，還在動的正好是被關掉的那些。
+  const { anims, flying } = await toggleBranch(page, 0);
+  const moves = anims.filter(a => a.kind === 'move');
+  const carried = moves.filter(a => flying.includes(a.id));
+  expect(carried.length, '沒有「上一輪還在動、這一輪又要滑」的卡片（正向控制）').toBeGreaterThan(0);
+  for (const a of moves) expect(a.drift, `${a.id} 跳了 ${a.drift}px`).toBeLessThanOrEqual(1);
+  const perCard = new Map<string, number>();
+  for (const a of anims) perCard.set(a.id, (perCard.get(a.id) ?? 0) + 1);
+  expect([...perCard].filter(([, n]) => n > 1), '同一張卡同時有兩個動畫（上一輪沒取消）').toEqual([]);
+  await flipSettled(page);
+});
+
+test('C20. 減少動態：篩選直接切，卡片不動', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/dice/');
+  const { anims } = await toggleBranch(page, 0);
+  expect(anims).toEqual([]);
+  await expect(page.locator('#codex-count')).not.toHaveText(String(dice.length));
+});
+
+test('C21. 載入時卡片不動；按「全部」開回來時，視窗裡新出現的卡片淡入', async ({ page }) => {
+  await page.goto('/dice/');
+  expect(await cardAnimCount(page), '剛載入就有卡片在動').toBe(0);
+  await toggleBranch(page, 0);
+  await flipSettled(page);
+  const { anims } = await toggleBranch(page, 'all');
+  expect(anims.filter(a => a.kind === 'enter').length, '開回來的卡片沒有淡入（正向控制：第一個分支排在頁首）').toBeGreaterThan(0);
+  await expect(page.locator('#codex-count')).toHaveText(String(dice.length));
+  await flipSettled(page);
+});
+
+test('C22. 捲到中段篩選：滑動中的卡片從沾頂的導覽列與篩選列底下過，不蓋住它們', async ({ page, isMobile }) => {
+  // 單欄時會動的只有從下面補上來的卡片，起步那一刻不會跟篩選列重疊，這條量不到東西。
+  // 疊放順序是同一份 CSS，桌機寬度驗過就夠。
+  test.skip(isMobile, '單欄版面沒有「起步時跟篩選列重疊」的卡片');
+  // 要找一張「正在滑、而且此刻跟篩選列重疊」的卡。哪個分支、捲到哪裡才有，跟資料與版面有關，
+  // 所以逐組試到有為止；一組都沒有就是這條測試量不到東西了（正向控制）。
+  let found: { covered: boolean; where: string } | null = null;
+  search: for (const y of [2500, 1500, 3500, 900]) {
+    for (let branch = 0; branch < 5; branch++) {
+      await page.goto('/dice/');
+      await page.evaluate(top => scrollTo(0, top), y);
+      found = await page.evaluate(i => {
+        const bar = document.getElementById('codex-filters')!;
+        document.querySelectorAll<HTMLInputElement>('#codex-filters input[name=branch]')[i]!.click();
+        const b = bar.getBoundingClientRect();
+        for (const a of document.getAnimations()) {
+          const effect = a.effect as KeyframeEffect | null;
+          const card = effect?.target;
+          if (!card?.classList.contains('dice-card') || !('transform' in (effect!.getKeyframes()[0] ?? {}))) continue;
+          const r = card.getBoundingClientRect();
+          const [left, right, top, bottom] = [Math.max(r.left, b.left), Math.min(r.right, b.right), Math.max(r.top, b.top), Math.min(r.bottom, b.bottom)];
+          if (right - left < 4 || bottom - top < 4) continue;
+          const hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+          return { covered: Boolean(hit && card.contains(hit)), where: `${card.id} @ scrollY ${Math.round(scrollY)}` };
+        }
+        return null;
+      }, branch);
+      if (found) break search;
+    }
+  }
+  expect(found, '找不到一張滑動中、又跟篩選列重疊的卡片（正向控制）').not.toBeNull();
+  expect(found!.covered, `${found!.where}：重疊處打到的是卡片，篩選列被蓋住了`).toBe(false);
 });
