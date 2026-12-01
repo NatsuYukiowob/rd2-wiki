@@ -207,25 +207,27 @@ const BRANCHES = Object.entries(BRANCH_ZH);
     // ⚠️ 四步的順序不能換（E2E 的 C19）：
     //   1. 量舊位置時**不先取消**上一輪的動畫，量到的才是卡片此刻在螢幕上的位置，連按時接著滑。
     //   2. 套用篩選。
-    //   3. 取消上一輪的動畫。一定要在量新位置之前，否則新位置帶著舊的位移。
+    //   3. 取消上一輪還在滑的。一定要在量新位置之前，否則新位置帶著舊的位移。
     //   4. 量新位置、起動畫。
+    // 淡入不取消，讓它自己跑完：它不影響位置，取消的話淡到一半的卡片會突然變實（C23）。
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let running: Animation[] = [];
+    let sliding: Animation[] = [];
     const rects = () => new Map(cards.filter(card => !card.hidden).map(card => [card, card.getBoundingClientRect()]));
     const applyAnimated = () => {
       if (reduceMotion.matches) return apply();
       const before = rects();
       apply();
-      for (const animation of running) animation.cancel();
+      for (const animation of sliding) animation.cancel();
+      sliding = [];
       const timing = {
         duration: cssMs('--slide-ms', 280),
         easing: getComputedStyle(document.documentElement).getPropertyValue('--e-out').trim(),
       };
-      running = planFlip(before, rects(), innerHeight).map(step => step.key.animate(
-        step.kind === 'move'
-          ? [{ transform: `translate(${step.dx}px, ${step.dy}px)` }, { transform: 'none' }]
-          : [{ opacity: 0 }, { opacity: 1 }],
-        timing));
+      for (const step of planFlip(before, rects(), innerHeight)) {
+        if (step.kind === 'enter') step.key.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+        else sliding.push(step.key.animate(
+          [{ transform: `translate(${step.dx}px, ${step.dy}px)` }, { transform: 'none' }], timing));
+      }
     };
     root.addEventListener('change', applyAnimated);
     // 「全部」是動作不是狀態（按下去＝全開），所以用 <button> 而不是第六個 checkbox。

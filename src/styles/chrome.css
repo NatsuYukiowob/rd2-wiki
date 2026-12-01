@@ -128,6 +128,11 @@
   #site-nav .nav-links::-webkit-scrollbar {
     display: none;
   }
+  /* 標記線整條留在捲動盒裡。桌機那條壓在導覽列的下框線上、比連結列多伸出 1px；這裡多出去的 1px
+     會被捲動盒裁掉，而換頁過場的快照不受裁切，線的粗細就會在過場前後跳一下。MO7 守。 */
+  #site-nav .nav-links [aria-current='page']::before {
+    bottom: calc(var(--space-3) * -1);
+  }
   #site-nav > * {
     flex: none;
   }
@@ -165,7 +170,10 @@
 
 /* --- 跨頁過場（全站；opt-in 在 Base 的 head）---
    頁面本身直接換，只有具名的小東西在動：這裡的標記線，以及 /tree ⇄ /sim 的模式滑塊
-   （ModeSwitch.astro）。節奏是「俐落」：--slide-ms、--e-out，不回彈。 */
+   （ModeSwitch.astro）。節奏是「俐落」：--slide-ms、--e-out，不回彈。
+   ⚠️ root 三個都要關，group 也是：漏掉它瀏覽器會替它跑預設的 0.25 秒。畫面上看不出來，但過場
+   要等它跑完才結束，而過場期間整頁點不到（沒有東西要滑的換頁也白等，MO2、MO10 守）。 */
+::view-transition-group(root),
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -174,16 +182,19 @@
   animation-duration: var(--slide-ms);
   animation-timing-function: var(--e-out);
 }
-/* /tree ⇄ /sim 的模式滑塊與兩個字（ModeSwitch.astro 命名的）只有一邊有的時候＝進出那兩頁，
-   不是在兩頁之間切。舊的不畫：不然它們的快照會浮在目的頁上淡出。新的直接出現：頁面其他部分
-   也是直接出現的。
+/* 具名的東西只有一邊有的時候，舊的不畫、新的直接出現：頁面其他部分是直接換的，它們照瀏覽器預設
+   淡出淡入的話，會變成一塊殘影浮在新的頁面上。兩種情況：
+   - 標記線：進出沒有標記的頁（404）。MO3 守。
+   - /tree ⇄ /sim 的模式滑塊與兩個字（ModeSwitch.astro 命名的）：進出那兩頁。MO8 守。
    ⚠️ 這幾條要放在全站的 CSS：過場的偽元素吃的是**目的頁**的樣式，從 /tree 去 /board 時
-   目的頁沒有載 ModeSwitch 的 CSS，寫在元件裡「離開」那一半不會生效（MO8 守）。 */
+   目的頁沒有載 ModeSwitch 的 CSS，寫在元件裡「離開」那一半不會生效。 */
+::view-transition-old(nav-marker):only-child,
 ::view-transition-old(mode-thumb):only-child,
 ::view-transition-old(mode-label-tree):only-child,
 ::view-transition-old(mode-label-sim):only-child {
   display: none;
 }
+::view-transition-new(nav-marker):only-child,
 ::view-transition-new(mode-thumb):only-child,
 ::view-transition-new(mode-label-tree):only-child,
 ::view-transition-new(mode-label-sim):only-child {

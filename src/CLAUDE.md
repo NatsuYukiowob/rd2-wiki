@@ -24,11 +24,11 @@
   這種 id 選擇器——(1,0,1) 會安靜壓過 (0,1,0) 的共用 class。長相由 `board-look.spec.ts`、S30／S31 守。
 - **跨頁過場（View Transitions）全站都開**：opt-in 是 `Base.astro` head 最前面的 inline `<style>`，包在
   `prefers-reduced-motion: no-preference` 裡（寫進打包出的外部 CSS 時 Chrome 常常跳過轉場）。root 不做動畫（`chrome.css`），
-  頁面本身直接切，只有具名的元素會動。E2E `motion.spec.ts` 的 MO1、MO2、MO6 守。
+  頁面本身直接切，只有具名的元素會動；root 的 group 也要關，否則沒有東西要滑的換頁也白等 0.25 秒。E2E `motion.spec.ts` 的 MO1、MO2、MO6、MO10 守。
   ⚠️ **過場期間整頁點不到**（長度 `--slide-ms`），所以頁內的互動（篩選、切換）不准用 View Transitions 做。
 - **導覽列目前分頁的標記線有名字 `nav-marker`**（`chrome.css`，畫在 `::before`）：換頁時滑到新分頁，`--slide-ms`、`--e-out`（不回彈）。
   **同一頁只能有一個元素帶這個名字**，重複的話瀏覽器把整個過場中止而不報錯：下拉裡的項目不畫標記線（`content: none`，MO4）。
-  視窗窄於 `22.5em` 不命名（連結列開始橫捲，標記會畫到捲動盒外，MO7）。首頁的標記在站名底下，404 沒有（MO3）。上一頁／下一頁也有過場（MO5；bfcache 還原自動化量不到）。
+  視窗窄於 `22.5em` 不命名（連結列開始橫捲，標記會畫到捲動盒外，MO7）。首頁的標記在站名底下；404 沒有，進出它時標記直接出現或消失（`:only-child`，MO3）。上一頁／下一頁也有過場（MO5；bfcache 還原自動化量不到）。
 - **`::view-transition-*` 的規則吃的是目的頁的樣式**：進出兩頁都要生效的規則放全站的 `chrome.css`，不放元件或頁面的 CSS
   （寫在元件裡，「離開」那一半不會生效，MO8）。長度與曲線只走 token（`tokens.test.ts` 守）。
 - **E2E 在關掉 JS 的 context 換頁後，點下一下之前先 `settleViewTransition(page)`**（`tests/e2e/probe.ts`，原因在該處）。
@@ -157,7 +157,7 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
     也不准壓到同一列的名稱（C7b 掃全部卡片 × 四檔）。按住的判定在 `dice.astro` 的腳本，CSS `:active` 只是沒有 JS 時的後備。
 - **篩選時卡片重排是 FLIP**：`src/lib/flip.ts` 的 `planFlip()` 算誰要動，`dice.astro` 的篩選腳本用 `Element.animate` 起動畫。
   視窗裡留下來的卡片滑到新位置、新出現的淡入、被篩掉的直接消失；`--slide-ms`、`--e-out` 從 token 讀（`tokens.test.ts` 守）；
-  減少動態時與載入那一次不做。**決策：不用 View Transitions**（過場期間整頁點不到，連按篩選鈕第二下會被吃掉，
+  減少動態時與載入那一次不做。連按時只取消還在滑的，淡入讓它跑完（C23）。**決策：不用 View Transitions**（過場期間整頁點不到，連按篩選鈕第二下會被吃掉，
   卡片還會畫到沾頂的導覽列與篩選列上面）。四步的順序不能換：量舊位置（不先取消上一輪）→ 套用篩選 → 取消上一輪 → 量新位置、起動畫。
   C17–C22 守；C19 把上一輪凍在中途才量得出順序寫錯，C22 只在多欄版面量得到。
 - 圖鑑卡片是 `DiceCard.astro`，刻意不重用 `/tree` 的 `nodeViewHtml()`。這幾頁建置期直接讀 `data/`，不吃

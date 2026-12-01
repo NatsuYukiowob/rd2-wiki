@@ -286,7 +286,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 |---|---|
 | `tokens.css` | token（唯一允許定義 token 的地方） |
 | `base.css` | 全站重置＋`.sr-only` |
-| `chrome.css` | 導覽列 `#site-nav`（含下拉） |
+| `chrome.css` | 導覽列 `#site-nav`（含下拉）；全站的跨頁過場規則（`::view-transition-*`，元件命名的也放這裡，理由見 `src/CLAUDE.md`〈跨頁共通〉） |
 | `content.css` | 靜態內容頁 `.page`、`#hit-counter`、詞彙頁 `.kw-*` |
 | `components.css` | 共用元件、`.filter-bar`、`--branch` 供應者、`.branch-dot`、首頁（主視覺、骰子樹縮圖、入口卡）與遊戲介紹卡片 |
 | `detail.css` | `/tree` 的 `#detail` |
