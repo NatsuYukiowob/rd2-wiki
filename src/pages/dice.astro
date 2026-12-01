@@ -132,6 +132,7 @@ const BRANCHES = Object.entries(BRANCH_ZH);
 
 <script>
   import { cssMs } from '../lib/css-ms.js';
+  import { planFlip } from '../lib/flip.js';
   import { ICONS } from '../lib/icons.js';
 
   // --- 局內升級（按住顯示） ---
@@ -199,12 +200,40 @@ const BRANCHES = Object.entries(BRANCH_ZH);
       // ＝該維度不篩」的規則，畫面上確實是全部 41 張都在，切換鈕不該裝作沒事。
       all?.toggleAttribute('data-active', boxes.every(b => b.checked) || boxes.every(b => !b.checked));
     };
-    root.addEventListener('change', apply);
+    // 篩選改變時，視窗裡留下來的卡片從舊位置滑到新位置、新出現的淡入（FLIP，誰要動由 planFlip() 算）。
+    // 被篩掉的直接消失。節奏跟換頁時的導覽標記一樣：--slide-ms、--e-out。
+    // ⚠️ 不用 View Transitions：過場從開始到結束整頁蓋著快照、點不到東西，而這裡要連按
+    // （只看一個分支得關掉四顆）；實測第二下會被吃掉，卡片還會畫到沾頂的導覽列與篩選列上面。
+    // ⚠️ 四步的順序不能換（E2E 的 C19）：
+    //   1. 量舊位置時**不先取消**上一輪的動畫，量到的才是卡片此刻在螢幕上的位置，連按時接著滑。
+    //   2. 套用篩選。
+    //   3. 取消上一輪的動畫。一定要在量新位置之前，否則新位置帶著舊的位移。
+    //   4. 量新位置、起動畫。
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let running: Animation[] = [];
+    const rects = () => new Map(cards.filter(card => !card.hidden).map(card => [card, card.getBoundingClientRect()]));
+    const applyAnimated = () => {
+      if (reduceMotion.matches) return apply();
+      const before = rects();
+      apply();
+      for (const animation of running) animation.cancel();
+      const timing = {
+        duration: cssMs('--slide-ms', 280),
+        easing: getComputedStyle(document.documentElement).getPropertyValue('--e-out').trim(),
+      };
+      running = planFlip(before, rects(), innerHeight).map(step => step.key.animate(
+        step.kind === 'move'
+          ? [{ transform: `translate(${step.dx}px, ${step.dy}px)` }, { transform: 'none' }]
+          : [{ opacity: 0 }, { opacity: 1 }],
+        timing));
+    };
+    root.addEventListener('change', applyAnimated);
     // 「全部」是動作不是狀態（按下去＝全開），所以用 <button> 而不是第六個 checkbox。
     all?.addEventListener('click', () => {
       for (const box of boxes) box.checked = true;
-      apply();
+      applyAnimated();
     });
+    // 載入時這一次不做動畫：卡片本來就在那裡。
     apply();
   }
 
