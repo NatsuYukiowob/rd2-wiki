@@ -171,6 +171,24 @@ describe('drawStatic', () => {
     const fill = calls.slice(i).find(c => c.op === 'fill')!;
     expect(fill.fill, '牌子的底不是 theme.surface3').toBe(DEFAULT_THEME.surface3);
   });
+  // 畫布上的字級跟著瀏覽器的字級設定走（theme.labelPx），牌框的高度與節點間距卻是固定的 world 單位：
+  // 牌上的字跟著放大的話，根字級 20px 時最擠的那一對不管內距多少都會疊（E2E S51b 守真字型下的結果）。
+  it('/sim 等級牌的字固定 12px，不跟 theme.labelPx 放大', () => {
+    const { ctx, calls } = fakeCtx();
+    const fonts: string[] = [];
+    (ctx as unknown as { measureText: (s: string) => { width: number } }).measureText = s => {
+      fonts.push((ctx as unknown as { font: string }).font);
+      return { width: s.length * 7 };
+    };
+    const sim = {
+      owned: new Set(['1201']), available: new Set<string>(), selected: null,
+      linked: new Set<string>(), active: new Set<string>(), ready: new Set<string>(),
+      levels: new Map([['1201', 12]]), maxLevels: new Map([['1201', 50]]),
+    };
+    drawStatic(ctx, scene, view, { ...DEFAULT_THEME, labelPx: 15 }, { ...emptyPaintState(), sim }, fakeAssets, 1, false);
+    expect(calls.some(c => c.op === 'fillText' && c.args[0] === '12/50'), '牌子沒畫出來（正向控制）').toBe(true);
+    expect(fonts, '量牌寬時用的字型').toEqual([`12px ${DEFAULT_THEME.fontNum}`]);
+  });
   // 等級牌是靜態層唯一一個曾經寫死 globalAlpha = 1 的東西，跟互動層那三處是同一族缺陷。
   // ⚠️ 這條是**對舊版 SVG 的回歸**，不是新增的行為：舊版 `<g class="sim-badge">` 是
   // `<g class="node">` 的子節點，`.sim-dimmed { opacity: .08 }` 掛在父層、牌子一起淡。
