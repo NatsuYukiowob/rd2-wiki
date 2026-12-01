@@ -31,7 +31,7 @@ export interface Ctx2D extends Pick<CanvasRenderingContext2D,
   // 讓 Pick 出來的型別跟呼叫端打架，所以自己宣告一份最小需要的簽名。
   roundRect(x: number, y: number, w: number, h: number, r: number): void;
 }
-const EDGE_W = 3.2, CHAIN_EDGE_W = 3, BADGE_W = 32, BADGE_H = 16, BADGE_PAD = 2;
+const EDGE_W = 3.2, CHAIN_EDGE_W = 3, BADGE_W = 32, BADGE_H = 16, BADGE_PAD = 1;
 /**
  * 標籤基線相對節點下緣的位移（world 單位）。**匯出是因為它有第二個消費者**：
  * `tools/build-preview-svg.ts` 的 `labelY()` 要把標籤畫在預覽 SVG 上的同一個位置，
@@ -153,7 +153,8 @@ export function drawStatic(ctx: Ctx2D, scene: Scene, view: ViewGeometry, theme: 
       ctx.font = `${theme.labelPx}px ${theme.fontNum}`;
       const text = `${state.sim.levels.get(n.id) ?? 1}/${max}`;
       // 牌寬跟著字走，BADGE_W 是下限：「100/100」比它寬，寫死的話字會戳出框外。
-      // 內距只留 2（跟上下的留白一樣）：節點最密的地方中心相距 40，「50/50」的字就有 35 寬，內距再大相鄰兩塊牌子會疊在一起。
+      // 內距只留 1：節點最密的地方中心相距 40，而數字不等寬，「44/50」這類字有 36 寬（比滿級的「50/50」寬 1）。
+      // 內距 2 的話牌寬剛好 40，兩塊牌子的框（1px、跨在邊上）會疊在一起。E2E S51 守。
       // 底用比畫布亮兩階的面（--surface-3）：--surface-1 跟畫布底色只差一階，牌子看不出來是一塊牌。
       const w = Math.max(BADGE_W, ctx.measureText(text).width + BADGE_PAD * 2);
       ctx.fillStyle = theme.surface3; ctx.strokeStyle = theme.borderStrong; ctx.lineWidth = 1;

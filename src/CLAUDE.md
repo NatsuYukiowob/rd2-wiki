@@ -294,6 +294,7 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
   表達——**不要在 `painter.ts` 開分支，也不要在 `MountOptions` 加旗標**。`/tree` 專屬行為在 `tree-canvas.ts`。
 - 狀態色與邊在 `src/lib/canvas/state.ts`（`nodeAlpha`／`edgeAlpha`／`edgeColor`）；`nodeAlpha()` 裡搜尋淡出要排在
   選取與未取得**前面**。等級牌是畫的，透明度吃 `nodeAlpha()` 不寫死 1；牌寬跟著字走（`BADGE_W` 是下限，「100/100」比它寬），
+  左右內距只有 1：節點最密的一對中心相距 40，數字不等寬（「44/50」比「50/50」寬），內距再大兩塊牌子的框會疊（S51 守，只守預設字級）。
   底是 `--surface-3`（`--surface-1` 跟畫布底色分不開）。
 - **決策：「可取得」的節點不發光不變亮**（會誤導成已取得）；下一步只由 `ready` 邊表達。
 - **邊三階**：沒到手暗、兩端都在手上正常亮度（`edgeIsLinked`）、真的走過再加金色（`edgeWasUsed`，前者的子集）。
