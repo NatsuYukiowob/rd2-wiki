@@ -1554,7 +1554,13 @@ test('S48. 拖等級滑桿途中另一個分頁改了存檔：滑桿不被換掉
   await other.close();
 });
 
-test('S51. 等級牌互不相疊：全樹解鎖、每顆都停在字最寬的等級時，任兩塊牌子的框不重疊', async ({ page }) => {
+// 兩種根字級都跑：畫布上的字級跟著瀏覽器的字級設定走，牌上的字要是也跟著放大，20px 時最擠的那一對不管內距多少都放不下。
+for (const rootPx of [16, 20]) test(`S51${rootPx === 16 ? '' : 'b'}. 等級牌互不相疊（根字級 ${rootPx}px）：全樹解鎖、每顆都停在字最寬的等級時，任兩塊牌子的框不重疊`, async ({ page }) => {
+  // 模擬把瀏覽器預設字級調大：攔 HTML 在 head 塞一條規則（init script 塞的 <style> 會在文件解析時被換掉）。
+  if (rootPx !== 16) await page.route(u => /^\/sim\/?$/.test(u.pathname), async route => {
+    const res = await route.fetch();
+    await route.fulfill({ response: res, body: (await res.text()).replace('<head>', `<head><style>html{font-size:${rootPx}px}</style>`) });
+  });
   // 牌寬跟著字走，而節點最密的地方中心只相距 40。字寬要用頁面上真的那支數字字型量：
   // 數字不等寬（「44/50」比「50/50」寬），只測滿級測不到最擠的情況。
   const nodes = readTree().nodes.filter(n => n.maxLevel > 1);
@@ -1575,6 +1581,7 @@ test('S51. 等級牌互不相疊：全樹解鎖、每顆都停在字最寬的等
     }
   });
   await openSim(page);
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), '根字級沒有套上（正向控制）').toBe(`${rootPx}px`);
   // 每個上限各自最寬的那一級。
   const widest = await page.evaluate(async maxes => {
     const fam = getComputedStyle(document.documentElement).getPropertyValue('--font-num').trim();
