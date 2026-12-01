@@ -1553,3 +1553,74 @@ test('S48. 拖等級滑桿途中另一個分頁改了存檔：滑桿不被換掉
   await page.mouse.up();
   await other.close();
 });
+
+test('S51. 等級牌互不相疊：全樹解鎖、每顆都停在字最寬的等級時，任兩塊牌子的框不重疊', async ({ page }) => {
+  // 牌寬跟著字走，而節點最密的地方中心只相距 40。字寬要用頁面上真的那支數字字型量：
+  // 數字不等寬（「44/50」比「50/50」寬），只測滿級測不到最擠的情況。
+  const nodes = readTree().nodes.filter(n => n.maxLevel > 1);
+  await page.addInitScript(() => {
+    const w = window as unknown as { __plates: Map<string, number[]>; __plateTexts: Map<string, string> };
+    w.__plates = new Map(); w.__plateTexts = new Map();
+    // 靜態層畫在 OffscreenCanvas 上，兩種 context 都要接。
+    for (const proto of [CanvasRenderingContext2D.prototype, OffscreenCanvasRenderingContext2D.prototype]) {
+      const { roundRect, fillText } = proto;
+      proto.roundRect = function (x: number, y: number, wd: number, h: number, ...rest: unknown[]) {
+        w.__plates.set(`${x + wd / 2},${y}`, [x, y, wd, h]);
+        return (roundRect as (...a: unknown[]) => void).call(this, x, y, wd, h, ...rest);
+      };
+      proto.fillText = function (text: string, x: number, y: number, ...rest: unknown[]) {
+        if (/^\d+\/\d+$/.test(text)) w.__plateTexts.set(`${x},${y - 12}`, text);
+        return (fillText as (...a: unknown[]) => void).call(this, text, x, y, ...rest);
+      };
+    }
+  });
+  await openSim(page);
+  // 每個上限各自最寬的那一級。
+  const widest = await page.evaluate(async maxes => {
+    const fam = getComputedStyle(document.documentElement).getPropertyValue('--font-num').trim();
+    await document.fonts.load(`12px ${fam}`);
+    const ctx = document.createElement('canvas').getContext('2d')!;
+    ctx.font = `12px ${fam}`;
+    return Object.fromEntries(maxes.map(max => {
+      let best = 1, bw = 0;
+      for (let n = 1; n <= max; n++) { const tw = ctx.measureText(`${n}/${max}`).width; if (tw > bw) { bw = tw; best = n; } }
+      return [max, best];
+    }));
+  }, [...new Set(nodes.map(n => n.maxLevel))]);
+  const save = JSON.stringify({
+    v: 1, unlocked: readTree().nodes.map(n => n.id), initial: [],
+    levels: Object.fromEntries(nodes.map(n => [n.id, widest[n.maxLevel]!])),
+  });
+  await page.evaluate(s => localStorage.setItem('rd2-sim-v1', s), save);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForFunction(n => (window as unknown as { __plates?: Map<string, number[]> }).__plates?.size === n, nodes.length, { timeout: 5000 })
+    .catch(() => { /* 數量不對由下面的斷言說話 */ });
+  const drawn = await page.evaluate(() => {
+    const w = window as unknown as { __plates: Map<string, number[]>; __plateTexts: Map<string, string> };
+    return { plates: [...w.__plates], texts: Object.fromEntries(w.__plateTexts) };
+  });
+  // 正向控制：每顆能升級的節點都畫了牌子（沒被裁掉、沒漏掉別的 context）。
+  expect(drawn.plates.length, '畫出來的牌子數量不等於能升級的節點數').toBe(nodes.length);
+  const plateY = (n: (typeof nodes)[number]) => n.y + n.size[1] / 2 - 2;
+  const idAt = new Map(nodes.map(n => [`${n.x},${plateY(n)}`, n]));
+  for (const [key] of drawn.plates) expect(idAt.get(key), `座標 ${key} 的牌子對不到節點`).toBeTruthy();
+  // 存檔讀回時，祖先會被補到後代要求的等級，所以有些牌上的等級比塞的高（字窄一點）。
+  // 最擠的那一對不能是這種：它們得照塞的那一級顯示，這條才真的測到最寬的字。
+  let tight: [typeof nodes[number], typeof nodes[number]] | null = null;
+  for (const a of nodes) for (const b of nodes) {
+    if (a.id >= b.id || Math.abs(plateY(a) - plateY(b)) >= 17) continue;
+    if (!tight || Math.abs(a.x - b.x) < Math.abs(tight[0].x - tight[1].x)) tight = [a, b];
+  }
+  for (const n of tight!) {
+    expect(drawn.texts[`${n.x},${plateY(n)}`], `最擠的那一對裡 ${n.id} 牌上的字`).toBe(`${widest[n.maxLevel]}/${n.maxLevel}`);
+  }
+  // 框是 1px、跨在矩形邊上：兩塊牌子的矩形至少要隔 1 才不會疊到框。
+  const overlaps: string[] = [];
+  for (let i = 0; i < drawn.plates.length; i++) for (let j = i + 1; j < drawn.plates.length; j++) {
+    const [ka, a] = drawn.plates[i]!, [kb, b] = drawn.plates[j]!;
+    const gapX = Math.max(a[0]!, b[0]!) - Math.min(a[0]! + a[2]!, b[0]! + b[2]!);
+    const gapY = Math.max(a[1]!, b[1]!) - Math.min(a[1]! + a[3]!, b[1]! + b[3]!);
+    if (gapX < 1 && gapY < 1) overlaps.push(`${idAt.get(ka)!.id}「${drawn.texts[ka]}」與 ${idAt.get(kb)!.id}「${drawn.texts[kb]}」相隔 ${gapX}`);
+  }
+  expect(overlaps, '這幾對等級牌的框疊在一起').toEqual([]);
+});
