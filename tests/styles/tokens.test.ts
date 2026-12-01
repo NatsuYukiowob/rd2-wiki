@@ -397,6 +397,34 @@ describe('過場曲線', () => {
     expect(seen, '一條 transition 都沒掃到——正則過期了').toBeGreaterThan(8);
     expect(bad).toEqual([]);
   });
+
+  /**
+   * 上面那條只認 `transition:`，掃不到 View Transitions 的偽元素：它們的節奏寫在
+   * `animation-duration`／`animation-timing-function`。這裡補上：長度與曲線都得是 token，
+   * `animation` 簡寫只准拿來關掉（`none`）。
+   */
+  it('::view-transition-* 規則的長度與曲線只走 token', () => {
+    const bad: string[] = [];
+    let seen = 0;
+    for (const file of FILES) {
+      for (const rule of cssSource(file).matchAll(/([^{}]*::view-transition-[^{}]*)\{([^{}]*)\}/g)) {
+        seen++;
+        const selector = rule[1]!.replace(/\s+/g, ' ').trim();
+        for (const decl of rule[2]!.split(';').map(d => d.trim()).filter(Boolean)) {
+          const colon = decl.indexOf(':');
+          const prop = decl.slice(0, colon).trim();
+          const value = decl.slice(colon + 1).trim();
+          const ok = prop === 'animation' ? value === 'none'
+            : prop === 'animation-duration' || prop === 'animation-timing-function' ? /^var\(--[a-z0-9-]+\)$/.test(value)
+            : true;
+          if (!ok) bad.push(`${file}  ${selector}  ${prop}: ${value}`);
+        }
+      }
+    }
+    // 正向控制：正則過期時 seen 會變 0，底下的斷言就永遠成立。
+    expect(seen, '一條 ::view-transition-* 規則都沒掃到——正則過期了').toBeGreaterThanOrEqual(2);
+    expect(bad).toEqual([]);
+  });
 });
 
 /**

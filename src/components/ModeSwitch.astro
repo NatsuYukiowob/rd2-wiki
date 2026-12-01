@@ -4,7 +4,7 @@
 // 到了另一頁還原選取與視角，看起來像同一頁換模式。目前這頁那顆不帶 href。
 //
 // 換頁時滑塊（.mode-thumb）從舊位置滑到新位置，頁面本身瞬間切換：跨頁 View Transitions
-// 只給滑塊命名、root 不做動畫。opt-in 由 Base 的 `viewTransition` 輸出（理由見 Base 的 Props），
+// 只給滑塊命名、root 不做動畫（root 那條規則是全站的，在 chrome.css）。opt-in 全站都有（Base 的 head），
 // 減少動態時 Base 不宣告＝直接換頁；不支援的瀏覽器（Firefox）同樣直接換頁；手機不做（見樣式）。
 interface Props { current: 'tree' | 'sim' }
 const { current } = Astro.props;
@@ -52,10 +52,6 @@ const MODES = [
   ::view-transition-group(mode-label-tree),
   ::view-transition-group(mode-label-sim) {
     z-index: 1;
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
   }
   /* 手機不做：/sim 的切換鈕收在底部 sheet 裡（平常看不到），命名的話滑塊會從頂端工具列一路滑出畫面底部。 */
   @media (width <= 720px) {
