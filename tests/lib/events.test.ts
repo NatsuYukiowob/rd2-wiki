@@ -72,6 +72,62 @@ describe('活動資料的貨幣圖', () => {
     expect(rows).toContainEqual(['15 次', '太陽核心／齒輪二階核心／極限核心 三選一 300']);
   });
 
+  it('幸運盒馬戲團的通行證整表、盤面分組與倍率同倍；任務九條全是幸運票券 2', () => {
+    const event = events.find(e => e.id === 'lucky-box-2026')!;
+    const section = (title: string) => event.sections.find(s => s.title === title)!.rows;
+    const gold = (n: string) => ({ icon: 'gold', text: `金幣 ${n}` });
+    const tm = (n: string) => ({ icon: 'transmute', text: `無限冶煉核心 ${n}` });
+    const rc = (n: string) => ({ icon: 'relicCrystal', text: `裂縫結晶 ${n}` });
+    const ticket = (n: string) => ({ icon: 'luckyticket', text: `幸運票券 ${n}` });
+
+    // 表的 Begin 是 00:00 只印日期；Finish 是不含的那一刻，印前一分鐘。
+    expect(event.period).toEqual({ begin: '2026-12-04', finish: '2026-12-10 23:59', tz: 'UTC+9' });
+    // 表的 Color 有 Blue，遊戲畫面是紫色：note 寫紫，不寫藍。
+    expect(event.sections.find(s => s.title === '盤面')!.note).toBe('盤面共 24 格，紅、黃、綠、紫四色各 6 格。');
+    // 盤面 24 格：數字 1/2/5/10 各 4 格、X2 4 格、紅利 4 格（表的 Color 有 Blue，站上寫紫）。
+    expect(section('盤面')).toEqual([
+      ['1', '4', '獲得 1 經驗'],
+      ['2', '4', '獲得 2 經驗'],
+      ['5', '4', '獲得 5 經驗'],
+      ['10', '4', '獲得 10 經驗'],
+      ['X2', '4', '下一次獲得的經驗變為 2 倍'],
+      ['紅利', '4', '所有格子的經驗變為 5'],
+    ]);
+    // SpinMultiples 1|3|5：消耗的票券與獲得的經驗同倍。
+    expect(section('轉動倍率')).toEqual([['X1', '1 張', '1 倍'], ['X3', '3 張', '3 倍'], ['X5', '5 張', '5 倍']]);
+    // Lv.8 的高級獎勵是 PROFILE_ICON 113（profile_icon_CHEONG_EVENT_name，有 zh-tw 名稱）；
+    // Lv.6 的高級獎勵是 EMOJI 17（emoji_CHEONG_EVENT_name，沒有 zh-tw 名稱）→ 只剩類型詞。
+    expect(section('活動通行證')).toEqual([
+      ['Lv.1', '250', gold('5,000'), gold('10,000')],
+      ['Lv.2', '330', gold('5,000'), tm('50')],
+      ['Lv.3', '380', rc('1'), rc('2')],
+      ['Lv.4', '420', tm('10'), tm('50')],
+      ['Lv.5', '460', rc('1'), rc('3')],
+      ['Lv.6', '490', gold('10,000'), '表情符號'],
+      ['Lv.7', '520', tm('20'), tm('100')],
+      ['Lv.8', '550', gold('10,000'), '圖示「幸運盒馬戲團」'],
+      ['Lv.9', '570', tm('20'), rc('5')],
+      ['Lv.10', '600', rc('3'), rc('10')],
+    ]);
+    expect(section('活動任務').map(r => r[0])).toEqual([
+      '登入1次', '遊玩合作戰1次', '遊玩合作戰3次', '狩獵SP魔像30次', '使用1000金幣',
+      '製作神器1次', '升級覺醒之甕3次', '骰盤完賽2次', '紅利骰盤1次',
+    ]);
+    for (const r of section('活動任務')) expect(r[1]).toEqual(ticket('2'));
+    expect(section('免費領取')).toEqual([['觀看廣告', ticket('1'), '1 次']]);
+  });
+
+  it('幸運盒馬戲團用的是「幸運票券」，不是名字很像的「幸運骰子票券」', () => {
+    // 兩種東西在遊戲裡不相干：luckyDiceTicket 是 rewards 頁那份，活動裡的是 GOODS 1023。
+    const event = events.find(e => e.id === 'lucky-box-2026')!;
+    const icons = [...event.currencies.map(c => c.kind)];
+    for (const cell of event.sections.flatMap(s => s.rows).flat()) {
+      if (typeof cell !== 'string') icons.push(cell.icon);
+    }
+    // 集合相等已排除 luckyDiceTicket；位置另由上一條的整表 toEqual 守。
+    expect(new Set(icons)).toEqual(new Set(['luckyticket', 'gold', 'transmute', 'relicCrystal']));
+  });
+
   it('固定登記的貨幣與每一種超越核心都在合法清單裡', () => {
     // 清單只有一份（`CURRENCY_ICON_KINDS` ＋ `MYTHIC_CORES`）——這條守的是「有人又複製了
     // 第二份」：新登記一種超越核心卻沒進這裡的話，資料檔用它就會驗證失敗而畫面沒問題。
