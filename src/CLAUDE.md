@@ -24,7 +24,7 @@
   這種 id 選擇器——(1,0,1) 會安靜壓過 (0,1,0) 的共用 class。長相由 `board-look.spec.ts`、S30／S31 守。
 - **跨頁過場（View Transitions）全站都開**：opt-in 是 `Base.astro` head 最前面的 inline `<style>`，包在
   `prefers-reduced-motion: no-preference` 裡（寫進打包出的外部 CSS 時 Chrome 常常跳過轉場）。root 不做動畫（`chrome.css`），
-  頁面本身直接切，只有具名的元素會動；root 的 group 也要關，否則沒有東西要滑的換頁也白等 0.25 秒。E2E `motion.spec.ts` 的 MO1、MO2、MO6、MO10 守。
+  頁面本身直接切，只有具名的元素會動；root 的 group 也要關。E2E `motion.spec.ts` 的 MO1、MO2、MO6、MO10 守。
   ⚠️ **過場期間整頁點不到**（長度 `--slide-ms`），所以頁內的互動（篩選、切換）不准用 View Transitions 做。
 - **導覽列目前分頁的標記線有名字 `nav-marker`**（`chrome.css`，畫在 `::before`）：換頁時滑到新分頁，`--slide-ms`、`--e-out`（不回彈）。
   **同一頁只能有一個元素帶這個名字**，重複的話瀏覽器把整個過場中止而不報錯：下拉裡的項目不畫標記線（`content: none`，MO4）。
@@ -294,8 +294,8 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
   表達——**不要在 `painter.ts` 開分支，也不要在 `MountOptions` 加旗標**。`/tree` 專屬行為在 `tree-canvas.ts`。
 - 狀態色與邊在 `src/lib/canvas/state.ts`（`nodeAlpha`／`edgeAlpha`／`edgeColor`）；`nodeAlpha()` 裡搜尋淡出要排在
   選取與未取得**前面**。等級牌是畫的，透明度吃 `nodeAlpha()` 不寫死 1；牌寬跟著字走（`BADGE_W` 是下限，「100/100」比它寬），
-  左右內距只有 1：節點最密的一對中心相距 40，數字不等寬（「44/50」比「50/50」寬），內距再大兩塊牌子的框會疊（S51 守）。
-  牌上的字固定 12px、**不跟 `theme.labelPx`（瀏覽器字級設定）放大**：牌高與節點間距是固定的，字放大就放不下（S51b 守根字級 20px）；節點名稱照樣跟著放大。
+  左右內距只有 1，再大最擠的一對牌子會疊（S51 守）。
+  牌上的字固定 12px、**不跟 `theme.labelPx`（瀏覽器字級設定）放大**（S51b 守根字級 20px）；節點名稱照樣跟著放大。
   底是 `--surface-3`（`--surface-1` 跟畫布底色分不開）。
 - **決策：「可取得」的節點不發光不變亮**（會誤導成已取得）；下一步只由 `ready` 邊表達。
 - **邊三階**：沒到手暗、兩端都在手上正常亮度（`edgeIsLinked`）、真的走過再加金色（`edgeWasUsed`，前者的子集）。
