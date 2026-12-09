@@ -5,6 +5,7 @@
 // 拿整個 host 的中心算會偏半個側欄寬（/code-review 抓到，E2E MS1／MS2 守）。
 // 落地頁套用後就把參數從網址拿掉（/sim 刻意不做網址分享，見 sim.astro 檔頭）。
 import type { CanvasView, ViewGeometry } from './canvas/view';
+import { localizedPath } from './i18n/core.js';
 
 export interface CarriedView { cx: number; cy: number; ppu: number }
 /** 可視區中心，相對 host 的 CSS px。 */
@@ -17,7 +18,7 @@ export function modeSwitchHref(path: string, node: string | null, view: ViewGeom
   const p = new URLSearchParams();
   if (node) p.set('node', node);
   p.set('view', `${Math.round(cx)},${Math.round(cy)},${+view.pxPerUnit.toFixed(4)}`);
-  return `${path}?${p}`;
+  return `${localizedPath(path)}?${p}`;
 }
 
 export function parseViewParam(s: string | null): CarriedView | null {

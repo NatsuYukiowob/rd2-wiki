@@ -204,6 +204,34 @@ test('D9. 導覽列永遠是一行：每一項都在同一列，高度不吃掉�
   expect(new Set(rows).size, `導覽列的項目落在 ${new Set(rows).size} 列上`).toBe(1);
 });
 
+test('D9f. le bandeau français reste sur une ligne et révèle le lien actif sans déplacer la page', { tag: '@mobile' }, async ({ page }) => {
+  for (const width of [320, 721, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['/fr/tree/', '/fr/dice/', '/fr/board/', '/fr/sim/']) {
+      await page.goto(path);
+      const state = await page.locator('#site-nav').evaluate(nav => {
+        const row = nav.querySelector<HTMLElement>('.nav-links')!;
+        const active = row.querySelector<HTMLElement>('[aria-current="page"]')!;
+        const box = row.getBoundingClientRect();
+        const link = active.getBoundingClientRect();
+        return {
+          height: nav.getBoundingClientRect().height,
+          rows: new Set([...nav.querySelectorAll('.nav-links > a, :scope > a, :scope > .nav-menu > summary')]
+            .map(el => Math.round(el.getBoundingClientRect().top))).size,
+          activeInside: link.left >= box.left - 0.5 && link.right <= box.right + 0.5,
+          documentOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          scrollY: window.scrollY,
+        };
+      });
+      expect(state.height, `${width}px ${path} : bandeau trop haut`).toBeLessThan(64);
+      expect(state.rows, `${width}px ${path} : bandeau sur plusieurs lignes`).toBe(1);
+      expect(state.activeInside, `${width}px ${path} : lien actif coupé`).toBe(true);
+      expect(state.documentOverflow, `${width}px ${path} : document élargi`).toBeLessThanOrEqual(0);
+      expect(state.scrollY, `${width}px ${path} : la révélation a déplacé le document`).toBe(0);
+    }
+  }
+});
+
 test('D10. 錨點跳轉只加一次導覽列的偏移量', async ({ page }) => {
   // `html { scroll-padding-top }` 與 `.kw-entry { scroll-margin-top }` 一度同時帶著同一個
   // 算式，瀏覽器兩個都算，目標卡片停在導覽列下方 74px 而不是 12px（2026-08-22 review 抓到）。

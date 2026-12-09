@@ -40,6 +40,9 @@ import { NARROW_QUERY } from '../lib/breakpoints.js';
 import { applyCarriedView, parseViewParam, wireModeLink, type VisibleCenter } from '../lib/mode-switch.js';
 import { renderTaggedText } from '../lib/markup.js';
 import type { Cost, PassiveUpgradeCost, TreeData, TreeNode } from '../lib/types.js';
+import { translate } from '../lib/i18n/core.js';
+import { translateHtml } from '../lib/i18n/client.js';
+import { foldSearch } from '../lib/filter.js';
 
 /** 「這一級沒有追加花費」的零成本。 */
 const ZERO_COST: Cost = zeroCost();
@@ -342,7 +345,7 @@ function syncButtons(p: SimPaint | null = lastPaint): void {
   for (const [id, btn] of tree.buttons.byId) {
     const text = describeNode(id, p);
     if (describedAs.get(id) === text) continue;
-    btn.setAttribute('aria-description', text);
+    btn.setAttribute('aria-description', translate(text));
     describedAs.set(id, text);
   }
   if (markedSelected !== selected) {
@@ -362,20 +365,20 @@ const cost = (c: Cost) => simCostHtml(c);
 function renderTotals(): void {
   const t = simTotals(state, ctx);
   const ownedText = `${ownedIds(state, ctx).size} / ${data.nodes.length}`;
-  $('sim-total').innerHTML = cost(t.total);
-  $('sim-total-unlock').innerHTML = cost(t.unlock);
-  $('sim-total-upgrade').innerHTML = cost(t.upgrade);
+  $('sim-total').innerHTML = translateHtml(cost(t.total));
+  $('sim-total-unlock').innerHTML = translateHtml(cost(t.unlock));
+  $('sim-total-upgrade').innerHTML = translateHtml(cost(t.upgrade));
   $('sim-owned-count').textContent = ownedText;
   // 手機抽屜收起時把手上那一行摘要（桌機 display:none）。它跟上面兩列是同一份計算的
   // 兩個出口，不是第二份真相——「資源合計常駐顯示」因此在收起狀態下仍然成立。
-  $('sim-head-cost').innerHTML = cost(t.total);
+  $('sim-head-cost').innerHTML = translateHtml(cost(t.total));
   $('sim-head-owned').textContent = ownedText;
 
   // 對照持有資源：只列有填的貨幣，一格都沒填就整塊收起來。輸入框的 .over-limit 標的是
   // 「手上的不夠」那幾格（class 名沿用上限時代）。
   const gaps = resourceGap(t.total, holdings());
   const gapBox = $('sim-gap');
-  gapBox.innerHTML = gaps.map(gapRow).join('');
+  gapBox.innerHTML = translateHtml(gaps.map(gapRow).join(''));
   gapBox.toggleAttribute('hidden', gaps.length === 0);
   const short = new Set(gaps.filter(g => g.short > 0).map(g => g.key));
   for (const [key, id] of Object.entries(HOLDING_INPUT)) {
@@ -430,8 +433,8 @@ function updateLevelReadout(): void {
   const { cap, floor, lv, extra, step } = levelInfo(node);
   value.textContent = `Lv.${lv} / ${cap}`;
   const notes = box.querySelectorAll('.sim-level .note');
-  if (notes[0]) notes[0].innerHTML = `下一級：${nextLevelText(lv, cap, step)}`;
-  if (notes[1]) notes[1].innerHTML = `Lv.1 → Lv.${lv} 追加：${costHtml(extra ?? ZERO_COST)}`;
+  if (notes[0]) notes[0].innerHTML = translateHtml(`下一級：${nextLevelText(lv, cap, step)}`);
+  if (notes[1]) notes[1].innerHTML = translateHtml(`Lv.1 → Lv.${lv} 追加：${costHtml(extra ?? ZERO_COST)}`);
   const dec = box.querySelector<HTMLButtonElement>('[data-step="-1"]');
   const inc = box.querySelector<HTMLButtonElement>('[data-step="1"]');
   if (dec) dec.disabled = lv <= floor;
@@ -466,7 +469,7 @@ function renderDetailPanel(): void {
   const node = selected === null || !textArrived ? undefined : ctx.byId.get(selected);
   if (!node) {
     box.classList.add('empty');
-    box.innerHTML = '<p class="note">點畫布上的節點看它的詳情；前置都解開的節點點一下就會取得。</p>';
+    box.innerHTML = translateHtml('<p class="note">點畫布上的節點看它的詳情；前置都解開的節點點一下就會取得。</p>');
     return;
   }
   box.classList.remove('empty');
@@ -498,7 +501,7 @@ function renderDetailPanel(): void {
       + '<button type="button" class="cta btn btn-pri" data-path>一鍵點亮到這裡</button>';
   }
 
-  box.innerHTML = `
+  box.innerHTML = translateHtml(`
     <h3 tabindex="-1">${esc(node.name)}</h3>
     <p><span class="tag">${esc(typeLabel(node))}</span><span class="tag">${esc(node.id)}</span></p>
     <p class="desc">${renderTaggedText(node.description, node.keywords, data.meta.glossary, (term, entry) => {
@@ -509,7 +512,7 @@ function renderDetailPanel(): void {
     })}</p>
     ${node.unlockNote ? `<p class="note">取得條件：${esc(node.unlockNote)}</p>` : ''}
     ${action}
-    ${levelBlockHtml(node)}`;
+    ${levelBlockHtml(node)}`);
 }
 
 function render(): void {
@@ -530,7 +533,7 @@ let toastTimer: ReturnType<typeof setTimeout> | undefined;
  */
 function toast(msg: string): void {
   const el = $('sim-toast');
-  el.textContent = msg;
+  el.textContent = translate(msg);
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { el.textContent = ''; }, 2600);
 }
@@ -752,7 +755,7 @@ $('sim-reset').addEventListener('click', () => {
 });
 
 $('sim-export').addEventListener('click', async () => {
-  const text = simReport(state, ctx);
+  const text = simReport(state, ctx).split('\n').map(line => translate(line)).join('\n');
   try {
     await navigator.clipboard.writeText(text);
     toast('已複製到剪貼簿');
@@ -843,10 +846,10 @@ function renderAbilities(): void {
   const groups = summarizeAbilities(state, ctx);
   const body = $('sim-ability-body');
   if (groups.length === 0) {
-    body.innerHTML = '<p class="sim-ability-empty">還沒有取得任何玩家被動。</p>';
+    body.innerHTML = translateHtml('<p class="sim-ability-empty">還沒有取得任何玩家被動。</p>');
     return;
   }
-  body.innerHTML = groups.map(g => `
+  body.innerHTML = translateHtml(groups.map(g => `
     <section class="sim-ability-group">
       <h3>${esc(GROUP_ZH[g.group])}</h3>
       ${g.entries.map(e => {
@@ -859,7 +862,7 @@ function renderAbilities(): void {
           `<div class="sim-ability-row"><span>${esc(f.description || e.name)}</span><strong>${f.count > 1 ? `×${f.count}` : ''}</strong></div>`,
         ).join('');
       }).join('')}
-    </section>`).join('');
+    </section>`).join(''));
 }
 
 // 原生 <dialog>（sim.astro 有理由）：焦點困住、Esc 關閉都是 showModal() 給的，這裡只接開與關。
@@ -883,10 +886,11 @@ abilityDialog.addEventListener('close', () => {
 
 // --- 搜尋 -------------------------------------------------------------------
 $<HTMLInputElement>('sim-search').addEventListener('input', e => {
-  const q = (e.target as HTMLInputElement).value.trim().toLowerCase();
+  const q = foldSearch((e.target as HTMLInputElement).value.trim());
   dimmed.clear();
   if (q !== '') {
-    for (const n of data.nodes) if (!n.name.toLowerCase().includes(q)) dimmed.add(n.id);
+    for (const n of data.nodes) if (![n.name, n.description, n.awakening ?? '', ...n.keywords]
+      .some(term => foldSearch(term).includes(q) || foldSearch(translate(term)).includes(q))) dimmed.add(n.id);
   }
   // 用 `new Set(dimmed)` 而不是把 `dimmed` 本身交出去：PaintState 是 spread 出來的新物件，
   // 但集合是同一個參照——controller 的 stateSignature() 會拿它算靜態層快取簽章，共用參照的話
@@ -1001,7 +1005,7 @@ function syncHandleState(): void {
   const open = !panelCollapsed();
   const handle = $('sim-panel-handle');
   handle.setAttribute('aria-expanded', String(open));
-  handle.setAttribute('aria-label', open ? '收合資源合計' : '展開資源合計');
+  handle.setAttribute('aria-label', translate(open ? '收合資源合計' : '展開資源合計'));
 }
 
 /**

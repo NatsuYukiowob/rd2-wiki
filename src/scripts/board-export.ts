@@ -8,6 +8,7 @@ import {
   badgeRect, cellRect, deckLabelBaseline, deckRect, iconRect, imageSize,
   type BoardSide, type Rect,
 } from '../lib/board-image.js';
+import { translate } from '../lib/i18n/core.js';
 
 export interface ExportInput {
   board: Board;
@@ -135,7 +136,7 @@ export async function renderShareImage(input: ExportInput): Promise<HTMLCanvasEl
   ctx.fillStyle = COLORS.fg;
   ctx.font = `600 40px ${FONT_STACK}`;
   ctx.textBaseline = 'middle';
-  ctx.fillText(coop ? '我們的骰盤' : '我的骰盤', 48, 52);
+  ctx.fillText(translate(coop ? '我們的骰盤' : '我的骰盤'), 48, 52);
 
   ctx.fillStyle = COLORS.muted;
   ctx.font = `24px ${FONT_STACK}`;
@@ -188,7 +189,7 @@ export async function renderShareImage(input: ExportInput): Promise<HTMLCanvasEl
 
     ctx.fillStyle = COLORS.muted;
     ctx.font = `24px ${FONT_STACK}`;
-    ctx.fillText(deckLabel, deckRect(0, coop, side).x, deckLabelBaseline(coop, side));
+    ctx.fillText(translate(deckLabel), deckRect(0, coop, side).x, deckLabelBaseline(coop, side));
 
     for (let s = 0; s < DECK_SIZE; s++) {
       const box = deckRect(s, coop, side);

@@ -187,6 +187,21 @@ export function buildTreeData(svgText: string, opts: BuildOpts): TreeData {
   };
 }
 
+/** Browser-only catalog: contributor guidance is rendered on the server and never needed by UI scripts. */
+export function buildFrenchRuntimeCatalog(dir = 'data/locales/fr'): Record<string, string> {
+  const catalog: Record<string, string> = {};
+  for (const filename of readdirSync(dir).filter(name => name.endsWith('.json') && name !== 'contributing.json').sort()) {
+    const entries = JSON.parse(readFileSync(`${dir}/${filename}`, 'utf8')) as Record<string, string>;
+    for (const [source, french] of Object.entries(entries)) {
+      if (Object.hasOwn(catalog, source) && catalog[source] !== french) {
+        throw new Error(`Conflicting French runtime translation: ${source}`);
+      }
+      catalog[source] = french;
+    }
+  }
+  return catalog;
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const svgText = readFileSync('data/dice-tree.svg', 'utf8');
   const keywords = JSON.parse(readFileSync('data/keywords.json', 'utf8'));
@@ -223,6 +238,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
 
   mkdirSync('public/assets/icons', { recursive: true });
   mkdirSync('src/generated', { recursive: true });
+  writeFileSync('src/generated/fr-runtime.json', JSON.stringify(buildFrenchRuntimeCatalog()));
   writeFileSync('public/assets/sprite.webp', sprite);
   // 中央樞紐圖：正本存 PNG（可讀、可 diff、跟 data/icons 一致），站台載 WebP。它只有一張、
   // 尺寸固定，沒有理由塞進 sprite（sprite 依「節點類型的顯示尺寸」分區打包，樞紐不屬於任何類型）。

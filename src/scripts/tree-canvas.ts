@@ -26,6 +26,8 @@ import type { Branch, NodeType, PassiveUpgradeCost, TreeData, TreeNode } from '.
 import { updateNavHeight } from '../lib/nav-height.js';
 import { NARROW_QUERY } from '../lib/breakpoints.js';
 import { applyCarriedView, parseViewParam, saveTreeFilter, wireModeLink, withSavedTreeFilter } from '../lib/mode-switch.js';
+import { translate } from '../lib/i18n/core.js';
+import { translateHtml } from '../lib/i18n/client.js';
 
 // tree.json 是建置期由 tools/build-data.ts 產生、結構保證符合 TreeData；
 // 但 TS 對 JSON 匯入的型別推論會把 tuple（如 viewBox、size）寬鬆推成 number[]，
@@ -404,7 +406,7 @@ function markFilteredButtons(next: Set<string>): void {
     if (!next.has(id)) tree.buttons.byId.get(id)?.removeAttribute('aria-description');
   }
   for (const id of next) {
-    if (!describedFiltered.has(id)) tree.buttons.byId.get(id)?.setAttribute('aria-description', '不符合目前的篩選');
+    if (!describedFiltered.has(id)) tree.buttons.byId.get(id)?.setAttribute('aria-description', translate('不符合目前的篩選'));
   }
   describedFiltered = next;   // applyFilter() 每次都給一份新的 Set、之後不再改，不必複製
 }
@@ -890,7 +892,7 @@ function applyFilter(): void {
   // 判定算一次就好。以前這個函式會把 matchesFilter() 跑過節點一輪、251 條邊的兩端各一輪、
   // 再一輪算 anyFiltered，updateFilterStatus() 又跑第四輪——每一次按鍵約 1,200 次呼叫，
   // 每次都要 normalizeQuery() 再對 name／description／keywords 做 includes（code review 指出）。
-  filteredOut = new Set(data.nodes.filter(n => !matchesFilter(n, filterState)).map(n => n.id));
+  filteredOut = new Set(data.nodes.filter(n => !matchesFilter(n, filterState, document.documentElement.lang === 'fr' ? 'fr' : 'zh-Hant')).map(n => n.id));
   // 邊與中央樞紐不必在這裡各算一次：painter 用同一份 filteredOut 推導——邊是「兩端都被
   // 篩掉才淡出」（只連著一個可見節點時使用者還關心它的另一端），樞紐是「只要有任何節點
   // 被篩掉就一起淡下去」（否則它會變成全畫面唯一還亮著的東西）。判準與數值原封不動搬進
@@ -909,7 +911,7 @@ function applyFilter(): void {
 
 /** 目前符合篩選條件的節點。 */
 function matchedNodes(): TreeNode[] {
-  return data.nodes.filter(n => matchesFilter(n, filterState));
+  return data.nodes.filter(n => matchesFilter(n, filterState, document.documentElement.lang === 'fr' ? 'fr' : 'zh-Hant'));
 }
 
 /** 現在有沒有任何篩選條件（搜尋字串或分支／類型勾選）。 */
@@ -942,11 +944,11 @@ function updateFilterStatus(matchCount: number): void {
   // 螢幕閱讀器的播報。畫面上不顯示（Yuki 指定），但輔助技術不該跟著什麼都收不到。
   const live = document.getElementById('filter-live');
   if (live) {
-    live.textContent = !active
+    live.textContent = translate(!active
       ? `顯示全部 ${data.nodes.length} 個節點`
       : matchCount === 0
         ? '沒有符合的節點'
-        : `符合 ${matchCount} 個節點`;
+        : `符合 ${matchCount} 個節點`);
   }
 }
 
@@ -1038,7 +1040,7 @@ let filtersOpen = false;
 function setFiltersOpen(open: boolean, animate = false): void {
   filtersOpen = open;
   filtersToggle?.setAttribute('aria-expanded', String(open));
-  filtersToggle?.setAttribute('aria-label', open ? '收起篩選' : '展開篩選');
+  filtersToggle?.setAttribute('aria-label', translate(open ? '收起篩選' : '展開篩選'));
 
   window.clearTimeout(filtersAnimTimer);
   filtersEl.style.width = '';
@@ -1203,12 +1205,12 @@ function topViewEl(): HTMLElement | null {
 }
 
 function viewHtml(view: DetailView): string {
-  if (view.kind === 'term') return termViewHtml(view.term, data.meta.glossary);
+  if (view.kind === 'term') return translateHtml(termViewHtml(view.term, data.meta.glossary));
   const node = byId.get(view.id);
   if (!node) return '';
-  return view.kind === 'awakening'
+  return translateHtml(view.kind === 'awakening'
     ? awakeningViewHtml(node, data.meta.glossary)
-    : nodeViewHtml(node, selectionFor(view.id), data.meta.glossary, data.meta.upgradeCostTable, tables);
+    : nodeViewHtml(node, selectionFor(view.id), data.meta.glossary, data.meta.upgradeCostTable, tables));
 }
 
 /**

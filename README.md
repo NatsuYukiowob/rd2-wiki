@@ -79,6 +79,8 @@ rd2-wiki 把整棵樹攤平在同一張畫布上：**點一個節點，它在樹
 也是網站 [關於頁](https://rd2wiki.org/about/) 的內容來源；裡面寫清楚了資料格式、
 送 PR 前要跑的指令，以及 CI 會擋下哪些改動。
 
+法文版的翻譯方式與驗證步驟見 [French localization guide](./data/locales/README.md)；遊戲資料正本維持繁體中文。
+
 貢獻資料時只會用到這幾個指令：
 
 | 指令 | 用途 |

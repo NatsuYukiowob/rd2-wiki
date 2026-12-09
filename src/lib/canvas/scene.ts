@@ -3,6 +3,7 @@
 // 兩者混在一起會讓渲染迴圈每幀重算 formatUnlockVia／sprite 查表這些不變的東西。
 import { formatUnlockVia } from '../format.js';
 import { TYPE_ZH } from '../labels.js';
+import { translate } from '../i18n/core.js';
 import type { Branch, NodeType, Shape, TreeData } from '../types.js';
 
 export interface SceneNode {
@@ -24,9 +25,9 @@ export function buildScene(data: TreeData): Scene {
   const nodes: SceneNode[] = data.nodes.map(n => ({
     id: n.id, x: n.x, y: n.y, w: n.size[0], h: n.size[1], shape: n.shape, type: n.type, branch: n.branch,
     icon: n.icon, cell: data.meta.sprite.index[n.icon] ?? null,
-    label: n.label, labelAlways: n.type === 'dice' || n.type === 'support',
+    label: translate(n.label), labelAlways: n.type === 'dice' || n.type === 'support',
     // aria-label 用中文類型字：英文代碼會被逐字母唸出來。
-    ariaLabel: `${n.name}，${TYPE_ZH[n.type]}，${formatUnlockVia(n)}`,
+    ariaLabel: translate(`${n.name}，${TYPE_ZH[n.type]}，${formatUnlockVia(n)}`),
     bypassPrereq: n.bypassPrereq === true,
   }));
   const byId = new Map(nodes.map(n => [n.id, n]));
@@ -37,7 +38,7 @@ export function buildScene(data: TreeData): Scene {
   });
   const c = data.meta.center;
   const center: SceneCenter | null = c ? {
-    x: c.x, y: c.y, w: c.size[0], h: c.size[1], url: c.url, label: c.label, labelDy: c.labelDy,
+    x: c.x, y: c.y, w: c.size[0], h: c.size[1], url: c.url, label: translate(c.label), labelDy: c.labelDy,
     links: c.links.map(id => byId.get(id)).filter((n): n is SceneNode => !!n).map(n => [n.x, n.y] as [number, number]),
   } : null;
   return {

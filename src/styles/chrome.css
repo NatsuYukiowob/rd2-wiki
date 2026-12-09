@@ -41,6 +41,20 @@
   text-decoration: none;
 }
 
+#site-nav .language-switch {
+  display: inline-flex;
+  align-self: stretch;
+  align-items: center;
+  flex: none;
+  padding-inline: var(--space-2);
+  border-radius: var(--r-sm);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+#site-nav .language-switch:focus-visible {
+  color: var(--fg);
+}
+
 #site-nav .brand {
   display: inline-flex;
   align-items: center;
@@ -102,6 +116,28 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
+
+/* French labels need the same contained horizontal scrolling at tablet and
+   desktop widths where the date and dropdown occupy the rest of the row. */
+html[lang='fr'] #site-nav .nav-links {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  align-items: center;
+  margin-block: calc(var(--space-3) * -1);
+  padding-block: var(--space-3);
+  gap: inherit;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+html[lang='fr'] #site-nav .nav-links::-webkit-scrollbar {
+  display: none;
+}
+html[lang='fr'] #site-nav .nav-links > * {
+  flex: none;
 }
 
 /* 手機維持水平導覽，但只有主要連結捲動；原生 details 在捲動盒之外。
@@ -174,6 +210,12 @@
   }
 }
 
+/* The French link row scrolls at every width, so its marker needs the same
+   inset as the mobile row. This also keeps the dropdown marker aligned. */
+html[lang='fr'] #site-nav [aria-current='page']::before {
+  bottom: calc(var(--space-3) * -1);
+}
+
 /* --- 跨頁過場（全站；opt-in 在 Base 的 head）---
    頁面本身直接換，只有具名的小東西在動：這裡的標記線，以及 /tree ⇄ /sim 的模式滑塊
    （ModeSwitch.astro）。節奏是「俐落」：--slide-ms、--e-out，不回彈。
@@ -206,13 +248,10 @@
 ::view-transition-new(mode-label-sim):only-child {
   animation: none;
 }
-/* 連結列塞不下、開始橫捲的寬度：目前分頁的連結可能有一部分在捲動盒外面，而過場的快照不受
-   捲動盒裁切，標記會畫到框外（實測 320 寬的 /sim）。這個寬度以下不滑，直接換。
-   用 em 是因為連結的寬度跟著字級走。門檻有沒有過期由 MO7 守。 */
-@media (width < 22.5em) {
-  #site-nav [aria-current='page']::before {
-    view-transition-name: none;
-  }
+/* A scrolling link row can clip a marker in the document but not in a view
+   transition snapshot. Disable only when measured content actually overflows. */
+#site-nav.nav-overflow [aria-current='page']::before {
+  view-transition-name: none;
 }
 
 /* --- 導覽列的下拉選單（<details>）--- */

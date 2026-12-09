@@ -11,6 +11,7 @@
 import { test, expect } from './fixtures';
 import { readTree } from '../helpers/read-tree';
 import { escapeHtml } from '../../src/lib/markup';
+import { readFile } from 'node:fs/promises';
 
 /** 正式站網址。canonical 與 sitemap 裡的絕對網址都應該長這樣，跟本機測試埠無關。 */
 const SITE = 'https://rd2wiki.org';
@@ -19,7 +20,7 @@ const SITE = 'https://rd2wiki.org';
  * 全站現有的頁面：請求路徑 → 建置後的正規路徑（含尾斜線）與分頁名。
  * Astro 產出的是 `dist/tree/index.html`，所以自我指涉的絕對網址帶尾斜線。
  */
-const PAGES = [
+const BASE_PAGES = [
   { request: '/', canonical: `${SITE}/`, name: '首頁' },
   { request: '/tree', canonical: `${SITE}/tree/`, name: '骰子樹' },
   { request: '/dice', canonical: `${SITE}/dice/`, name: '骰子圖鑑' },
@@ -43,6 +44,16 @@ const PAGES = [
   { request: '/guide/keywords', canonical: `${SITE}/guide/keywords/`, name: '遊戲名詞' },
   { request: '/about', canonical: `${SITE}/about/`, name: '貢獻' },
 ] as const;
+
+const PAGES = BASE_PAGES.flatMap(page => [
+  page,
+  {
+    request: `/fr${page.request === '/' ? '' : page.request}`,
+    canonical: `${SITE}/fr${page.canonical.slice(SITE.length)}`,
+    name: page.name,
+    french: true,
+  },
+]);
 
 test('SEO-1. robots.txt 是真的純文字檔，不是首頁的回退', async ({ request }) => {
   const res = await request.get('/robots.txt');
@@ -90,9 +101,26 @@ for (const page_ of PAGES) {
   test(`SEO-4. ${page_.request} 的 <title> 帶站名與分頁名`, async ({ page }) => {
     await page.goto(page_.request);
     // 站名在前、分頁名在後（2026-08-22 Yuki 指定的格式），分隔符是半形直立線。
-    expect(await page.title()).toBe(`Random Dice 2 wiki | ${page_.name}`);
+    if ('french' in page_) {
+      expect(await page.title()).toMatch(/^Random Dice 2 wiki \| .+/);
+      expect(await page.title()).not.toBe(`Random Dice 2 wiki | ${page_.name}`);
+    } else {
+      expect(await page.title()).toBe(`Random Dice 2 wiki | ${page_.name}`);
+    }
   });
 }
+
+test('SEO-11. les deux langues pointent vers leurs équivalents canoniques', async ({ page }) => {
+  for (const route of ['/tree/', '/fr/tree/', '/events/lucky-box-2026/', '/fr/events/lucky-box-2026/']) {
+    await page.goto(route);
+    const french = await page.locator('link[rel="alternate"][hreflang="fr"]').getAttribute('href');
+    const chinese = await page.locator('link[rel="alternate"][hreflang="zh-Hant"]').getAttribute('href');
+    expect(french).toBe(`${SITE}/fr${route.replace(/^\/fr/, '')}`);
+    expect(chinese).toBe(`${SITE}${route.replace(/^\/fr/, '')}`);
+    const current = route.startsWith('/fr/') ? 'fr' : 'zh-Hant';
+    await expect(page.locator('html')).toHaveAttribute('lang', current);
+  }
+});
 
 test('SEO-7. 每一頁的搜尋摘要（meta description）都不一樣，而且講的是那一頁', async ({ request }) => {
   // 全站共用一句時，搜「裂縫商店」的結果摘要寫的是骰子樹；Search Console 也會報重複描述。
@@ -152,6 +180,18 @@ test('SEO-6. 404 頁不宣稱自己是任何網址', async ({ page }) => {
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   await expect(page.locator('meta[property="og:url"]')).toHaveCount(1);
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+});
+
+test('SEO-12. les documents 404 produits portent la bonne langue et ne sont pas indexés', async () => {
+  // Cloudflare Pages choisit le 404.html parent le plus proche. `serve dist` ne reproduit
+  // pas ce comportement ; on vérifie directement les deux artefacts du build.
+  for (const [file, language] of [['404.html', 'zh-Hant'], ['fr/404.html', 'fr']] as const) {
+    const html = await readFile(new URL(`../../dist/${file}`, import.meta.url), 'utf8');
+    expect(html).toMatch(new RegExp(`<html\\s+lang="${language}"`));
+    expect(html).toContain('<meta name="robots" content="noindex"');
+    expect(html).not.toContain('<link rel="canonical"');
+    expect(html).not.toContain('<meta property="og:url"');
+  }
 });
 
 test('SEO-8. 站內連結都帶尾斜線（或指向檔案）：跟 canonical／sitemap 同一種寫法，正式站不必先 308 一次', async ({ request }) => {

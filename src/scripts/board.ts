@@ -21,6 +21,7 @@ import { SIM_STORAGE_KEY, deserializeSim } from '../lib/sim-io.js';
 import { ownedIds } from '../lib/sim.js';
 import { decodeSaveContext, type SaveContextWire } from '../lib/sim-save-lite.js';
 import type { Branch } from '../lib/types.js';
+import { translate } from '../lib/i18n/core.js';
 
 const grid = document.getElementById('board-grid');
 const deckH = document.getElementById('deck-h');
@@ -129,7 +130,7 @@ if (grid && deckH && deckRow && deckLegend && picker && pickerClose && live && c
   }
 
   function announce(msg: string): void {
-    live!.textContent = msg;
+    live!.textContent = translate(msg);
   }
 
   /**
@@ -261,7 +262,7 @@ if (grid && deckH && deckRow && deckLegend && picker && pickerClose && live && c
   function fillList(heading: HTMLElement, list: HTMLElement, lines: readonly string[]): void {
     list.replaceChildren(...lines.map(text => {
       const li = document.createElement('li');
-      li.textContent = text;
+      li.textContent = translate(text);
       return li;
     }));
     heading.hidden = lines.length === 0;
@@ -281,14 +282,14 @@ if (grid && deckH && deckRow && deckLegend && picker && pickerClose && live && c
     const lines = detailLines(statParams[p.diceId] ?? [], p.pips, lv, side.appliedFor(p.diceId));
     detailEmpty.hidden = true;
     detailBody.hidden = false;
-    detailTitle.textContent = titlePrefix(side) + cardTitle(diceMeta.get(p.diceId)?.name ?? p.diceId, p.pips, lv);
+    detailTitle.textContent = translate(titlePrefix(side) + cardTitle(diceMeta.get(p.diceId)?.name ?? p.diceId, p.pips, lv));
     fillList(detailOffgameH, detailOffgame, lines.offgame);
     fillList(detailMechanicH, detailMechanic, lines.mechanic);
     // 盤面：這一格拿到的每個來源一行；方向／種類還沒指定的排序、齒輪二階自己再多一行提示。
     const hint = pendingHint(p);
     fillList(detailBoardH, detailBoard, [...(buffsOf(side)[detail.index]?.entries ?? []).map(e => e.text), ...(hint ? [hint] : [])]);
     detailNothing.hidden = lines.offgame.length + lines.mechanic.length > 0;
-    detailNothing.textContent = side.state.mode === 'none' ? '局外加成設為「不含」' : '這顆骰子沒有局外加成';
+    detailNothing.textContent = translate(side.state.mode === 'none' ? '局外加成設為「不含」' : '這顆骰子沒有局外加成');
   }
 
   /**
@@ -328,12 +329,12 @@ if (grid && deckH && deckRow && deckLegend && picker && pickerClose && live && c
     const m = bonusCardModel(
       diceMeta.get(p.diceId)?.name ?? p.diceId, p.pips, side.spLevelOf(p.diceId), statParams[p.diceId] ?? [], side.appliedFor(p.diceId), here,
     );
-    cardTitleEl.textContent = titlePrefix(side) + m.title;
+    cardTitleEl.textContent = translate(titlePrefix(side) + m.title);
     cardRows.replaceChildren(...m.rows.flatMap(r => {
       const dt = document.createElement('dt');
-      dt.textContent = r.label;
+      dt.textContent = translate(r.label);
       const dd = document.createElement('dd');
-      dd.textContent = r.value;
+      dd.textContent = translate(r.value);
       if (r.sub) {
         // 「子彈實際」：子彈%符文不在遊戲面板的攻擊力裡（發射時才乘），小一號附在攻擊力下面。
         dt.className = 'bullet';
@@ -354,9 +355,9 @@ if (grid && deckH && deckRow && deckLegend && picker && pickerClose && live && c
     // （依盤上 7 骰點的數量增傷、依空格數增傷、流效果反號），不寫的話合作玩家會以為卡片
     // 已經把合作模式的東西算全了。
     // 盤面加成不受局外模式影響：這一格有的話才補那一段，否則「不含」下出現括號會跟註記矛盾。
-    cardNote.textContent = MODE_NOTE[side.state.mode]
+    cardNote.textContent = translate(MODE_NOTE[side.state.mode]
       + (coop ? '；未含合作限定的局內規則' : '')
-      + (here.entries.length > 0 ? '；含盤面加成' : '');
+      + (here.entries.length > 0 ? '；含盤面加成' : ''));
     card!.hidden = false;
     cellEl(side, i)?.setAttribute('aria-describedby', 'dice-card');
     renderHighlights();

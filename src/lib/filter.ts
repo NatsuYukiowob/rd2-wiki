@@ -7,6 +7,7 @@
 // 用單元測試完整驗證。
 import type { Branch, NodeType, TreeNode } from './types.js';
 import { BRANCH_ZH, TYPE_ZH } from './labels.js';
+import { translate, type Catalog, type Locale } from './i18n/core.js';
 
 export interface FilterState {
   /** 選取的分支集合，空集合＝不篩（全部通過）。 */
@@ -41,16 +42,21 @@ export function normalizeQuery(q: string): string {
  * （tree-canvas.ts 的 select()）在套用完這裡的結果之後，另外幫前置鏈上的節點/邊
  * 蓋上 .in-chain 達成，不歸這支檔案管。
  */
-export function matchesFilter(node: TreeNode, state: FilterState): boolean {
+export function matchesFilter(node: TreeNode, state: FilterState, locale: Locale = 'zh-Hant', catalog?: Catalog): boolean {
   if (state.branches.size > 0 && !state.branches.has(node.branch)) return false;
   if (state.types.size > 0 && !state.types.has(node.type)) return false;
-  const q = normalizeQuery(state.query);
+  const q = foldSearch(normalizeQuery(state.query));
   if (q === '') return true;
   // 覺醒文字也算——它跟描述一樣顯示在面板上，「搜尋看得到的字卻搜不到」是使用者最難自己
   // 想通的那種失敗（例如搜「冰柱」只有冰骰子的覺醒提到）。
-  return node.name.includes(q) || node.description.includes(q)
-    || (node.awakening ?? '').includes(q)
-    || node.keywords.some(k => k.includes(q));
+  const terms = [node.name, node.description, node.awakening ?? '', ...node.keywords];
+  return terms.some(term => foldSearch(term).includes(q)
+    || (locale === 'fr' && foldSearch(translate(term, locale, catalog)).includes(q)));
+}
+
+/** French accents and casing do not change search matches. Canonical terms remain searchable. */
+export function foldSearch(value: string): string {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
 }
 
 /**

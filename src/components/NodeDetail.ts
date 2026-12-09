@@ -13,6 +13,7 @@ import type { Cost, GlossaryDisplay, PassiveUpgradeCost, TreeNode, UpgradeCostTa
 import type { Selection } from '../lib/selection.js';
 import { escapeHtml, renderTaggedText } from '../lib/markup.js';
 import { AWAKENING_CONDITION, BRANCH_ZH, typeLabel } from '../lib/labels.js';
+import { translateHtml } from '../lib/i18n/client.js';
 
 /**
  * 面板版的描述渲染：`#關鍵字` 包成 `<button class="kw">`，點下去會在同一張卡片裡推出
@@ -177,5 +178,5 @@ export function renderDetail(
   upgradeCostTable: UpgradeCostTable | null,
   tables: PassiveUpgradeCost,
 ): void {
-  host.innerHTML = `<div class="stack">${nodeViewHtml(node, sel, glossary, upgradeCostTable, tables)}</div>`;
+  host.innerHTML = translateHtml(`<div class="stack">${nodeViewHtml(node, sel, glossary, upgradeCostTable, tables)}</div>`);
 }

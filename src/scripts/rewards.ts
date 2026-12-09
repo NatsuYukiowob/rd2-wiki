@@ -1,4 +1,5 @@
 // /rewards 的分類切換。頁面是純瀏覽，內容與總計都在建置時印好；這裡只切換顯示哪一個分類。
+import { translate } from '../lib/i18n/core.js';
 const root = document.querySelector<HTMLElement>('[data-rewards-page]');
 
 if (root) {
@@ -14,7 +15,7 @@ if (root) {
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.rewardModeOption === modeId)));
     panels.forEach(panel => { panel.hidden = panel.dataset.rewardModePanel !== modeId; });
     if (select) select.value = modeId;
-    if (announce && status) status.textContent = `已切換至${names.get(modeId)}。`;
+    if (announce && status) status.textContent = translate(`已切換至${names.get(modeId)}。`);
   }
 
   buttons.forEach(button => button.addEventListener('click', () => setMode(button.dataset.rewardModeOption ?? '')));

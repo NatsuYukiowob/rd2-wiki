@@ -1,0 +1,12 @@
+---
+import Page from '../../events/[id].astro';
+import eventsRaw from '../../../../data/events.json';
+import type { GameEvent } from '../../../lib/types';
+
+export function getStaticPaths() {
+  return (eventsRaw as GameEvent[]).map(ev => ({ params: { id: ev.id }, props: { ev } }));
+}
+
+const { ev } = Astro.props as { ev: GameEvent };
+---
+<Page ev={ev} />

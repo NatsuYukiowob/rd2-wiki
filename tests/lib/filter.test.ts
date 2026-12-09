@@ -27,6 +27,14 @@ describe('filter', () => {
   it('搜尋同時比對名稱與效果說明', () => {
     expect(matchesFilter(n({ description: '賦予#冰凍' }), { ...emptyState(), query: '冰凍' })).toBe(true);
   });
+  it('French search matches translated names and descriptions without accents or casing', () => {
+    const dice = n({ name: '火骰子', description: '賦予冰凍效果' });
+    const catalog = { '火骰子': 'Dé de feu', '賦予冰凍效果': 'Inflige l’effet gelé' };
+    expect(matchesFilter(dice, { ...emptyState(), query: 'DE DE FEU' }, 'fr', catalog)).toBe(true);
+    expect(matchesFilter(dice, { ...emptyState(), query: 'GELE' }, 'fr', catalog)).toBe(true);
+    expect(matchesFilter(dice, { ...emptyState(), query: '火骰子' }, 'fr', catalog)).toBe(true);
+    expect(matchesFilter(dice, { ...emptyState(), query: 'GELE' }, 'zh-Hant', catalog)).toBe(false);
+  });
   it('搜尋也吃骰子覺醒的文字', () => {
     // 「冰柱」只出現在冰骰子的覺醒裡，描述與名稱都沒有——搜不到的話，玩家在面板上看得到
     // 那兩個字、搜尋卻回 0 筆

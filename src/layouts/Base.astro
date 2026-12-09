@@ -20,6 +20,8 @@ import { treeData as data } from '../lib/tree-data';
 import { FEATURES } from '../lib/flags';
 import { KEYWORDS_PATH } from '../lib/glossary-groups';
 import { ICONS } from '../lib/icons';
+import { localeFromPath, localizedPath, translate, unprefixedPath } from '../lib/i18n/core';
+import { frenchCatalog, localizeHtml } from '../lib/i18n/server';
 
 interface Props {
   title: string;
@@ -37,6 +39,13 @@ interface Props {
 }
 
 const { title, noIndex = false, description: pageDescription } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const t = (value: string) => translate(value, locale, frenchCatalog);
+const hrefFor = (path: string) => localizedPath(path, locale);
+const counterpart = noIndex
+  ? (locale === 'fr' ? '/' : '/fr/')
+  : localizedPath(unprefixedPath(Astro.url.pathname), locale === 'fr' ? 'zh-Hant' : 'fr');
+const slotHtml = locale === 'fr' ? localizeHtml(await Astro.slots.render('default'), locale) : undefined;
 
 /**
  * 目前所在的分頁，給導覽列標 `aria-current="page"`（主文字色＋底下一條標記線）。
@@ -46,7 +55,7 @@ const { title, noIndex = false, description: pageDescription } = Astro.props;
  * `startsWith(href + '/')` 是給 /guide 用的——站在 /guide/keywords 時，「遊戲介紹」
  * 這個下拉本身也該亮起來。首頁例外處理，否則 '/' 會match到每一頁。
  */
-const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const path = unprefixedPath(Astro.url.pathname).replace(/\/+$/, '') || '/';
 const isCurrent = (link: string) => {
   const href = link.replace(/\/+$/, '') || '/';
   return path === href || (href !== '/' && path.startsWith(href + '/'));
@@ -75,7 +84,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL('/favicon.png', Astro.site).href;
 ---
 
-<html lang="zh-Hant">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -87,7 +96,7 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
       E2E `motion.spec.ts` 的 MO1 守。
     */}
     <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
-    <title>{SITE_NAME} | {title}</title>
+    <title>{SITE_NAME} | {t(title)}</title>
     {/*
       canonical：告訴搜尋引擎「這一頁的正規網址是哪一個」。同一份內容被多個網址打得到時
       （帶追蹤參數的連結、有無尾斜線、日後的自訂網域），沒有這一行就會被分成好幾份重複內容，
@@ -97,12 +106,14 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
       反而是在說「這個網址值得索引」。
     */}
     {!noIndex && <link rel="canonical" href={pageUrl} />}
+    {!noIndex && <link rel="alternate" hreflang="zh-Hant" href={new URL(localizedPath(unprefixedPath(Astro.url.pathname), 'zh-Hant'), Astro.site).href} />}
+    {!noIndex && <link rel="alternate" hreflang="fr" href={new URL(localizedPath(unprefixedPath(Astro.url.pathname), 'fr'), Astro.site).href} />}
     {noIndex && <meta name="robots" content="noindex" />}
     {/* 分頁圖示用陰陽骰子（節點 4008）的骰子本體，不含節點底板：底板在 32px 下會吃掉四周
          約四分之一的面積，把中間的陰陽符號擠到看不清。圖是方形畫布置中的透明 PNG——favicon
          的顯示位置是正方形，直接放長方形圖會被壓扁。 */}
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta name="description" content={pageDescription ?? DESCRIPTION} />
+    <meta name="description" content={t(pageDescription ?? DESCRIPTION)} />
     {/*
       Search Console 的擁有權驗證，驗的是**舊網域** `https://rd2-wiki.pages.dev/` 那個資源（網域資源
       rd2wiki.org 走 DNS，不靠這行）。舊網域整站 301 到這裡，驗證檔讀不到，所以用標記：Google 跟著
@@ -124,7 +135,7 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={OG_TITLE} />
     <meta property="og:title" content={OG_TITLE} />
-    <meta property="og:description" content={DESCRIPTION} />
+    <meta property="og:description" content={t(DESCRIPTION)} />
     {/* og:url 吃跟 canonical 同一個判斷。404 頁是 Cloudflare Pages 拿來回**任何**未知
          路徑的那一份，`pageUrl` 卻固定是 `/404/`——貼一個失效連結到聊天室時，卡片會宣稱
          自己代表 `/404/`，那既不是使用者貼的網址，也不是這份檔案實際被服務的路徑。
@@ -133,7 +144,7 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={OG_TITLE} />
-    <meta name="twitter:description" content={DESCRIPTION} />
+    <meta name="twitter:description" content={t(DESCRIPTION)} />
     <meta name="twitter:image" content={imageUrl} />
   </head>
   <body>
@@ -142,11 +153,11 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
          這個 nav 的實際渲染高度（見 tree-canvas.ts 的 updateNavHeight() 說明）。 */}
     <nav id="site-nav">
       <div class="nav-links">
-        <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}><Fragment set:html={ICONS.brand} /><span class="brand-text">rd2-wiki</span></a>
-        <a href="/tree/" aria-current={isCurrent('/tree/') ? 'page' : undefined}>骰子樹</a>
-        <a href="/dice/" aria-current={isCurrent('/dice/') ? 'page' : undefined}>圖鑑</a>
-        <a href="/board/" aria-current={isCurrent('/board/') ? 'page' : undefined}>骰盤</a>
-        <a href="/sim/" aria-current={isCurrent('/sim/') ? 'page' : undefined}>模擬器</a>
+        <a class="brand" href={hrefFor('/')} aria-current={path === '/' ? 'page' : undefined}><Fragment set:html={ICONS.brand} /><span class="brand-text">rd2-wiki</span></a>
+        <a href={hrefFor('/tree/')} aria-current={isCurrent('/tree/') ? 'page' : undefined}>{t('骰子樹')}</a>
+        <a href={hrefFor('/dice/')} aria-current={isCurrent('/dice/') ? 'page' : undefined}>{t('圖鑑')}</a>
+        <a href={hrefFor('/board/')} aria-current={isCurrent('/board/') ? 'page' : undefined}>{t('骰盤')}</a>
+        <a href={hrefFor('/sim/')} aria-current={isCurrent('/sim/') ? 'page' : undefined}>{t('模擬器')}</a>
       </div>
       {/*
         「遊戲介紹」用 <details> 而不是自己刻一個下拉：<summary> 本來就能 Tab 聚焦、能按
@@ -155,38 +166,39 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
         事：點外面關掉、按 Esc 關掉。沒有 JS 時它仍然是一個能開能關的選單。
       */}
       <details class="nav-menu">
-        <summary aria-current={guideCurrent ? 'page' : undefined}>遊戲介紹<Fragment set:html={ICONS.down} /></summary>
+        <summary aria-current={guideCurrent ? 'page' : undefined}>{t('遊戲介紹')}<Fragment set:html={ICONS.down} /></summary>
         <div class="nav-menu-items">
-          <a href="/guide/" aria-current={path === '/guide' ? 'page' : undefined}>總覽</a>
+          <a href={hrefFor('/guide/')} aria-current={path === '/guide' ? 'page' : undefined}>{t('總覽')}</a>
           {/* 四個詞彙分類 2026-09-27 合併成一頁「遊戲名詞」（Yuki 裁決），頁內再切分類。 */}
-          <a href={KEYWORDS_PATH} aria-current={isCurrent(KEYWORDS_PATH) ? 'page' : undefined}>遊戲名詞</a>
+          <a href={hrefFor(KEYWORDS_PATH)} aria-current={isCurrent(KEYWORDS_PATH) ? 'page' : undefined}>{t('遊戲名詞')}</a>
           {/* 戰術與 Boss 收在這個下拉裡（Yuki 2026-08-26 指定）：它們跟上面幾頁一樣是
                「遊戲有什麼」的說明，不是站台的互動工具（骰子樹／圖鑑／骰盤／模擬器）。
                ⚠️ 放進來就要一起改上面那個 `guideCurrent`，否則站在 /tactic 時整個下拉不會亮起來，
                使用者在導覽列上看不出自己在哪一區。 */}
-          <a href="/tactic/" aria-current={isCurrent('/tactic/') ? 'page' : undefined}>戰術</a>
-          <a href="/boss/" aria-current={isCurrent('/boss/') ? 'page' : undefined}>怪物圖鑑</a>
-          <a href="/rift-shop/" aria-current={isCurrent('/rift-shop/') ? 'page' : undefined}>裂縫商店</a>
-          <a href="/relic/" aria-current={isCurrent('/relic/') ? 'page' : undefined}>神器</a>
-          <a href="/season/" aria-current={isCurrent('/season/') ? 'page' : undefined}>賽季</a>
-          <a href="/events/" aria-current={isCurrent('/events/') ? 'page' : undefined}>活動</a>
-          <a href="/rewards/" aria-current={isCurrent('/rewards/') ? 'page' : undefined}>獎勵系統</a>
+          <a href={hrefFor('/tactic/')} aria-current={isCurrent('/tactic/') ? 'page' : undefined}>{t('戰術')}</a>
+          <a href={hrefFor('/boss/')} aria-current={isCurrent('/boss/') ? 'page' : undefined}>{t('怪物圖鑑')}</a>
+          <a href={hrefFor('/rift-shop/')} aria-current={isCurrent('/rift-shop/') ? 'page' : undefined}>{t('裂縫商店')}</a>
+          <a href={hrefFor('/relic/')} aria-current={isCurrent('/relic/') ? 'page' : undefined}>{t('神器')}</a>
+          <a href={hrefFor('/season/')} aria-current={isCurrent('/season/') ? 'page' : undefined}>{t('賽季')}</a>
+          <a href={hrefFor('/events/')} aria-current={isCurrent('/events/') ? 'page' : undefined}>{t('活動')}</a>
+          <a href={hrefFor('/rewards/')} aria-current={isCurrent('/rewards/') ? 'page' : undefined}>{t('獎勵系統')}</a>
         </div>
       </details>
       {FEATURES.contributeLink && (
-        <a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>貢獻</a>
+        <a href={hrefFor('/about/')} aria-current={isCurrent('/about/') ? 'page' : undefined}>{t('貢獻')}</a>
       )}
       {/* 顯示「上次更新」而非資料版本號：日期取自資料正本 SVG 的 data-updated 屬性
            （tools/build-data.ts 解析進 meta.updated），會隨資料更新自動變動，
            不是寫死在頁面上的字串。 */}
-      <span class="nav-updated">上次更新 {data.meta.updated}</span>
+      <span class="nav-updated">{t('上次更新')} {data.meta.updated}</span>
+      <a class="language-switch" href={counterpart} lang={locale === 'fr' ? 'zh-Hant' : 'fr'} hreflang={locale === 'fr' ? 'zh-Hant' : 'fr'} aria-label={locale === 'fr' ? 'Afficher en chinois traditionnel' : 'Afficher en français'}>{locale === 'fr' ? '中文' : 'FR'}</a>
     </nav>
     <main>
-      <slot />
+      {locale === 'fr' ? <Fragment set:html={slotHtml} /> : <slot />}
     </main>
     <footer>
-      本站為非官方（fan-made）玩家攻略站，與 111% 無隸屬關係。<br />
-      遊戲圖示與文字著作權屬 111 Percent Inc.，程式碼採 MIT 授權。
+      {t('本站為非官方（fan-made）玩家攻略站，與 111% 無隸屬關係。')}<br />
+      {t('遊戲圖示與文字著作權屬 111 Percent Inc.，程式碼採 MIT 授權。')}
     </footer>
     <script>
       // 導覽列高度寫進 --nav-h。導覽列改成 position: sticky 之後，沾在它底下的東西
@@ -194,6 +206,36 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
       // /tree 有。/tree 會由 tree-canvas.ts 再裝一次，兩者寫同一個值、互不干擾。
       import { installNavHeight } from '../lib/nav-height.js';
       installNavHeight();
+      // The French row can scroll even on tablets. Keep its active link visible
+      // without scrollIntoView(), which would also move the document.
+      const siteNav = document.getElementById('site-nav');
+      const navLinks = document.querySelector<HTMLElement>('#site-nav .nav-links');
+      const activeLink = navLinks?.querySelector<HTMLElement>('[aria-current="page"]');
+      const syncNavOverflow = () => {
+        if (!navLinks) return;
+        const scrollable = getComputedStyle(navLinks).display !== 'contents';
+        siteNav?.classList.toggle('nav-overflow', scrollable && navLinks.scrollWidth > navLinks.clientWidth);
+        if (document.documentElement.lang !== 'fr' || !activeLink) return;
+        const row = navLinks.getBoundingClientRect();
+        const active = activeLink.getBoundingClientRect();
+        if (active.right > row.right) navLinks.scrollLeft += active.right - row.right;
+        else if (active.left < row.left) navLinks.scrollLeft -= row.left - active.left;
+      };
+      syncNavOverflow();
+      window.addEventListener('resize', syncNavOverflow);
+      document.fonts?.ready.then(syncNavOverflow);
+      const languageSwitch = document.querySelector<HTMLAnchorElement>('#site-nav .language-switch');
+      const syncLanguageSwitch = () => {
+        if (!languageSwitch) return;
+        const target = new URL(languageSwitch.href);
+        target.search = location.search;
+        target.hash = location.hash;
+        languageSwitch.href = target.href;
+      };
+      syncLanguageSwitch();
+      languageSwitch?.addEventListener('pointerdown', syncLanguageSwitch);
+      languageSwitch?.addEventListener('focus', syncLanguageSwitch);
+      languageSwitch?.addEventListener('click', syncLanguageSwitch);
 
       // <details> 唯一缺的兩件事：點到選單外面、以及按 Esc，都要收起來。
       // 沒有這兩條的話，選單一開就只能再點一次 summary 才關得掉——在手機上等於擋住半頁。

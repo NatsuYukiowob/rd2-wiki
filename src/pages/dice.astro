@@ -126,7 +126,7 @@ const BRANCHES = Object.entries(BRANCH_ZH);
          這種結束標籤，塞進腳本標籤會被 Astro 的編譯器當成腳本內容送去解析，實測直接
          build 失敗（`Unexpected "/"`）。div 的文字內容由 Astro 自動逃逸，`textContent`
          讀回來就是原本的 JSON。 */}
-    <div id="codex-terms" hidden>{JSON.stringify(termPayload)}</div>
+    <div id="codex-terms" hidden translate="no">{JSON.stringify(termPayload)}</div>
   </section>
 </Base>
 
@@ -134,6 +134,8 @@ const BRANCHES = Object.entries(BRANCH_ZH);
   import { cssMs } from '../lib/css-ms.js';
   import { planFlip } from '../lib/flip.js';
   import { ICONS } from '../lib/icons.js';
+  import { translate, localizedPath } from '../lib/i18n/core.js';
+  import { translateHtml } from '../lib/i18n/client.js';
 
   // --- 局內升級（按住顯示） ---
   // 卡片上的 `.stat-up-btn` 按住時，數值左邊浮出再升 1 級的增減（樣式在 dice.css 的 .stat-up）。
@@ -312,18 +314,18 @@ const BRANCHES = Object.entries(BRANCH_ZH);
     const back = document.createElement('button');
     back.type = 'button';
     back.className = 'card-term-back';
-    back.setAttribute('aria-label', '返回');
+    back.setAttribute('aria-label', translate('返回'));
     back.innerHTML = ICONS.back;
     const title = document.createElement('p');
     title.className = 'card-term-title';
     title.style.color = entry.color;
-    title.textContent = `#${term}`;
+    title.textContent = `#${translate(term)}`;
     head.append(back, title);
 
     const body = document.createElement('div');
     body.className = 'card-term-body';
     // 唯一用 innerHTML 的地方，來源是建置期自己渲染、已經逐字逃逸過的字串（見 markup.ts）。
-    body.innerHTML = entry.html;
+    body.innerHTML = translateHtml(entry.html);
 
     view.append(head, body);
 
@@ -332,8 +334,8 @@ const BRANCHES = Object.entries(BRANCH_ZH);
     if (entry.used) {
       const search = document.createElement('a');
       search.className = 'card-term-search';
-      search.href = `/tree/?q=${encodeURIComponent(term)}`;
-      search.textContent = `在骰子樹搜尋 #${term}`;
+      search.href = localizedPath(`/tree/?q=${encodeURIComponent(term)}`);
+      search.textContent = translate(`在骰子樹搜尋 #${term}`);
       view.append(search);
     }
     return view;

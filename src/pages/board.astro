@@ -266,10 +266,10 @@ const offgamePayload = {
 
     {/* 卡片的計算參數。⚠️ 用 div 的文字內容而不是 application/json 腳本標籤，理由同 /dice 的
          #codex-terms：Astro 會自動逃逸，textContent 讀回來就是原本的 JSON。 */}
-    <div id="board-stats" hidden>{JSON.stringify(statPayload)}</div>
+    <div id="board-stats" hidden translate="no">{JSON.stringify(statPayload)}</div>
 
     {/* 局外加成的語意表與讀存檔用的精簡 context（理由同上面的 #board-stats）。 */}
-    <div id="board-offgame" hidden>{JSON.stringify(offgamePayload)}</div>
+    <div id="board-offgame" hidden translate="no">{JSON.stringify(offgamePayload)}</div>
 
     <p id="board-live" class="sr-only" role="status" aria-live="polite"></p>
 

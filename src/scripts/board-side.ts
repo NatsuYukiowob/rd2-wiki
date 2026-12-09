@@ -20,6 +20,7 @@ import {
 } from '../lib/offgame-calc.js';
 import type { SaveContextWire } from '../lib/sim-save-lite.js';
 import type { Branch } from '../lib/types.js';
+import { translate } from '../lib/i18n/core.js';
 
 /** 這一盤的三塊 DOM。都是 board.astro 直接輸出的靜態元素，由 board.ts 抓好再傳進來。 */
 export interface SideDom {
@@ -251,20 +252,20 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
         btn.append(img);
         // I4（Yuki 拍板）：已填槽的 Enter 拿起、Space 才是換骰子——見下方 #deck-row 的
         // keydown 委派。aria-label 要照實描述兩個鍵各做什麼，不能再寫含糊的「按下更換」。
-        btn.setAttribute('aria-label', `${opts.namePrefix}第 ${slot + 1} 槽，${meta?.name ?? p.diceId} ${p.pips} 骰點，Enter 拿起，Space 更換`);
+        btn.setAttribute('aria-label', translate(`${opts.namePrefix}第 ${slot + 1} 槽，${meta?.name ?? p.diceId} ${p.pips} 骰點，Enter 拿起，Space 更換`));
         value.textContent = String(p.pips);
         const lv = spLevelOf(p.diceId);
         const name = meta?.name ?? p.diceId;
         spNum.textContent = String(lv);
-        spDec.setAttribute('aria-label', `${opts.namePrefix}第 ${slot + 1} 槽${name}降低強化等級，目前 Lv.${lv}，最低 1`);
-        spInc.setAttribute('aria-label', `${opts.namePrefix}第 ${slot + 1} 槽${name}提高強化等級，目前 Lv.${lv}，最高 ${MAX_SP_LEVEL}`);
+        spDec.setAttribute('aria-label', translate(`${opts.namePrefix}第 ${slot + 1} 槽${name}降低強化等級，目前 Lv.${lv}，最低 1`));
+        spInc.setAttribute('aria-label', translate(`${opts.namePrefix}第 ${slot + 1} 槽${name}提高強化等級，目前 Lv.${lv}，最高 ${MAX_SP_LEVEL}`));
       } else {
         btn.innerHTML = '<span class="deck-dice-empty" aria-hidden="true">＋</span>';
-        btn.setAttribute('aria-label', `${opts.namePrefix}第 ${slot + 1} 槽，尚未選擇骰子，按下選擇`);
+        btn.setAttribute('aria-label', translate(`${opts.namePrefix}第 ${slot + 1} 槽，尚未選擇骰子，按下選擇`));
         value.textContent = '1';
         spNum.textContent = '1';
-        spDec.setAttribute('aria-label', `${opts.namePrefix}第 ${slot + 1} 槽降低強化等級`);
-        spInc.setAttribute('aria-label', `${opts.namePrefix}第 ${slot + 1} 槽提高強化等級`);
+        spDec.setAttribute('aria-label', translate(`${opts.namePrefix}第 ${slot + 1} 槽降低強化等級`));
+        spInc.setAttribute('aria-label', translate(`${opts.namePrefix}第 ${slot + 1} 槽提高強化等級`));
       }
       // 空槽不能調等級：等級是「這一槽的骰子」的屬性，沒有骰子就沒有等級可言。
       dec.disabled = !p;
@@ -304,9 +305,9 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
           el.textContent = b.glyph;
           cell.append(el);
         }
-        cell.setAttribute('aria-label', `${opts.namePrefix}第 ${row} 列第 ${col} 格，${meta?.name ?? p.diceId} ${p.pips} 骰點${b ? `，${b.spoken}，按 R 切換` : ''}`);
+        cell.setAttribute('aria-label', translate(`${opts.namePrefix}第 ${row} 列第 ${col} 格，${meta?.name ?? p.diceId} ${p.pips} 骰點${b ? `，${b.spoken}，按 R 切換` : ''}`));
       } else {
-        cell.setAttribute('aria-label', `${opts.namePrefix}第 ${row} 列第 ${col} 格，空`);
+        cell.setAttribute('aria-label', translate(`${opts.namePrefix}第 ${row} 列第 ${col} 格，空`));
       }
     }
   }

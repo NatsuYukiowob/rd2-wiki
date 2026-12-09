@@ -3,7 +3,19 @@
 // public/assets 圖示資產，astro build 再把整站編譯進 dist/。
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { copyFile } from 'node:fs/promises';
 import devEditor from './tools/dev-editor/integration.ts';
+
+const frenchNotFound = {
+  name: 'french-not-found',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      // Astro treats only the root /404 as a status page. The nested route builds
+      // as fr/404/index.html; Cloudflare Pages looks for fr/404.html.
+      await copyFile(new URL('./fr/404/index.html', dir), new URL('./fr/404.html', dir));
+    },
+  },
+};
 
 export default defineConfig({
   // `site` 同時餵三個地方：sitemap 裡的 <loc>、Base.astro 的 canonical 與 og:url。
@@ -16,12 +28,12 @@ export default defineConfig({
   // 最新語法：`@media (max-width: 720px)` 變 `(width<=720px)`（Safari 16.4 以前不認，手機版規則整批失效）、
   // 丟掉 `-webkit-` 前綴。給它目標才會保留舊寫法並自動補前綴。tests/e2e/static.spec.ts 的 ST9 守這件事。
   vite: { build: { cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16'] } },
-  // sitemap 不帶任何選項是刻意的。
-  // ⚠️ 一開始寫了 `filter: page => !page.includes('/404')`，怕 404 頁被收進去——實測
-  // （2026-08-22，@astrojs/sitemap 3.7.3）**拿掉 filter 產出的 <loc> 一樣只有三個**，
-  // 404 是這個套件預設就排除的。那個 filter 是一行永遠為真的死碼，留著會讓下一個人
-  // 以為「排除 404」是我們設定的功勞。`tests/e2e/seo.spec.ts` 的 SEO-2 仍然斷言 sitemap
-  // 不含 404——那條守的是上游哪天改掉這個預設。
+  // sitemap 已會自行排除根目錄 /404；自訂的 /fr/404 不在 Astro 的 i18n locales
+  // 設定裡，套件仍會列入 sitemap，所以只排除這一條巢狀狀態頁。
   // devEditor 只在 `astro dev` 生效（本機文字編輯器，見 CLAUDE.md），build 時是空操作。
-  integrations: [sitemap(), devEditor()],
+  integrations: [
+    sitemap({ filter: url => new URL(url).pathname.replace(/\/$/, '') !== '/fr/404' }),
+    frenchNotFound,
+    devEditor(),
+  ],
 });

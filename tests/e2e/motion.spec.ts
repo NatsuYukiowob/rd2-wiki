@@ -154,33 +154,37 @@ test('MO6. 減少動態：不開跨頁過場，直接換頁', async ({ page }) =
   expect(r.vt).toBe(false);
 });
 
-test('MO7. 連結列會橫捲的窄手機不讓標記滑；會滑的寬度，目前分頁的連結都完整在捲動盒裡', async ({ page }) => {
+test('MO7. 連結列實際橫捲時不讓標記滑；未橫捲時標記完整可見', { tag: '@mobile' }, async ({ page }) => {
   const probe = (path: string, width: number) => page.setViewportSize({ width, height: 700 })
     .then(() => page.goto(path))
     .then(() => page.locator('#site-nav .nav-links > [aria-current="page"]').evaluate(el => {
       const link = el.getBoundingClientRect();
-      const box = el.parentElement!.getBoundingClientRect();
+      const row = el.parentElement!;
+      const box = row.getBoundingClientRect();
       const marker = getComputedStyle(el, '::before');
       return {
         name: marker.getPropertyValue('view-transition-name'),
+        scrollable: getComputedStyle(row).display !== 'contents',
+        overflowing: row.scrollWidth > row.clientWidth,
         inside: link.left >= box.left - 0.5 && link.right <= box.right + 0.5,
         // 標記線的下緣超出捲動盒多少（`bottom` 是負的＝往連結底下伸出去）。
         below: link.bottom - parseFloat(marker.bottom) - box.bottom,
       };
     }));
-  for (const width of [320, 360, 390]) {
-    for (const path of ['/tree/', '/dice/', '/board/', '/sim/']) {
-      const { name, inside, below } = await probe(path, width);
-      expect(name, `${width}px ${path} 的標記名字`).toBe(width < 360 ? 'none' : 'nav-marker');
-      // 上下也一樣：伸出盒外的部分平常被裁掉、過場中卻畫得出來，線的粗細會在換頁前後跳一下。
-      expect(below, `${width}px ${path}：標記線有 ${below}px 在捲動盒下面`).toBeLessThanOrEqual(0.5);
-      // 快照不受捲動盒裁切：連結有一部分在盒外的話，過場中標記會畫到框外。導覽列日後變長，
-      // 360 也可能塞不下，那時這條會紅，門檻（chrome.css 的 22.5em）要跟著調。
-      if (name !== 'none') expect(inside, `${width}px ${path}：目前分頁的連結超出捲動盒`).toBe(true);
+  for (const width of [320, 360, 390, 1280]) {
+    for (const path of ['/tree/', '/dice/', '/board/', '/sim/', '/fr/tree/', '/fr/dice/', '/fr/board/', '/fr/sim/']) {
+      const { name, scrollable, overflowing, inside, below } = await probe(path, width);
+      expect(name, `${width}px ${path} 的標記名字`).toBe(overflowing ? 'none' : 'nav-marker');
+      if (scrollable) {
+        // 平時被裁掉、過場快照卻畫得出的標記，不可突出捲動盒。
+        expect(below, `${width}px ${path}：標記線有 ${below}px 在捲動盒下面`).toBeLessThanOrEqual(0.5);
+        if (!overflowing) expect(inside, `${width}px ${path}：未捲動卻裁到目前分頁`).toBe(true);
+      }
     }
   }
-  // 正向控制：320 寬的 /sim，「模擬器」真的有一部分在捲動盒外（這就是那個寬度不滑的原因）。
-  expect((await probe('/sim/', 320)).inside).toBe(false);
+  // 兩向控制：窄手機確實溢出，寬桌機確實沒有，測試不會因永遠命名或永遠禁用而假綠。
+  expect((await probe('/sim/', 320)).overflowing).toBe(true);
+  expect((await probe('/sim/', 1280)).overflowing).toBe(false);
   // 三種標記（站名、連結列裡的連結、「遊戲介紹」的 summary）要在同一條水平線上：summary 在捲動盒外面，
   // 位置只改連結那一邊的話，從 /dice 滑到 /guide 時線會斜著走 1px。
   const markerBottom = (path: string, width: number) => page.setViewportSize({ width, height: 700 })

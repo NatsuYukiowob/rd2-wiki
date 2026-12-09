@@ -160,3 +160,10 @@
      （見 base.css 的 h1/h2/h3），不是拉丁 display face——那只會讓標題裡的數字跳出來。 */
   --font-num: 'Manrope', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
 }
+
+/* French punctuation must use Latin glyphs: CJK system fonts can give the
+   apostrophe a full-width advance. Keep the existing numeric face and tokens. */
+html:lang(fr) {
+  --font: system-ui, sans-serif;
+  --font-num: 'Manrope', system-ui, sans-serif;
+}
