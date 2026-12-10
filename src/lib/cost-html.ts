@@ -52,8 +52,8 @@ export type RewardIconKind =
 export type CurrencyIconKind = CurrencyKind | 'tacticcoin' | EventCoinKind | RewardIconKind;
 
 const CURRENCY: Record<CurrencyIconKind, { label: string; file: string }> = {
-  core: { label: '核心', file: 'core.png' },
-  gold: { label: '金幣', file: 'gold.png' },
+  core: { label: t('zh-Hant', 'currency.core'), file: 'core.png' },
+  gold: { label: t('zh-Hant', 'currency.gold'), file: 'gold.png' },
   tacticcoin: { label: '討伐硬幣', file: 'tacticcoin.png' },
   chuseoktoken: { label: '賞月代幣', file: 'chuseoktoken.png' },
   chuseokcoin: { label: '滿月硬幣', file: 'chuseokcoin.png' },

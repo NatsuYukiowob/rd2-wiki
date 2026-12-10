@@ -79,7 +79,7 @@ const SITE_NAME = 'Random Dice 2 wiki';
 
 /** 連結預覽卡片的標題。全站固定，不隨分頁變動——理由見 <head> 裡的說明。 */
 const OG_TITLE = 'Random Dice 2 wiki - Fan made';
-/** 站台描述：連結預覽的那一句，也是沒有傳 `description` 的頁面的搜尋摘要。README／banner 沿用這個常數。 */
+/** 站台描述：連結預覽的那一句，也是沒有傳 `description` 的頁面的搜尋摘要。字在 i18n.ts 的 `site.description`，README／banner 沿用繁中那一句。 */
 const DESCRIPTION = t(lang, 'site.description');
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL('/favicon.png', Astro.site).href;

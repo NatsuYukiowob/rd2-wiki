@@ -8,7 +8,7 @@
 // 模組一執行就蓋上去，第一幀畫的就是譯名；文字包改載那個語言的 `<語言>/tree-text.json`。
 import raw from '../generated/tree.json';
 import { applyTreeNames, applyTreeText, decodeTree, type TreeNamesWire } from './tree-wire.js';
-import { docLang } from './i18n.js';
+import { docLang, type Lang } from './i18n.js';
 
 export const treeData = decodeTree(raw);
 
@@ -20,8 +20,11 @@ if (names) applyTreeNames(treeData, JSON.parse(names) as TreeNamesWire);
  * 文字包補進 treeData 之後兌現。**不會拒絕**：載不到（斷線、剛好跨在部署前後）時記一筆錯誤照樣兌現，
  * 呼叫端照常往下走，詳情卡片少了描述，但樹、搜尋名稱、計算都還能用。
  */
-export const treeTextReady: Promise<void> = (lang === 'en'
-  ? import('../generated/en/tree-text.json')
-  : import('../generated/tree-text.json'))
+const TEXT: Record<Lang, () => Promise<{ default: Parameters<typeof applyTreeText>[1] }>> = {
+  'zh-Hant': () => import('../generated/tree-text.json'),
+  en: () => import('../generated/en/tree-text.json'),
+};
+
+export const treeTextReady: Promise<void> = TEXT[lang]()
   .then(m => applyTreeText(treeData, m.default))
   .catch((e: unknown) => console.error('tree-text.json 載入失敗，詳情卡片不會有描述', e));

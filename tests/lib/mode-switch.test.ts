@@ -30,3 +30,24 @@ describe('mode-switch 視角', () => {
     expect(parseViewParam('100,-50,0.5')).toEqual({ cx: 100, cy: -50, ppu: 0.5 });
   });
 });
+
+describe('篩選在 /tree ⇄ /sim 之間保住，各語言各一份', () => {
+  it('英文頁存的搜尋不會被繁中 /tree 補回來', async () => {
+    const { saveTreeFilter, withSavedTreeFilter } = await import('../../src/lib/mode-switch');
+    const store = new Map<string, string>();
+    const prev = (globalThis as { sessionStorage?: unknown }).sessionStorage;
+    (globalThis as { sessionStorage?: unknown }).sessionStorage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => { store.set(k, v); },
+    };
+    try {
+      saveTreeFilter('q=fire', 'en');
+      expect(withSavedTreeFilter('?view=1,2,3', 'zh-Hant')).toBe('?view=1%2C2%2C3');
+      expect(withSavedTreeFilter('?view=1,2,3', 'en')).toContain('q=fire');
+      saveTreeFilter('q=火');
+      expect(withSavedTreeFilter('?view=1,2,3')).toContain(`q=${encodeURIComponent('火')}`);
+    } finally {
+      (globalThis as { sessionStorage?: unknown }).sessionStorage = prev;
+    }
+  });
+});

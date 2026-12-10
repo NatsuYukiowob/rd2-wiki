@@ -2652,6 +2652,8 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
   // 所以這裡只擋「譯文指到不存在的東西」與「譯文本身壞掉」。**缺譯不在這裡報**（站台退回繁中，
   // 清單由 build-data 印）：寫成警告的話，繁中先改、譯文晚一步補的 PR 會被黃金樣本測試擋下。
   const LOCALE_NODE_FIELDS = ['name', 'label', 'description', 'awakening', 'unlockNote'];
+  /** 顯示寬度：東亞全形字（CJK、全形符號、假名、韓文）算 2，其餘算 1。 */
+  const displayWidth = (s: string) => [...s].reduce((w, ch) => w + (/[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6]/.test(ch) ? 2 : 1), 0);
   const kwCodes = new Set(Object.values(opts.keywords).flatMap(v => (v && 'code' in v && typeof v.code === 'string' ? [v.code] : [])));
   const checkLocaleText = (at: string, v: unknown) => {
     if (typeof v !== 'string' || v.trim() === '') { push(`${at} 必須是非空字串`); return; }
@@ -2684,15 +2686,27 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
         if ('unlockNote' in rec && typeof opts.unlockExceptions?.[id]?.note !== 'string') {
           push(`規則 35(b): ${at} 的 unlockNote 在 data/unlock-exceptions.json 沒有對應的 note`);
         }
-        if (typeof rec['label'] === 'string' && [...rec['label']].length > MAX_LABEL_LENGTH) {
-          push(`規則 35(c): ${at} 的 label 超過 ${MAX_LABEL_LENGTH} 字`);
+        // 畫布上實際畫的標籤：沒寫 label 時是譯名（localizeTree()）。上限按**寬度**算（全形 2、其餘 1，
+        // 繁中 label 的 MAX_LABEL_LENGTH 個全形字＝這個寬度）：英文字母只有中文一半寬，用字數算會擋掉一堆畫得下的符文名。
+        const shown = typeof rec['label'] === 'string' ? rec['label'] : rec['name'];
+        if (typeof shown === 'string' && displayWidth(shown) > MAX_LABEL_LENGTH * 2) {
+          push(`規則 35(c): ${at} 畫在畫布上的${'label' in rec ? ' label ' : '名稱（沒寫 label）'}太寬（寬度 ${displayWidth(shown)}，上限 ${MAX_LABEL_LENGTH * 2}，全形算 2）：補一個短的 label`);
         }
       }
     }
     if (files.keywords !== null) {
+      const seenNames = new Map<string, string>();
       if (!isPlainObject(files.keywords)) push(`規則 35(a): ${dir}/keywords.json 必須是 { code: {…} }`);
       else for (const [code, rec] of Object.entries(files.keywords)) {
         const at = `${dir}/keywords.json 的 ${code}`;
+        // 譯名就是譯文詞彙表的鍵：兩個 code 同名，其中一個的解釋會被另一個蓋掉；跟繁中詞同名，退回繁中的描述會查到譯文解釋。
+        const name = isPlainObject(rec) ? rec['name'] : undefined;
+        if (typeof name === 'string') {
+          const other = seenNames.get(name);
+          if (other !== undefined) push(`規則 35(d): ${at} 的 name ${JSON.stringify(name)} 跟 ${other} 重複`);
+          else seenNames.set(name, code);
+          if (Object.hasOwn(opts.keywords, name)) push(`規則 35(d): ${at} 的 name ${JSON.stringify(name)} 跟 data/keywords.json 的繁中詞同名`);
+        }
         if (!kwCodes.has(code)) { push(`規則 35(d): ${at} 不是 data/keywords.json 裡的 code`); continue; }
         if (!isPlainObject(rec)) { push(`規則 35(d): ${at} 必須是物件`); continue; }
         for (const key of Object.keys(rec)) {
@@ -2772,7 +2786,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     eventShotsDir: 'public/events',
     locales: (() => {
       try { return readLocales('data/locales'); } catch (e) {
-        fileErrors.push(`data/locales/ 底下有譯文不是合法的 JSON：${(e as Error).message}`);
+        fileErrors.push((e as Error).message);
         return {};
       }
     })(),

@@ -4,6 +4,7 @@
 // 「中心」是**可視區**的中心（相對 host 的 CSS px）：/sim 桌機右邊常駐側欄，可視區是 host 扣掉側欄，
 // 拿整個 host 的中心算會偏半個側欄寬（/code-review 抓到，E2E MS1／MS2 守）。
 // 落地頁套用後就把參數從網址拿掉（/sim 刻意不做網址分享，見 sim.astro 檔頭）。
+import type { Lang } from './i18n.js';
 import type { CanvasView, ViewGeometry } from './canvas/view';
 
 export interface CarriedView { cx: number; cy: number; ppu: number }
@@ -55,17 +56,22 @@ export function wireModeLink(
  * sessionStorage 在無痕或關掉網站資料時會丟例外，存不了就算了（篩選掉了而已）。
  */
 const TREE_FILTER_KEY = 'rd2-wiki:tree-filter';
+/**
+ * 每個語言各存一份：英文頁搜尋 `fire` 之後經 /sim 回到繁中 /tree（/sim 還沒有英文版），補回 `q=fire`
+ * 會把整棵繁中樹篩成灰的。繁中沿用原本的鍵。
+ */
+const filterKey = (lang: Lang) => (lang === 'zh-Hant' ? TREE_FILTER_KEY : `${TREE_FILTER_KEY}:${lang}`);
 
-export function saveTreeFilter(qs: string): void {
-  try { sessionStorage.setItem(TREE_FILTER_KEY, qs); } catch { /* 存不了就算了 */ }
+export function saveTreeFilter(qs: string, lang: Lang = 'zh-Hant'): void {
+  try { sessionStorage.setItem(filterKey(lang), qs); } catch { /* 存不了就算了 */ }
 }
 
 /** `search` 帶了 `view`（從 /sim 切回來）才補；網址本身有的參數優先。 */
-export function withSavedTreeFilter(search: string): string {
+export function withSavedTreeFilter(search: string, lang: Lang = 'zh-Hant'): string {
   const p = new URLSearchParams(search);
   if (!p.has('view')) return search;
   let saved = '';
-  try { saved = sessionStorage.getItem(TREE_FILTER_KEY) ?? ''; } catch { return search; }
+  try { saved = sessionStorage.getItem(filterKey(lang)) ?? ''; } catch { return search; }
   for (const [k, v] of new URLSearchParams(saved)) if (k !== 'node' && !p.has(k)) p.set(k, v);
   return `?${p}`;
 }

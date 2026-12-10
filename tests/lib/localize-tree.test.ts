@@ -57,6 +57,19 @@ describe('localizeTree', () => {
     expect(missing).toEqual(expect.arrayContaining(['1002.name', '1002.description', '1002.awakening', '#THORN.name']));
   });
 
+  it('缺譯而繁中描述用的是別名（#播種 → 果實）：別名仍查得到解釋（合成樣本）', () => {
+    const zh = readTree();
+    const node = zh.nodes.find(n => n.id === '1001')!;
+    node.description += ' #播種';
+    const seed = keywords['果實'] as { color: string; desc: string };
+    zh.meta.glossary['播種'] = { color: seed.color, desc: seed.desc };
+    const { ['1001']: _n, ...nodes } = locale.nodes;
+    const { data } = localizeTree(zh, keywords, { nodes, keywords: locale.keywords });
+    const fire = data.nodes.find(n => n.id === '1001')!;
+    expect(fire.keywords).toContain('播種');
+    expect(data.meta.glossary['播種']?.desc).toBe(seed.desc);
+  });
+
   it('譯文引用不存在的 code 直接丟錯（validate 規則 35 會先擋，這是建置期的最後一道）', () => {
     const nodes = { ...locale.nodes, '1001': { ...locale.nodes['1001'], description: 'x #{NOPE}' } };
     expect(() => localizeTree(readTree(), keywords, { ...locale, nodes })).toThrow(/NOPE/);

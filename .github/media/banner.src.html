@@ -14,7 +14,7 @@
     sharp(png).resize({width:1280}).webp({quality:86}) → .github/media/banner.webp
 
   ⚠️ 不要在 banner 裡放節點數之類會隨資料改動的數字——圖過期沒有任何檢查擋得住。
-  文案沿用 src/layouts/Base.astro 的 OG_TITLE / DESCRIPTION，不要在這裡另寫一份。
+  文案沿用 src/layouts/Base.astro 的 OG_TITLE 與 src/lib/i18n.ts 的 site.description（繁中），不要在這裡另寫一份。
 -->
 <style>
   @font-face{font-family:'Disp';src:url('./SpaceGrotesk.ttf') format('truetype');font-weight:100 900}

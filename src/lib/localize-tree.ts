@@ -57,14 +57,18 @@ export function localizeTree(
     done.add(code);
     const zh = zhOfCode.get(code);
     if (zh === undefined) throw new Error(`譯文引用了不存在的關鍵字 code ${code}`);
-    const zhEntry = data.meta.glossary[zh];
+    // 繁中詞彙表裡這個 code 的鍵（本尊，或節點只用到別名時的別名；別名展開成本尊的解釋，見 build-data）。
+    const zhKeys = Object.keys(data.meta.glossary).filter(k => codeOfZh.get(k) === code);
+    const zhEntry = data.meta.glossary[zh] ?? (zhKeys[0] === undefined ? undefined : data.meta.glossary[zhKeys[0]]);
     const loc = locale.keywords[code];
     if (!loc?.name) missing.push(`#${code}.name`);
     if (!loc?.desc) missing.push(`#${code}.desc`);
     const color = zhEntry?.color ?? textColor((keywords[zh] as { color: string }).color);
     const desc = loc?.desc ? expand(loc.desc) : (zhEntry?.desc ?? '');
-    glossary[termOf(code)] = { color, desc };
-    if (loc?.name && zhEntry) glossary[zh] = zhEntry;
+    const term = termOf(code);
+    glossary[term] = { color, desc };
+    // 退回繁中的描述裡寫的是繁中詞或它的別名（`#播種` → 果實）：同一個 code 的繁中鍵都留著，指向繁中解釋。
+    for (const k of zhKeys) if (k !== term) glossary[k] = data.meta.glossary[k]!;
     for (const m of (loc?.desc ?? '').matchAll(/#\{([^}]*)\}/g)) pending.push(m[1]!);
   }
   const whitelist = Object.keys(glossary);

@@ -104,7 +104,7 @@ host.addEventListener('wheel', e => {
 // 監聽器，閱讀時比較好對照），不需要跟著搬。
 // ?node= 指到不存在的 id 不在這裡擋，由 select() 開頭那一道統一處理（見那裡）。
 // 從 /sim 切回來（ModeSwitch）時補回離開前的篩選（/sim 不認得它們，見 mode-switch.ts）。
-const initialSearch = withSavedTreeFilter(location.search);
+const initialSearch = withSavedTreeFilter(location.search, lang);
 const { state: filterState, selected: initialSelected } = queryStringToState(initialSearch);
 // 從 /sim 切回來帶的視角。⚠️ 一定要在這裡讀：下面第一次 applyFilter() 就會 syncUrl()
 // 把網址改寫成只剩 node／branch／type／q，讀晚了永遠拿到 null（/code-review 抓到，E2E MS2 守）。
@@ -1585,4 +1585,4 @@ void treeTextReady.then(() => {
   else centerOnSelected();
 });
 
-wireModeLink('/sim/', () => currentSelected, tree.view, undefined, () => saveTreeFilter(stateToQueryString(filterState, null)));
+wireModeLink('/sim/', () => currentSelected, tree.view, undefined, () => saveTreeFilter(stateToQueryString(filterState, null), lang));

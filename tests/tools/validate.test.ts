@@ -2585,6 +2585,7 @@ describe('規則 35：譯文', () => {
   const withEn = (over: { nodes?: unknown; keywords?: unknown }, lang = 'en') =>
     validate(svg, { ...opts, locales: { [lang]: { nodes: structuredClone(nodes), keywords: structuredClone(kws), ...over } } });
   const rune = Object.keys(nodeText).find(id => nodeText[id]!['type'] === '骰子符文')!;
+  const zhTerm = Object.keys(JSON.parse(readFileSync('data/keywords.json', 'utf8')) as object)[0]!;
 
   it('缺譯不報錯也不警告（站台退回繁中；清單由 build-data 印）', () => {
     const { ['1001']: _drop, ...rest } = nodes;
@@ -2603,7 +2604,11 @@ describe('規則 35：譯文', () => {
     ['關鍵字 code 不存在', { nodes: { ...nodes, '1001': { ...nodes['1001'], description: 'Applies #{NOPE}' } } }, /35\(c\).*#\{NOPE\} 不是/],
     ['非骰子有覺醒', { nodes: { ...nodes, [rune]: { ...nodes[rune], awakening: 'x' } } }, /35\(b\).*不是骰子，不該有 awakening/],
     ['unlockNote 沒有對應的 note', { nodes: { ...nodes, [rune]: { ...nodes[rune], unlockNote: 'x' } } }, /35\(b\).*unlockNote 在 data\/unlock-exceptions\.json 沒有對應/],
-    ['label 過長', { nodes: { ...nodes, '1001': { ...nodes['1001'], label: 'x'.repeat(21) } } }, /35\(c\).*label 超過 20 字/],
+    ['label 太寬（英文，寬度按 1 算）', { nodes: { ...nodes, '1001': { ...nodes['1001'], label: 'x'.repeat(41) } } }, /35\(c\).*label 太寬（寬度 41/],
+    ['label 太寬（全形，寬度按 2 算）', { nodes: { ...nodes, '1001': { ...nodes['1001'], label: '字'.repeat(21) } } }, /35\(c\).*label 太寬（寬度 42/],
+    ['沒寫 label 時名稱就是畫布標籤', { nodes: { ...nodes, [rune]: { name: 'x'.repeat(41) } } }, /35\(c\).*名稱（沒寫 label）太寬/],
+    ['兩個關鍵字譯名相同', { keywords: { ...kws, ACTIVATION: { ...kws['ACTIVATION'], name: (kws['BURN'] as { name: string }).name } } }, /35\(d\).*跟 (BURN|ACTIVATION) 重複/],
+    ['關鍵字譯名跟繁中詞同名', { keywords: { ...kws, BURN: { ...kws['BURN'], name: zhTerm } } }, /35\(d\).*跟 data\/keywords\.json 的繁中詞同名/],
     ['形狀不對', { nodes: [] }, /35\(a\).*nodes\.json 必須是/],
     ['關鍵字孤兒 code', { keywords: { ...kws, NOPE: { name: 'x' } } }, /35\(d\).*NOPE 不是/],
     ['關鍵字未知欄位', { keywords: { ...kws, BURN: { ...kws['BURN'], color: '#fff' } } }, /35\(d\).*未知欄位 "color"/],
