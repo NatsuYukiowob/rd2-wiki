@@ -2641,6 +2641,39 @@ describe('規則 35：譯文', () => {
     });
   });
 
+  describe('(g) relics／relic-crystal／seasons.json', () => {
+    type Name = 'relics' | 'relic-crystal' | 'seasons';
+    const err35 = (name: Name, file: unknown) => withEn({ [name]: file }).errors.filter(e => /規則 35/.test(e));
+    const real = (name: Name) => structuredClone(en[name]) as Record<string, Record<string, string | string[]>>;
+    const twoValues = (relics as { id: string; valueLabels?: string[] }[]).find(r => r.valueLabels)!.id;
+    it('真實譯文通過；缺譯不報', () => {
+      for (const name of ['relics', 'relic-crystal', 'seasons'] as const) expect(Object.keys(real(name)).length, name).toBeGreaterThan(0);
+      const { 1: _r, ...rest } = real('relics');
+      expect(err35('relics', rest)).toEqual([]);
+    });
+    it('id 不存在會被擋：通行證是 pass[].id、賽季是 eras[].id', () => {
+      expect(err35('relic-crystal', { ...real('relic-crystal'), 99: { mission: 'X' } })).toEqual([expect.stringMatching(/規則 35\(g\).*relic-crystal\.json 的 99 不是/)]);
+      expect(err35('seasons', { ...real('seasons'), 99: { name: 'Season 99' } })).toEqual([expect.stringMatching(/規則 35\(g\).*seasons\.json 的 99 不是/)]);
+    });
+    it('效果的佔位集合要跟繁中一樣（{k} 是頁面代入的級數範圍，少一個就印不出數值）', () => {
+      const r = real('relics');
+      expect(err35('relics', { ...r, 1: { ...r['1'], effect: 'Starting SP +10%' } })).toEqual([expect.stringMatching(/35\(g\).*relics\.json 的 1 的 effect 佔位 （無） 跟繁中的 \{0\} 不一樣/)]);
+      expect(err35('relics', { ...r, 1: { ...r['1'], effect: 'Starting SP +{0}% {1}' } })).toEqual([expect.stringMatching(/佔位 \{0\},\{1\} 跟繁中的 \{0\} /)]);
+    });
+    it('valueLabels 要跟繁中一樣長；單組數值的神器不准寫', () => {
+      const r = real('relics');
+      expect(err35('relics', { ...r, [twoValues]: { ...r[twoValues], valueLabels: ['Chance'] } })).toEqual([expect.stringMatching(/35\(g\).*valueLabels 要是跟繁中一樣長（2）/)]);
+      expect(err35('relics', { ...r, 1: { ...r['1'], valueLabels: ['A'] } })).toEqual([expect.stringMatching(/35\(g\).*relics\.json 的 1 有繁中那一筆沒有的欄位 "valueLabels"/)]);
+      expect(err35('relics', { ...r, [twoValues]: { ...r[twoValues], valueLabels: ['Chance', ''] } })).toEqual([expect.stringMatching(/valueLabels\[1\] 必須是非空字串/)]);
+      expect(err35('relics', { ...r, [twoValues]: { ...r[twoValues], valueLabels: ['Chance', 'Chance'] } })).toEqual([expect.stringMatching(/35\(g\).*valueLabels 有重複的名稱/)]);
+    });
+    it('效果句 {k} 後面的單位要跟逐級表一致（表格的單位從繁中讀）', () => {
+      const r = real('relics');
+      const sec = (relics as { id: string; effect: string }[]).find(x => /\{0\}秒/.test(x.effect))!.id;
+      expect(err35('relics', { ...r, [sec]: { ...r[sec], effect: 'Supporter Cooldown -{0}%' } })).toEqual([expect.stringMatching(new RegExp(`35\\(g\\).*relics\\.json 的 ${sec} 的 effect 裡 \\{0\\} 後面要接單位「s」`))]);
+    });
+  });
+
   describe('(e) dice-stats.json', () => {
     const err35 = (stats: unknown, notes: unknown = statFile.notes) => withEn({ 'dice-stats': { stats, notes } }).errors.filter(e => /規則 35/.test(e));
     it('真實譯文通過；缺譯不報', () => {

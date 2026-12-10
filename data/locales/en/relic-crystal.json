@@ -1,0 +1,32 @@
+{
+  "1": {
+    "mission": "Unlock Artifact"
+  },
+  "2": {
+    "mission": "Draw Artifacts 2 times"
+  },
+  "3": {
+    "mission": "Draw Artifacts 5 times"
+  },
+  "4": {
+    "mission": "Draw Artifacts 10 times"
+  },
+  "5": {
+    "mission": "Get 1 Artifacts to Level 3"
+  },
+  "6": {
+    "mission": "Get 3 Artifacts to Level 3"
+  },
+  "7": {
+    "mission": "Get 5 Artifacts to Level 3"
+  },
+  "8": {
+    "mission": "Get 1 Artifacts to Level 5"
+  },
+  "9": {
+    "mission": "Get 3 Artifacts to Level 5"
+  },
+  "10": {
+    "mission": "Get 1 Artifacts to Level 10"
+  }
+}

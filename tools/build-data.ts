@@ -16,7 +16,7 @@ import type { Branch, DiceStatsTable, Edge, GlossaryDisplay, GlossaryRecord, Tre
 import { encodeTree, encodeTreeNames, encodeTreeText } from '../src/lib/tree-wire.js';
 import { localizeTree, type TreeLocale } from '../src/lib/localize-tree.js';
 import { readLocales } from './lib/locales.js';
-import { BATTLE_TEXT_FIELDS } from '../src/lib/tactics.js';
+import { BATTLE_TEXT_FIELDS, RELIC_TEXT_FIELDS } from '../src/lib/tactics.js';
 
 interface BuildOpts {
   /** `data/keywords.json` 的內容：key ＝不含 `#` 的詞，同時是規則 8 的白名單與玩家看的解釋。 */
@@ -334,9 +334,23 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
         ...(it.options ?? []).flatMap(o => missing(o, BATTLE_TEXT_FIELDS['tactic-options'])),
       ]);
     });
+    // /relic、/season（規則 35(g)）：神器、通行證任務、賽季。
+    const relicSources = {
+      'relics': JSON.parse(readFileSync('data/relics.json', 'utf8')) as Record<string, unknown>[],
+      'relic-crystal': (JSON.parse(readFileSync('data/relic-crystal.json', 'utf8')) as { pass: Record<string, unknown>[] }).pass,
+      'seasons': (JSON.parse(readFileSync('data/seasons.json', 'utf8')) as { eras: Record<string, unknown>[] }).eras,
+    };
+    for (const name of Object.keys(relicSources) as (keyof typeof relicSources)[]) {
+      const loc = (files[name] ?? {}) as Record<string, Record<string, unknown> | undefined>;
+      for (const it of relicSources[name]) {
+        for (const k of RELIC_TEXT_FIELDS[name]) {
+          if (it[k] !== undefined && loc[it['id'] as string]?.[k] === undefined) battleMissing.push(`${name}/${String(it['id'])}.${k}`);
+        }
+      }
+    }
     console.log(battleMissing.length === 0
-      ? `譯文 ${lang}：戰術／怪物／裂縫商店沒有缺譯`
-      : `⚠️ 譯文 ${lang}：戰術／怪物／裂縫商店 ${battleMissing.length} 處沒有譯文、顯示繁中：${battleMissing.slice(0, 20).join('、')}${battleMissing.length > 20 ? '…' : ''}`);
+      ? `譯文 ${lang}：戰術／怪物／裂縫商店／神器／賽季沒有缺譯`
+      : `⚠️ 譯文 ${lang}：戰術／怪物／裂縫商店／神器／賽季 ${battleMissing.length} 處沒有譯文、顯示繁中：${battleMissing.slice(0, 20).join('、')}${battleMissing.length > 20 ? '…' : ''}`);
   }
 
   console.log(`tree.json ${(Buffer.byteLength(json) / 1024).toFixed(1)} KB, sprite ${(sprite.length / 1024).toFixed(0)} KB`);

@@ -261,6 +261,8 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
 - 圖示格只是頁內目錄（連到 `#r<id>`），內容在下面的橫列清單；逐級數值收在原生 `<details>`，**全部輸出進 HTML**（RL1 守）。
 - 效果句裡的數值印「1 級～滿級」的範圍（`relicEffectRange()`）；不印遊戲內綠字的下一級增量。
 - 數量、等級上限、累計一律從資料算，不寫進文案。抽取機率不收（客戶端表裡沒有）。
+- **英文版 `/en/relic/` 是同一支頁面檔**（`src/pages/[...lang]/relic.astro`）。名稱、效果、`valueLabels`、通行證任務走 `localizeRecords()`；頁面字、獎勵名稱、單位走 `src/lib/relic-i18n.ts`。
+  逐級表的單位從**繁中**效果句讀（`relicUnit()` 認的是繁中單位）再換成英文寫法，範圍符號英文用 `~`。圖示格的英文名可能比一格寬，`.relic-cell` 斷字。`i18n.spec.ts` EN16–EN18。
 - ⚠️ 圖示 sprite 的編號不等於神器編號（客戶端對照表有交叉配的），換圖前看 `data/CLAUDE.md`。
 - 最後一節「取得裂縫結晶」（覺醒之甕、神器通行證，規則 33）：甕的門檻是**累計**點數，表格多印一欄累計獎勵；
   「全部領完共多少」依獎勵種類分開加總（`rewardTotals()`，通行證的免費獎勵有金幣）。通行證售價不收（客戶端表裡沒有）。RL7 守。
@@ -273,6 +275,7 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
 
 - 時間一律是資料檔寫的那個時區的牆上時間，時區在表格下方印一次（各季同一個）；不換算成讀者的時區（同 `/events` 的裁決）。
 - 「賽季裡有什麼」那幾句是寫在頁面裡的文案，依據是客戶端字串，不是資料表；排行榜 ID 不上站。
+- 英文版 `/en/season/` 同一支頁面檔，賽季名稱走 `localizeRecords('seasons', …)`，其他字在 `src/lib/relic-i18n.ts`。
 
 ## /events
 

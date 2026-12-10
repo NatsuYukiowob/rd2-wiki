@@ -1,0 +1,235 @@
+---
+// 神器（遊戲 1.2.0 新增的局外養成系統）。30 種神器、各 20 級，外加依神器總等級給暴擊傷害的「收藏等級」。
+//
+// 資料來自客戶端 `RelicTable`／`RelicCriticalTable`（`data/relics.json`、`data/relic-levels.json`，規則 32）。
+// 跟 /tactic、/boss、/rift-shop 一樣是靜態頁、建置期直接讀 `data/`，不進 tree.json。
+//
+// 版面：最上面是照遊戲內「神器」畫面排的圖示格（4 欄、圖在上名稱在下、順序同遊戲），點一格跳到下面
+// 那一種的說明。說明清單共用 battle.css 的橫列；表格共用 events.css 的 `.event-table`。
+// 逐級數值全部輸出進 HTML（收在原生 <details> 裡），不用 JS。
+//
+// 最後一節「取得裂縫結晶」是製作神器的貨幣的兩個來源：覺醒之甕與神器通行證
+// （`data/relic-crystal.json`，規則 33）。
+import Base from '../../layouts/Base.astro';
+import '../../styles/battle.css';
+import '../../styles/events.css';
+import relicsRaw from '../../../data/relics.json';
+import levelsRaw from '../../../data/relic-levels.json';
+import crystalRaw from '../../../data/relic-crystal.json';
+import { keywordsFor, treeDataFor } from '../../lib/tree-data';
+import { buildGlossary, displayGlossary } from '../../lib/glossary-groups';
+import { renderStaticText } from '../../lib/static-markup';
+import { costRows, critBands, potRows, relicEffectRange, relicUnit, rewardTotals } from '../../lib/relic';
+import { langOfPath, langPaths } from '../../lib/i18n';
+import { localizeRecords } from '../../lib/battle-i18n';
+import { RELIC_TEXT_FIELDS } from '../../lib/tactics';
+import { goodsLabel, tr, unitLabel } from '../../lib/relic-i18n';
+import type { Relic, RelicCrystal, RelicLevels, RelicReward } from '../../lib/types';
+
+export function getStaticPaths() {
+  return langPaths('/relic/');
+}
+
+const lang = langOfPath(Astro.url.pathname);
+const keywords = keywordsFor(lang);
+const tree = treeDataFor(lang);
+// 逐級表的單位從繁中效果句讀（`relicUnit()` 認的是繁中單位），再換成這個語言的寫法。
+const zhEffect = new Map((relicsRaw as Relic[]).map(r => [r.id, r.effect]));
+const relics = localizeRecords('relics', relicsRaw as Relic[], RELIC_TEXT_FIELDS.relics, lang, keywords);
+const unit = (r: Relic, k: number) => unitLabel(relicUnit(zhEffect.get(r.id)!, k), lang);
+const levels = levelsRaw as RelicLevels;
+const index = buildGlossary(keywords, tree.nodes);
+const glossary = displayGlossary(keywords);
+const whitelist = Object.keys(keywords);
+
+// 數字一律從資料算（等級上限、總等級上限、累計），不寫進文案。
+const maxRank = levels.pieces.length;
+const costs = costRows(levels.pieces, levels.gold);
+const fullCost = costs[costs.length - 1]!;
+const bands = critBands(levels.critDamage, levels.critStep);
+const critTotal = bands[bands.length - 1]!.total;
+const maxTotal = relics.length * maxRank;
+const num = (n: number) => n.toLocaleString('en-US');
+
+const crystalZh = crystalRaw as RelicCrystal;
+const crystal: RelicCrystal = { ...crystalZh, pass: localizeRecords('relic-crystal', crystalZh.pass, RELIC_TEXT_FIELDS['relic-crystal'], lang, keywords) };
+const pot = potRows(crystal.pot.tiers);
+// 「裂縫結晶 ×3」：同 `relic.ts` 的 `rewardText()`，名稱換成這個語言的。
+const rewardText = (r: RelicReward) => `${goodsLabel(r.goods, lang)} ×${num(r.amount)}`;
+const sep = tr(lang, 'listSep');
+const totalText = (list: Parameters<typeof rewardTotals>[0]) => rewardTotals(list).map(rewardText).join(sep);
+const passFree = totalText(crystal.pass.map(p => p.free));
+const passPaid = totalText(crystal.pass.map(p => p.paid));
+---
+
+<Base title={tr(lang, 'relic.title')} description={tr(lang, 'relic.description', { n: relics.length, max: maxRank })}>
+  <section class="page battle-page" id="relic-page">
+    <h1 class="page-head">{tr(lang, 'relic.title')}</h1>
+    <p class="lede">
+      {tr(lang, 'relic.ledeBefore', { kills: num(levels.unlockKills) })}<strong>{goodsLabel('crystal', lang)}</strong>{tr(lang, 'relic.ledeAfter', { max: maxRank })}
+    </p>
+
+    <h2 class="sec-title" id="relic-list">{tr(lang, 'relic.listHeading')}</h2>
+    <ul class="relic-grid">
+      {relics.map(r => (
+        <li>
+          <a class="relic-cell row-card" href={`#r${r.id}`}>
+            {/* 這一格是首屏內容，不 lazy；下面清單裡同一張圖才 lazy（同網址，走快取）。 */}
+            <img src={`/assets/relic-icons/${r.icon}.webp`} alt="" decoding="async" />
+            <span>{r.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="battle-group-head sec-title" id="relic-effects">{tr(lang, 'relic.effectsHeading')}</h2>
+    <p class="note">{tr(lang, 'relic.effectsNote', { max: maxRank })}</p>
+    <ul class="battle-list">
+      {relics.map(r => (
+        <li class="battle-item row-card" id={`r${r.id}`} data-id={r.id}>
+          <img class="battle-icon" src={`/assets/relic-icons/${r.icon}.webp`} alt="" loading="lazy" decoding="async" />
+          <div>
+            <div class="battle-head">
+              <h3 class="battle-name">{r.name}</h3>
+            </div>
+            <p class="battle-text" set:html={renderStaticText(relicEffectRange(r, tr(lang, 'rangeSep')), whitelist, glossary, index)} />
+          </div>
+          {/* 逐級表是 li 的直屬子項、橫跨圖示欄與文字欄：放在文字欄裡的話，圖示底下會空一整條。 */}
+          <details class="relic-levels">
+            <summary>{tr(lang, 'relic.levels')}</summary>
+            <div class="event-table-wrap" tabindex="0" role="region" aria-label={tr(lang, 'relic.levelsAria', { name: r.name })}>
+              <table class="event-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{tr(lang, 'relic.level')}</th>
+                    {/* 規則 32(o)：兩組以上數值時 valueLabels 一定齊全。 */}
+                    {r.values.map((_, k) => (
+                      <th scope="col">{r.valueLabels?.[k] ?? tr(lang, 'relic.value')}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {r.values[0]!.map((_, lv) => (
+                    <tr>
+                      <th scope="row">{lv + 1}</th>
+                      {r.values.map((list, k) => (
+                        <td>{list[lv]}{unit(r, k)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="battle-group-head sec-title" id="relic-cost">{tr(lang, 'relic.costHeading')}</h2>
+    <p class="note">
+      {tr(lang, 'relic.costNote', { n: relics.length, max: maxRank, pieces: num(fullCost.sumPieces), gold: num(fullCost.sumGold) })}
+    </p>
+    <div class="event-table-wrap" tabindex="0" role="region" aria-labelledby="relic-cost">
+      <table class="event-table">
+        <thead>
+          <tr>
+            <th scope="col">{tr(lang, 'relic.costTo')}</th>
+            <th scope="col">{tr(lang, 'relic.costPieces')}</th>
+            <th scope="col">{tr(lang, 'relic.costGold')}</th>
+            <th scope="col">{tr(lang, 'relic.costSumPieces')}</th>
+            <th scope="col">{tr(lang, 'relic.costSumGold')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {costs.map(c => (
+            <tr>
+              <th scope="row">{tr(lang, 'relic.costRow', { level: c.level })}</th>
+              <td>{num(c.pieces)}</td>
+              <td>{num(c.gold)}</td>
+              <td>{num(c.sumPieces)}</td>
+              <td>{num(c.sumGold)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="battle-group-head sec-title" id="relic-collection">{tr(lang, 'relic.collectionHeading')}</h2>
+    <p class="note">
+      {tr(lang, 'relic.collectionNote', { step: levels.critStep, maxTotal, n: relics.length, max: maxRank, total: num(critTotal) })}
+    </p>
+    <div class="event-table-wrap" tabindex="0" role="region" aria-labelledby="relic-collection">
+      <table class="event-table">
+        <thead>
+          <tr>
+            <th scope="col">{tr(lang, 'relic.collectionTotal')}</th>
+            <th scope="col">{tr(lang, 'relic.collectionPer', { step: levels.critStep })}</th>
+            <th scope="col">{tr(lang, 'relic.collectionSum')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {bands.map(b => (
+            <tr>
+              <th scope="row">{b.from === b.to ? b.from : `${b.from}${tr(lang, 'rangeSep')}${b.to}`}</th>
+              <td>+{b.per}%</td>
+              <td>+{num(b.total)}%</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="battle-group-head sec-title" id="relic-crystal">{tr(lang, 'relic.crystalHeading')}</h2>
+    <p class="note">{tr(lang, 'relic.crystalNote')}</p>
+
+    <h3 class="relic-sub" id="relic-pot">{tr(lang, 'relic.potHeading')}</h3>
+    <p class="note">
+      {tr(lang, 'relic.potNote', { count: pot.length, total: totalText(crystal.pot.tiers), repeat: num(crystal.pot.repeatPoints), repeatReward: rewardText(crystal.pot.repeatReward) })}
+    </p>
+    <div class="event-table-wrap" tabindex="0" role="region" aria-labelledby="relic-pot">
+      <table class="event-table">
+        <thead>
+          <tr>
+            <th scope="col">{tr(lang, 'relic.potPoints')}</th>
+            <th scope="col">{tr(lang, 'relic.potReward')}</th>
+            <th scope="col">{tr(lang, 'relic.potSum')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pot.map(t => (
+            <tr>
+              <th scope="row">{num(t.points)}</th>
+              <td>{rewardText(t)}</td>
+              <td>{t.total.map(rewardText).join(sep)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="relic-sub" id="relic-pass">{tr(lang, 'relic.passHeading')}</h3>
+    <p class="note">
+      {tr(lang, 'relic.passNote', { n: crystal.pass.length, free: passFree, paid: passPaid })}
+    </p>
+    <div class="event-table-wrap" tabindex="0" role="region" aria-labelledby="relic-pass">
+      <table class="event-table">
+        <thead>
+          <tr>
+            <th scope="col">{tr(lang, 'relic.passMission')}</th>
+            <th scope="col">{tr(lang, 'relic.passFree')}</th>
+            <th scope="col">{tr(lang, 'relic.passPaid')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {crystal.pass.map(p => (
+            <tr>
+              <th scope="row">{p.mission}</th>
+              <td>{rewardText(p.free)}</td>
+              <td>{rewardText(p.paid)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

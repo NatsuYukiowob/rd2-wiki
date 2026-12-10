@@ -20,6 +20,13 @@ export const BATTLE_TEXT_FIELDS = {
   'rift-shop': ['name', 'effect'],
 } as const;
 
+/** `/relic`、`/season` 有譯文的欄位（規則 35(g)）。`relics` 的 `effect` 帶 `{k}` 佔位、`valueLabels` 是字串陣列。 */
+export const RELIC_TEXT_FIELDS = {
+  'relics': ['name', 'effect', 'valueLabels'],
+  'relic-crystal': ['mission'],
+  'seasons': ['name'],
+} as const;
+
 export function tacticMatches(tactic: Pick<Tactic, 'stage' | 'availability'>, mode: TacticMode, stages: readonly string[]): boolean {
   return tactic.availability[mode] && stages.includes(tactic.stage);
 }
