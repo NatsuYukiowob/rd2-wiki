@@ -1,0 +1,270 @@
+{
+  "ACTIVATION": {
+    "name": "Conditional",
+    "desc": "Activates when specific conditions are met"
+  },
+  "ALIGNMENT": {
+    "name": "Alignment",
+    "desc": "A horizontal or vertical line determined on summon. Grants a DMG buff to all dice along the line"
+  },
+  "ALONE": {
+    "name": "Solitude",
+    "desc": "Greatly increases Base DMG when all 4 adjacent tiles are empty"
+  },
+  "AREA_DAMAGE": {
+    "name": "Area DMG",
+    "desc": "Deals DMG to all monsters within the area"
+  },
+  "AURA": {
+    "name": "Aura",
+    "desc": "Applies a continuous effect to the surrounding area"
+  },
+  "BIGTHORN": {
+    "name": "Giant Thorn",
+    "desc": "Appears at a random location on the path, deals DMG based on current HP on contact, then disappears"
+  },
+  "BIG_MONSTER": {
+    "name": "Big Monster",
+    "desc": "A large monster with high HP"
+  },
+  "BLESS": {
+    "name": "Blessing",
+    "desc": "Gain 1 random Blessing:\n\n- Increased Dice DMG / ATK SPD / CRIT DMG / CRIT Rate\n- Gain bonus SP from monster kills\n- Reduce SP Golem HP\n- Instantly gain SP\n- Instantly Power-Up a random dice type"
+  },
+  "BLOOM": {
+    "name": "Bloom",
+    "desc": "Activates powerful Bullet attacks for a set duration"
+  },
+  "BOSS_MONSTER": {
+    "name": "Boss Monster",
+    "desc": "The leader of the monsters, wields powerful skills"
+  },
+  "BUBBLE": {
+    "name": "Bubble",
+    "desc": "Applies a shield to the dice that blocks 1 debuff"
+  },
+  "BUFF_ATKSPD": {
+    "name": "ATK SPD Up",
+    "desc": "ATK SPD Up"
+  },
+  "BULLET": {
+    "name": "Bullet",
+    "desc": "Basic Attack. Fires 1 projectile per Dot"
+  },
+  "BURN": {
+    "name": "Burn",
+    "desc": "Every second, deals DMG proportional to missing HP"
+  },
+  "CHAIN": {
+    "name": "Chain",
+    "desc": "Attacks bounce to other monsters, dealing bonus DMG"
+  },
+  "CHARGE": {
+    "name": "Charge",
+    "desc": "Charges for a set duration, then unleashes a powerful effect"
+  },
+  "COMBO": {
+    "name": "Combo",
+    "desc": "Merging this dice increases its stack count, increasing DMG by the accumulated amount"
+  },
+  "CONNECT": {
+    "name": "Link",
+    "desc": "Activates when dice of the same type are adjacent"
+  },
+  "COPY": {
+    "name": "Copy",
+    "desc": "Copies or transforms another dice"
+  },
+  "COUNTDOWN": {
+    "name": "Countdown",
+    "desc": "A special count reduced whenever nearby dice attack. Activates a powerful skill upon reaching 0"
+  },
+  "DEATH": {
+    "name": "Insta-Kill",
+    "desc": "Instantly kills Normal Monsters regardless of their HP"
+  },
+  "DEBUFF_ATKSPD": {
+    "name": "ATK SPD Down",
+    "desc": "ATK SPD Down"
+  },
+  "DECAY": {
+    "name": "Decay",
+    "desc": "Target monster takes increased DMG (Stacks up to the dot count)"
+  },
+  "DOOM": {
+    "name": "Doom",
+    "desc": "Insta-Kills #{NORMAL_MONSTER} within range and deals damage based on current HP to #{ELITE_MONSTER}"
+  },
+  "ELEMENT": {
+    "name": "Atomic",
+    "desc": "Summons Atoms that orbit the dice. The number of Atoms scales with Dot Count"
+  },
+  "ELITE_MONSTER": {
+    "name": "Elite Monster",
+    "desc": "A powerful monster with special effects. Includes all monsters except Normal and Speed Monsters"
+  },
+  "EXECUTIONER": {
+    "name": "Executioner Blade",
+    "desc": "A projectile that deals massive Area DMG to a random monster based on the Base DMG"
+  },
+  "EXTREME_POWER": {
+    "name": "Extreme Power",
+    "desc": "Gain the following abilities based on the #{COMBO} spent on Transcendence.\n\n- 200 Combo: Gain 3 stacks on merge\n- 300 Combo: 3x DMG to #{BOSS_MONSTER}\n- 400 Combo: Attack 1 additional #{BOSS_MONSTER} with each attack\n- 777 Combo: Double the effects above"
+  },
+  "FAILURE": {
+    "name": "Failure",
+    "desc": "Could be useful somewhere"
+  },
+  "FLOW": {
+    "name": "Flow",
+    "desc": "Boosts enemy Move SPD based on the combined dot counts of active Flow Dice"
+  },
+  "FROZEN": {
+    "name": "Freeze",
+    "desc": "Reduces Move SPD"
+  },
+  "GOLEM_MONSTER": {
+    "name": "SP Golem",
+    "desc": "A monster carrying a large amount of SP. Defeat it to claim the SP"
+  },
+  "GROWTH": {
+    "name": "Growth",
+    "desc": "Attempts a dot count growth. If successful, transforms into a random dice with +1 dot (No growth attempts at 7-dot)"
+  },
+  "HARMONY": {
+    "name": "Ultimate Harmony",
+    "desc": "Greatly increases DMG"
+  },
+  "LASER": {
+    "name": "Laser",
+    "desc": "Successive attacks on the same enemy deal increased DMG (Resets when the target changes)"
+  },
+  "LOCK": {
+    "name": "Seal",
+    "desc": "Freezes monsters for a set duration (Once per monster)"
+  },
+  "MERGE": {
+    "name": "On merge",
+    "desc": "Triggers when dice are merged"
+  },
+  "MUTATION": {
+    "name": "Mutant",
+    "desc": "Increases Base DMG based on the total dot count of #{MUTATION} on the field"
+  },
+  "NORMAL_MONSTER": {
+    "name": "Normal Monster",
+    "desc": "The most common monster"
+  },
+  "OVERSHURIKEN": {
+    "name": "Enhanced Hex Bullet",
+    "desc": "Fires a projectile that deals #{AREA_DAMAGE} based on this dice's Bullet DMG"
+  },
+  "PILLAR": {
+    "name": "Rock",
+    "desc": "Spawns at a random location and blocks monsters' path. #{BIG_MONSTER}, #{BOSS_MONSTER}, and #{GOLEM_MONSTER} can destroy the Rock"
+  },
+  "POISON": {
+    "name": "Poison",
+    "desc": "Every second, deals DMG based on the Bullet DMG"
+  },
+  "POTION": {
+    "name": "Potion",
+    "desc": "Boosts Dice DMG. Merging two dice with the Potion buff transfers the buff to a random dice."
+  },
+  "PREDATOR": {
+    "name": "Predator",
+    "desc": "Permanently increases Base DMG based on the number of monsters devoured"
+  },
+  "RESONANCE": {
+    "name": "Resonance",
+    "desc": "Buffs all dice on the field with the same Dot Count. Buff effects can stack"
+  },
+  "SAW": {
+    "name": "Saw",
+    "desc": "Moves back and forth between the entrance and exit, dealing DMG to monsters on contact"
+  },
+  "SHURIKEN": {
+    "name": "Hex Bullet",
+    "desc": "Fires a projectile that deals DMG based on Bullet DMG"
+  },
+  "SLOW": {
+    "name": "Exhaust",
+    "desc": "Permanently reduces the ATK SPD of opponent dice afflicted with Exhaust"
+  },
+  "SOLAR_POWER": {
+    "name": "Solar Power",
+    "desc": "DMG increases for every 2 levels of Solar Power."
+  },
+  "SOW": {
+    "name": "Fruit",
+    "desc": "Hitting a dice increases its dot count by 1. Hitting an empty tile summons a 1-dot dice"
+  },
+  "SPAWN": {
+    "name": "On summon",
+    "desc": "Triggers when dice are summoned"
+  },
+  "SPEED_MONSTER": {
+    "name": "Speed Monster",
+    "desc": "A fast-moving monster"
+  },
+  "SP_BURN": {
+    "name": "Incinerate",
+    "desc": "Reduces the opponent's SP based on the dot count"
+  },
+  "SP_GAIN": {
+    "name": "SP Gain",
+    "desc": "Gain SP periodically or when certain conditions are met"
+  },
+  "SP_SCALE": {
+    "name": "SP-Scaling",
+    "desc": "DMG increases based on current SP (scales more slowly beyond a certain threshold)"
+  },
+  "STONE": {
+    "name": "Stone",
+    "desc": "Moves slowly toward the entrance, damaging monsters upon impact"
+  },
+  "STUN": {
+    "name": "Stun",
+    "desc": "Briefly stuns monsters (Can be triggered multiple times)"
+  },
+  "SUMMON": {
+    "name": "Summon",
+    "desc": "Summons an object or a dice"
+  },
+  "SWAP": {
+    "name": "Swap",
+    "desc": "Switches places with a dice sharing the same conditions"
+  },
+  "TAEGEUK": {
+    "name": "Yin-Yang",
+    "desc": "Row: ATK SPD Up / Column: Base DMG Up"
+  },
+  "THORN": {
+    "name": "Thorn",
+    "desc": "Appears at a random spot on the path, deals DMG based on Bullet DMG upon collision and disappears"
+  },
+  "THUNDERHAMMER": {
+    "name": "Lightning Hammer",
+    "desc": "Fires a projectile toward a random monster, dealing Area DMG based on Bullet DMG and inflicting a 0.5 sec stun"
+  },
+  "TRANSFER": {
+    "name": "SP Monster",
+    "desc": "A strange creature brimming with SP / Grants more SP when defeated"
+  },
+  "TRANSMUTE_CIRCLE": {
+    "name": "Transmutation",
+    "desc": "A buff inscribed on a tile that increases the DMG of Dice placed on it. The buff grows with its level"
+  },
+  "TRANSMUTE_TIER": {
+    "name": "Transmutation Buff",
+    "desc": "At Transmutation Lv. 1 / 10 / 20 / 50, gain +10% / 20% / 20% / 20% ATK SPD"
+  },
+  "TYRANT": {
+    "name": "Tyrant Form",
+    "desc": "When only 1 of this dice exists, periodically triggers a skill that damages all monsters on the field"
+  },
+  "WEB": {
+    "name": "Distortion",
+    "desc": "Monster Move SPD -10% within the area. The reduction increases based on the stacks"
+  }
+}
