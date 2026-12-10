@@ -106,3 +106,35 @@ export function localizeTree(
   const sorted = Object.fromEntries([...used].sort().map(k => [k, glossary[k]!]));
   return { data: { ...data, meta: { ...data.meta, glossary: sorted }, nodes }, missing };
 }
+
+/**
+ * `data/keywords.json` 的譯文版：鍵換成譯名、解釋換成譯文（`#{CODE}` 換成 `#譯名`），代碼與官方色不變。
+ * 給建置期吃 `keywords.json` 形狀的頁面（`/dice` 的 `buildGlossary()`）用，跟 `localizeTree()` 的詞彙表同一套譯名。
+ * 缺譯的詞沿用繁中詞與解釋；它的繁中別名一起留著（退回繁中的描述可能寫的是別名）。
+ */
+export function localizeKeywords(
+  keywords: Record<string, GlossaryRecord>,
+  locale: Record<string, KeywordLocale>,
+): Record<string, GlossaryRecord> {
+  const termOf = new Map<string, string>();
+  for (const [zh, rec] of Object.entries(keywords)) {
+    if (!isGlossaryAlias(rec)) termOf.set(rec.code, locale[rec.code]?.name || zh);
+  }
+  const expand = (s: string) => s.replace(/#\{([^}]*)\}/g, (_m, code: string) => {
+    const term = termOf.get(code);
+    if (term === undefined) throw new Error(`譯文引用了不存在的關鍵字 code ${code}`);
+    return `#${term}`;
+  });
+  const out: Record<string, GlossaryRecord> = {};
+  for (const rec of Object.values(keywords)) {
+    if (isGlossaryAlias(rec)) continue;
+    const desc = locale[rec.code]?.desc;
+    out[termOf.get(rec.code)!] = { ...rec, desc: desc ? expand(desc) : rec.desc };
+  }
+  for (const [zh, rec] of Object.entries(keywords)) {
+    if (!isGlossaryAlias(rec)) continue;
+    const target = keywords[rec.aliasOf];
+    if (target && !isGlossaryAlias(target) && !locale[target.code]?.name) out[zh] = rec;
+  }
+  return out;
+}

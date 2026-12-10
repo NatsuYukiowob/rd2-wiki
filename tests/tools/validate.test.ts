@@ -2604,18 +2604,25 @@ describe('規則 35：譯文', () => {
   const en = readLocales('data/locales')['en']!;
   const nodes = en.nodes as Record<string, Record<string, string>>;
   const kws = en.keywords as Record<string, Record<string, string>>;
-  const statNames = en['dice-stats'] as Record<string, string>;
+  const statFile = en['dice-stats'] as { stats: Record<string, string>; notes: Record<string, string> };
+  const statNames = statFile.stats;
   const withEn = (over: { nodes?: unknown; keywords?: unknown; 'dice-stats'?: unknown }, lang = 'en') =>
-    validate(svg, { ...opts, locales: { [lang]: { nodes: structuredClone(nodes), keywords: structuredClone(kws), 'dice-stats': structuredClone(statNames), ...over } } });
+    validate(svg, { ...opts, locales: { [lang]: { nodes: structuredClone(nodes), keywords: structuredClone(kws), 'dice-stats': structuredClone(statFile), ...over } } });
   const rune = Object.keys(nodeText).find(id => nodeText[id]!['type'] === '骰子符文')!;
   const zhTerm = Object.keys(JSON.parse(readFileSync('data/keywords.json', 'utf8')) as object)[0]!;
 
   describe('(e) dice-stats.json', () => {
-    const err35 = (v: unknown) => withEn({ 'dice-stats': v }).errors.filter(e => /規則 35/.test(e));
+    const err35 = (stats: unknown, notes: unknown = statFile.notes) => withEn({ 'dice-stats': { stats, notes } }).errors.filter(e => /規則 35/.test(e));
     it('真實譯文通過；缺譯不報', () => {
       expect(err35(statNames)).toEqual([]);
       const { attack: _a, ...rest } = statNames;
       expect(err35(rest)).toEqual([]);
+      const { D005: _n, ...restNotes } = statFile.notes;
+      expect(err35(statNames, restNotes)).toEqual([]);
+    });
+    it('形狀不對、備註指到沒有 note 的骰子會被擋', () => {
+      expect(withEn({ 'dice-stats': statNames }).errors.some(e => /規則 35\(a\).*dice-stats\.json/.test(e))).toBe(true);
+      expect(err35(statNames, { ...statFile.notes, D000: 'x' }).some(e => e.includes('notes.D000'))).toBe(true);
     });
     it('鍵不是 dice-stats.json 用到的、譯名空白或帶 <br> 會被擋', () => {
       expect(err35({ ...statNames, nope_key: 'X' }).some(e => e.includes('nope_key'))).toBe(true);

@@ -2735,11 +2735,21 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
       }
     }
     if (files['dice-stats'] !== null) {
-      // (e) 骰子數值名稱：{ 規則 23(k) 的 key: 譯名 }。鍵要是 dice-stats.json 用得到的；同一顆骰子兩項譯成同一個名字的話，
-      // 卡片上是兩列一模一樣的名稱（繁中由 23(f) 擋，譯文在這裡擋）。
-      const rec = files['dice-stats'];
-      if (!isPlainObject(rec)) push(`規則 35(a): ${dir}/dice-stats.json 必須是 { key: 譯名 }`);
+      // (e) 骰子數值：`stats` 是 { 規則 23(k) 的 key: 譯名 }，`notes` 是 { gameId: 備註譯文 }。鍵要是 dice-stats.json 用得到的；
+      // 同一顆骰子兩項譯成同一個名字的話，卡片上是兩列一模一樣的名稱（繁中由 23(f) 擋，譯文在這裡擋）。
+      const file = files['dice-stats'];
+      const fileOk = isPlainObject(file) && Object.keys(file).every(k => k === 'stats' || k === 'notes')
+        && isPlainObject(file['stats']) && (file['notes'] === undefined || isPlainObject(file['notes']));
+      if (!fileOk) push(`規則 35(a): ${dir}/dice-stats.json 必須是 { stats: { key: 譯名 }, notes?: { gameId: 備註 } }`);
       else {
+        const rec = file['stats'] as Record<string, unknown>;
+        const notes = (file['notes'] ?? {}) as Record<string, unknown>;
+        for (const [gameId, v] of Object.entries(notes)) {
+          const at = `${dir}/dice-stats.json 的 notes.${gameId}`;
+          const entry = isPlainObject(opts.diceStats) ? opts.diceStats[gameId] : undefined;
+          if (!isPlainObject(entry) || typeof entry['note'] !== 'string') { push(`規則 35(e): ${at} 在 data/dice-stats.json 沒有對應的 note`); continue; }
+          checkLocaleText(`規則 35(e): ${at}`, v);
+        }
         for (const [key, v] of Object.entries(rec)) {
           const at = `${dir}/dice-stats.json 的 ${key}`;
           if (statKeyLabel.size > 0 && !statKeyLabel.has(key)) { push(`規則 35(e): ${at} 不是 data/dice-stats.json 用到的 key`); continue; }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { localizeTree, type TreeLocale } from '../../src/lib/localize-tree';
+import { localizeKeywords, localizeTree, type TreeLocale } from '../../src/lib/localize-tree';
 import { applyTreeNames, encodeTreeNames } from '../../src/lib/tree-wire';
 import type { GlossaryRecord } from '../../src/lib/types';
 import { readTree } from '../helpers/read-tree';
@@ -84,5 +84,31 @@ describe('名稱層（TreeNamesWire）', () => {
     for (const [a, b] of target.nodes.map((n, i) => [n, data.nodes[i]!] as const)) {
       expect([a.name, a.label, a.keywords, a.unlockNote]).toEqual([b.name, b.label, b.keywords, b.unlockNote]);
     }
+  });
+});
+
+describe('localizeKeywords', () => {
+  const kw = {
+    冰凍: { code: 'FROZEN', color: '#00f', desc: '停住' },
+    凍結: { aliasOf: '冰凍' },
+    中毒: { code: 'POISON', color: '#0f0', desc: '持續傷害，可疊 #冰凍' },
+  } as Record<string, GlossaryRecord>;
+  it('鍵換成譯名、解釋的 #{CODE} 換成譯名；代碼與官方色不變；有譯名的詞不留繁中別名', () => {
+    const out = localizeKeywords(kw, { FROZEN: { name: 'Freeze', desc: 'Stops' }, POISON: { name: 'Poison', desc: 'DoT, stacks with #{FROZEN}' } });
+    expect(Object.keys(out).sort()).toEqual(['Freeze', 'Poison']);
+    expect(out['Poison']).toEqual({ code: 'POISON', color: '#0f0', desc: 'DoT, stacks with #Freeze' });
+  });
+  it('缺譯的詞沿用繁中詞與解釋，連同它的別名', () => {
+    const out = localizeKeywords(kw, { POISON: { name: 'Poison', desc: 'DoT, stacks with #{FROZEN}' } });
+    expect(out['冰凍']).toEqual(kw['冰凍']);
+    expect(out['凍結']).toEqual({ aliasOf: '冰凍' });
+    expect((out['Poison'] as { desc: string }).desc).toBe('DoT, stacks with #冰凍');
+  });
+  it('真實資料：英文詞彙表的鍵沒有漢字，條數跟繁中本尊一樣', () => {
+    const real = JSON.parse(readFileSync('data/keywords.json', 'utf8')) as Record<string, GlossaryRecord>;
+    const loc = JSON.parse(readFileSync('data/locales/en/keywords.json', 'utf8')) as Record<string, { name?: string; desc?: string }>;
+    const out = localizeKeywords(real, loc);
+    expect(Object.keys(out).filter(k => /[㐀-鿿]/.test(k))).toEqual([]);
+    expect(Object.keys(out).length).toBe(Object.values(real).filter(r => !('aliasOf' in r)).length);
   });
 });
