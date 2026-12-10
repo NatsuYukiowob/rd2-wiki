@@ -132,7 +132,7 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
   `/guide/keywords/#<code>`（譯文頁連 `/en/guide/keywords/#<code>`：`renderStaticText()`／`buildTermPayload()` 傳 `lang`），頁面腳本要從錨點反查分類（初次載入與 `hashchange` 都要）。
 - **英文版 `/en/guide/keywords/` 是同一支頁面檔**（`src/pages/[...lang]/guide/keywords.astro`）。詞條吃 `keywordsFor(lang)`；頁面字與分組／分類名稱的譯文在 `src/lib/guide-i18n.ts`
   （繁中組名只有 `glossary-groups.ts` 那一份）。譯文詞彙表把每個繁中詞都留成別名（退回繁中用），英文頁的詞條**不列這些別名**。
-  「骰子樹有沒有用到」按英文節點文字算：官方英文標記的地方跟繁中不完全一樣（4004 英文標了 `#Growth`），兩邊條數可以不同。KW2、KW3 兩個語言各跑一次，`i18n.spec.ts` EN19–EN21。
+  「骰子樹有沒有用到」按英文節點文字算：官方英文標記的地方跟繁中不完全一樣，兩邊條數可以不同（例子在頁面註解）。KW2、KW3 兩個語言各跑一次，`i18n.spec.ts` EN19–EN21。
 - **分類依據是官方色碼**（`keywords.json` 的 `color`，清單 `src/lib/glossary-groups.ts`）；頁面要註明分組不是
   本站判斷、只有組名是。沒見過的顏色 `buildGlossary()` 直接丟例外（不要放行）。算條數不要用 `index.byTerm.size`
   （別名指到同一筆）。

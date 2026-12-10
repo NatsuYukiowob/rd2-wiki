@@ -37,7 +37,7 @@ const en: Partial<Record<GuideKey, string>> = {
   'kw.tabsAria': 'Glossary categories',
   'kw.intro': '{intro} (tags: {n})',
   'kw.aliases': 'Also {list}',
-  'kw.search': 'Search the Dice Tree for #{term}',
+  'kw.search': 'Search #{term} in the Dice Tree',
   'kw.unused': 'No Dice Tree node text uses this tag',
   'listSep': ', ',
 };

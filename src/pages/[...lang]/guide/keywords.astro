@@ -21,6 +21,8 @@ export function getStaticPaths() {
 const lang = langOfPath(Astro.url.pathname);
 const tree = treeDataFor(lang);
 const keywords = keywordsFor(lang);
+// 「骰子樹有沒有用到」（`usedBy`）按這個語言的節點文字算。官方英文標記的地方跟繁中不完全一樣
+// （例如 4004 的英文描述標了 `#{GROWTH}`、繁中沒標），兩個語言的條數可以不同，照遊戲顯示，不要對齊。
 const index = buildGlossary(keywords, tree.nodes);
 const glossary = displayGlossary(keywords);
 const whitelist = Object.keys(keywords);
