@@ -11,6 +11,7 @@ import '../../styles/events.css';
 import seasonsRaw from '../../../data/seasons.json';
 import { langOfPath, langPaths } from '../../lib/i18n';
 import { localizeRecords } from '../../lib/battle-i18n';
+import { RELIC_TEXT_FIELDS } from '../../lib/tactics';
 import { tr } from '../../lib/relic-i18n';
 import { keywordsFor } from '../../lib/tree-data';
 import type { Seasons } from '../../lib/types';
@@ -21,7 +22,7 @@ export function getStaticPaths() {
 
 const lang = langOfPath(Astro.url.pathname);
 const seasonsZh = seasonsRaw as Seasons;
-const seasons: Seasons = { ...seasonsZh, eras: localizeRecords('seasons', seasonsZh.eras, ['name'], lang, keywordsFor(lang)) };
+const seasons: Seasons = { ...seasonsZh, eras: localizeRecords('seasons', seasonsZh.eras, RELIC_TEXT_FIELDS.seasons, lang, keywordsFor(lang)) };
 const num = (n: number) => n.toLocaleString('en-US');
 ---
 

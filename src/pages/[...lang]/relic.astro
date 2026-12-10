@@ -22,6 +22,7 @@ import { renderStaticText } from '../../lib/static-markup';
 import { costRows, critBands, potRows, relicEffectRange, relicUnit, rewardTotals } from '../../lib/relic';
 import { langOfPath, langPaths } from '../../lib/i18n';
 import { localizeRecords } from '../../lib/battle-i18n';
+import { RELIC_TEXT_FIELDS } from '../../lib/tactics';
 import { goodsLabel, tr, unitLabel } from '../../lib/relic-i18n';
 import type { Relic, RelicCrystal, RelicLevels, RelicReward } from '../../lib/types';
 
@@ -34,7 +35,7 @@ const keywords = keywordsFor(lang);
 const tree = treeDataFor(lang);
 // 逐級表的單位從繁中效果句讀（`relicUnit()` 認的是繁中單位），再換成這個語言的寫法。
 const zhEffect = new Map((relicsRaw as Relic[]).map(r => [r.id, r.effect]));
-const relics = localizeRecords('relics', relicsRaw as Relic[], ['name', 'effect', 'valueLabels'], lang, keywords);
+const relics = localizeRecords('relics', relicsRaw as Relic[], RELIC_TEXT_FIELDS.relics, lang, keywords);
 const unit = (r: Relic, k: number) => unitLabel(relicUnit(zhEffect.get(r.id)!, k), lang);
 const levels = levelsRaw as RelicLevels;
 const index = buildGlossary(keywords, tree.nodes);
@@ -51,7 +52,7 @@ const maxTotal = relics.length * maxRank;
 const num = (n: number) => n.toLocaleString('en-US');
 
 const crystalZh = crystalRaw as RelicCrystal;
-const crystal: RelicCrystal = { ...crystalZh, pass: localizeRecords('relic-crystal', crystalZh.pass, ['mission'], lang, keywords) };
+const crystal: RelicCrystal = { ...crystalZh, pass: localizeRecords('relic-crystal', crystalZh.pass, RELIC_TEXT_FIELDS['relic-crystal'], lang, keywords) };
 const pot = potRows(crystal.pot.tiers);
 // 「裂縫結晶 ×3」：同 `relic.ts` 的 `rewardText()`，名稱換成這個語言的。
 const rewardText = (r: RelicReward) => `${goodsLabel(r.goods, lang)} ×${num(r.amount)}`;

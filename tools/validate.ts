@@ -23,7 +23,9 @@ import { SP_STEP } from '../src/lib/dice-stats.js';
 import { BRANCH_ZH } from '../src/lib/labels.js';
 import { OFFGAME_TARGETS, ROW_TARGETS } from '../src/lib/offgame.js';
 import { EVENT_ICON_KINDS } from '../src/lib/events.js';
-import { RELIC_GOODS } from '../src/lib/relic.js';
+import { RELIC_GOODS, relicUnit } from '../src/lib/relic.js';
+import { RELIC_DICT, unitLabel } from '../src/lib/relic-i18n.js';
+import type { Lang } from '../src/lib/i18n.js';
 import type { DiceStat, Edge, GlossaryRecord, Growth, UnlockVia, UpgradeCostTable, UpgradeTier } from '../src/lib/types.js';
 
 /**
@@ -2832,8 +2834,18 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
           if (Array.isArray(zv)) {
             if (!Array.isArray(v) || v.length !== zv.length) { push(`規則 35(g): ${at} 的 ${key} 要是跟繁中一樣長（${zv.length}）的字串陣列`); continue; }
             v.forEach((x, i) => checkLocaleText(`規則 35(g): ${at} 的 ${key}[${i}]`, x));
+            // 規則 32(o) 要繁中表頭互異，譯文同理：同名的兩欄分不出誰是誰。
+            if (v.every(x => typeof x === 'string') && new Set(v).size !== v.length) push(`規則 35(g): ${at} 的 ${key} 有重複的名稱`);
           } else if (key === 'effect' && typeof zv === 'string' && typeof v === 'string') {
             if (holes(v) !== holes(zv)) push(`規則 35(g): ${at} 的 effect 佔位 ${holes(v) || '（無）'} 跟繁中的 ${holes(zv)} 不一樣`);
+            // 佔位對得上時再看單位：逐級表的單位從繁中效果句讀（`relicUnit()`）再換成這個語言的寫法，效果句本身用譯文，
+            // 兩邊的單位要一致，否則效果句寫「%」、表格寫「s」。只看有單位寫法的語言、有字的單位。
+            else if (lang in RELIC_DICT) {
+              for (const m of zv.matchAll(/\{(\d+)\}/g)) {
+                const want = unitLabel(relicUnit(zv, Number(m[1])), lang as Lang);
+                if (want !== '' && !v.includes(`{${m[1]}}${want}`)) push(`規則 35(g): ${at} 的 effect 裡 {${m[1]}} 後面要接單位「${want}」（逐級表印的單位）`);
+              }
+            }
             checkLocaleText(`規則 35(g): ${at} 的 effect`, v.replace(/\{\d+\}/g, 'N'));
           } else {
             checkLocaleText(`規則 35(g): ${at} 的 ${key}`, v);

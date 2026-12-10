@@ -2665,6 +2665,12 @@ describe('規則 35：譯文', () => {
       expect(err35('relics', { ...r, [twoValues]: { ...r[twoValues], valueLabels: ['Chance'] } })).toEqual([expect.stringMatching(/35\(g\).*valueLabels 要是跟繁中一樣長（2）/)]);
       expect(err35('relics', { ...r, 1: { ...r['1'], valueLabels: ['A'] } })).toEqual([expect.stringMatching(/35\(g\).*relics\.json 的 1 有繁中那一筆沒有的欄位 "valueLabels"/)]);
       expect(err35('relics', { ...r, [twoValues]: { ...r[twoValues], valueLabels: ['Chance', ''] } })).toEqual([expect.stringMatching(/valueLabels\[1\] 必須是非空字串/)]);
+      expect(err35('relics', { ...r, [twoValues]: { ...r[twoValues], valueLabels: ['Chance', 'Chance'] } })).toEqual([expect.stringMatching(/35\(g\).*valueLabels 有重複的名稱/)]);
+    });
+    it('效果句 {k} 後面的單位要跟逐級表一致（表格的單位從繁中讀）', () => {
+      const r = real('relics');
+      const sec = (relics as { id: string; effect: string }[]).find(x => /\{0\}秒/.test(x.effect))!.id;
+      expect(err35('relics', { ...r, [sec]: { ...r[sec], effect: 'Supporter Cooldown -{0}%' } })).toEqual([expect.stringMatching(new RegExp(`35\\(g\\).*relics\\.json 的 ${sec} 的 effect 裡 \\{0\\} 後面要接單位「s」`))]);
     });
   });
 
