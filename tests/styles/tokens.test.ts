@@ -249,7 +249,7 @@ describe('import 順序＝層疊順序', () => {
     const pages: { file: string; css: string[] }[] = [
       { file: 'src/pages/[...lang]/tree.astro', css: ['detail.css', 'canvas.css'] },
       { file: 'src/pages/[...lang]/sim.astro', css: ['canvas.css'] },
-      { file: 'src/pages/dice.astro', css: ['dice.css'] },
+      { file: 'src/pages/[...lang]/dice.astro', css: ['dice.css'] },
       { file: 'src/pages/board.astro', css: ['board.css'] },
       { file: 'src/pages/rewards.astro', css: ['rewards.css'] },
     ];
@@ -431,7 +431,7 @@ describe('過場曲線', () => {
    * 長度與曲線一樣只准從 token 讀，腳本裡不留第二份數字。
    */
   it('圖鑑篩選的動畫從 token 讀長度與曲線，腳本裡沒有第二份', () => {
-    const src = readFileSync('src/pages/dice.astro', 'utf8').replace(/\/\/[^\n]*/g, '');
+    const src = readFileSync('src/pages/[...lang]/dice.astro', 'utf8').replace(/\/\/[^\n]*/g, '');
     expect(src, '沒有從 --slide-ms 讀長度').toContain("cssMs('--slide-ms'");
     expect(src, '沒有從 --e-out 讀曲線').toContain("'--e-out'");
     expect(src).not.toMatch(/cubic-bezier\(/);
@@ -451,7 +451,7 @@ describe('進場動畫已整套拿掉', () => {
   });
   it('模板不再寫 --i', () => {
     for (const f of ['src/pages/index.astro', 'src/pages/guide/index.astro', 'src/pages/events/index.astro',
-      'src/pages/rewards.astro', 'src/pages/dice.astro', 'src/components/DiceCard.astro']) {
+      'src/pages/rewards.astro', 'src/pages/[...lang]/dice.astro', 'src/components/DiceCard.astro']) {
       expect(read(f), `${f} 還在寫 --i`).not.toMatch(/--i\s*:/);
     }
   });

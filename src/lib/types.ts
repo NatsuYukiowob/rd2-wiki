@@ -303,6 +303,11 @@ export interface TreeData { meta: TreeMeta; nodes: TreeNode[]; edges: Edge[] }
  */
 export interface DiceStat {
   label: string;
+  /**
+   * 穩定鍵：客戶端的 localization key（客戶端沒有這個詞時是 `site_` 開頭的自訂鍵）。譯文
+   * `data/locales/<語言>/dice-stats.json` 以它為鍵。規則 23(k) 要求每一項都有；型別選填，是讓只算數值的測試樣本不必帶。
+   */
+  key?: string;
   /** 1 骰點、SP 強化 Lv.1 的值。含單位，直接印。 */
   base: string;
   /** 7 骰點、SP 強化 Lv.1。 */

@@ -83,7 +83,7 @@
 | `changelog.json` | 規則 20 | 規則 20 檢查**最新一筆帶 `data` 的條目**，不是 `entries[0]` |
 | `prereq-ranks.json` | 規則 26 | 同一祖先被多顆要求時取最大 rank |
 | `offgame-effects.json` | 規則 28 | 由本機產生腳本從客戶端表重產，**不要手改數字**；`target` 語意見 `src/lib/offgame-calc.ts` 檔頭；決策：`conditional` 不顯示；施加者自己那一列的加值（1206／3202／4207／4208／4308）是 `statAdd` 不是 `board`；`board` target 由 `src/lib/board-buffs.ts` 消費 |
-| `locales/<語言>/nodes.json`／`keywords.json` | 規則 35 | 由本機產生器從客戶端 `localization.json` 的官方欄位產生（遊戲有的詞照遊戲譯名，不自己翻）；**只有 `unlockNote` 是手寫的**，產生器重產時保留。骰子的 `label` 去掉 ` Dice`（畫布上常駐，全名會跟圖示重疊）。關鍵字寫 `#{CODE}`。遊戲改版重產繁中資料後要跟著重產，缺譯清單看 `build:data` 的輸出 |
+| `locales/<語言>/nodes.json`／`keywords.json`／`dice-stats.json` | 規則 35 | 由本機產生器從客戶端 `localization.json` 的官方欄位產生（遊戲有的詞照遊戲譯名，不自己翻）；**手寫的只有 `unlockNote`、`dice-stats.json` 的 `notes` 與 `site_` 開頭的數值名稱**，產生器重產時保留。骰子的 `label` 去掉 ` Dice`（畫布上常駐，全名會跟圖示重疊）。關鍵字寫 `#{CODE}`。遊戲改版重產繁中資料後要跟著重產，缺譯清單看 `build:data` 的輸出 |
 | `unlock-exceptions.json` | 規則 18 | 布林旗標必須是真布林（`build-data` 看 truthiness）；`note` 必須是字串（面板的 `escapeHtml()` 對非字串丟例外） |
 
 ### `dice-stats.json`
@@ -100,6 +100,8 @@
    改由 `tests/data/dice-stats.test.ts` 逐格釘住；`tests/e2e/codex.spec.ts` 的 C7 守「待實測」不得回到畫面。
 6. 四檔必須反推得出成長參數（規則 23(i)，`src/lib/dice-calc.ts` 的 `deriveParams()`，validate 與 `board.astro` 共用）。
 7. `spGrowth`（客戶端 `*_UpAdd` 原值）必須等於 6. 反推的每級強化，固定項目不准寫「每強化1級」（規則 23(j)）。
+8. 每一項的 `key` 是那個數值名稱在客戶端 `localization.json` 的鍵（對法同 4.：`attack`／`attackspeed`／`targetingtype` 三項固定，其餘取來源表該列的 `Local_*`），
+   客戶端沒有的詞用 `site_` 開頭（規則 23(k)）。新增一項時 `key` 跟 `label` 一起寫，再重產英文譯文。
 
 ### `tactics.json`／`boss.json`
 

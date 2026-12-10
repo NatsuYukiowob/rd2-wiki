@@ -4,9 +4,12 @@ import raw from '../generated/tree.json';
 import text from '../generated/tree-text.json';
 import enNames from '../generated/en/tree-names.json';
 import enText from '../generated/en/tree-text.json';
+import keywordsRaw from '../../data/keywords.json';
+import enKeywords from '../../data/locales/en/keywords.json';
+import { localizeKeywords, type KeywordLocale } from './localize-tree.js';
 import { applyTreeNames, decodeTree, type TreeNamesWire } from './tree-wire.js';
 import type { Lang } from './i18n.js';
-import type { TreeData } from './types.js';
+import type { GlossaryRecord, TreeData } from './types.js';
 
 export const treeData = decodeTree(raw, text);
 
@@ -27,4 +30,14 @@ export function treeDataFor(lang: Lang): TreeData {
 /** 譯文頁要內嵌給瀏覽器的名稱層（繁中頁沒有，回 `null`）。 */
 export function treeNamesFor(lang: Lang): TreeNamesWire | null {
   return lang === 'zh-Hant' ? null : LOCALIZED[lang].names;
+}
+
+const keywords = keywordsRaw as Record<string, GlossaryRecord>;
+const LOCALIZED_KEYWORDS: Record<Exclude<Lang, 'zh-Hant'>, Record<string, GlossaryRecord>> = {
+  en: localizeKeywords(keywords, enKeywords as Record<string, KeywordLocale>),
+};
+
+/** `data/keywords.json` 形狀的詞彙表，鍵是那個語言的詞（繁中就是 `keywords.json` 本身）。 */
+export function keywordsFor(lang: Lang): Record<string, GlossaryRecord> {
+  return lang === 'zh-Hant' ? keywords : LOCALIZED_KEYWORDS[lang];
 }

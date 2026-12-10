@@ -1536,6 +1536,8 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
   // (e) stat 欄位型別／(f) 同一顆骰子的 label 撞號／(g) 四檔值要嘛全有要嘛全無／(h) 未知欄位／
   // (i) 四檔反推得出成長參數（/board 數值卡片靠它算中間值，src/lib/dice-calc.ts）。
   const diceStats = opts.diceStats;
+  /** 規則 23(k) 收集的 `key → 名稱`，規則 35(e) 拿來驗譯文的鍵。 */
+  const statKeyLabel = new Map<string, { gameId: string; label: string }>();
   if (diceStats === null || diceStats === undefined) {
     warn('規則 23: 沒有提供 data/dice-stats.json，骰子基本能力值未檢查');
   } else if (typeof diceStats !== 'object' || Array.isArray(diceStats)) {
@@ -1601,9 +1603,26 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
       if (!Array.isArray(e.stats) || e.stats.length === 0) { push(`規則 23(d): ${gameId} 的 stats 必須是非空陣列`); continue; }
 
       const labelSeen = new Set<string>();
+      const keySeen = new Set<string>();
       for (const [i, s] of (e.stats as unknown[]).entries()) {
         if (!isPlainObject(s)) { push(`規則 23(e): ${gameId} 的第 ${i + 1} 項數值必須是物件`); continue; }
         const st = s as Record<string, unknown>;
+        // (k) `key` 是這一項的穩定鍵（客戶端的 localization key；客戶端沒有這個詞時用 `site_` 開頭的自訂鍵）。
+        // 譯文（`data/locales/<語言>/dice-stats.json`，規則 35(e)）以它為鍵，不用繁中名稱。
+        // 同一個鍵在每顆骰子都必須是同一個名稱：譯文是一鍵一譯，鍵對到兩個名稱時其中一顆的譯名就是錯的。
+        const key = st['key'];
+        if (typeof key !== 'string' || !/^[A-Za-z][A-Za-z0-9_]*$/.test(key)) {
+          push(`規則 23(k): ${gameId} 的第 ${i + 1} 項數值的 key 必須是英文字母開頭的 ASCII 識別字（客戶端 localization key，或 site_ 開頭）`);
+        } else {
+          if (keySeen.has(key)) push(`規則 23(k): ${gameId} 有兩項數值的 key 都是 ${JSON.stringify(key)}`);
+          keySeen.add(key);
+          const lb = st['label'];
+          if (typeof lb === 'string') {
+            const prev = statKeyLabel.get(key);
+            if (prev !== undefined && prev.label !== lb) push(`規則 23(k): key ${JSON.stringify(key)} 在 ${prev.gameId} 叫 ${JSON.stringify(prev.label)}、在 ${gameId} 叫 ${JSON.stringify(lb)}（一個 key 只能對一個名稱）`);
+            else if (prev === undefined) statKeyLabel.set(key, { gameId, label: lb });
+          }
+        }
         for (const k of ['label', 'base'] as const) {
           if (typeof st[k] !== 'string' || (st[k] as string).length === 0) push(`規則 23(e): ${gameId} 的第 ${i + 1} 項數值的 ${k} 必須是非空字串`);
         }
@@ -1634,7 +1653,7 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
         // (h) 未知欄位。這條是 (g) 的補完，不是潔癖：(g) 抓的是「三個檔位鍵只對了一部分」，
         // **三個全部打錯**時 `have.length` 是 0，(g) 完全沉默，那一項會被 `isFixed()` 判成
         // 固定值——正是 (g) 說閘門不可以寬容的那種「畫面上跟『它本來就不會變』一模一樣」。
-        const KNOWN = new Set(['label', 'base', ...MODES, 'diceGrowth', 'spGrowth']);
+        const KNOWN = new Set(['label', 'key', 'base', ...MODES, 'diceGrowth', 'spGrowth']);
         for (const k of Object.keys(st)) {
           if (!KNOWN.has(k)) push(`規則 23(h): ${gameId} 的 ${JSON.stringify(label)} 有未知欄位 ${JSON.stringify(k)}`);
         }
@@ -2712,6 +2731,48 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
         for (const key of Object.keys(rec)) {
           if (key !== 'name' && key !== 'desc') { push(`規則 35(d): ${at} 有未知欄位 ${JSON.stringify(key)}`); continue; }
           checkLocaleText(`規則 35(d): ${at} 的 ${key}`, rec[key]);
+        }
+      }
+    }
+    if (files['dice-stats'] !== null) {
+      // (e) 骰子數值：`stats` 是 { 規則 23(k) 的 key: 譯名 }，`notes` 是 { gameId: 備註譯文 }。鍵要是 dice-stats.json 用得到的；
+      // 同一顆骰子兩項譯成同一個名字的話，卡片上是兩列一模一樣的名稱（繁中由 23(f) 擋，譯文在這裡擋）。
+      const file = files['dice-stats'];
+      const fileOk = isPlainObject(file) && Object.keys(file).every(k => k === 'stats' || k === 'notes')
+        && isPlainObject(file['stats']) && (file['notes'] === undefined || isPlainObject(file['notes']));
+      if (!fileOk) push(`規則 35(a): ${dir}/dice-stats.json 必須是 { stats: { key: 譯名 }, notes?: { gameId: 備註 } }`);
+      else {
+        const rec = file['stats'] as Record<string, unknown>;
+        const notes = (file['notes'] ?? {}) as Record<string, unknown>;
+        // 卡片把數值名稱與備註當純文字印（`statLabel()`／`statNote()` 不斷詞），`#{CODE}` 會原樣出現在畫面上。
+        const checkStatText = (at: string, v: unknown) => {
+          checkLocaleText(`規則 35(e): ${at}`, v);
+          if (typeof v === 'string' && /#\{/.test(v)) push(`規則 35(e): ${at} 不能寫 #{CODE}（數值名稱與備註是純文字，不會展開成關鍵字；直接寫譯名）`);
+        };
+        for (const [gameId, v] of Object.entries(notes)) {
+          const at = `${dir}/dice-stats.json 的 notes.${gameId}`;
+          const entry = isPlainObject(opts.diceStats) ? opts.diceStats[gameId] : undefined;
+          if (!isPlainObject(entry) || typeof entry['note'] !== 'string') { push(`規則 35(e): ${at} 在 data/dice-stats.json 沒有對應的 note`); continue; }
+          checkStatText(at, v);
+        }
+        for (const [key, v] of Object.entries(rec)) {
+          const at = `${dir}/dice-stats.json 的 ${key}`;
+          if (statKeyLabel.size > 0 && !statKeyLabel.has(key)) { push(`規則 35(e): ${at} 不是 data/dice-stats.json 用到的 key`); continue; }
+          checkStatText(at, v);
+        }
+        if (isPlainObject(opts.diceStats)) {
+          for (const [gameId, e] of Object.entries(opts.diceStats)) {
+            const stats = isPlainObject(e) && Array.isArray(e['stats']) ? e['stats'] as unknown[] : [];
+            const seen = new Map<string, string>();
+            for (const st of stats) {
+              const k = isPlainObject(st) ? st['key'] : undefined;
+              const name = typeof k === 'string' ? rec[k] : undefined;
+              if (typeof name !== 'string') continue;
+              const other = seen.get(name);
+              if (other !== undefined) push(`規則 35(e): ${dir}/dice-stats.json 把 ${gameId} 的 ${other} 與 ${k} 都譯成 ${JSON.stringify(name)}`);
+              else seen.set(name, k as string);
+            }
+          }
         }
       }
     }

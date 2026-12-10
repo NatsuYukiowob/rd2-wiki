@@ -178,3 +178,46 @@ test('EN9. 英文字比較寬：320／390／1280 都不橫捲；1280 的 /sim �
   const [tb, panel] = await Promise.all(['#sim-toolbar', '#sim-panel'].map(s => page.locator(s).boundingBox()));
   expect(tb!.x + tb!.width).toBeLessThanOrEqual(panel!.x + 0.5);
 });
+
+// --- /en/dice/ ---------------------------------------------------------------
+
+test('EN10. /en/dice/：lang、noindex；整頁（含四個檔位藏起來的值、aria-label）沒有漢字；導覽列的 Dice 連 /en/dice/', async ({ page }) => {
+  await page.goto('/en/dice/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  // textContent：四個檔位的值全部都在 DOM 裡（只是看不見），一起掃。
+  const text = await allText(page);
+  expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0]).toBeUndefined();
+  await expect(page.locator('#site-nav a', { hasText: 'Dice Tree' })).toHaveAttribute('href', '/en/tree/');
+  await expect(page.locator('#site-nav a', { hasText: /^Dice$/ })).toHaveAttribute('href', '/en/dice/');
+  await expect(page.locator('#n1001 .card-link')).toHaveAttribute('href', '/en/tree/?node=1001');
+});
+
+test('EN11. /en/dice/ 卡片裡點 #關鍵字：就地視圖是英文，「在骰子樹搜尋」連到 /en/tree/ 而且搜得到', async ({ page }) => {
+  await page.goto('/en/dice/');
+  const link = page.locator('#n1001 .desc a.kw-link[data-term]').first();
+  const term = (await link.getAttribute('data-term'))!;
+  expect(term).not.toMatch(HAN);
+  await link.click();
+  const view = page.locator('#n1001 .card-term-view').last();
+  await expect(view.locator('.card-term-back')).toHaveAttribute('aria-label', 'Back');
+  await expect(view.locator('.card-term-title')).toHaveText(`#${term}`);
+  expect(await view.locator('.card-term-body').textContent()).not.toMatch(HAN);
+  const search = view.locator('.card-term-search');
+  await expect(search).toHaveText(`Search #${term} in the Dice Tree`);
+  await expect(search).toHaveAttribute('href', `/en/tree/?q=${encodeURIComponent(term)}`);
+  await search.click();
+  await page.waitForURL(/\/en\/tree\/\?q=/);
+  await ready(page);
+  await expect(page.locator('#filter-live')).toHaveText(/^Matching nodes: [1-9]\d*$/);
+});
+
+test('EN12. /en/dice/ 英文卡片在 320／280 寬不橫捲', async ({ page }) => {
+  for (const width of [320, 280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/en/dice/');
+    const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(sw, `@${width}`).toBeLessThanOrEqual(iw!);
+  }
+});

@@ -10,7 +10,9 @@ import { renderStaticText } from '../lib/static-markup';
 import { STAT_MODES, isFixed, growthNote, levelStep, statValue } from '../lib/dice-stats';
 import { formatCost, formatGrowth, formatUnlockVia } from '../lib/format';
 import { cumulativeUpgradeCost, upgradeTableApplies } from '../lib/cost';
-import { AWAKENING_CONDITION, BRANCH_ZH } from '../lib/labels';
+import { branchLabel } from '../lib/labels';
+import { localizedPath, t, type Lang } from '../lib/i18n';
+import { growthNoteText, modeLabel, statLabel, statNote, statText, td } from '../lib/dice-i18n';
 import { DICE_CARD_ICON_PX } from '../lib/dice-icon';
 import type { GlossaryIndex } from '../lib/glossary-groups';
 import type { DiceStatEntry, TreeNode, UpgradeCostTable } from '../lib/types';
@@ -30,13 +32,15 @@ interface Props {
    *  ⚠️ **不要退回 `node.icon`**：那是骰子樹的節點圖（有底板），圖鑑卡片刻意用 3 號素材，
    *  由 CI 規則 30 守那份對應表。 */
   icon3Hash: string;
+  /** 頁面語言。數值與成長規則一律吃繁中原文計算，只有印出來的字換成這個語言（`dice-i18n.ts`）。 */
+  lang?: Lang;
 }
 
-const { node, gameId, index, whitelist, glossary, upgradeCostTable, stats, icon3Hash } = Astro.props;
+const { node, gameId, index, whitelist, glossary, upgradeCostTable, stats, icon3Hash, lang = 'zh-Hant' } = Astro.props;
 
 const desc = renderStaticText(node.description, whitelist, glossary, index);
 const awakening = node.awakening ? renderStaticText(node.awakening, whitelist, glossary, index) : null;
-const growth = formatGrowth(node);
+const growth = formatGrowth(node, lang);
 // 練滿累計只適用骰子符文（見 UpgradeCostTable 的說明）：玩家被動的等級上限與單價各不相同，
 // 套這張表會算出一個看起來很專業的錯數字，所以套不上就整列不顯示。
 const maxUpgrade = upgradeTableApplies(upgradeCostTable, node)
@@ -65,7 +69,7 @@ const modeName = `stat-mode-${node.id}`;
         {/* 刻意不印類型：圖鑑只收骰子本體，41 張卡片全寫「骰子」等於沒寫。 */}
         <p class="meta">
           <span class={`branch-dot branch-${node.branch}`} aria-hidden="true"></span>
-          {BRANCH_ZH[node.branch]}
+          {branchLabel(node.branch, lang)}
           {gameId && <code class="game-id">{gameId}</code>}
         </p>
       </div>
@@ -86,32 +90,32 @@ const modeName = `stat-mode-${node.id}`;
         <div class="dice-stats">
           <ul class="stat-pills">
             {stats.stats.map(s => (
-              <li class={`stat-pill${isFixed(s) ? ' is-fixed' : ''}`} title={growthNote(s) ?? undefined}>
-                <span class="stat-k">{s.label}</span>
+              <li class={`stat-pill${isFixed(s) ? ' is-fixed' : ''}`} title={growthNote(s) ? growthNoteText(s.diceGrowth, lang) : undefined}>
+                <span class="stat-k">{statLabel(s, lang)}</span>
                 <span class="stat-v">
                   {isFixed(s)
-                    ? <span class="stat-fixed">{s.base}</span>
+                    ? <span class="stat-fixed">{statText(s.base, lang)}</span>
                     : STAT_MODES.map(m => {
                         const up = levelStep(s, m.key);
-                        return <span data-m={m.key}>{statValue(s, m.key)}{up && <span class="stat-up">{up}</span>}</span>;
+                        return <span data-m={m.key}>{statText(statValue(s, m.key), lang)}{up && <span class="stat-up">{statText(up, lang)}</span>}</span>;
                       })}
                 </span>
               </li>
             ))}
           </ul>
-          {stats.note && <p class="stat-note">{stats.note}</p>}
+          {stats.note && <p class="stat-note">{statNote(gameId, stats, lang)}</p>}
           {/* 檔位分頁排在數值下面（決策，不要搬到上面）。`:has()` 是往上找的，所以 DOM 順序不受選擇器
                牽制，視覺順序＝DOM 順序＝焦點順序，三者一致。 */}
-          <div class="stat-modes" role="group" aria-label={`${node.name} 的數值模式`}>
+          <div class="stat-modes" role="group" aria-label={td(lang, 'statModes', { name: node.name })}>
             {STAT_MODES.map((m, i) => (
               <label class="stat-tab">
                 <input type="radio" name={modeName} value={m.key} checked={i === 0} />
-                {m.label}
+                {modeLabel(m.key, lang)}
               </label>
             ))}
             {/* 按住才顯示：數值旁邊浮出局內強化再升 1 級的增減（客戶端 *_UpAdd）。放開就收，
                  不留狀態。按住的判定在 dice.astro 的腳本（data-holding），CSS `:active` 是沒有 JS 時的後備。 */}
-            <button type="button" class="btn btn-alt btn-xs stat-up-btn">局內升級</button>
+            <button type="button" class="btn btn-alt btn-xs stat-up-btn">{td(lang, 'powerUp')}</button>
           </div>
         </div>
       )
@@ -119,24 +123,24 @@ const modeName = `stat-mode-${node.id}`;
 
     {/* 花錢買得到的才加「解鎖」前綴：formatUnlockVia 對其餘 9 顆回的是「初始解鎖」或官方寫的
          取得條件原文，前面再加一個「解鎖」會變成「解鎖 初始解鎖」。 */}
-    <p class="meta">{node.unlockVia === 'cost' ? `解鎖 ${formatUnlockVia(node)}` : formatUnlockVia(node)}</p>
-    {node.maxLevel > 1 && <p class="meta">等級上限 {node.maxLevel}</p>}
+    <p class="meta">{node.unlockVia === 'cost' ? td(lang, 'unlock', { cost: formatUnlockVia(node, lang) }) : formatUnlockVia(node, lang)}</p>
+    {node.maxLevel > 1 && <p class="meta">{t(lang, 'detail.maxLevel', { n: node.maxLevel })}</p>}
     {growth && <p class="growth">{growth}</p>}
-    {maxUpgrade && <p class="upgrade">練滿 {node.maxLevel} 級累計 {formatCost(maxUpgrade)}<span class="cond">含解鎖那一次</span></p>}
-    {node.dataIssue === 'placeholder' && <p class="warn">數值待補（遊戲資料含未替換佔位符）</p>}
+    {maxUpgrade && <p class="upgrade">{t(lang, 'detail.maxUpgrade', { n: node.maxLevel, cost: formatCost(maxUpgrade, lang) })}<span class="cond">{t(lang, 'detail.maxUpgradeNote')}</span></p>}
+    {node.dataIssue === 'placeholder' && <p class="warn">{t(lang, 'detail.placeholder')}</p>}
 
     <p class="desc" set:html={desc} />
 
     {
       awakening && (
         <div class="awakening">
-          <p class="awakening-head">骰子覺醒<span class="cond">{AWAKENING_CONDITION}</span></p>
+          <p class="awakening-head">{t(lang, 'detail.awakening')}<span class="cond">{t(lang, 'awakening.condition')}</span></p>
           <p class="desc" set:html={awakening} />
         </div>
       )
     }
 
-    <a class="card-link" href={`/tree/?node=${node.id}`}>在骰子樹查看前置鏈</a>
+    <a class="card-link" href={localizedPath(lang, `/tree/?node=${node.id}`)}>{td(lang, 'treeLink')}</a>
   </div>
 
   {/*

@@ -3,7 +3,7 @@
  *
  * CLAUDE.md 明訂「動畫長度一律從 CSS 讀，JS 不寫第二份」——這支就是那個「一份」。
  * 2026-08-26 之前它有兩份逐字相同的複本（`src/scripts/tree-canvas.ts` 的 `cssMs()` 與
- * `src/pages/dice.astro` 的 `SLIDE_MS`）。
+ * `src/pages/[...lang]/dice.astro` 的 `SLIDE_MS`）。
  *
  * ⚠️ **`s` 那條分支不是防禦性程式碼，是必要的**：Astro 的 CSS 壓縮會把
  * `--t-med: 200ms` 改寫成 `--t-med: .2s`。用裸的 `parseFloat` 讀會拿到
