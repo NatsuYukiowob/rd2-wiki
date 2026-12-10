@@ -1,0 +1,246 @@
+{
+  "72": {
+    "name": "Enhanced Bullets",
+    "effect": "Bullet DMG +10%"
+  },
+  "73": {
+    "name": "Enhanced Bullets",
+    "effect": "Bullet DMG +20%"
+  },
+  "74": {
+    "name": "Enhanced Bullets",
+    "effect": "Bullet DMG +30%"
+  },
+  "75": {
+    "name": "Refinement",
+    "effect": "CRIT DMG +30%"
+  },
+  "76": {
+    "name": "Refinement",
+    "effect": "CRIT DMG +50%"
+  },
+  "77": {
+    "name": "Refinement",
+    "effect": "CRIT DMG +100%"
+  },
+  "78": {
+    "name": "Heavy Steps",
+    "effect": "Monster Move SPD -10%"
+  },
+  "79": {
+    "name": "Heavy Steps",
+    "effect": "Monster Move SPD -15%"
+  },
+  "80": {
+    "name": "Heavy Steps",
+    "effect": "Monster Move SPD -20%"
+  },
+  "81": {
+    "name": "Tip",
+    "effect": "Monster Kill SP +1"
+  },
+  "82": {
+    "name": "Tip",
+    "effect": "Monster Kill SP +2"
+  },
+  "83": {
+    "name": "Tip",
+    "effect": "Monster Kill SP +5"
+  },
+  "84": {
+    "name": "Slayer",
+    "effect": "Bullet DMG to Bosses +10%"
+  },
+  "85": {
+    "name": "Slayer",
+    "effect": "Bullet DMG to Bosses +20%"
+  },
+  "86": {
+    "name": "Slayer",
+    "effect": "Bullet DMG to Bosses +30%"
+  },
+  "87": {
+    "name": "Redistribution",
+    "effect": "Instantly swaps the dot count of the highest dot dice and lowest dot dice"
+  },
+  "88": {
+    "name": "One and Only",
+    "effect": "Instantly changes all Dice into 1 random owned Dice type"
+  },
+  "89": {
+    "name": "Two Factions",
+    "effect": "Instantly changes all Dice into 2 random owned Dice types"
+  },
+  "90": {
+    "name": "Top-Row Bingo",
+    "effect": "Immediately changes all dice in the top row into a same type"
+  },
+  "91": {
+    "name": "Middle-Row Bingo",
+    "effect": "Immediately changes all dice in the middle row into a same type"
+  },
+  "92": {
+    "name": "Bottom-Row Bingo",
+    "effect": "Immediately changes all dice in the bottom row into a same type"
+  },
+  "93": {
+    "name": "Budding Sprout",
+    "effect": "Immediately increases the dot count of the 3 lowest dot dice by 1"
+  },
+  "94": {
+    "name": "Twin Fortress",
+    "effect": "Immediately increases the dot count of the 2 lowest dot dice by 2"
+  },
+  "95": {
+    "name": "Dice Welfare",
+    "effect": "Immediately increases the dot count of the 1 lowest dot dice by 3"
+  },
+  "96": {
+    "name": "Joker Token",
+    "effect": "After purchase, the next 3 summons are guaranteed to be Joker Dice"
+  },
+  "97": {
+    "name": "Last Stand",
+    "effect": "At 10 HP, amplifies all DMG dealt by 2x"
+  },
+  "98": {
+    "name": "Mystic Hourglass",
+    "effect": "Instantly resets Supporter Cooldown"
+  },
+  "99": {
+    "name": "Miracle Stone",
+    "effect": "Instantly summons a Miracle Stone"
+  },
+  "100": {
+    "name": "Armor Breaker",
+    "effect": "Bullet DMG to SP Golems +10%"
+  },
+  "101": {
+    "name": "Armor Breaker",
+    "effect": "Bullet DMG to SP Golems +20%"
+  },
+  "102": {
+    "name": "Armor Breaker",
+    "effect": "Bullet DMG to SP Golems +30%"
+  },
+  "103": {
+    "name": "Big Bounty",
+    "effect": "SP gained from SP Golems +25%"
+  },
+  "104": {
+    "name": "Big Bounty",
+    "effect": "SP gained from SP Golems +50%"
+  },
+  "105": {
+    "name": "Big Bounty",
+    "effect": "SP gained from SP Golems +100%"
+  },
+  "106": {
+    "name": "Gold Rush",
+    "effect": "1% chance to instantly gain 10 SP when hitting an SP Golem"
+  },
+  "107": {
+    "name": "Material Trading",
+    "effect": "Gain 20% SP when SP Golem escapes"
+  },
+  "108": {
+    "name": "Emergency Upgrade",
+    "effect": "Instantly powers up a random Dice by 2"
+  },
+  "109": {
+    "name": "Magical Joker Hat",
+    "effect": "Changes 3 Dice on the field into Joker Dice"
+  },
+  "110": {
+    "name": "Magical Joker Hat",
+    "effect": "Changes 5 Dice on the field into Joker Dice"
+  },
+  "111": {
+    "name": "Magical Joker Hat",
+    "effect": "Changes 7 Dice on the field into Joker Dice"
+  },
+  "112": {
+    "name": "Minefield",
+    "effect": "Instantly summons 5 Mines on the field"
+  },
+  "113": {
+    "name": "Minefield",
+    "effect": "Instantly summons 10 Mines on the field"
+  },
+  "114": {
+    "name": "Minefield",
+    "effect": "Instantly summons 15 Mines on the field"
+  },
+  "115": {
+    "name": "Queen's Throne",
+    "effect": "Queen's Throne: Creates a tile that grants half the effects of King's Throne"
+  },
+  "116": {
+    "name": "Annihilation",
+    "effect": "Instantly kills all monsters except Bosses and SP Golems"
+  },
+  "117": {
+    "name": "Majority Rules",
+    "effect": "Changes all Dice to the most common type on the field"
+  },
+  "118": {
+    "name": "Minority Rules",
+    "effect": "Changes all Dice to the least common type on the field"
+  },
+  "119": {
+    "name": "Constellation",
+    "effect": "When there are at least 3 7-Dot Dice, Dice Final DMG +10%"
+  },
+  "120": {
+    "name": "Finishing Touch",
+    "effect": "Instantly adds +1 dot to 6-Dot Dice (Targets: 2)"
+  },
+  "121": {
+    "name": "Rising Star",
+    "effect": "7-Dot Dice Final DMG +20%"
+  },
+  "122": {
+    "name": "Elite",
+    "effect": "Amplifies Base DMG of all remaining Dice by 5% for each empty tile"
+  },
+  "123": {
+    "name": "Funding",
+    "effect": "Instantly gain 3000 SP"
+  },
+  "124": {
+    "name": "Funding",
+    "effect": "Instantly gain 10000 SP"
+  },
+  "125": {
+    "name": "Funding",
+    "effect": "Instantly gain 30000 SP"
+  },
+  "126": {
+    "name": "King of Mining",
+    "effect": "Creates 2 Mining Tiles on the field"
+  },
+  "130": {
+    "name": "Summon Booster",
+    "effect": "When summoning Dice with the Summon button, ATK SPD +10% for 3s"
+  },
+  "131": {
+    "name": "Lucky Seven",
+    "effect": "Instantly increase the Dot count of 7 random Dice by 1"
+  },
+  "132": {
+    "name": "Perfect Game",
+    "effect": "When team HP is at 100%, Final DMG +10%"
+  },
+  "133": {
+    "name": "Weakness Exploit I",
+    "effect": "On Boss Encounter, reduce the Boss HP by 1%"
+  },
+  "134": {
+    "name": "Weakness Exploit II",
+    "effect": "On Boss Encounter, reduce the Boss HP by 3%"
+  },
+  "135": {
+    "name": "Weakness Exploit III",
+    "effect": "On Boss Encounter, reduce the Boss HP by 5%"
+  }
+}

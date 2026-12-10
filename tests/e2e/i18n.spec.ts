@@ -221,3 +221,52 @@ test('EN12. /en/dice/ 英文卡片在 320／280 寬不橫捲', async ({ page }) 
     expect(sw, `@${width}`).toBeLessThanOrEqual(iw!);
   }
 });
+
+const BATTLE = [['/en/tactic/', 'Tactics'], ['/en/boss/', 'Monsters'], ['/en/rift-shop/', 'Rift Shop']] as const;
+
+test('EN13. /en/tactic／boss／rift-shop：lang、noindex；整頁（含另一模式的文本、69 的子選項、aria-label）沒有漢字；導覽列連到英文版', async ({ page }) => {
+  for (const [path, nav] of BATTLE) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    const text = await allText(page);
+    expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0], path).toBeUndefined();
+    await expect(page.locator('#site-nav a', { hasText: nav })).toHaveAttribute('href', path);
+    await expect(page.locator('#site-nav a', { hasText: nav })).toHaveAttribute('aria-current', 'page');
+  }
+});
+
+test('EN14. /en/boss/ 點 #關鍵字 就地展開英文解釋；/en/tactic/ 69 的子選項與 /en/rift-shop/ 的組標題是英文', async ({ page }) => {
+  await page.goto('/en/boss/');
+  const link = page.locator('#b1 .kw-link[data-term]').first();
+  const term = (await link.getAttribute('data-term'))!;
+  expect(term).not.toMatch(HAN);
+  await expect(link).toHaveText(`#${term}`);
+  await link.click();
+  const panel = page.locator(`#b1 .battle-term[data-term="${term}"]`);
+  await expect(panel).toBeVisible();
+  expect(await panel.textContent()).not.toMatch(HAN);
+  expect(new URL(page.url()).pathname).toBe('/en/boss/');
+
+  await page.goto('/en/tactic/');
+  await page.locator('#t69 summary').click();
+  await expect(page.locator('#t69 summary')).toHaveText('View 3 options');
+  await expect(page.locator('#t69-1 .battle-name')).toBeVisible();
+  expect(await page.locator('#t69 details').innerText()).not.toMatch(HAN);
+
+  await page.goto('/en/rift-shop/');
+  await expect(page.locator('h2.battle-group-head[data-grade="傳說"]')).toContainText('Legendary');
+  await expect(page.locator('#rift-filters label', { hasText: 'Legendary' })).toBeVisible();
+});
+
+test('EN15. 英文戰術／怪物／裂縫商店在 320／280 寬不橫捲', async ({ page }) => {
+  for (const [path] of BATTLE) {
+    for (const width of [320, 280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      expect(sw, `${path} @${width}`).toBeLessThanOrEqual(iw!);
+    }
+  }
+});

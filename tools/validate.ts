@@ -2776,6 +2776,36 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
         }
       }
     }
+    // (f) 戰術／怪物圖鑑／裂縫商店：{ 資料檔的 id: { 欄位: 譯文 } }。欄位只准繁中那一筆真的有的文字欄（戰術的子選項是 name／text）。
+    // 同名不擋：裂縫商店同一效果的三個階級本來就同名（規則 27(j)）。
+    const battleFiles = [
+      ['tactics', opts.tactics, ['name', 'versus', 'coop']],
+      ['boss', opts.boss, ['name', 'effect']],
+      ['rift-shop', opts.riftShop, ['name', 'effect']],
+    ] as const;
+    for (const [name, source, fields] of battleFiles) {
+      const file = files[name];
+      if (file === null || !Array.isArray(source)) continue;
+      if (!isPlainObject(file)) { push(`規則 35(a): ${dir}/${name}.json 必須是 { id: {…} }`); continue; }
+      const zhById = new Map<string, { rec: Record<string, unknown>; fields: readonly string[] }>();
+      for (const item of source) {
+        if (!isPlainObject(item) || typeof item['id'] !== 'string') continue;
+        zhById.set(item['id'], { rec: item, fields });
+        if (Array.isArray(item['options'])) {
+          for (const o of item['options']) if (isPlainObject(o) && typeof o['id'] === 'string') zhById.set(o['id'], { rec: o, fields: ['name', 'text'] });
+        }
+      }
+      for (const [id, rec] of Object.entries(file)) {
+        const at = `${dir}/${name}.json 的 ${id}`;
+        const zh = zhById.get(id);
+        if (!zh) { push(`規則 35(f): ${at} 不是 data/${name}.json 裡的 id`); continue; }
+        if (!isPlainObject(rec)) { push(`規則 35(f): ${at} 必須是物件`); continue; }
+        for (const [key, v] of Object.entries(rec)) {
+          if (!zh.fields.includes(key) || typeof zh.rec[key] !== 'string') { push(`規則 35(f): ${at} 有繁中那一筆沒有的欄位 ${JSON.stringify(key)}`); continue; }
+          checkLocaleText(`規則 35(f): ${at} 的 ${key}`, v);
+        }
+      }
+    }
   }
 
   return { errors, warnings };

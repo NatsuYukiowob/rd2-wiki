@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import data from '../../data/tactics.json';
 import type { Tactic, TacticMode } from '../../src/lib/types';
 import { DEFAULT_TACTIC_MODE, TACTIC_MODES, TACTIC_STAGES, tacticMatches, toggleAllTacticStages } from '../../src/lib/tactics';
+import { tacticModeLabel } from '../../src/lib/battle-i18n';
 
 const tactics = data as Tactic[];
 // RD2資料交接「戰術系統驗證」A5:V80，v1.1.2 已驗證候選池；不從網站 coop 文本反推。
@@ -159,11 +160,11 @@ const verifiedPools: Record<TacticMode, string[]> = {
 describe('v1.1.2 tactics', () => {
   it('預設合作一般，固定三模式與四階段，不含選項', () => {
     expect(DEFAULT_TACTIC_MODE).toBe('coopNormal');
-    expect(TACTIC_MODES.map(mode => mode.label)).toEqual(['合作一般', '合作困難', '對戰']);
+    expect(TACTIC_MODES.map(mode => tacticModeLabel(mode.key, 'zh-Hant'))).toEqual(['合作一般', '合作困難', '對戰']);
     expect(TACTIC_STAGES).toEqual(['前期', '中期', '後期', '終盤']);
     expect(tactics).toHaveLength(58);
   });
-  it.each(TACTIC_MODES)('$label 的完整 availability 與驗證池一致', ({ key }) => {
+  it.each(TACTIC_MODES)('$key 的完整 availability 與驗證池一致', ({ key }) => {
     expect(tactics.filter(t => tacticMatches(t, key, TACTIC_STAGES)).map(t => t.id)).toEqual(verifiedPools[key]);
   });
   it('未選任何階段就是零筆，部分全選操作不做逐項反轉', () => {

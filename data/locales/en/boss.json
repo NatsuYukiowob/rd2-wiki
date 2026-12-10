@@ -1,0 +1,98 @@
+{
+  "1": {
+    "name": "Snake",
+    "effect": "On skill use, summons a #{NORMAL_MONSTER}"
+  },
+  "2": {
+    "name": "Knight",
+    "effect": "On skill use, changes the types of 3 dice on the field"
+  },
+  "3": {
+    "name": "Sludge",
+    "effect": "Takes reduced DMG from dice with 3 dots or fewer"
+  },
+  "4": {
+    "name": "Speed Pixie",
+    "effect": "Moves at high speed"
+  },
+  "5": {
+    "name": "Entropy",
+    "effect": "On skill use, stops and instantly recovers lost HP"
+  },
+  "6": {
+    "name": "Snatcher",
+    "effect": "Fires a plant at a random dice. On the next skill use, reduces that dice's Dot Count"
+  },
+  "7": {
+    "name": "Volcano",
+    "effect": "Launches a meteor that reduces the Dot Count of a random dice"
+  },
+  "8": {
+    "name": "Paradox",
+    "effect": "Bullet attacks from dice hit by Paradox's skill heal monsters instead"
+  },
+  "9": {
+    "name": "Slime",
+    "effect": "Splits into 2 small Slimes upon death"
+  },
+  "10": {
+    "name": "Joker",
+    "effect": "On skill use, changes a random dice into a Joker Dice"
+  },
+  "11": {
+    "name": "Queen Snake",
+    "effect": "On skill use, summons more #{NORMAL_MONSTER}"
+  },
+  "12": {
+    "name": "Royal Knight",
+    "effect": "On skill use, changes the types of 5 dice on the field"
+  },
+  "13": {
+    "name": "Deep Sludge",
+    "effect": "Takes greatly reduced DMG from dice with 3 dots or fewer"
+  },
+  "14": {
+    "name": "Quick Pixie",
+    "effect": "Moves much faster"
+  },
+  "15": {
+    "name": "Double Entropy",
+    "effect": "On skill use, stops moving and instantly restores all lost HP"
+  },
+  "16": {
+    "name": "Phantom Snatcher",
+    "effect": "Fires more plants at dice. On the next skill use, reduces the dots of affected dice"
+  },
+  "17": {
+    "name": "Hot Volcano",
+    "effect": "Launches more meteors, reducing the dot counts of random dice"
+  },
+  "18": {
+    "name": "Wild Paradox",
+    "effect": "Bullet attacks from dice hit by Paradox's skill heal monsters"
+  },
+  "19": {
+    "name": "King Slime",
+    "effect": "Greater HP. Splits into 2 Small Slimes upon death"
+  },
+  "20": {
+    "name": "Mad Joker",
+    "effect": "On skill use, changes random dice into a Joker Dice"
+  },
+  "21": {
+    "name": "Leon",
+    "effect": "On skill use, reduces the dot count of dice with 3 or fewer dots by 1, then charges forward a set distance"
+  },
+  "22": {
+    "name": "Speed",
+    "effect": "Moves faster than normal monsters"
+  },
+  "23": {
+    "name": "Big",
+    "effect": "Has more HP than normal monsters. Smashes objects with its body"
+  },
+  "24": {
+    "name": "SP Golem",
+    "effect": "A golem that contains a large amount of SP. It is always looking for a chance to escape"
+  }
+}

@@ -7,7 +7,7 @@ import { tmpDir } from '../helpers/tmp';
 import { validate, webpMetadataChunks } from '../../tools/validate';
 import type { GlossaryEntry, MaxLevelOfficial, UpgradeCostTable } from '../../src/lib/types';
 import { riftIconGroup } from '../../tools/lib/icon-group';
-import { readLocales } from '../../tools/lib/locales';
+import { readLocales, type LocaleFile } from '../../tools/lib/locales';
 
 const svg = readFileSync('data/dice-tree.svg', 'utf8');
 const nodeText: Record<string, Record<string, unknown>> = JSON.parse(readFileSync('data/nodes.json', 'utf8'));
@@ -2606,10 +2606,40 @@ describe('規則 35：譯文', () => {
   const kws = en.keywords as Record<string, Record<string, string>>;
   const statFile = en['dice-stats'] as { stats: Record<string, string>; notes: Record<string, string> };
   const statNames = statFile.stats;
-  const withEn = (over: { nodes?: unknown; keywords?: unknown; 'dice-stats'?: unknown }, lang = 'en') =>
-    validate(svg, { ...opts, locales: { [lang]: { nodes: structuredClone(nodes), keywords: structuredClone(kws), 'dice-stats': structuredClone(statFile), ...over } } });
+  const withEn = (over: Partial<Record<LocaleFile, unknown>>, lang = 'en') =>
+    validate(svg, { ...opts, locales: { [lang]: { ...structuredClone(en), ...over } } });
   const rune = Object.keys(nodeText).find(id => nodeText[id]!['type'] === '骰子符文')!;
   const zhTerm = Object.keys(JSON.parse(readFileSync('data/keywords.json', 'utf8')) as object)[0]!;
+
+  describe('(f) tactics／boss／rift-shop.json', () => {
+    const err35 = (name: 'tactics' | 'boss' | 'rift-shop', file: unknown) => withEn({ [name]: file }).errors.filter(e => /規則 35/.test(e));
+    const real = (name: 'tactics' | 'boss' | 'rift-shop') => structuredClone(en[name]) as Record<string, Record<string, string>>;
+    it('真實譯文通過（裂縫商店同名的三個階級不擋）；缺譯不報', () => {
+      expect(withEn({}).errors.filter(e => /規則 35/.test(e))).toEqual([]);
+      const rift = real('rift-shop');
+      expect(new Set(Object.values(rift).map(r => r['name'])).size).toBeLessThan(Object.keys(rift).length);
+      const { 1: _t, ...rest } = real('tactics');
+      expect(err35('tactics', rest)).toEqual([]);
+    });
+    it('形狀不對、id 不存在會被擋', () => {
+      expect(err35('boss', [])).toEqual([expect.stringMatching(/規則 35\(a\).*boss\.json/)]);
+      expect(err35('boss', { ...real('boss'), 999: { name: 'X' } })).toEqual([expect.stringMatching(/規則 35\(f\).*boss\.json 的 999 不是/)]);
+      expect(err35('rift-shop', { ...real('rift-shop'), 72: 'X' })).toEqual([expect.stringMatching(/規則 35\(f\).*72 必須是物件/)]);
+    });
+    it('欄位只准繁中那一筆有的文字欄：戰術只有合作文本時不准寫 versus，子選項是 name／text', () => {
+      const t = real('tactics');
+      const coopOnly = (JSON.parse(readFileSync('data/tactics.json', 'utf8')) as { id: string; versus?: string }[]).find(x => x.versus === undefined)!.id;
+      expect(err35('tactics', { ...t, [coopOnly]: { ...t[coopOnly], versus: 'X' } })).toEqual([expect.stringMatching(new RegExp(`35\\(f\\).*${coopOnly} 有繁中那一筆沒有的欄位 "versus"`))]);
+      expect(err35('tactics', { ...t, '69-1': { ...t['69-1'], effect: 'X' } })).toEqual([expect.stringMatching(/69-1 有繁中那一筆沒有的欄位 "effect"/)]);
+      expect(err35('tactics', { ...t, 69: { ...t['69'], text: 'X' } })).toEqual([expect.stringMatching(/69 有繁中那一筆沒有的欄位 "text"/)]);
+    });
+    it('樣板殘留與查不到的 #{CODE} 會被擋', () => {
+      const b = real('boss');
+      expect(err35('boss', { ...b, 1: { name: 'Snake', effect: 'Summons {0}' } })).toEqual([expect.stringMatching(/35\(f\).*boss\.json 的 1 的 effect 留有樣板/)]);
+      expect(err35('boss', { ...b, 1: { name: 'Snake', effect: 'Summons #{NOPE}' } })).toEqual([expect.stringMatching(/#\{NOPE\} 不是/)]);
+      expect(err35('boss', { ...b, 1: { name: '' } })).toEqual([expect.stringMatching(/35\(f\).*的 name 必須是非空字串/)]);
+    });
+  });
 
   describe('(e) dice-stats.json', () => {
     const err35 = (stats: unknown, notes: unknown = statFile.notes) => withEn({ 'dice-stats': { stats, notes } }).errors.filter(e => /規則 35/.test(e));

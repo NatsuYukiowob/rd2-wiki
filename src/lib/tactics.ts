@@ -1,9 +1,10 @@
 import type { Tactic, TacticMode, TacticStage } from './types';
 
+/** 模式的順序＝畫面上 radio 的順序。名稱在 `battle-i18n.ts` 的 `mode.*`。 */
 export const TACTIC_MODES = [
-  { key: 'coopNormal', label: '合作一般' },
-  { key: 'coopHard', label: '合作困難' },
-  { key: 'versus', label: '對戰' },
+  { key: 'coopNormal' },
+  { key: 'coopHard' },
+  { key: 'versus' },
 ] as const;
 export const TACTIC_STAGES: readonly TacticStage[] = ['前期', '中期', '後期', '終盤'];
 export const DEFAULT_TACTIC_MODE: TacticMode = 'coopNormal';

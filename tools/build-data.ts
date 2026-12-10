@@ -322,6 +322,17 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     console.log(statMissing.length === 0
       ? `譯文 ${lang}：骰子數值沒有缺譯`
       : `⚠️ 譯文 ${lang}：骰子數值 ${statMissing.length} 處沒有譯文、顯示繁中：${statMissing.slice(0, 20).join('、')}${statMissing.length > 20 ? '…' : ''}`);
+    // /tactic、/boss、/rift-shop（規則 35(f)）：以資料檔的 id 為鍵，繁中有的文字欄都要有譯文。
+    const battleMissing = (['tactics', 'boss', 'rift-shop'] as const).flatMap(name => {
+      const loc = (files[name] ?? {}) as Record<string, Record<string, string> | undefined>;
+      const items = JSON.parse(readFileSync(`data/${name}.json`, 'utf8')) as { id: string; options?: { id: string }[] }[];
+      return items.flatMap(it => [it, ...(it.options ?? [])]).flatMap(it =>
+        Object.entries(it).filter(([k, v]) => ['name', 'versus', 'coop', 'text', 'effect'].includes(k) && typeof v === 'string' && loc[it.id]?.[k] === undefined)
+          .map(([k]) => `${name}/${it.id}.${k}`));
+    });
+    console.log(battleMissing.length === 0
+      ? `譯文 ${lang}：戰術／怪物／裂縫商店沒有缺譯`
+      : `⚠️ 譯文 ${lang}：戰術／怪物／裂縫商店 ${battleMissing.length} 處沒有譯文、顯示繁中：${battleMissing.slice(0, 20).join('、')}${battleMissing.length > 20 ? '…' : ''}`);
   }
 
   console.log(`tree.json ${(Buffer.byteLength(json) / 1024).toFixed(1)} KB, sprite ${(sprite.length / 1024).toFixed(0)} KB`);
