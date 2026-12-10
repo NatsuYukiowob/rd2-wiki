@@ -194,6 +194,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 | 32 | `data/relics.json`＋`data/relic-levels.json`（`/relic`）：圖示與文字走 `checkIconedRecordList()`（一種一張圖）；自己的語意檢查：(e) `values` 是「數字陣列的陣列」 (l) `relic-levels.json` 形狀：未知欄位擋、`pieces`／`gold` 等長、至少兩級、第 1 級是 0、非負整數 (m) 每組 `values` 的級數＝花費表級數 (n) `effect` 的 `{k}` 與 `values` 的組數一一對上 (o) 兩組以上數值必須有同樣多個互異的 `valueLabels`（逐級表表頭），單組不准寫 (p) **兩份檔互相對得上**：`critDamage` 段數 × `critStep` ＝ 神器數 × 等級上限 |
 | 33 | `data/relic-crystal.json`（`/relic` 的「取得裂縫結晶」）：(a) 外層 `{ pot, pass }`、未知欄位擋 (b) 甕的每一檔是 `{ points, goods, amount }`，`goods` 在 `src/lib/relic.ts` 的 `RELIC_GOODS` 內、`amount` 正整數 (c) **`points` 嚴格遞增**（它是累計門檻，頁面逐檔累加獎勵）(d) 重複獎勵的 `repeatPoints` 正整數、`repeatReward` 形狀 (e) 通行證每筆 `id` 不撞號、`mission` 非空且不留 `{n}`／標籤 (f) `free`／`paid` 形狀（獎勵物件的 `goods` 必須是字串、未知欄位擋）|
 | 34 | `data/seasons.json`（`/season`）：(a) 外層 `{ unlockKills, eras }`、至少一季、未知欄位擋 (b) 每季 `id` 不撞號、`name` 非空 (b) 的 `id` 是正整數字串（列的錨點）(c) `period` 走跟規則 29(e) 同一支 `checkPeriod()`，不准 `null`，而且**兩端都要寫到時刻** (d) 由舊到新、後一季的開始不早於前一季的結束 (e) **各季同一個 `tz`**（頁面只印一次時區）|
+| 35 | `data/locales/<語言>/`（譯文，`tools/lib/locales.ts` 讀）：(a) 資料夾名是語言代碼、檔案形狀 (b) `nodes.json` 的 id 在 `nodes.json`（SVG 還有的讓路給規則 19）、欄位只准 `name`／`label`／`description`／`awakening`／`unlockNote`、覺醒只給骰子、`unlockNote` 要有對應的 note (c) 非空、長度、不留 `{n}`／`<tag>`、`#{CODE}` 查得到；畫布標籤（沒寫 `label` 時是譯名）按**寬度**算（全形 2、其餘 1）≤ `MAX_LABEL_LENGTH`×2 (d) `keywords.json` 的鍵是 `code`、欄位只准 `name`／`desc`；譯名不准重複、不准跟繁中詞同名（譯名是譯文詞彙表的鍵）。**缺譯不報**（站台退回繁中，清單由 `build:data` 印；寫成警告會被黃金樣本擋） |
 
 - ⚠️ **幾何規則吃 `nodes`，文案規則吃 `withText`**（文案規則＝1／3／4／8／9／14／15／16／17／31）。
   餵錯的話 `nodes.json` 漏一筆會變成幾十條假錯誤。規則 21(h)／30(h) 判斷「是不是骰子」也走 `withText`。
@@ -337,6 +338,21 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   實際 CSS 寬高由 `canvas-tree.ts` 的 `measure()` 用 inline style 寫成「視口＋2×邊距」並 `translate(−邊距)`——
   **那個 inline width 不是多餘的，不要「修正」掉**。
 
+## 多語言
+
+- **繁中是正本，譯文只是顯示層**：圖結構、成本、成長值、解析（`parseCost`／`parseGrowth`）一律吃繁中正本，
+  譯文只換玩家看得到的字。遊戲文字的譯文在 `data/locales/<語言>/`（規則 35，由本機產生器從客戶端官方欄位產生），
+  介面字串在 `src/lib/i18n.ts`（繁中一份完整字典，其他語言 `Partial`、缺鍵退回繁中）。
+- **譯文裡的關鍵字寫 `#{CODE}`**，不寫譯名；`localizeTree()`（`src/lib/localize-tree.ts`）換成 `#譯名` 並造出譯名當鍵的詞彙表，
+  之後的斷詞、卡片、搜尋跟繁中同一條路。**缺譯不擋建置**：退回繁中，`build:data` 印缺譯清單。
+- **語言由網址決定**（`/en/…`），不用 Astro 的 i18n 設定。有譯文版的頁面列在 `i18n.ts` 的 `LOCALIZED_PAGES`，
+  同一支頁面檔用 `src/pages/[...lang]/` 輸出每個語言；站內連結一律 `localizedPath(lang, path)`（沒譯的頁連繁中版）。
+- **還沒上線的語言**（不在 `LAUNCHED_LANGS`）：頁面照建，但 `noindex`、不進 sitemap、繁中頁不放切換。
+- 函式的 `lang` 參數**預設繁中**，加語言參數時繁中頁的輸出不准變（驗法：改前後各 build 一次，扣掉空白與資產檔名雜湊比 HTML）。
+- 譯文頁的名稱層（`tree-names.json`）內嵌在頁面的 `#tree-names`，`tree-client.ts` 一載入就套上；
+  文字包載 `src/generated/<語言>/tree-text.json`。繁中的 `tree.json` 只有一份，兩邊共用。E2E `i18n.spec.ts` 的 EN1–EN5 守。
+- 英文文案同樣不用破折號與 → ←（`tests/lib/i18n.test.ts` 掃字典）。
+
 ## 資料解析
 
 ### 成本
@@ -388,7 +404,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 - `src/generated/tree.json`、`tree-text.json` 是 gitignored 產物，`pretest`／`pree2e` 會先產生，**不要拿掉**。
 - **tree.json 是傳輸形狀不是 `TreeData`**，而且不帶描述、覺醒、關鍵字解釋（那三樣在 `tree-text.json`）：
   讀它一律經 `decodeTree()`（`src/lib/tree-wire.ts`），**不可 `JSON.parse(...) as TreeData`**。入口三個：
-  - `.astro` 的 frontmatter（建置期）用 `src/lib/tree-data` 的 `treeData`，兩個檔都讀、資料完整。
+  - `.astro` 的 frontmatter（建置期）用 `src/lib/tree-data` 的 `treeData`，兩個檔都讀、資料完整；譯文頁用 `treeDataFor(lang)`。
   - 瀏覽器腳本（`src/scripts/`）用 `src/lib/tree-client` 的 `treeData`＋`treeTextReady`：文字包用動態 import
     晚一拍到，兌現前 `description` 是空字串、沒有 `awakening`、`meta.glossary` 是空物件。
     **⚠️ 瀏覽器腳本不可 import `tree-data`**：整份文字會被打進首屏的 JS，預算照樣綠但等於沒拆。
@@ -441,7 +457,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 ### SEO
 
 - `public/robots.txt` 的 `Sitemap:` 是絕對網址，換網域跟 `site` 一起改。
-- `@astrojs/sitemap` **不加 `filter`**（`astro.config.mjs` 註解）；`tests/e2e/seo.spec.ts` 的 `PAGES` 完全相等比對 `<loc>`，增刪頁面要同步改。
+- `@astrojs/sitemap` 的 `filter` **只排除還沒上線的語言頁**（`isUnlaunchedPath()`，見〈多語言〉），不要拿它排除 404（套件預設就排除，`astro.config.mjs` 註解）；`tests/e2e/seo.spec.ts` 的 `PAGES` 完全相等比對 `<loc>`，增刪頁面要同步改。
 - 404 頁是 `src/pages/404.astro`，**不是 `public/404.html`**。`<title>` 格式 `Random Dice 2 wiki | 分頁名`（半形 `|`，R 守）；
   `noIndex` 只給 404（省略 canonical＋`noindex`）。
 - `seo.spec.ts` 的「未知路徑回 404」本機是假綠；部署後驗：`curl -o /dev/null -w '%{http_code}\n' https://rd2wiki.org/no-such-page` 要 404。
@@ -454,7 +470,7 @@ README 是產品頁形式（banner ＋ 徽章 ＋ `> [!WARNING]` 免責 ＋ 分�
 - **README 截圖**（`screenshot-tree.webp`／`screenshot-mobile.webp`）從正式站拍：`/tree?node=2004`（原子骰子，前置鏈亮起＋詳情卡片），
   `colorScheme: 'dark'`、等 `networkidle` 再 2.5 秒；桌機 viewport 1440×900、`deviceScaleFactor: 1`，手機 `devices['Pixel 7']`；
   `sharp(png).webp({ quality: 86 })`。腳本放 repo 底下才 import 得到 `playwright`。站台外觀改版後要重拍。README／CONTRIBUTING 不寫節點／連線／圖示數（`tests/tools/docs-drift.test.ts` 守，也守 CONTRIBUTING 列齊 validate 的每條規則）。
-- banner 裡不放節點數這類會隨資料變的數字；banner 與 tagline 文案沿用 `Base.astro` 的 `OG_TITLE`／`DESCRIPTION`。
+- banner 裡不放節點數這類會隨資料變的數字；banner 與 tagline 文案沿用 `Base.astro` 的 `OG_TITLE` 與 `src/lib/i18n.ts` 的 `site.description`（繁中）。
 - 已知限制與 `src/lib/flags.ts` 的暫停功能不寫進 README。
 - 不用 root-relative 連結（`[/about](/about)` 會連到 `github.com/about`）；README 與 `CONTRIBUTING.md` 都寫完整網址。
 - `LICENSE` 保持**逐字標準 MIT**；「MIT 不涵蓋 `data/` 內遊戲素材」的範圍說明放 README〈授權〉與 `data/NOTICE.md`，**不要加回 `LICENSE`**。
@@ -472,5 +488,5 @@ README 是產品頁形式（banner ＋ 徽章 ＋ `> [!WARNING]` 免責 ＋ 分�
 
 **待辦正本是 [GitHub Issues](https://github.com/NatsuYukiowob/rd2-wiki/issues)**，不在這裡另列。以下是不要退回去的結論：
 
-- **畫面上常駐標籤只有骰子與支援**，符文與被動只在 hover／聚焦／進前置鏈時顯示；縮字級解決不了重疊（E2E 的 M 守，量測在 `src/pages/tree.astro` 註解）。
+- **畫面上常駐標籤只有骰子與支援**，符文與被動只在 hover／聚焦／進前置鏈時顯示；縮字級解決不了重疊（E2E 的 M 守，量測在 `src/pages/[...lang]/tree.astro` 註解）。
 - **自動化只在 Chromium 驗過**，iOS Safari 沒有覆蓋；改 `shadowBlur`、離屏 canvas、sprite `drawImage` 這條路徑時要另找實機看。

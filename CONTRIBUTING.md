@@ -381,7 +381,18 @@ PR 送出後，CI 會用 `npm run validate` 檢查正本與各資料檔的正確
 - **規則 34｜`data/seasons.json`**。`/season` 的賽季時間表。每一季的開始與結束跟活動檔期同一種寫法
   （真實日期、必填時區 `tz`），而且兩端都要寫到幾點幾分；各季要寫成同一個時區；賽季要由舊到新排，後一季不能早於前一季結束就開始。
 
-以上規則 0～10 與 13～34 都是 `npm run validate` 實際會檢查的內容，本機先跑一次就能提早抓到，不用等 CI。
+### 規則 35：譯文
+
+- **規則 35｜`data/locales/<語言>/`**。其他語言版本的文字，每個語言一個資料夾（例如 `data/locales/en/`），
+  裡面的 `nodes.json` 以節點 id 為鍵、`keywords.json` 以關鍵字的 `code` 為鍵。會擋下：資料夾名不是語言代碼；
+  指到不存在的節點或關鍵字；未知欄位或空字串；不是骰子卻寫了覺醒；文字裡還留著客戶端樣板的 `{0}` 或 `<tag>`；
+  關鍵字寫成 `#{CODE}`，而那個 code 不在 `data/keywords.json` 裡；畫在畫布上的標籤太寬（沒寫 `label` 時就是名稱，
+  中日韓文一個字算 2、英文字母算 1，上限 40）；兩個關鍵字譯成同一個名字，或譯名跟繁中詞一樣。
+  **少翻幾筆不會擋**：沒有譯文的地方顯示繁體中文，缺了哪些由 `npm run build:data` 列出來。
+  遊戲裡有的文字（節點名稱、描述、關鍵字）由客戶端的語言欄產生，跟遊戲內顯示的譯名一致，**不要手改**；
+  客戶端沒有的（例如解鎖條件的說明）才手寫。
+
+以上規則 0～10 與 13～35 都是 `npm run validate` 實際會檢查的內容，本機先跑一次就能提早抓到，不用等 CI。
 
 ### 另外兩道 CI 檢查：正規化定點、型別檢查
 
@@ -500,5 +511,36 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 - `data/` 目錄內的骰子圖示與遊戲效果文字，其著作權屬於原遊戲開發商 111%（111 Percent Inc.），
   詳見 `data/NOTICE.md`。這個 repo 只是把官方已公開呈現的遊戲內容，
   整理成方便查閱的資料結構，不主張這些素材本身的著作權。
+
+## 10. 翻譯（其他語言版本）
+
+英文版正在製作中，進度與討論在 [issue #146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146)。
+上線前英文頁不會被搜尋引擎收錄，網站上也不放連結，可以直接打開 `/en/tree/` 預覽。
+
+**遊戲裡有的文字不收手改**：節點名稱、描述、覺醒、關鍵字的名稱與解釋（`data/locales/<語言>/`）由維護者
+從遊戲客戶端的官方語言欄產生，譯名跟遊戲內顯示的一致；手改的內容在下次遊戲改版重產時會被蓋掉。
+覺得譯名有錯，請開 issue 並附上遊戲內的截圖（同一個詞遊戲裡怎麼寫），不要直接改 JSON。
+
+**歡迎送 PR 的部分**：
+
+- **介面文字**：`src/lib/i18n.ts` 裡各語言的字典（導覽列、按鈕、詳情卡片上的說明句）。
+  沒翻到的鍵會自動顯示繁體中文，所以可以只補一部分；`{n}` 這類佔位要原樣保留。
+- **客戶端沒有的說明**：`data/locales/<語言>/nodes.json` 的 `unlockNote`（解鎖條件的補充說明）。
+- **新的語言**：遊戲客戶端另外還有韓文、日文、德文、法文、俄文、葡萄牙文、西班牙文。想做哪一種，
+  請先在 issue 說一聲，遊戲文字由維護者產生，介面文字再請你補。
+
+寫譯文時注意：
+
+- 關鍵字寫成 `#{CODE}`（`CODE` 是 `data/keywords.json` 裡那個詞的 `code`），不要寫譯名，
+  也**不要拿中文原文當鍵**：中文文案一改，用中文當鍵的譯文就對不上了。
+- 少翻幾筆不會讓 CI 失敗（規則 35，見第 5 節），缺了哪些跑 `npm run build:data` 會列出來。
+- 英文同樣不用破折號與箭頭（`tests/lib/i18n.test.ts` 會檢查）。
+
+> **For translators (English summary).** Game text (node names, descriptions, keywords) is generated from the
+> official language columns of the game client, so please do not edit `data/locales/` by hand: open an issue with
+> an in-game screenshot instead. PRs are welcome for UI strings in `src/lib/i18n.ts` (missing keys fall back to
+> Traditional Chinese, so partial translations are fine) and for `unlockNote`. Write keywords as `#{CODE}` and
+> never key anything by the Chinese source text. Missing translations do not fail CI. To start a new language,
+> please open an issue first. Progress: [#146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146).
 
 再次感謝你願意花時間幫忙維護這份資料，讓其他玩家能更清楚地規劃自己的骰子樹！

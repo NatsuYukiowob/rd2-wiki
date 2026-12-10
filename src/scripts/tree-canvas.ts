@@ -21,6 +21,7 @@ import { cssMs } from '../lib/css-ms.js';
 import { DESKTOP_ICON_TARGET_PX, MOBILE_ICON_TARGET_PX, minReadableScale } from '../lib/canvas/view.js';
 import { computeSelection } from '../lib/selection.js';
 import { renderDetail, nodeViewHtml, termViewHtml, awakeningViewHtml } from '../components/NodeDetail.js';
+import { docLang, t } from '../lib/i18n.js';
 import { matchesFilter, stateToQueryString, queryStringToState, isTypingTarget } from '../lib/filter.js';
 import type { Branch, NodeType, PassiveUpgradeCost, TreeData, TreeNode } from '../lib/types.js';
 import { updateNavHeight } from '../lib/nav-height.js';
@@ -76,7 +77,9 @@ if (!hostOrNull) {
 const host: HTMLElement = hostOrNull;
 // controller 會在 host 底下掛兩張 canvas（靜態層／互動層）與一份無障礙節點按鈕清單，
 // 並自己接上 pointer（拖曳平移、雙指縮放、滾輪、hover 命中）與鍵盤焦點。
-const tree: TreeHandle = mountCanvasTree(host, data, { obscurers: obscuringRects });
+/** 頁面語言（`<html lang>`）。節點名稱與描述已在 treeData 裡換好（tree-client.ts），這裡只管介面字串。 */
+const lang = docLang();
+const tree: TreeHandle = mountCanvasTree(host, data, { obscurers: obscuringRects, lang });
 // `vp` 是 controller 的座標狀態機（src/lib/canvas/view.ts）。下面既有的
 // `vp.pan／vp.zoomAt／vp.scale／vp.pxPerUnit` 呼叫語意跟 SVG 時期一樣，
 // ⚠️ 只有一點不同：**它吃的是相對 host 的 CSS px，不是 clientX/clientY**。
@@ -101,7 +104,7 @@ host.addEventListener('wheel', e => {
 // 監聽器，閱讀時比較好對照），不需要跟著搬。
 // ?node= 指到不存在的 id 不在這裡擋，由 select() 開頭那一道統一處理（見那裡）。
 // 從 /sim 切回來（ModeSwitch）時補回離開前的篩選（/sim 不認得它們，見 mode-switch.ts）。
-const initialSearch = withSavedTreeFilter(location.search);
+const initialSearch = withSavedTreeFilter(location.search, lang);
 const { state: filterState, selected: initialSelected } = queryStringToState(initialSearch);
 // 從 /sim 切回來帶的視角。⚠️ 一定要在這裡讀：下面第一次 applyFilter() 就會 syncUrl()
 // 把網址改寫成只剩 node／branch／type／q，讀晚了永遠拿到 null（/code-review 抓到，E2E MS2 守）。
@@ -218,7 +221,7 @@ if (isMobile) {
 }
 
 // 桌機側欄（#branch-nav）與手機底部分支列（#branch-chips）是同一組 5 個
-// button[data-branch]，靠 CSS 媒體查詢互斥顯示（見 src/pages/tree.astro），這裡用同一個
+// button[data-branch]，靠 CSS 媒體查詢互斥顯示（見 src/pages/[...lang]/tree.astro），這裡用同一個
 // querySelectorAll 把兩邊的按鈕一次接上同一個 jumpToBranch()，不寫兩份監聽器。
 for (const btn of document.querySelectorAll<HTMLButtonElement>('#branch-chips button, #branch-nav button')) {
   btn.addEventListener('click', () => jumpToBranch(btn.dataset.branch as Branch));
@@ -358,7 +361,7 @@ function select(id: string | null): void {
   tree.setState({ selected: id, chain: new Set(sel.chain) });
   if (!textArrived) return;   // 卡片等文字，見 textArrived
 
-  renderDetail(node, sel, panel, data.meta.glossary, data.meta.upgradeCostTable, tables);
+  renderDetail(node, sel, panel, data.meta.glossary, data.meta.upgradeCostTable, tables, lang);
   viewStack = [{ view: { kind: 'node', id }, scrollTop: 0 }];
   // ⚠️ 只有「真的換了一顆節點」才重算擺法。`applyFilter()` 每次 input 事件都會呼叫
   // `select(currentSelected)` 重畫高亮（見那裡的註解），跟著重算有兩個問題：
@@ -404,7 +407,7 @@ function markFilteredButtons(next: Set<string>): void {
     if (!next.has(id)) tree.buttons.byId.get(id)?.removeAttribute('aria-description');
   }
   for (const id of next) {
-    if (!describedFiltered.has(id)) tree.buttons.byId.get(id)?.setAttribute('aria-description', '不符合目前的篩選');
+    if (!describedFiltered.has(id)) tree.buttons.byId.get(id)?.setAttribute('aria-description', t(lang, 'tree.filteredOut'));
   }
   describedFiltered = next;   // applyFilter() 每次都給一份新的 Set、之後不再改，不必複製
 }
@@ -700,7 +703,7 @@ function openNode(id: string | null): void {
  * 被卡片蓋住。翻面只是把問題丟給另一邊（1 系與 3 系反過來），真正沒有鏈的方向是上下。
  * 搭配 `centerOnSelected()`（選取時把節點平移到畫面中央）之後，節點上方永遠有一整塊空地。
  *
- * 只在桌機做。手機版的 #detail 是從螢幕底部升起的抽屜（見 src/pages/tree.astro 的媒體
+ * 只在桌機做。手機版的 #detail 是從螢幕底部升起的抽屜（見 src/pages/[...lang]/tree.astro 的媒體
  * 查詢），窄螢幕上根本沒有「節點旁邊」這種空間，硬擠只會兩邊都看不清。
  *
  * 位置規則：卡片**下緣**貼節點上緣（GAP），水平**中心**對齊節點中心；兩個方向都夾回可視
@@ -943,10 +946,10 @@ function updateFilterStatus(matchCount: number): void {
   const live = document.getElementById('filter-live');
   if (live) {
     live.textContent = !active
-      ? `顯示全部 ${data.nodes.length} 個節點`
+      ? t(lang, 'tree.filterAll', { n: data.nodes.length })
       : matchCount === 0
-        ? '沒有符合的節點'
-        : `符合 ${matchCount} 個節點`;
+        ? t(lang, 'tree.filterNone')
+        : t(lang, 'tree.filterCount', { n: matchCount });
   }
 }
 
@@ -1038,7 +1041,7 @@ let filtersOpen = false;
 function setFiltersOpen(open: boolean, animate = false): void {
   filtersOpen = open;
   filtersToggle?.setAttribute('aria-expanded', String(open));
-  filtersToggle?.setAttribute('aria-label', open ? '收起篩選' : '展開篩選');
+  filtersToggle?.setAttribute('aria-label', t(lang, open ? 'tree.filtersClose' : 'tree.filtersOpen'));
 
   window.clearTimeout(filtersAnimTimer);
   filtersEl.style.width = '';
@@ -1203,12 +1206,12 @@ function topViewEl(): HTMLElement | null {
 }
 
 function viewHtml(view: DetailView): string {
-  if (view.kind === 'term') return termViewHtml(view.term, data.meta.glossary);
+  if (view.kind === 'term') return termViewHtml(view.term, data.meta.glossary, lang);
   const node = byId.get(view.id);
   if (!node) return '';
   return view.kind === 'awakening'
-    ? awakeningViewHtml(node, data.meta.glossary)
-    : nodeViewHtml(node, selectionFor(view.id), data.meta.glossary, data.meta.upgradeCostTable, tables);
+    ? awakeningViewHtml(node, data.meta.glossary, lang)
+    : nodeViewHtml(node, selectionFor(view.id), data.meta.glossary, data.meta.upgradeCostTable, tables, lang);
 }
 
 /**
@@ -1582,4 +1585,4 @@ void treeTextReady.then(() => {
   else centerOnSelected();
 });
 
-wireModeLink('/sim/', () => currentSelected, tree.view, undefined, () => saveTreeFilter(stateToQueryString(filterState, null)));
+wireModeLink('/sim/', () => currentSelected, tree.view, undefined, () => saveTreeFilter(stateToQueryString(filterState, null), lang));

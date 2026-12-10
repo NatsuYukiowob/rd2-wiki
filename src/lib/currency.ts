@@ -9,6 +9,8 @@
 // **陣列順序＝顯示順序**（多種超越核心同時出現時，例如全樹解鎖成本、/sim 的合計）。
 // 既有的放前面，新的往後接，已上線的顯示才會逐位元組不變。
 
+import { hasUiKey, t, type Lang } from './i18n.js';
+
 export interface MythicCoreDef {
   /** `Cost.mythic` 的鍵，也是 `/sim` 上限欄的 id 後綴（`sim-limit-<kind>`）與貨幣圖檔名。 */
   kind: string;
@@ -34,4 +36,13 @@ export function mythicCoreByKind(kind: string): MythicCoreDef | undefined {
 
 export function mythicCoreByLabel(label: string): MythicCoreDef | undefined {
   return BY_LABEL.get(label);
+}
+
+/**
+ * 畫面上的名稱。繁中就是 `label`（成本字串的寫法）；其他語言查 `src/lib/i18n.ts` 的 `currency.<kind>`，
+ * 新的一種還沒翻時退回 `label`。
+ */
+export function mythicLabel(def: MythicCoreDef, lang: Lang = 'zh-Hant'): string {
+  const key = `currency.${def.kind}`;
+  return lang !== 'zh-Hant' && hasUiKey(key) ? t(lang, key) : def.label;
 }

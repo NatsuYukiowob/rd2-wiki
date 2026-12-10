@@ -4,6 +4,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import devEditor from './tools/dev-editor/integration.ts';
+import { isUnlaunchedPath } from './src/lib/i18n.ts';
 
 export default defineConfig({
   // `site` 同時餵三個地方：sitemap 裡的 <loc>、Base.astro 的 canonical 與 og:url。
@@ -16,12 +17,12 @@ export default defineConfig({
   // 最新語法：`@media (max-width: 720px)` 變 `(width<=720px)`（Safari 16.4 以前不認，手機版規則整批失效）、
   // 丟掉 `-webkit-` 前綴。給它目標才會保留舊寫法並自動補前綴。tests/e2e/static.spec.ts 的 ST9 守這件事。
   vite: { build: { cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16'] } },
-  // sitemap 不帶任何選項是刻意的。
-  // ⚠️ 一開始寫了 `filter: page => !page.includes('/404')`，怕 404 頁被收進去——實測
+  // sitemap 的 filter 只排除還沒上線的語言頁（`src/lib/i18n.ts` 的 `LAUNCHED_LANGS`；那些頁同時是 noindex）。
+  // ⚠️ 不要在這裡加排除 404：一開始寫了 `filter: page => !page.includes('/404')`，怕 404 頁被收進去——實測
   // （2026-08-22，@astrojs/sitemap 3.7.3）**拿掉 filter 產出的 <loc> 一樣只有三個**，
   // 404 是這個套件預設就排除的。那個 filter 是一行永遠為真的死碼，留著會讓下一個人
   // 以為「排除 404」是我們設定的功勞。`tests/e2e/seo.spec.ts` 的 SEO-2 仍然斷言 sitemap
   // 不含 404——那條守的是上游哪天改掉這個預設。
   // devEditor 只在 `astro dev` 生效（本機文字編輯器，見 CLAUDE.md），build 時是空操作。
-  integrations: [sitemap(), devEditor()],
+  integrations: [sitemap({ filter: page => !isUnlaunchedPath(new URL(page).pathname) }), devEditor()],
 });

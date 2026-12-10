@@ -40,6 +40,7 @@
  * `:hover`。唯一能知道「指標在哪一顆上面」的辦法就是拿座標回頭問幾何——`hit.ts` 的網格索引
  * 讓這件事是 O(格子裡的幾顆) 而不是 O(241)，才禁得起每一次 pointermove 都問一次。
  */
+import type { Lang } from '../i18n.js';
 import type { TreeData } from '../types.js';
 import { buildScene, type Scene } from './scene.js';
 import {
@@ -167,6 +168,8 @@ export interface TreeHandle {
  */
 export interface MountOptions {
   hiresBase?: string;
+  /** 頁面語言：節點按鈕的 aria-label 與樞紐標籤用（節點名稱本身已在 `data` 裡換好）。 */
+  lang?: Lang;
   /**
    * 現在疊在畫布上的頁面浮層（工具列、側欄、手機抽屜）的矩形，**視窗座標**。
    * 鍵盤焦點把節點帶進畫面時（`ensureVisible`）與 `visibleShift()` 會避開它們，否則節點與
@@ -179,7 +182,7 @@ export interface MountOptions {
 
 export function mountCanvasTree(host: HTMLElement, data: TreeData, opts: MountOptions = {}): TreeHandle {
   const doc = host.ownerDocument;
-  const scene = buildScene(data);
+  const scene = buildScene(data, opts.lang);
   const view = new CanvasView(scene.viewBox);
   const hit = buildHitIndex(scene);
   // 主題只在掛載時讀一次：站台沒有主題切換，而每一幀都 getComputedStyle 會強制版面重算。
@@ -648,7 +651,7 @@ export function mountCanvasTree(host: HTMLElement, data: TreeData, opts: MountOp
     onFocus: id => { state = { ...state, focus: id }; ensureVisible(id); requestRedraw(); },
     onBlur: () => { state = { ...state, focus: null }; requestRedraw(); },
     onActivate: id => { for (const cb of selectCbs) cb(id, 'keyboard'); },
-  });
+  }, opts.lang);
 
   // 2D context 遺失再恢復（GPU 重置、記憶體壓力下瀏覽器收回 canvas backing）時兩張 canvas 都是空的。
   // frame() 的 blit 守衛以為靜態層還在——不歸零的話要等到平移／縮放才補回來。互動層每幀都整張重畫，不必管。

@@ -9,7 +9,7 @@
 
 - 從 Android 客戶端（`split_base_assets.apk`）用 UnityPy 讀 `assets/bin/Data` 的 `*Table` TextAsset——每張表有
   CSV 源檔＋編譯二進位兩份，取 CSV；表頭三列＝註解／欄名／型別，資料從第 4 列起。文字在 `localization_text`
-  （`ko,en,ja,zh-tw` 四欄）。解包工具、解出的 CSV、各產生腳本**不進版控**（維護者本機）。
+  （1.2.1 起 `ko,en,ja,zh-tw,de,fr,ru,pt,es` 九欄；`data/locales/<語言>/` 的譯文從對應欄產生，見規則 35）。解包工具、解出的 CSV、各產生腳本**不進版控**（維護者本機）。
 - **對照鍵**：節點 id ＝ `DiceTreeNodeTable.Id`；成本 ＝ `RankUpGoldArr[0]`／`RankUpGoodsArr[0]`（`RankUpGoodsType`：
   `NODE_STONE` 核心、`CORE_SOLAR` 太陽核心、`CORE_GEAR_SECOND` 齒輪二階核心、`CORE_EXTREME` 極限核心、`CORE_TRANSMUTE` 無限冶煉核心）；骰子 ＝ `DefenderTable` 第 KindId 列；
   符文 ＝ `RuneTable.Id`；被動 ＝ `PlayerPassiveTable` 第 KindId 列。
@@ -83,6 +83,7 @@
 | `changelog.json` | 規則 20 | 規則 20 檢查**最新一筆帶 `data` 的條目**，不是 `entries[0]` |
 | `prereq-ranks.json` | 規則 26 | 同一祖先被多顆要求時取最大 rank |
 | `offgame-effects.json` | 規則 28 | 由本機產生腳本從客戶端表重產，**不要手改數字**；`target` 語意見 `src/lib/offgame-calc.ts` 檔頭；決策：`conditional` 不顯示；施加者自己那一列的加值（1206／3202／4207／4208／4308）是 `statAdd` 不是 `board`；`board` target 由 `src/lib/board-buffs.ts` 消費 |
+| `locales/<語言>/nodes.json`／`keywords.json` | 規則 35 | 由本機產生器從客戶端 `localization.json` 的官方欄位產生（遊戲有的詞照遊戲譯名，不自己翻）；**只有 `unlockNote` 是手寫的**，產生器重產時保留。骰子的 `label` 去掉 ` Dice`（畫布上常駐，全名會跟圖示重疊）。關鍵字寫 `#{CODE}`。遊戲改版重產繁中資料後要跟著重產，缺譯清單看 `build:data` 的輸出 |
 | `unlock-exceptions.json` | 規則 18 | 布林旗標必須是真布林（`build-data` 看 truthiness）；`note` 必須是字串（面板的 `escapeHtml()` 對非字串丟例外） |
 
 ### `dice-stats.json`

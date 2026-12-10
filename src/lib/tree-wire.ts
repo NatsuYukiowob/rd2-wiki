@@ -83,6 +83,34 @@ export function applyTreeText(data: TreeData, text: TreeTextWire): void {
 }
 
 /**
+ * 譯文頁的「名稱層」：畫樹、搜尋要用、一進頁就得有的那幾個字（名稱、標籤、關鍵字、取得條件），
+ * 以節點 id 為鍵。繁中頁不載它；譯文頁把它內嵌在 HTML 裡（不多一次請求，tree.json 也不必分語言），
+ * 描述與詞彙表照舊走另一包（`<語言>/tree-text.json`）。`label` 跟 `name` 相同時省略。
+ */
+export type TreeNamesWire = Record<string, { name: string; label?: string; keywords: string[]; unlockNote?: string }>;
+
+export function encodeTreeNames(data: TreeData): TreeNamesWire {
+  return Object.fromEntries(data.nodes.map(n => [n.id, {
+    name: n.name,
+    ...(n.label !== n.name ? { label: n.label } : {}),
+    keywords: n.keywords,
+    ...(n.unlockNote !== undefined ? { unlockNote: n.unlockNote } : {}),
+  }]));
+}
+
+/** 名稱層就地蓋上 TreeData。沒有對應 id 的節點不動（不同建置的產物，寧可留繁中也不貼錯）。 */
+export function applyTreeNames(data: TreeData, names: TreeNamesWire): void {
+  for (const n of data.nodes) {
+    const w = names[n.id];
+    if (!w) continue;
+    n.name = w.name;
+    n.label = w.label ?? w.name;
+    n.keywords = w.keywords;
+    if (w.unlockNote !== undefined) n.unlockNote = w.unlockNote;
+  }
+}
+
+/**
  * 傳輸形狀（或舊形狀）→ TreeData。欄位順序還原成 buildTreeData 的順序，JSON.stringify 比對才不會誤報。
  *
  * `text` 是 tree-text.json 的內容。不給的話 description 是空字串、沒有 awakening、glossary 是空物件

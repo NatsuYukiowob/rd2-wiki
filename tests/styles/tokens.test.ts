@@ -247,7 +247,7 @@ describe('import 順序＝層疊順序', () => {
 
   it('頁面級 CSS import 都排在該頁 `import Base` 之後', () => {
     const pages: { file: string; css: string[] }[] = [
-      { file: 'src/pages/tree.astro', css: ['detail.css', 'canvas.css'] },
+      { file: 'src/pages/[...lang]/tree.astro', css: ['detail.css', 'canvas.css'] },
       { file: 'src/pages/sim.astro', css: ['canvas.css'] },
       { file: 'src/pages/dice.astro', css: ['dice.css'] },
       { file: 'src/pages/board.astro', css: ['board.css'] },
@@ -264,7 +264,7 @@ describe('import 順序＝層疊順序', () => {
         // 這種整行被註解掉的 import 都會判定「找到了」——複審實測過，把 board.astro 的
         // css import 整行注解掉，這條測試原本仍然 5/5 全綠。跟上面 Base.astro 那條用
         // 同一種手法：比對整行字面值，註解掉之後那一行就不再等於這個字串。
-        const cssLine = lines.findIndex(l => l === `import '../styles/${name}';`);
+        const cssLine = lines.findIndex(l => l === `import '../styles/${name}';` || l === `import '../../styles/${name}';`);
         expect(cssLine, `${file} 找不到 import '../styles/${name}'`).toBeGreaterThanOrEqual(0);
         expect(cssLine, `${file} 的 ../styles/${name} import 排在 import Base 之前`)
           .toBeGreaterThan(baseLine);

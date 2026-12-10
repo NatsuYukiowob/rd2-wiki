@@ -20,6 +20,7 @@ import { treeData as data } from '../lib/tree-data';
 import { FEATURES } from '../lib/flags';
 import { KEYWORDS_PATH } from '../lib/glossary-groups';
 import { ICONS } from '../lib/icons';
+import { isUnlaunchedPath, langOfPath, localizedPath, pathWithoutLang, t } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -36,7 +37,16 @@ interface Props {
   description?: string;
 }
 
-const { title, noIndex = false, description: pageDescription } = Astro.props;
+const { title, noIndex: noIndexProp = false, description: pageDescription } = Astro.props;
+
+/**
+ * 頁面語言由網址決定（`src/lib/i18n.ts`）。還沒上線的語言頁一律 `noIndex`（同時不進 sitemap，
+ * 見 astro.config.mjs），上線＝把語言加進 `LAUNCHED_LANGS`。
+ */
+const lang = langOfPath(Astro.url.pathname);
+const noIndex = noIndexProp || isUnlaunchedPath(Astro.url.pathname);
+/** 站內連結：那一頁有這個語言的版本就連過去，沒有就連繁中版。 */
+const href = (p: string) => localizedPath(lang, p);
 
 /**
  * 目前所在的分頁，給導覽列標 `aria-current="page"`（主文字色＋底下一條標記線）。
@@ -46,10 +56,10 @@ const { title, noIndex = false, description: pageDescription } = Astro.props;
  * `startsWith(href + '/')` 是給 /guide 用的——站在 /guide/keywords 時，「遊戲介紹」
  * 這個下拉本身也該亮起來。首頁例外處理，否則 '/' 會match到每一頁。
  */
-const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const path = pathWithoutLang(Astro.url.pathname).replace(/\/+$/, '') || '/';
 const isCurrent = (link: string) => {
-  const href = link.replace(/\/+$/, '') || '/';
-  return path === href || (href !== '/' && path.startsWith(href + '/'));
+  const target = link.replace(/\/+$/, '') || '/';
+  return path === target || (target !== '/' && path.startsWith(target + '/'));
 };
 /**
  * 「遊戲介紹」下拉本身要不要標 `aria-current`。
@@ -69,13 +79,13 @@ const SITE_NAME = 'Random Dice 2 wiki';
 
 /** 連結預覽卡片的標題。全站固定，不隨分頁變動——理由見 <head> 裡的說明。 */
 const OG_TITLE = 'Random Dice 2 wiki - Fan made';
-/** 站台描述：連結預覽的那一句，也是沒有傳 `description` 的頁面的搜尋摘要。README／banner 沿用這個常數。 */
-const DESCRIPTION = 'Random Dice 2 骰子樹非官方玩家攻略站：收錄全部節點、解鎖條件與前置關係。';
+/** 站台描述：連結預覽的那一句，也是沒有傳 `description` 的頁面的搜尋摘要。字在 i18n.ts 的 `site.description`，README／banner 沿用繁中那一句。 */
+const DESCRIPTION = t(lang, 'site.description');
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL('/favicon.png', Astro.site).href;
 ---
 
-<html lang="zh-Hant">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -142,11 +152,11 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
          這個 nav 的實際渲染高度（見 tree-canvas.ts 的 updateNavHeight() 說明）。 */}
     <nav id="site-nav">
       <div class="nav-links">
-        <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}><Fragment set:html={ICONS.brand} /><span class="brand-text">rd2-wiki</span></a>
-        <a href="/tree/" aria-current={isCurrent('/tree/') ? 'page' : undefined}>骰子樹</a>
-        <a href="/dice/" aria-current={isCurrent('/dice/') ? 'page' : undefined}>圖鑑</a>
-        <a href="/board/" aria-current={isCurrent('/board/') ? 'page' : undefined}>骰盤</a>
-        <a href="/sim/" aria-current={isCurrent('/sim/') ? 'page' : undefined}>模擬器</a>
+        <a class="brand" href={href('/')} aria-current={path === '/' ? 'page' : undefined}><Fragment set:html={ICONS.brand} /><span class="brand-text">rd2-wiki</span></a>
+        <a href={href('/tree/')} aria-current={isCurrent('/tree/') ? 'page' : undefined}>{t(lang, 'nav.tree')}</a>
+        <a href={href('/dice/')} aria-current={isCurrent('/dice/') ? 'page' : undefined}>{t(lang, 'nav.dice')}</a>
+        <a href={href('/board/')} aria-current={isCurrent('/board/') ? 'page' : undefined}>{t(lang, 'nav.board')}</a>
+        <a href={href('/sim/')} aria-current={isCurrent('/sim/') ? 'page' : undefined}>{t(lang, 'nav.sim')}</a>
       </div>
       {/*
         「遊戲介紹」用 <details> 而不是自己刻一個下拉：<summary> 本來就能 Tab 聚焦、能按
@@ -155,38 +165,38 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
         事：點外面關掉、按 Esc 關掉。沒有 JS 時它仍然是一個能開能關的選單。
       */}
       <details class="nav-menu">
-        <summary aria-current={guideCurrent ? 'page' : undefined}>遊戲介紹<Fragment set:html={ICONS.down} /></summary>
+        <summary aria-current={guideCurrent ? 'page' : undefined}>{t(lang, 'nav.guideMenu')}<Fragment set:html={ICONS.down} /></summary>
         <div class="nav-menu-items">
-          <a href="/guide/" aria-current={path === '/guide' ? 'page' : undefined}>總覽</a>
+          <a href={href('/guide/')} aria-current={path === '/guide' ? 'page' : undefined}>{t(lang, 'nav.guide')}</a>
           {/* 四個詞彙分類 2026-09-27 合併成一頁「遊戲名詞」（Yuki 裁決），頁內再切分類。 */}
-          <a href={KEYWORDS_PATH} aria-current={isCurrent(KEYWORDS_PATH) ? 'page' : undefined}>遊戲名詞</a>
+          <a href={href(KEYWORDS_PATH)} aria-current={isCurrent(KEYWORDS_PATH) ? 'page' : undefined}>{t(lang, 'nav.keywords')}</a>
           {/* 戰術與 Boss 收在這個下拉裡（Yuki 2026-08-26 指定）：它們跟上面幾頁一樣是
                「遊戲有什麼」的說明，不是站台的互動工具（骰子樹／圖鑑／骰盤／模擬器）。
                ⚠️ 放進來就要一起改上面那個 `guideCurrent`，否則站在 /tactic 時整個下拉不會亮起來，
                使用者在導覽列上看不出自己在哪一區。 */}
-          <a href="/tactic/" aria-current={isCurrent('/tactic/') ? 'page' : undefined}>戰術</a>
-          <a href="/boss/" aria-current={isCurrent('/boss/') ? 'page' : undefined}>怪物圖鑑</a>
-          <a href="/rift-shop/" aria-current={isCurrent('/rift-shop/') ? 'page' : undefined}>裂縫商店</a>
-          <a href="/relic/" aria-current={isCurrent('/relic/') ? 'page' : undefined}>神器</a>
-          <a href="/season/" aria-current={isCurrent('/season/') ? 'page' : undefined}>賽季</a>
-          <a href="/events/" aria-current={isCurrent('/events/') ? 'page' : undefined}>活動</a>
-          <a href="/rewards/" aria-current={isCurrent('/rewards/') ? 'page' : undefined}>獎勵系統</a>
+          <a href={href('/tactic/')} aria-current={isCurrent('/tactic/') ? 'page' : undefined}>{t(lang, 'nav.tactic')}</a>
+          <a href={href('/boss/')} aria-current={isCurrent('/boss/') ? 'page' : undefined}>{t(lang, 'nav.boss')}</a>
+          <a href={href('/rift-shop/')} aria-current={isCurrent('/rift-shop/') ? 'page' : undefined}>{t(lang, 'nav.riftShop')}</a>
+          <a href={href('/relic/')} aria-current={isCurrent('/relic/') ? 'page' : undefined}>{t(lang, 'nav.relic')}</a>
+          <a href={href('/season/')} aria-current={isCurrent('/season/') ? 'page' : undefined}>{t(lang, 'nav.season')}</a>
+          <a href={href('/events/')} aria-current={isCurrent('/events/') ? 'page' : undefined}>{t(lang, 'nav.events')}</a>
+          <a href={href('/rewards/')} aria-current={isCurrent('/rewards/') ? 'page' : undefined}>{t(lang, 'nav.rewards')}</a>
         </div>
       </details>
       {FEATURES.contributeLink && (
-        <a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>貢獻</a>
+        <a href={href('/about/')} aria-current={isCurrent('/about/') ? 'page' : undefined}>{t(lang, 'nav.about')}</a>
       )}
       {/* 顯示「上次更新」而非資料版本號：日期取自資料正本 SVG 的 data-updated 屬性
            （tools/build-data.ts 解析進 meta.updated），會隨資料更新自動變動，
            不是寫死在頁面上的字串。 */}
-      <span class="nav-updated">上次更新 {data.meta.updated}</span>
+      <span class="nav-updated">{t(lang, 'nav.updated', { date: data.meta.updated })}</span>
     </nav>
     <main>
       <slot />
     </main>
     <footer>
-      本站為非官方（fan-made）玩家攻略站，與 111% 無隸屬關係。<br />
-      遊戲圖示與文字著作權屬 111 Percent Inc.，程式碼採 MIT 授權。
+      {t(lang, 'footer.line1')}<br />
+      {t(lang, 'footer.line2')}
     </footer>
     <script>
       // 導覽列高度寫進 --nav-h。導覽列改成 position: sticky 之後，沾在它底下的東西

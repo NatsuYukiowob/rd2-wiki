@@ -112,7 +112,7 @@ function pageHtml(): string {
   const branchInputs = BRANCH_VALUES.map(b => `<input type="checkbox" data-branch="${b}">`).join('');
   const typeInputs = TYPE_VALUES.map(t => `<input type="checkbox" data-type="${t}">`).join('');
   // #branch-nav（桌機側欄）與 #branch-chips（手機底部列）用同一組 data-branch 按鈕，
-  // 跟正式頁面（src/pages/tree.astro）的結構一致——tree-canvas.ts 用同一個
+  // 跟正式頁面（src/pages/[...lang]/tree.astro）的結構一致——tree-canvas.ts 用同一個
   // querySelectorAll('#branch-chips button, #branch-nav button') 把兩邊接上同一個
   // handler，這裡兩邊都要有才能測到「共用同一個 handler」這件事。
   const branchButtons = BRANCH_VALUES.map(b => `<button type="button" data-branch="${b}">${b}</button>`).join('');

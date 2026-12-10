@@ -1,0 +1,1127 @@
+{
+  "1001": {
+    "name": "Fire Dice",
+    "label": "Fire",
+    "description": "Basic Attacks deal additional Area DMG to surrounding monsters",
+    "awakening": "Inflicts #{BURN} on monsters hit by Bullet attacks",
+    "unlockNote": "Unlocked by default"
+  },
+  "1002": {
+    "name": "Thorn Dice",
+    "label": "Thorn",
+    "description": "Places #{THORN} on the monster path based on dot count",
+    "awakening": "Places a #{BIGTHORN} that deals 10% Current HP DMG on contact"
+  },
+  "1003": {
+    "name": "Flower Dice",
+    "label": "Flower",
+    "description": "No effect at 1~3 dots\nActivates #{BLOOM} at 4 dots or higher",
+    "awakening": "Explodes upon reaching 7 dots\nFires 7 #{SOW} at random tiles on the field"
+  },
+  "1004": {
+    "name": "Pillar Dice",
+    "label": "Pillar",
+    "description": "Summons a #{PILLAR} at a random location",
+    "awakening": "On summon, 30% chance to summon an indestructible Rock"
+  },
+  "1005": {
+    "name": "Wind Dice",
+    "label": "Wind",
+    "description": "Rapidly strikes targets with high ATK SPD",
+    "awakening": "DMG +111 every 111 attacks",
+    "unlockNote": "Unlocked by default"
+  },
+  "1006": {
+    "name": "Light Dice",
+    "label": "Light",
+    "description": "Increases the ATK SPD of adjacent dice within a 1-tile cross range",
+    "awakening": "Grants CRIT Rate +10% to adjacent dice"
+  },
+  "1007": {
+    "name": "Ice Dice",
+    "label": "Ice",
+    "description": "Basic Attacks inflict #{FROZEN} on hit",
+    "awakening": "Every 10 sec, fires Icicles at up to 7 monsters with #{FROZEN}, dealing 300% Dice DMG",
+    "unlockNote": "Unlocked by default"
+  },
+  "1008": {
+    "name": "Poison Dice",
+    "label": "Poison",
+    "description": "Basic Attacks inflict #{POISON} on hit",
+    "awakening": "Basic Attacks inflict 1 additional #{POISON} stack on hit"
+  },
+  "1101": {
+    "name": "Nature Dice DMG",
+    "description": "Nature Dice Bullet DMG +20% (+5%)"
+  },
+  "1102": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +10% (+1.2%)"
+  },
+  "1103": {
+    "name": "Nature Dice ATK SPD",
+    "description": "Nature Dice ATK SPD +10% (+1%)"
+  },
+  "1104": {
+    "name": "Nature Dice ATK SPD",
+    "description": "Nature Dice ATK SPD +5% (+0.5%)"
+  },
+  "1105": {
+    "name": "Nature Dice CRIT Rate",
+    "description": "Nature Dice CRIT Rate +0.5% (+0.45%)"
+  },
+  "1106": {
+    "name": "Merged Nature Dot +1",
+    "description": "Merging a Nature Dice has a 2% chance to increase its Dot Count by 1"
+  },
+  "1107": {
+    "name": "Merged Nature Dot +1",
+    "description": "Merging a Nature Dice has a 3% chance to increase its Dot Count by 1"
+  },
+  "1108": {
+    "name": "Merged Nature Dot +1",
+    "description": "Merging a Nature Dice has a 5% chance to increase its Dot Count by 1"
+  },
+  "1109": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +5% (+0.6%)"
+  },
+  "1110": {
+    "name": "Nature Dice DMG",
+    "description": "Nature Dice Bullet DMG +10% (+1%)"
+  },
+  "1111": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +15% (+3%)"
+  },
+  "1112": {
+    "name": "Starting SP Up",
+    "description": "Starting SP +40"
+  },
+  "1113": {
+    "name": "Base HP Up",
+    "description": "Max HP +10"
+  },
+  "1114": {
+    "name": "Cheong",
+    "description": "Salvage a dice on the field to gain SP\n(Cooldown: 120s)"
+  },
+  "1115": {
+    "name": "Salvage Upgrade",
+    "description": "Salvage Cooldown -30s"
+  },
+  "1116": {
+    "name": "Dice Skill Power",
+    "description": "Skill Power +6% to Dice with Skill Power (+0.8%)"
+  },
+  "1201": {
+    "name": "Bullet DMG % Up",
+    "description": "Basic Attack DMG +20% (+4%)"
+  },
+  "1202": {
+    "name": "Thorn +3",
+    "description": "When a #{THORN} is created, 5% (+0.2%) chance to create 3 additional Thorns"
+  },
+  "1203": {
+    "name": "Full Bloom",
+    "description": "#{BLOOM} DMG +50%"
+  },
+  "1204": {
+    "name": "Rock Cooldown Reduction",
+    "description": "Skill Cooldown --0.5 sec (+-0.2 sec)"
+  },
+  "1205": {
+    "name": "Bullet DMG % Up",
+    "description": "Basic Attack DMG +30% (+6%)"
+  },
+  "1206": {
+    "name": "Light ATK SPD Buff % Up",
+    "description": "ATK SPD Buff +5% (+0.2%)"
+  },
+  "1207": {
+    "name": "Freeze Amplification",
+    "description": "DMG to #{FROZEN} monsters +20% (+1%)"
+  },
+  "1208": {
+    "name": "Max Poison Stack Up",
+    "description": "Max #{POISON} stacks +2 (+1)"
+  },
+  "1301": {
+    "name": "Fire Range Up",
+    "description": "Greatly expands Area DMG range"
+  },
+  "1302": {
+    "name": "Giant Thorn",
+    "description": "When spawning a Thorn, 20% chance to spawn a #{BIGTHORN}"
+  },
+  "1303": {
+    "name": "Regeneration",
+    "description": "When a new Flower Dice activates #{BLOOM}, activates all inactive Flower Dice on the field"
+  },
+  "1304": {
+    "name": "Rock Area DMG",
+    "description": "When a #{PILLAR} is created, deals DMG equal to 10% of current HP to nearby monsters"
+  },
+  "1305": {
+    "name": "7th Wind CRIT",
+    "description": "Every 7th attack has 100% CRIT Rate"
+  },
+  "1306": {
+    "name": "Light Buff Range",
+    "description": "Expands the buff range to all 8 surrounding tiles"
+  },
+  "1307": {
+    "name": "Periodic Blizzard",
+    "description": "Every 5s, creates a blizzard based on the total dot count, dealing Base DMG to #{FROZEN} monsters"
+  },
+  "1308": {
+    "name": "Poison Bullet Stack +3",
+    "description": "Basic attacks inflict 3 stacks of #{POISON}"
+  },
+  "1401": {
+    "name": "Burn",
+    "description": "Basic attacks inflict #{BURN}\n7-dot dice deal 2x #{BURN} DMG"
+  },
+  "1402": {
+    "name": "Returning Thorn",
+    "description": "Monsters hit by #{THORN} have a 30% chance to return to the entrance (Max 1 times)"
+  },
+  "1403": {
+    "name": "Early Bloom",
+    "description": "Activates Flower Dice #{BLOOM} at 3 dots or higher"
+  },
+  "1404": {
+    "name": "Extra Rock Summon",
+    "description": "10% chance to summon 1 additional Rock when summoning a Pillar Dice"
+  },
+  "1405": {
+    "name": "Wind Multishot",
+    "description": "On Basic Attack, 50% chance to hit additional random targets equal to Dot Count"
+  },
+  "1406": {
+    "name": "Light Kill SP",
+    "description": "Dice affected by the buff gain 10 bonus SP when defeating a monster"
+  },
+  "1407": {
+    "name": "Spawn Freeze",
+    "description": "When a monster spawns on the player's field, inflicts 1 stack of #{FROZEN}"
+  },
+  "1408": {
+    "name": "Poison x2 on Merge",
+    "description": "On merge, applies 2x #{POISON} stacks to all monsters on the field"
+  },
+  "1501": {
+    "name": "Solar Dice",
+    "label": "Solar",
+    "description": "DMG increases with each consecutive attack on the same monster, up to the maximum stacks.\nWhen 3, 5, 7, or 9 Solar Dice are on the field, they become [Active] and deal AoE DMG",
+    "awakening": "Effect is always active regardless of the number of dice on the field"
+  },
+  "1601": {
+    "name": "Enhanced Solar",
+    "description": "#{SOLAR_POWER} Level +6(+6)"
+  },
+  "2001": {
+    "name": "Metal Dice",
+    "label": "Metal",
+    "description": "Increases DMG dealt to #{BOSS_MONSTER}",
+    "awakening": "When attacking a #{BOSS_MONSTER}, deals 100% AoE DMG to nearby monsters",
+    "unlockNote": "Unlocked by default"
+  },
+  "2002": {
+    "name": "Switch Dice",
+    "label": "Switch",
+    "description": "When attempting to merge with another dice of the same Dot Count, swaps their positions",
+    "awakening": "Can swap positions with any dice regardless of Dot Count"
+  },
+  "2003": {
+    "name": "Gear Dice",
+    "label": "Gear",
+    "description": "Basic Attack DMG increases based on the number of adjacent Gear Dice",
+    "awakening": "Upon reaching 7 dots, gains #{BUBBLE}"
+  },
+  "2004": {
+    "name": "Atomic Dice",
+    "label": "Atomic",
+    "description": "Summons 1x #{ELEMENT} per Dot",
+    "awakening": "#{ELEMENT} Rotation SPD +50% / Radius x1.5"
+  },
+  "2005": {
+    "name": "Neon Dice",
+    "label": "Neon",
+    "description": "Greatly increases DMG when 3, 5, or 7 Neon Dice are on the field",
+    "awakening": "Neon effect is always active regardless of the number of dice on the field"
+  },
+  "2006": {
+    "name": "Saw Dice",
+    "label": "Saw",
+    "description": "When this dice is summoned, summons 1x #{SAW}",
+    "awakening": "Hits per #{SAW} collision +4"
+  },
+  "2007": {
+    "name": "Mine Dice",
+    "label": "Mine",
+    "description": "Gain SP at set intervals",
+    "awakening": "SP Gain from this dice +50%"
+  },
+  "2008": {
+    "name": "Sniper Dice",
+    "label": "Sniper",
+    "description": "After a set number of Bullet attacks, snipes a Monster. Snipe DMG increases with distance to the target. Defeating an enemy with Snipe triggers additional Snipes equal to the Dot Count",
+    "awakening": "Unlimited Chain Snipes"
+  },
+  "2009": {
+    "name": "Laser Dice",
+    "label": "Laser",
+    "description": "Fires a #{LASER} at a random monster instead of Basic Attacks",
+    "awakening": "On #{LASER} attack, 30% chance to start at full charge"
+  },
+  "2101": {
+    "name": "Engineer Dice DMG",
+    "description": "Engineer Dice Bullet DMG +10% (+1%)"
+  },
+  "2102": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +10% (+1.2%)"
+  },
+  "2103": {
+    "name": "Engineer Dice ATK SPD",
+    "description": "Engineer Dice ATK SPD +10% (+1%)"
+  },
+  "2104": {
+    "name": "Engineer Dice ATK SPD",
+    "description": "Engineer Dice ATK SPD +5% (+0.5%)"
+  },
+  "2105": {
+    "name": "Engineer Dice CRIT Rate",
+    "description": "Engineer Dice CRIT Rate +0.5% (+0.45%)"
+  },
+  "2106": {
+    "name": "Engineer Upgrade Discount",
+    "description": "Engineer Dice Power-Up SP Cost -5%"
+  },
+  "2107": {
+    "name": "Engineer Upgrade Discount",
+    "description": "Engineer Dice Power-Up SP Cost -4%"
+  },
+  "2108": {
+    "name": "Engineer Upgrade Discount",
+    "description": "Engineer Dice Power-Up SP Cost -7%"
+  },
+  "2109": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +5% (+0.6%)"
+  },
+  "2110": {
+    "name": "Engineer Dice DMG",
+    "description": "Engineer Dice Bullet DMG +20% (+5%)"
+  },
+  "2111": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +15% (+3%)"
+  },
+  "2112": {
+    "name": "Starting SP Up",
+    "description": "Starting SP +40"
+  },
+  "2113": {
+    "name": "Base HP Up",
+    "description": "Max HP +10"
+  },
+  "2114": {
+    "name": "Rick",
+    "description": "Drag a dice onto the Supporter to change the dice into a random dice with 1 fewer dot\n(Cooldown: 150s)\n1-dot dice are destroyed"
+  },
+  "2115": {
+    "name": "Reroll Upgrade",
+    "description": "Reroll Cooldown -20s"
+  },
+  "2116": {
+    "name": "Dice Skill Power",
+    "description": "Skill Power +6% to Dice with Skill Power (+0.8%)"
+  },
+  "2201": {
+    "name": "Metal Boss Bullet % Up",
+    "description": "Increases DMG dealt to #{BOSS_MONSTER} by 20% (+5%)"
+  },
+  "2202": {
+    "name": "Switch Dice Cooldown",
+    "description": "Position Swap Skill Cooldown -0.5 sec (+0.2 sec)"
+  },
+  "2203": {
+    "name": "Gear Bullet DMG Up",
+    "description": "Base DMG +50 (+20)"
+  },
+  "2204": {
+    "name": "Atomic Base DMG Up",
+    "description": "#{ELEMENT} Minimum DMG +1000 (+100)"
+  },
+  "2205": {
+    "name": "Neon Active ATK SPD %",
+    "description": "While Neon is active, ATK SPD +20% (+2%)"
+  },
+  "2206": {
+    "name": "Saw Move SPD % Up",
+    "description": "#{SAW} Move SPD +1.5% (+0.6%)"
+  },
+  "2207": {
+    "name": "SP Gain % Up",
+    "description": "Mining SP Gain +10 (+1)"
+  },
+  "2208": {
+    "name": "Long-Range Fires",
+    "description": "Distance-based DMG Multiplier +50x (+10)"
+  },
+  "2209": {
+    "name": "ATK SPD Up %",
+    "description": "Dice Bullet ATK SPD +10% (+0.4%)"
+  },
+  "2301": {
+    "name": "Metal Boss DMG Stack",
+    "description": "Each hit against #{BOSS_MONSTER} increases DMG by 5% (Resets when the boss disappears)"
+  },
+  "2302": {
+    "name": "Post-Switch ATK SPD Up",
+    "description": "After swapping positions, this dice gains ATK SPD +80% for 5 sec"
+  },
+  "2303": {
+    "name": "Gear Cross Extra Hit",
+    "description": "On Cross-Link, the center Gear has a 50% chance to hit extra targets equal to its Dot Count"
+  },
+  "2304": {
+    "name": "Atomic Rotation SPD",
+    "description": "Every 3 sec, increases #{ELEMENT} Rotation SPD for -0.5 sec (max 5 sec)"
+  },
+  "2305": {
+    "name": "Neon 1-Tile Activation",
+    "description": "Neon can also activate with only 1 Neon Dice"
+  },
+  "2306": {
+    "name": "Saw Multi-Hit +2",
+    "description": "#{SAW} Multi-hit Count +2"
+  },
+  "2307": {
+    "name": "Mining Stack",
+    "description": "SP Mine +2 (max 100)"
+  },
+  "2308": {
+    "name": "Precision Aim",
+    "description": "CRIT Rate +100% based on distance to the target"
+  },
+  "2309": {
+    "name": "Full-Charge Laser CRIT",
+    "description": "Maintaining a #{LASER} attack on the same target for at least 5 sec sets CRIT Rate to 100%"
+  },
+  "2401": {
+    "name": "Metal Special Target DMG",
+    "description": "Increases DMG dealt to #{BIG_MONSTER} and #{GOLEM_MONSTER} by 50%"
+  },
+  "2402": {
+    "name": "Cooldown Reset Chance",
+    "description": "On position swap, 50% chance to ignore the cooldown"
+  },
+  "2403": {
+    "name": "Gear Link Acceleration",
+    "description": "When Gear Dice are linked, ATK SPD +5% (+%)"
+  },
+  "2404": {
+    "name": "Extra Giant Atom",
+    "description": "Adds 1 large #{ELEMENT} with a wider orbit / Deals 2x the DMG of a normal Atom"
+  },
+  "2405": {
+    "name": "Neon Count DMG % Up",
+    "description": "DMG +50% per active Neon Dice"
+  },
+  "2406": {
+    "name": "Extra Saw Summon",
+    "description": "30% chance to summon +1 Saw when summoning a Saw Dice"
+  },
+  "2407": {
+    "name": "Extra Mine Tile",
+    "description": "On summon or merge, creates a Mine Tile. Merging dice on the tile grants 50 SP"
+  },
+  "2408": {
+    "name": "Lethal Snipe",
+    "description": "Sniper Dice CRIT DMG x10"
+  },
+  "2409": {
+    "name": "Full-Charge Laser AoE",
+    "description": "Maintaining a #{LASER} attack on the same target for at least 3 sec converts it to Area DMG"
+  },
+  "2503": {
+    "name": "Gear Second Dice",
+    "label": "Gear Second",
+    "description": "Basic attacks hit the 3 front monsters. Summoned as an [Enhanced / Shift / Power] Gear. Grants a DMG or ATK SPD buff based on the connected gear type. Changes gear type when moved by Switch.",
+    "awakening": "Activates both Power and Shift Gear effects"
+  },
+  "2603": {
+    "name": "Enhanced Gear Second",
+    "description": "Gear Second DMG Up per Link:\n+20% (+10)%"
+  },
+  "3001": {
+    "name": "Electric Dice",
+    "label": "Electric",
+    "description": "Basic Attacks deal additional Chain DMG to other monsters",
+    "awakening": "Chain attacks have a 10% chance to briefly inflict #{STUN} on the target",
+    "unlockNote": "Unlocked by default"
+  },
+  "3002": {
+    "name": "Resonance Dice",
+    "label": "Resonance",
+    "description": "Applies #{RESONANCE} to all dice with the same dot count on the field",
+    "awakening": "Applies #{RESONANCE} to all dice on the field regardless of dot count"
+  },
+  "3003": {
+    "name": "Hex Bullet Dice",
+    "label": "Hex Bullet",
+    "description": "Fires a #{SHURIKEN} to a random monster after every set number of #{BULLET} attacks",
+    "awakening": "#{SHURIKEN} only targets the frontmost monster"
+  },
+  "3004": {
+    "name": "Summon Dice",
+    "label": "Summon",
+    "description": "On merge, summons a random 1-dot dice",
+    "awakening": "Every 60 sec, summons a random 1-dot dice"
+  },
+  "3005": {
+    "name": "Combo Dice",
+    "label": "Combo",
+    "description": "On merge, increases the #{COMBO} Count",
+    "awakening": "Upon reaching 7-dots, #{COMBO} Count +20"
+  },
+  "3006": {
+    "name": "Mimic Dice",
+    "label": "Mimic",
+    "description": "After the cooldown ends, can merge with any dice of the same Dot Count",
+    "awakening": "Can merge with other dice regardless of Dot Count / On merge, the lower-Dot dice gains +1 Dot"
+  },
+  "3007": {
+    "name": "Alchemy Dice",
+    "label": "Alchemy",
+    "description": "On merge, throws #{POTION} based on Dot Count",
+    "awakening": "Upon reaching 7 dots, grants #{POTION} to all dice on the field"
+  },
+  "3101": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +10% (+1.2%)"
+  },
+  "3102": {
+    "name": "Magic Dice DMG",
+    "description": "Magic Dice Bullet DMG +10% (+1%)"
+  },
+  "3103": {
+    "name": "Magic Dice ATK SPD",
+    "description": "Magic Dice ATK SPD +5% (+0.5%)"
+  },
+  "3104": {
+    "name": "Magic Dice ATK SPD",
+    "description": "Magic Dice ATK SPD +10% (+1%)"
+  },
+  "3105": {
+    "name": "Magic Dice CRIT Rate",
+    "description": "Magic Dice CRIT Rate +0.5% (+0.45%)"
+  },
+  "3106": {
+    "name": "Merge Summon",
+    "description": "Merging a Magic Dice has a 2% chance to summon a 1-dot dice on an empty tile"
+  },
+  "3107": {
+    "name": "Merge Summon",
+    "description": "Merging a Magic Dice has a 3% chance to summon a 1-dot dice on an empty tile"
+  },
+  "3108": {
+    "name": "Merge Summon",
+    "description": "Merging a Magic Dice has a 5% chance to summon a 1-dot dice on an empty tile"
+  },
+  "3109": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +5% (+0.6%)"
+  },
+  "3110": {
+    "name": "Magic Dice DMG",
+    "description": "Magic Dice Bullet DMG +20% (+5%)"
+  },
+  "3111": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +15% (+3%)"
+  },
+  "3112": {
+    "name": "Starting SP Up",
+    "description": "Starting SP +40"
+  },
+  "3113": {
+    "name": "Base HP Up",
+    "description": "Max HP +10"
+  },
+  "3114": {
+    "name": "Echo",
+    "description": "Tap the Supporter to unleash a Tsunami that instantly defeats Normal Monsters and pushes enemies back to the entrance\n(Cooldown: 110s)"
+  },
+  "3115": {
+    "name": "Tsunami Upgrade",
+    "description": "Tsunami Cooldown -20s"
+  },
+  "3116": {
+    "name": "Dice Skill Power",
+    "description": "Skill Power +6% to Dice with Skill Power (+0.8%)"
+  },
+  "3201": {
+    "name": "Bullet DMG % Up",
+    "description": "Basic Attack DMG +20% (+4%)"
+  },
+  "3202": {
+    "name": "Amplified Resonance",
+    "description": "Base #{RESONANCE} Buff Effect +2.5% (+0.1%)"
+  },
+  "3203": {
+    "name": "Extra Hex Bullet",
+    "description": "When #{SHURIKEN} activates, 10% (+0.8%) chance to fire 3 additional #{SHURIKEN}"
+  },
+  "3204": {
+    "name": "Summon DMG Up",
+    "description": "Basic Attack DMG +5% (+2.5%)"
+  },
+  "3205": {
+    "name": "Combo Stack DMG Up",
+    "description": "DMG per #{COMBO} +250 (+22)"
+  },
+  "3206": {
+    "name": "Mimic DMG Up",
+    "description": "Basic Attack DMG +5% (+2.5%)"
+  },
+  "3207": {
+    "name": "Alchemy Upgrade",
+    "description": "#{POTION} DMG Buff +2% (+0.2%)"
+  },
+  "3301": {
+    "name": "Enhanced Electric Chain",
+    "description": "Chain Transfer Count increases by the current dot count +1"
+  },
+  "3302": {
+    "name": "Golem's Echo",
+    "description": "When a Golem is summoned, #{RESONANCE} Dice gain ATK SPD +10% for 5 sec"
+  },
+  "3303": {
+    "name": "Hex Bullet Rune",
+    "description": "On summon or merge, 30% chance to summon an #{OVERSHURIKEN}"
+  },
+  "3304": {
+    "name": "Summon Merge Bonus",
+    "description": "On merge, 30% chance to summon 1 extra random dice at or below the merge result's Dot Count"
+  },
+  "3305": {
+    "name": "Combo Merge Adjustment",
+    "description": "When non-Combo Dice are merged, 30% chance to gain 1 #{COMBO}"
+  },
+  "3306": {
+    "name": "Mimic Dot Count Up",
+    "description": "On merge, 30% chance to retain the dice type and increase its dot count by 1"
+  },
+  "3307": {
+    "name": "Alchemy Auto Throw",
+    "description": "Throws 1x #{POTION} every 60s"
+  },
+  "3401": {
+    "name": "Electric Chain CRIT",
+    "description": "Every 20th attack, Chain Attack CRIT Rate becomes 100%"
+  },
+  "3402": {
+    "name": "Triple Resonance",
+    "description": "When 3 or more Resonance Dice have the same dot count, Base DMG +10% per matching Resonance Dice"
+  },
+  "3403": {
+    "name": "Hex Bullet Clone Merge",
+    "description": "On merge, summons a 1-dot Hex Bullet Dice on an empty tile"
+  },
+  "3404": {
+    "name": "Merge Refund",
+    "description": "On Summon Dice merge, 50% chance to gain SP equal to the current Summon Cost"
+  },
+  "3405": {
+    "name": "Combo Gain Up",
+    "description": "When Combo Dice are merged, randomly gains additional +0~3 #{COMBO}"
+  },
+  "3406": {
+    "name": "Mimic Cooldown Reset",
+    "description": "Resets Mimic Dice skill cooldown"
+  },
+  "3407": {
+    "name": "Alchemy Bounce",
+    "description": "#{POTION} bounces once, applying its effect to nearby dice"
+  },
+  "3505": {
+    "name": "Extreme Dice",
+    "label": "Extreme",
+    "description": "Upon Transcendence, gain a DMG bonus equal to 1.5x the amount of #{COMBO} held. Gain the special ability #{EXTREME_POWER} based on accumulated #{COMBO}. Merging two Extreme Dice increases Extreme by 1. DMG increases based on stack count.",
+    "awakening": "7-Dot Extreme Dice gains an Extreme Bonus equal to the #{COMBO} used on Transcendence"
+  },
+  "3507": {
+    "name": "Transmutation Dice",
+    "label": "Transmutation",
+    "description": "On merge, inscribes a #{TRANSMUTE_CIRCLE} on a random tile for each dot\nIf the tile already has one, increases its #{TRANSMUTE_CIRCLE} Level\nDice on a #{TRANSMUTE_CIRCLE} gain a DMG bonus based on the level\nApplies #{TRANSMUTE_TIER} based on level",
+    "awakening": "On Transmutation Dice merge, the 7-dot Transmutation Dice inscribes additional #{TRANSMUTE_CIRCLE} equal to the merged Dice’s dot count"
+  },
+  "3605": {
+    "name": "Extreme Upgrade",
+    "description": "Additional Combo Stack Efficiency: 0.1x(+0.1x)"
+  },
+  "3607": {
+    "name": "Transmutation Upgrade",
+    "description": "DMG Up Buff Effect per #{TRANSMUTE_CIRCLE} Level +2%(+2%)"
+  },
+  "4001": {
+    "name": "Bubble Dice",
+    "label": "Bubble",
+    "description": "On merge, grants #{BUBBLE} to a number of dice equal to the Dot Count",
+    "awakening": "Upon reaching 7 dots, grants #{BUBBLE} to all dice on the field"
+  },
+  "4002": {
+    "name": "Seal Dice",
+    "label": "Seal",
+    "description": "On merge, has a chance to apply #{LOCK} to monsters",
+    "awakening": "Every 20 sec, inflicts #{LOCK} on all monsters on the field"
+  },
+  "4003": {
+    "name": "Judgment Dice",
+    "label": "Judgment",
+    "description": "After a set number of Bullet attacks, deals massive DMG to one monster within range",
+    "awakening": "Each charged attack deals DMG equal to 5% of each monster's missing HP"
+  },
+  "4004": {
+    "name": "Growth Dice",
+    "label": "Growth",
+    "description": "Attempts #{GROWTH} at set intervals (Success: +1 Dot / Failure: -1 Dot)",
+    "awakening": "Multiplies the Dice DMG by 10"
+  },
+  "4005": {
+    "name": "Execution Dice",
+    "label": "Execution",
+    "description": "Each attack by dice within the adjacent cross range reduces the count. Triggers #{EXECUTIONER} when the count reaches 0",
+    "awakening": "Count required to activate #{EXECUTIONER} -30"
+  },
+  "4006": {
+    "name": "Blessing Dice",
+    "label": "Blessing",
+    "description": "Gains Blessing Energy on merge. At max Blessing Energy, gains a random #{BLESS}",
+    "awakening": "Gains Blessing Energy at set intervals"
+  },
+  "4007": {
+    "name": "Alignment Dice",
+    "label": "Alignment",
+    "description": "Gains an #{ALIGNMENT} direction on summon\nIncreases the damage of all dice along that direction",
+    "awakening": "Gains #{ALIGNMENT} in all 4 directions (up, down, left, and right) on summon"
+  },
+  "4008": {
+    "name": "Yin-Yang Dice",
+    "label": "Yin-Yang",
+    "description": "Placing Yin-Yang Dice across a full row or column activates #{TAEGEUK} on that line. Dice affected by #{TAEGEUK} in both directions trigger #{HARMONY}",
+    "awakening": "Upon summoning a 7-dot #{TAEGEUK} Dice, changes all dice in the same row and column into Yin-Yang Dice",
+    "unlockNote": "7-Day Journey reward at 700 points"
+  },
+  "4101": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +10% (+1.2%)"
+  },
+  "4102": {
+    "name": "Order Dice DMG",
+    "description": "Order Dice Bullet DMG +10% (+1%)"
+  },
+  "4103": {
+    "name": "Order Dice ATK SPD",
+    "description": "Order Dice ATK SPD +5% (+0.5%)"
+  },
+  "4104": {
+    "name": "Order Dice ATK SPD",
+    "description": "Order Dice ATK SPD +10% (+1%)"
+  },
+  "4105": {
+    "name": "Order Dice CRIT Rate",
+    "description": "Order Dice CRIT Rate +0.5% (+0.45%)"
+  },
+  "4106": {
+    "name": "Chain Power-Up",
+    "description": "Order Dice Power-Up has a 1% chance to power-up another dice"
+  },
+  "4107": {
+    "name": "Chain Power-Up",
+    "description": "Order Dice Power-Up has a 2% chance to power-up another dice"
+  },
+  "4108": {
+    "name": "Chain Power-Up",
+    "description": "Order Dice Power-Up has a 5% chance to power-up another dice"
+  },
+  "4109": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +5% (+0.6%)"
+  },
+  "4110": {
+    "name": "Order Dice DMG",
+    "description": "Order Dice Bullet DMG +20% (+5%)"
+  },
+  "4111": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +15% (+3%)"
+  },
+  "4112": {
+    "name": "Starting SP Up",
+    "description": "Starting SP +40"
+  },
+  "4113": {
+    "name": "Base HP Up",
+    "description": "Max HP +10"
+  },
+  "4114": {
+    "name": "Dickie",
+    "description": "Drag a dice to the Supporter to fire missiles equal to its dot count\n(Cooldown: 100s)"
+  },
+  "4115": {
+    "name": "Missile Upgrade",
+    "description": "Missile Cooldown -20s"
+  },
+  "4116": {
+    "name": "Dice Skill Power",
+    "description": "Skill Power +6% to Dice with Skill Power (+0.8%)"
+  },
+  "4201": {
+    "name": "Bubble Cooldown Shot",
+    "description": "Applies #{BUBBLE} to a random dice whenever the cooldown ends"
+  },
+  "4202": {
+    "name": "Lock Duration Up",
+    "description": "#{LOCK} Duration +1 sec (+0.08 sec)"
+  },
+  "4203": {
+    "name": "Judgment Extra AoE Hit",
+    "description": "On attack, hits 2 (+1)additional monsters within range"
+  },
+  "4204": {
+    "name": "Growth Success Rate Up",
+    "description": "Growth Success Rate +5% (+0.4%)"
+  },
+  "4205": {
+    "name": "Execution DMG Up",
+    "description": "#{EXECUTIONER} Skill DMG +80% (+12%)"
+  },
+  "4206": {
+    "name": "Legendary Blessing!",
+    "description": "Legendary Blessing Chance +1% (+0.1%)"
+  },
+  "4207": {
+    "name": "Amplified Alignment",
+    "description": "Base #{ALIGNMENT} Buff Effect +5% (+0.5%)"
+  },
+  "4208": {
+    "name": "Yin Harmony",
+    "description": "Horizontal Yin-Yang ATK SPD Buff Effect +3% (+0.5%)"
+  },
+  "4301": {
+    "name": "Bubble Cooldown Reduction",
+    "description": "#{BUBBLE} Cooldown -10 sec (+1 sec)"
+  },
+  "4302": {
+    "name": "SP Harvest",
+    "description": "Gain 2x SP when defeating a monster affected by #{LOCK}"
+  },
+  "4303": {
+    "name": "Judgment Charge Time+",
+    "description": "Max Charge +5 (+3) (Smite)"
+  },
+  "4304": {
+    "name": "Growth Fail Protection",
+    "description": "1-dot Growth Dice retains its dot count on growth failure"
+  },
+  "4305": {
+    "name": "Powerful Influence",
+    "description": "Expands the #{EXECUTIONER} count reduction range to all 8 surrounding tiles"
+  },
+  "4306": {
+    "name": "Blessing of Mines",
+    "description": "Adds Legendary Blessing!: On activation, places Mines on the field"
+  },
+  "4307": {
+    "name": "Enhanced Alignment Stacks",
+    "description": "Further increases the buff based on the number of #{ALIGNMENT} stacks"
+  },
+  "4308": {
+    "name": "Yang Harmony",
+    "description": "Vertical Yin-Yang DMG Buff Effect +7% (+1%)"
+  },
+  "4401": {
+    "name": "Bubble CRIT Up",
+    "description": "CRIT Rate +30% to dice affected by #{BUBBLE}"
+  },
+  "4402": {
+    "name": "Permanent Seal",
+    "description": "When inflicting #{LOCK} on a #{NORMAL_MONSTER}, has a 20% chance to permanently seal it"
+  },
+  "4403": {
+    "name": "Judgment Extra Hit Chance",
+    "description": "On attack, 50% chance to immediately attack 1 additional time"
+  },
+  "4404": {
+    "name": "Growth 7-Dot Conversion",
+    "description": "When a 7-dot Growth Dice's cooldown ends, transforms into a random 7-dot dice"
+  },
+  "4405": {
+    "name": "Retribution Blade",
+    "description": "On #{EXECUTIONER}, 50% chance to trigger Retribution Blade. DMG: Executioner Blade DMG + 2% missing HP"
+  },
+  "4406": {
+    "name": "Double Blessing Charge",
+    "description": "On merge, 50% chance to gain 2x Blessing Essence"
+  },
+  "4407": {
+    "name": "Alignment Bonus vs. Elites",
+    "description": "Dice affected by #{ALIGNMENT} deal 200% additional DMG to Elite Monsters"
+  },
+  "4408": {
+    "name": "Ultimate Harmony",
+    "description": "#{HARMONY} DMG +10% (+2%)"
+  },
+  "5001": {
+    "name": "Solitude Dice",
+    "label": "Solitude",
+    "description": "Activates #{ALONE} when no other dice are adjacent",
+    "awakening": "#{ALONE} DMG x2"
+  },
+  "5002": {
+    "name": "Terror Dice",
+    "label": "Terror",
+    "description": "Inflicts #{STUN} on nearby monsters for a short time every set number of attacks",
+    "awakening": "#{STUN} Range x2",
+    "unlockNote": "Unlock with 8 Dice Cores after 900 total Co-op monster kills"
+  },
+  "5003": {
+    "name": "Tyrant Dice",
+    "label": "Tyrant",
+    "description": "Merging Tyrant Dice summons another Tyrant Dice. Activates #{TYRANT} when exactly 1 Tyrant Dice is on the field",
+    "awakening": "Upon reaching 7 dots, removes all other Tyrant Dice from the field\nTriggers #{TYRANT} for each dice removed"
+  },
+  "5004": {
+    "name": "Doom Dice",
+    "label": "Doom",
+    "description": "Periodically activates #{DOOM}, reducing its dot count by 1 and transforming the dice",
+    "awakening": "Upon summoning a 7-dot #{DOOM}, instantly kills all monsters on the field\nAfter the cooldown, triggers the skill once more and loses 1 Dot"
+  },
+  "5005": {
+    "name": "Mutation Dice",
+    "label": "Mutation",
+    "description": "Spawns as #{MUTATION} Dice or #{FAILURE} Dice",
+    "awakening": "When a 7-dot Mutant appears, changes all #{FAILURE} Dice on the field into #{MUTATION} Dice"
+  },
+  "5006": {
+    "name": "Greed Dice",
+    "label": "Greed",
+    "description": "On merge, summons #{TRANSFER} on the player's path equal to this dice's Dot Count",
+    "awakening": "Summons #{TRANSFER} at regular intervals",
+    "unlockNote": "Claim from the Hunt Reward after 2,100 total Co-op monster kills (ignores Dice Tree prerequisites)"
+  },
+  "5007": {
+    "name": "Predator Dice",
+    "label": "Predator",
+    "description": "Gains #{PREDATOR} when a monster within range is defeated",
+    "awakening": "Expands the #{PREDATOR} acquisition range to the entire field"
+  },
+  "5008": {
+    "name": "Void Dice",
+    "label": "Void",
+    "description": "On attack, has a chance to execute a #{NORMAL_MONSTER} below a set HP",
+    "awakening": "Every 10 sec, fires 7 Reaper bullets that instantly kill #{NORMAL_MONSTER}",
+    "unlockNote": "Claim from the Arena Pass after reaching 300 Arena points (ignores Dice Tree prerequisites)"
+  },
+  "5009": {
+    "name": "Decay Dice",
+    "label": "Decay",
+    "description": "Basic Attacks inflict #{DECAY} on hit",
+    "awakening": "On basic attack, fires 1 additional #{BULLET}"
+  },
+  "5010": {
+    "name": "Distortion Dice",
+    "label": "Distortion",
+    "description": "Gain stacks whenever Dice are merged on the field. Merging Distortion Dice launches #{WEB} based on the number of stacks",
+    "awakening": "Fires #{WEB} every 15s using the accumulated stacks."
+  },
+  "5101": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +10% (+1.2%)"
+  },
+  "5102": {
+    "name": "Chaos Dice DMG",
+    "description": "Chaos Dice Bullet DMG +10% (+1%)"
+  },
+  "5103": {
+    "name": "Chaos Dice ATK SPD",
+    "description": "Chaos Dice ATK SPD +5% (+0.5%)"
+  },
+  "5104": {
+    "name": "Chaos Dice ATK SPD",
+    "description": "Chaos Dice ATK SPD +10% (+1%)"
+  },
+  "5105": {
+    "name": "Chaos Dice CRIT Rate",
+    "description": "Chaos Dice CRIT Rate +0.5% (+0.45%)"
+  },
+  "5106": {
+    "name": "2-Dot Chaos Summon",
+    "description": "Summoning a Chaos Dice has a 2% chance to summon it at 2 dots"
+  },
+  "5107": {
+    "name": "2-Dot Chaos Summon",
+    "description": "Summoning a Chaos Dice has a 3% chance to summon it at 2 dots"
+  },
+  "5108": {
+    "name": "2-Dot Chaos Summon",
+    "description": "Summoning a Chaos Dice has a 5% chance to summon it at 2 dots"
+  },
+  "5109": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +5% (+0.6%)"
+  },
+  "5110": {
+    "name": "Chaos Dice DMG",
+    "description": "Chaos Dice Bullet DMG +20% (+5%)"
+  },
+  "5111": {
+    "name": "All Dice DMG",
+    "description": "All Dice Bullet DMG +15% (+3%)"
+  },
+  "5112": {
+    "name": "Starting SP Up",
+    "description": "Starting SP +40"
+  },
+  "5113": {
+    "name": "Base HP Up",
+    "description": "Max HP +10"
+  },
+  "5114": {
+    "name": "Ian",
+    "description": "Tap the Supporter to summon a lava zone that continuously deals damage\n(Cooldown: 60s)"
+  },
+  "5115": {
+    "name": "Lava Upgrade",
+    "description": "Lava Cooldown -20s"
+  },
+  "5116": {
+    "name": "Dice Skill Power",
+    "description": "Skill Power +6% to Dice with Skill Power (+0.8%)"
+  },
+  "5201": {
+    "name": "Solitude",
+    "description": "Basic Attack DMG +10% (+5%)"
+  },
+  "5202": {
+    "name": "ATK SPD Up %",
+    "description": "Dice Bullet ATK SPD +10% (+0.4%)"
+  },
+  "5203": {
+    "name": "Amplified Rage",
+    "description": "#{TYRANT} Skill DMG +50% (+50%)"
+  },
+  "5204": {
+    "name": "Declaration of Doom",
+    "description": "#{DOOM} HP-Based DMG to Elite Monsters +3%"
+  },
+  "5205": {
+    "name": "Mutation Rate Up",
+    "description": "#{MUTATION} Rate +10% (+0.5%)"
+  },
+  "5206": {
+    "name": "Greed Reward Boost",
+    "description": "SP gained from #{TRANSFER} +10 (+5)"
+  },
+  "5207": {
+    "name": "Amplified Predation",
+    "description": "DMG +5% (+5%) per #{PREDATOR} stack"
+  },
+  "5208": {
+    "name": "ATK SPD Up %",
+    "description": "Dice Bullet ATK SPD +5% (+0.4%)"
+  },
+  "5209": {
+    "name": "Decay Boost % Up",
+    "description": "#{DECAY} DMG Boost +10% (+0.4%)"
+  },
+  "5210": {
+    "name": "Distortion Slow",
+    "description": "Distortion Base SPD Down Effect +10% (+0.4%)"
+  },
+  "5301": {
+    "name": "Profound Solitude",
+    "description": "Doubles the #{ALONE} Buff when all 8 surrounding tiles are empty"
+  },
+  "5302": {
+    "name": "Terror Range Boost",
+    "description": "#{STUN} Range +30% (+%)"
+  },
+  "5303": {
+    "name": "Bloodthirst",
+    "description": "#{TYRANT} Skill Cooldown --3 sec"
+  },
+  "5304": {
+    "name": "Harvest",
+    "description": "Monsters defeated by #{DOOM} grant 3x bonus SP"
+  },
+  "5305": {
+    "name": "Failed Absorption",
+    "description": "#{FAILURE} Dot Count is included in the total #{MUTATION} Dot Count"
+  },
+  "5306": {
+    "name": "Weakened Greed",
+    "description": "Reduces #{TRANSFER} HP by 50%"
+  },
+  "5307": {
+    "name": "Chain Predation",
+    "description": "When gaining #{PREDATOR}, 30% chance to gain 2 additional stacks"
+  },
+  "5308": {
+    "name": "Void Harvest",
+    "description": "Gain 1.2x SP when instantly defeating a monster"
+  },
+  "5309": {
+    "name": "Corrosive Pool",
+    "description": "Periodically creates a Corrosive Pool that inflicts #{DECAY} on passing monsters"
+  },
+  "5310": {
+    "name": "Amplified Distortion",
+    "description": "Skill DMG +150% to Monsters on #{WEB}"
+  },
+  "5401": {
+    "name": "Power of Solitude",
+    "description": "DMG +30% per empty tile on the field"
+  },
+  "5402": {
+    "name": "Lingering Terror",
+    "description": "Attack Count required to activate #{STUN} --10"
+  },
+  "5403": {
+    "name": "Contempt for the Weak",
+    "description": "Each time a Tyrant Dice removes another Tyrant Dice, DMG Up (max  stacks)"
+  },
+  "5404": {
+    "name": "Defy Fate",
+    "description": "After #{DOOM} activates, 30% chance to transform the dice without reducing its dot count"
+  },
+  "5405": {
+    "name": "Spreading Mutation",
+    "description": "When #{MUTATION} appears, 50% chance to change 1 lowest-Dot #{FAILURE} Dice on the field into #{MUTATION}"
+  },
+  "5406": {
+    "name": "Pot of Greed",
+    "description": "On merge, 100% chance to summon 2x #{TRANSFER}"
+  },
+  "5407": {
+    "name": "Devour the Weak",
+    "description": "Instantly devours #{NORMAL_MONSTER} at 5% HP or lower"
+  },
+  "5408": {
+    "name": "Death Scythe",
+    "description": "Insta-Kill Chance: #{SPEED_MONSTER} 10% / #{BIG_MONSTER} 3%"
+  },
+  "5409": {
+    "name": "Boss Decay Boost",
+    "description": "DMG Boost from #{DECAY} is doubled against #{BOSS_MONSTER}"
+  },
+  "5410": {
+    "name": "Infinite Distortion",
+    "description": "On Merge, gain 1~3 stacks"
+  }
+}

@@ -137,3 +137,13 @@ describe('1002 hiddenByFilter 真實資料驗算', () => {
     expect(hidden.length).toBe(3);
   });
 });
+
+describe('搜尋不分大小寫', () => {
+  it('英文版的小寫查詢找得到大寫開頭的名稱', async () => {
+    const { matchesFilter, emptyState } = await import('../../src/lib/filter');
+    const node = { id: '1001', branch: 'nature', type: 'dice', name: 'Fire', description: 'Deals Damage', keywords: ['Burn'] } as never;
+    for (const query of ['fire', 'damage', 'burn', 'FIRE']) {
+      expect(matchesFilter(node, { ...emptyState(), query }), query).toBe(true);
+    }
+  });
+});

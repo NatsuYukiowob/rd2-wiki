@@ -13,7 +13,9 @@ import { buildAdjacency, findRoots } from '../src/lib/graph.js';
 import { isGlossaryAlias } from '../src/lib/types.js';
 import { textColor } from '../src/lib/glossary-groups.js';
 import type { Branch, Edge, GlossaryDisplay, GlossaryRecord, TreeData, TreeNode, UnlockVia, UpgradeCostTable } from '../src/lib/types.js';
-import { encodeTree, encodeTreeText } from '../src/lib/tree-wire.js';
+import { encodeTree, encodeTreeNames, encodeTreeText } from '../src/lib/tree-wire.js';
+import { localizeTree, type TreeLocale } from '../src/lib/localize-tree.js';
+import { readLocales } from './lib/locales.js';
 
 interface BuildOpts {
   /** `data/keywords.json` 的內容：key ＝不含 `#` 的詞，同時是規則 8 的白名單與玩家看的解釋。 */
@@ -298,6 +300,19 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   writeFileSync('src/generated/tree.json', json);
   const textJson = JSON.stringify(encodeTreeText(data));
   writeFileSync('src/generated/tree-text.json', textJson);
+
+  // 譯文頁的兩包（`src/generated/<語言>/`）：名稱層內嵌進譯文頁的 HTML、文字包照繁中那樣晚一拍載。
+  // 樹的結構與計算欄位不分語言，tree.json 只有一份。缺譯不擋建置（站台退回繁中），清單印在這裡。
+  for (const [lang, files] of Object.entries(readLocales('data/locales'))) {
+    const locale: TreeLocale = { nodes: (files.nodes ?? {}) as TreeLocale['nodes'], keywords: (files.keywords ?? {}) as TreeLocale['keywords'] };
+    const { data: localized, missing } = localizeTree(data, keywords, locale);
+    mkdirSync(`src/generated/${lang}`, { recursive: true });
+    writeFileSync(`src/generated/${lang}/tree-names.json`, JSON.stringify(encodeTreeNames(localized)));
+    writeFileSync(`src/generated/${lang}/tree-text.json`, JSON.stringify(encodeTreeText(localized)));
+    console.log(missing.length === 0
+      ? `譯文 ${lang}：骰子樹沒有缺譯`
+      : `⚠️ 譯文 ${lang}：${missing.length} 處沒有譯文、顯示繁中：${missing.slice(0, 20).join('、')}${missing.length > 20 ? '…' : ''}`);
+  }
 
   console.log(`tree.json ${(Buffer.byteLength(json) / 1024).toFixed(1)} KB, sprite ${(sprite.length / 1024).toFixed(0)} KB`);
   console.log(`tree-text.json gzip ${(gzipSync(Buffer.from(textJson)).length / 1024).toFixed(1)} KB（不計入預算）`);

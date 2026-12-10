@@ -27,7 +27,7 @@ export function emptyState(): FilterState {
  * 打不到會以為站台壞掉或資料不全，所以在比對前就正規化，不要求玩家打對字）。
  */
 export function normalizeQuery(q: string): string {
-  return q.trim().replaceAll('混沌', '渾沌');
+  return q.trim().replaceAll('混沌', '渾沌').toLowerCase();
 }
 
 /**
@@ -48,9 +48,11 @@ export function matchesFilter(node: TreeNode, state: FilterState): boolean {
   if (q === '') return true;
   // 覺醒文字也算——它跟描述一樣顯示在面板上，「搜尋看得到的字卻搜不到」是使用者最難自己
   // 想通的那種失敗（例如搜「冰柱」只有冰骰子的覺醒提到）。
-  return node.name.includes(q) || node.description.includes(q)
-    || (node.awakening ?? '').includes(q)
-    || node.keywords.some(k => k.includes(q));
+  // 不分大小寫（英文版的 `fire` 要找得到 `Fire Dice`）：查詢在 normalizeQuery() 轉過，這裡轉被比對的一邊。
+  const has = (s: string) => s.toLowerCase().includes(q);
+  return has(node.name) || has(node.description)
+    || has(node.awakening ?? '')
+    || node.keywords.some(has);
 }
 
 /**

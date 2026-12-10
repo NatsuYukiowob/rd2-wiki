@@ -2,7 +2,7 @@
 // 為什麼要這一層：TreeData 是資料正本的形狀（成本、解鎖方式……），畫布關心的是幾何與樣式；
 // 兩者混在一起會讓渲染迴圈每幀重算 formatUnlockVia／sprite 查表這些不變的東西。
 import { formatUnlockVia } from '../format.js';
-import { TYPE_ZH } from '../labels.js';
+import { t, type Lang } from '../i18n.js';
 import type { Branch, NodeType, Shape, TreeData } from '../types.js';
 
 export interface SceneNode {
@@ -20,13 +20,13 @@ export interface Scene {
 }
 
 /** 把 TreeData 攤成畫圖紀錄。一次算完，之後每一幀都只讀這份，不再碰 TreeData。 */
-export function buildScene(data: TreeData): Scene {
+export function buildScene(data: TreeData, lang: Lang = 'zh-Hant'): Scene {
   const nodes: SceneNode[] = data.nodes.map(n => ({
     id: n.id, x: n.x, y: n.y, w: n.size[0], h: n.size[1], shape: n.shape, type: n.type, branch: n.branch,
     icon: n.icon, cell: data.meta.sprite.index[n.icon] ?? null,
     label: n.label, labelAlways: n.type === 'dice' || n.type === 'support',
     // aria-label 用中文類型字：英文代碼會被逐字母唸出來。
-    ariaLabel: `${n.name}，${TYPE_ZH[n.type]}，${formatUnlockVia(n)}`,
+    ariaLabel: [n.name, t(lang, `type.${n.type}`), formatUnlockVia(n, lang)].join(lang === 'zh-Hant' ? '，' : ', '),
     bypassPrereq: n.bypassPrereq === true,
   }));
   const byId = new Map(nodes.map(n => [n.id, n]));
@@ -37,7 +37,8 @@ export function buildScene(data: TreeData): Scene {
   });
   const c = data.meta.center;
   const center: SceneCenter | null = c ? {
-    x: c.x, y: c.y, w: c.size[0], h: c.size[1], url: c.url, label: c.label, labelDy: c.labelDy,
+    // 樞紐標籤寫在正本 SVG 裡（繁中）；其他語言用同一個詞的譯文。
+    x: c.x, y: c.y, w: c.size[0], h: c.size[1], url: c.url, label: lang === 'zh-Hant' ? c.label : t(lang, 'tree.title'), labelDy: c.labelDy,
     links: c.links.map(id => byId.get(id)).filter((n): n is SceneNode => !!n).map(n => [n.x, n.y] as [number, number]),
   } : null;
   return {
