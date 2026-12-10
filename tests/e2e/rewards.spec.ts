@@ -7,6 +7,12 @@ import type { RewardCatalog } from '../../src/lib/types';
 // 每個分類頂端印「全部領完可獲得」的總量，門檻由小到大。
 const catalog = JSON.parse(readFileSync(new URL('../../data/rewards.json', import.meta.url), 'utf8')) as RewardCatalog;
 const activePanel = (page: Page) => page.locator('[data-reward-mode-panel]:visible');
+// 英文版 /en/rewards/ 是同一支頁面檔：名稱換字、版面相同，切換與對齊的測試兩個語言各跑一次。
+// 分類名稱直接讀譯文檔（Playwright 這邊 import 不了會 import JSON 的 rewards-i18n）。
+const enRewards = JSON.parse(readFileSync(new URL('../../data/locales/en/rewards.json', import.meta.url), 'utf8')) as Record<string, { name?: string }>;
+const modeIds = [...catalog.modes.map(mode => mode.id), catalog.repeatable!.id];
+const zhNames = [...catalog.modes.map(mode => mode.name), catalog.repeatable!.name];
+const PAGES = [['/rewards', zhNames], ['/en/rewards/', modeIds.map(id => enRewards[id]!.name!)]] as const;
 
 async function selectMode(page: Page, id: string) {
   const selector = page.locator('[data-reward-mode-select]');
@@ -15,16 +21,15 @@ async function selectMode(page: Page, id: string) {
   await expect(page.locator('[data-rewards-page]')).toHaveAttribute('data-active-mode', id);
 }
 
-test('RW1. 七個分類都切得到，每頁只顯示自己的面板；整頁沒有任何輸入元件、不寫 storage', { tag: '@mobile' }, async ({ page, isMobile }) => {
-  await page.goto('/rewards');
-  const names = [...catalog.modes.map(mode => mode.name), catalog.repeatable!.name];
+for (const [path, names] of PAGES) test(`RW1. 七個分類都切得到，每頁只顯示自己的面板；整頁沒有任何輸入元件、不寫 storage（${path}）`, { tag: '@mobile' }, async ({ page, isMobile }) => {
+  await page.goto(path);
   await expect(page.locator('[data-reward-mode-select] option')).toHaveText(names);
   await expect(page.locator('[data-reward-mode-option]')).toHaveText(names);
   await expect(page.locator(isMobile ? '.reward-mode-nav' : '[data-reward-mode-select]')).toBeHidden();
-  for (const mode of [...catalog.modes, catalog.repeatable!]) {
-    await selectMode(page, mode.id);
+  for (const [i, id] of modeIds.entries()) {
+    await selectMode(page, id);
     await expect(page.locator('[data-reward-mode-panel]:visible')).toHaveCount(1);
-    await expect(activePanel(page).locator('.reward-mode-heading h2')).toHaveText(mode.name);
+    await expect(activePanel(page).locator('.reward-mode-heading h2')).toHaveText(names[i]!);
   }
   await expect(page.locator('main input, main textarea, main dialog')).toHaveCount(0);
   expect(await page.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('rd2-rewards')))).toEqual([]);
@@ -134,8 +139,8 @@ test('RW7. 鯊魚造型及三種表情使用正式完整圖片，總計也帶圖
   }
 });
 
-test('RW8. 表頭與資料列同欄對齊、列高一致，窄螢幕不橫向溢出', { tag: '@mobile' }, async ({ page, isMobile }, testInfo) => {
-  await page.goto('/rewards');
+for (const [path] of PAGES) test(`RW8. 表頭與資料列同欄對齊、列高一致，窄螢幕不橫向溢出（${path}）`, { tag: '@mobile' }, async ({ page, isMobile }, testInfo) => {
+  await page.goto(path);
   for (const width of isMobile ? [412, 360] : [1280]) {
     await page.setViewportSize({ width, height: 800 });
     for (const mode of catalog.modes) {

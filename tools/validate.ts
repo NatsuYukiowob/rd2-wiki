@@ -25,8 +25,9 @@ import { OFFGAME_TARGETS, ROW_TARGETS } from '../src/lib/offgame.js';
 import { EVENT_ICON_KINDS } from '../src/lib/events.js';
 import { RELIC_GOODS, relicUnit } from '../src/lib/relic.js';
 import { RELIC_DICT, unitLabel } from '../src/lib/relic-i18n.js';
+import { REWARD_CURRENCY_KEY, TIER_ALT_FIELD, allRewardGrants, rewardTextSlots, type RewardTextSlot } from '../src/lib/rewards-i18n.js';
 import type { Lang } from '../src/lib/i18n.js';
-import type { DiceStat, Edge, GlossaryRecord, Growth, UnlockVia, UpgradeCostTable, UpgradeTier } from '../src/lib/types.js';
+import type { DiceStat, Edge, GlossaryRecord, Growth, RewardCatalog, UnlockVia, UpgradeCostTable, UpgradeTier } from '../src/lib/types.js';
 
 /**
  * 資料樹的預期根節點（各分支的第一個骰子）。
@@ -650,6 +651,11 @@ export interface ValidateOpts {
   relicCrystal: unknown;
   /** `data/seasons.json` 的內容。沒有時傳 `null`（規則 34 只警告）。 */
   seasons: unknown;
+  /**
+   * `data/rewards.json` 的內容。獎勵本身**沒有 validate 規則**（`tests/data/rewards.test.ts` 守），這裡只給規則 35(h)
+   * 對譯文的鍵；沒有時傳 `null`（35(h) 不看）。
+   */
+  rewards: unknown;
   /**
    * `data/offgame-effects.json`：骰子樹符文／玩家被動對 /board 數值卡片的語意（規則 28）。
    * 型別刻意用 `unknown`（同 `diceStats`／`prereqRanks`）：規則 28 要擋的正是不合法的那些。
@@ -2853,6 +2859,44 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
         }
       }
     }
+    // (h) 獎勵（`/rewards`）：鍵是 `data/rewards.json` 裡的 id（`rewardTextSlots()` 列出的模式、任務、成就群組、段落、收藏品 `itemId`），
+    // 欄位只准繁中那一筆有字的；另有保留鍵 `currencies`（貨幣種類 → 名稱，種類要是資料裡真的發的）。
+    // 段落圖的 alt 寫成一個帶 `{n}` 的樣板（`tierAlt`，頁面代入連勝數）。
+    if (files.rewards != null && opts.rewards != null) {
+      const file = files.rewards;
+      let slots: RewardTextSlot[] | null = null;
+      try { slots = rewardTextSlots(opts.rewards as RewardCatalog); } catch {
+        push('規則 35(h): data/rewards.json 的形狀讀不出可翻的欄位（獎勵資料本身由 tests/data/rewards.test.ts 守）');
+      }
+      if (!isPlainObject(file)) push(`規則 35(a): ${dir}/rewards.json 必須是 { id: {…} }`);
+      else if (slots) {
+        const byId = new Map(slots.map(sl => [sl.id, sl.fields]));
+        const kinds = new Set(allRewardGrants(opts.rewards as RewardCatalog).flatMap(g => (g.type === 'currency' ? [g.kind] : [])));
+        for (const [id, rec] of Object.entries(file)) {
+          const at = `${dir}/rewards.json 的 ${id}`;
+          if (id === REWARD_CURRENCY_KEY) {
+            if (!isPlainObject(rec)) { push(`規則 35(h): ${at} 必須是 { 貨幣種類: 名稱 }`); continue; }
+            for (const [kind, v] of Object.entries(rec)) {
+              if (!kinds.has(kind)) push(`規則 35(h): ${at} 的 ${kind} 不是 data/rewards.json 發的貨幣`);
+              else checkLocaleText(`規則 35(h): ${at} 的 ${kind}`, v);
+            }
+            continue;
+          }
+          const zh = byId.get(id);
+          if (!zh) { push(`規則 35(h): ${at} 不是 data/rewards.json 裡可以翻的 id`); continue; }
+          if (!isPlainObject(rec)) { push(`規則 35(h): ${at} 必須是物件`); continue; }
+          for (const [key, v] of Object.entries(rec)) {
+            if (!(key in zh)) { push(`規則 35(h): ${at} 有繁中那一筆沒有的欄位 ${JSON.stringify(key)}`); continue; }
+            if (key === TIER_ALT_FIELD) {
+              if (typeof v !== 'string' || !v.includes('{n}')) { push(`規則 35(h): ${at} 的 ${key} 要是帶 {n}（連勝數）的樣板`); continue; }
+              checkLocaleText(`規則 35(h): ${at} 的 ${key}`, v.replaceAll('{n}', 'N'));
+            } else {
+              checkLocaleText(`規則 35(h): ${at} 的 ${key}`, v);
+            }
+          }
+        }
+      }
+    }
   }
 
   return { errors, warnings };
@@ -2919,6 +2963,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     relicLevels: readDataFile('data/relic-levels.json', true),
     relicCrystal: readDataFile('data/relic-crystal.json', true),
     seasons: readDataFile('data/seasons.json', true),
+    rewards: readDataFile('data/rewards.json', true),
     offgameEffects: readDataFile('data/offgame-effects.json', true),
     events: readDataFile('data/events.json', true),
     eventShotsDir: 'public/events',

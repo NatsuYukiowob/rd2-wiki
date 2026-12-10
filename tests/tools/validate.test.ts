@@ -38,13 +38,14 @@ const relicIconsDir = 'data/relic-icons';
 const relicLevels: unknown = JSON.parse(readFileSync('data/relic-levels.json', 'utf8'));
 const relicCrystal: unknown = JSON.parse(readFileSync('data/relic-crystal.json', 'utf8'));
 const seasons: unknown = JSON.parse(readFileSync('data/seasons.json', 'utf8'));
+const rewards: unknown = JSON.parse(readFileSync('data/rewards.json', 'utf8'));
 const events: unknown = JSON.parse(readFileSync('data/events.json', 'utf8'));
 const eventShotsDir = 'public/events';
 const opts = {
   keywords, nodeText, upgradeCostTable, maxLevelOfficial, unlockExceptions, changelog, iconsDir, dataDir,
   boardIcons, boardIconsDir, dice3Icons, dice3IconsDir, passiveUpgradeCost, diceStats,
   tactics, tacticIconsDir, boss, bossIconsDir, prereqRanks, riftShop, riftShopIconsDir, offgameEffects,
-  events, eventShotsDir, relics, relicIconsDir, relicLevels, relicCrystal, seasons,
+  events, eventShotsDir, relics, relicIconsDir, relicLevels, relicCrystal, seasons, rewards,
   locales: readLocales('data/locales'),
 };
 
@@ -2671,6 +2672,32 @@ describe('規則 35：譯文', () => {
       const r = real('relics');
       const sec = (relics as { id: string; effect: string }[]).find(x => /\{0\}秒/.test(x.effect))!.id;
       expect(err35('relics', { ...r, [sec]: { ...r[sec], effect: 'Supporter Cooldown -{0}%' } })).toEqual([expect.stringMatching(new RegExp(`35\\(g\\).*relics\\.json 的 ${sec} 的 effect 裡 \\{0\\} 後面要接單位「s」`))]);
+    });
+  });
+
+  describe('(h) rewards.json', () => {
+    const err35 = (file: unknown) => withEn({ rewards: file }).errors.filter(e => /規則 35/.test(e));
+    const real = () => structuredClone(en.rewards) as Record<string, Record<string, string>>;
+    it('真實譯文通過；缺譯不報；沒有 rewards.json 時不看', () => {
+      expect(err35(real())).toEqual([]);
+      const { 'raid-normal': _m, ...rest } = real();
+      expect(err35(rest)).toEqual([]);
+      const noData = validate(svg, { ...opts, rewards: null, locales: { en: { ...structuredClone(en), rewards: { nope: { name: 'x' } } } } });
+      expect(noData.errors.filter(e => /規則 35/.test(e))).toEqual([]);
+    });
+    it('id 不存在、欄位繁中沒有、形狀不對會被擋', () => {
+      expect(err35([]).some(e => /35\(a\).*rewards\.json 必須是/.test(e))).toBe(true);
+      expect(err35({ ...real(), 'no-such-id': { name: 'X' } }).some(e => /35\(h\).*no-such-id 不是/.test(e))).toBe(true);
+      // 任務只有 name；門檻名稱只在模式上。
+      expect(err35({ ...real(), 'journey-7day-task-5': { requirementLabel: 'X' } }).some(e => /35\(h\).*沒有的欄位 "requirementLabel"/.test(e))).toBe(true);
+      expect(err35({ ...real(), 'raid-normal': 'Raid' }).some(e => /35\(h\).*raid-normal 必須是物件/.test(e))).toBe(true);
+    });
+    it('貨幣名稱：種類要是資料裡發的；圖的 alt 樣板要帶 {n}；不留樣板佔位', () => {
+      const f = real();
+      expect(err35({ ...f, currencies: { ...f['currencies'], solar: 'Solar Core' } }).some(e => /35\(h\).*solar 不是 data\/rewards\.json 發的貨幣/.test(e))).toBe(true);
+      expect(err35({ ...f, 'arena-streak': { ...f['arena-streak'], tierAlt: 'piggy bank' } }).some(e => /35\(h\).*tierAlt 要是帶 \{n\}/.test(e))).toBe(true);
+      expect(err35({ ...f, 'journey-7day-task-5': { name: 'Log in {0}' } }).some(e => /35\(h\).*留有樣板佔位/.test(e))).toBe(true);
+      expect(err35({ ...f, currencies: { ...f['currencies'], gold: '' } }).some(e => /35\(h\).*gold 必須是非空字串/.test(e))).toBe(true);
     });
   });
 

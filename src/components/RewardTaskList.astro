@@ -1,13 +1,15 @@
 ---
+import type { Lang } from '../lib/i18n';
+import { tw } from '../lib/rewards-i18n';
 import type { RewardTask } from '../lib/types';
-interface Props { tasks: RewardTask[] }
-const { tasks } = Astro.props;
+interface Props { tasks: RewardTask[]; lang?: Lang }
+const { tasks, lang = 'zh-Hant' } = Astro.props;
 ---
 <ul class="reward-task-list">
   {tasks.map(task => (
     <li data-reward-task>
       <span>{task.name} <small>×{task.requirement.toLocaleString('en-US')}</small></span>
-      <strong>{task.points.toLocaleString('en-US')} 點</strong>
+      <strong>{tw(lang, 'points', { n: task.points.toLocaleString('en-US') })}</strong>
     </li>
   ))}
 </ul>

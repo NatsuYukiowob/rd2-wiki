@@ -1,0 +1,570 @@
+{
+  "raid-normal": {
+    "name": "Raid (Normal)",
+    "requirementLabel": "Total kills"
+  },
+  "raid-hard": {
+    "name": "Raid (Hard)",
+    "requirementLabel": "Total kills"
+  },
+  "arena-pass": {
+    "name": "Arena Pass",
+    "requirementLabel": "Total points"
+  },
+  "journey-7day": {
+    "name": "7-Day Journey",
+    "requirementLabel": "Total points"
+  },
+  "hunt-event": {
+    "name": "Hunt Event",
+    "requirementLabel": "Total points"
+  },
+  "achievements": {
+    "name": "Achievement"
+  },
+  "journey-7day-task-5": {
+    "name": "Login"
+  },
+  "journey-7day-task-6": {
+    "name": "Summon Dice"
+  },
+  "journey-7day-task-7": {
+    "name": "Merge Dice"
+  },
+  "journey-7day-task-8": {
+    "name": "Dice Power-Up"
+  },
+  "journey-7day-task-9": {
+    "name": "Unlock a Dice Node"
+  },
+  "journey-7day-task-10": {
+    "name": "Login"
+  },
+  "journey-7day-task-11": {
+    "name": "Play Arena"
+  },
+  "journey-7day-task-12": {
+    "name": "Achieve Node Lv. 20"
+  },
+  "journey-7day-task-13": {
+    "name": "Unlock Dice Trait Node"
+  },
+  "journey-7day-task-14": {
+    "name": "Use Dice Core"
+  },
+  "journey-7day-task-15": {
+    "name": "Defeat Normal Monsters"
+  },
+  "journey-7day-task-16": {
+    "name": "Win Arena"
+  },
+  "journey-7day-task-17": {
+    "name": "Defeat Bosses"
+  },
+  "journey-7day-task-18": {
+    "name": "Merge Dice"
+  },
+  "journey-7day-task-19": {
+    "name": "Unlock Dice Nodes"
+  },
+  "journey-7day-task-20": {
+    "name": "Login"
+  },
+  "journey-7day-task-21": {
+    "name": "Play Co-op Mode"
+  },
+  "journey-7day-task-22": {
+    "name": "Defeat Monsters in Co-op"
+  },
+  "journey-7day-task-23": {
+    "name": "Reach Dice Power-Up Lv. 8"
+  },
+  "journey-7day-task-24": {
+    "name": "Unlock Trait/Passive Nodes"
+  },
+  "journey-7day-task-25": {
+    "name": "Activate Tactical Effect"
+  },
+  "journey-7day-task-26": {
+    "name": "Defeat a Boss in Arena"
+  },
+  "journey-7day-task-27": {
+    "name": "Place 10x 3-dot dice on the field"
+  },
+  "journey-7day-task-28": {
+    "name": "SP Golem Hunt"
+  },
+  "journey-7day-task-29": {
+    "name": "Unlock Dice Nodes"
+  },
+  "journey-7day-task-30": {
+    "name": "Create a 4-dot dice"
+  },
+  "journey-7day-task-31": {
+    "name": "Reach a Co-op Best Kill Count"
+  },
+  "journey-7day-task-32": {
+    "name": "Play Arena"
+  },
+  "journey-7day-task-33": {
+    "name": "Play PvP/Co-op"
+  },
+  "journey-7day-task-34": {
+    "name": "Defeat Bosses"
+  },
+  "journey-7day-task-35": {
+    "name": "Login"
+  },
+  "journey-7day-task-36": {
+    "name": "Achieve Win Streak in Arena"
+  },
+  "journey-7day-task-37": {
+    "name": "Create a 7-dot dice"
+  },
+  "journey-7day-task-38": {
+    "name": "Reach Dice Power-Up Lv. 12"
+  },
+  "journey-7day-task-39": {
+    "name": "Unlock Dice Nodes"
+  },
+  "hunt-event-task-50": {
+    "name": "Log In"
+  },
+  "hunt-event-task-51": {
+    "name": "Summon Dice"
+  },
+  "hunt-event-task-52": {
+    "name": "Defeat Normal Monsters"
+  },
+  "hunt-event-task-53": {
+    "name": "Unlock Dice Nodes"
+  },
+  "hunt-event-task-54": {
+    "name": "Merge Dice"
+  },
+  "hunt-event-task-55": {
+    "name": "Log In"
+  },
+  "hunt-event-task-56": {
+    "name": "Play Arena"
+  },
+  "hunt-event-task-57": {
+    "name": "Power Up Dice"
+  },
+  "hunt-event-task-58": {
+    "name": "Use Dice Cores"
+  },
+  "hunt-event-task-59": {
+    "name": "Defeat Boss Monsters"
+  },
+  "hunt-event-task-60": {
+    "name": "Play Co-op"
+  },
+  "hunt-event-task-61": {
+    "name": "Merge Dice"
+  },
+  "hunt-event-task-62": {
+    "name": "Reach Node Lv. 20"
+  },
+  "hunt-event-task-63": {
+    "name": "Unlock Dice Trait Nodes"
+  },
+  "hunt-event-task-64": {
+    "name": "Defeat Monsters in Co-op"
+  },
+  "hunt-event-task-65": {
+    "name": "Log In"
+  },
+  "hunt-event-task-66": {
+    "name": "Win Arena"
+  },
+  "hunt-event-task-67": {
+    "name": "Summon a 7-Dot Dice"
+  },
+  "hunt-event-task-68": {
+    "name": "Power Up Dice to Lv. 12"
+  },
+  "hunt-event-task-69": {
+    "name": "Unlock Dice Nodes"
+  },
+  "hunt-event-task-70": {
+    "name": "Activate Tactical Effect"
+  },
+  "hunt-event-task-71": {
+    "name": "Defeat SP Golems"
+  },
+  "hunt-event-task-72": {
+    "name": "Summon Dice"
+  },
+  "hunt-event-task-73": {
+    "name": "Defeat Bosses in Arena"
+  },
+  "hunt-event-task-74": {
+    "name": "Merge Dice"
+  },
+  "hunt-event-task-75": {
+    "name": "Log In"
+  },
+  "hunt-event-task-76": {
+    "name": "Reach a Co-op Best Kill Count"
+  },
+  "hunt-event-task-77": {
+    "name": "Play Arena"
+  },
+  "hunt-event-task-78": {
+    "name": "Play PvP/Co-op"
+  },
+  "hunt-event-task-79": {
+    "name": "Defeat Boss Monsters"
+  },
+  "hunt-event-task-80": {
+    "name": "Log In"
+  },
+  "hunt-event-task-81": {
+    "name": "Achieve Win Streak in Arena"
+  },
+  "hunt-event-task-82": {
+    "name": "Summon a 7-Dot Dice"
+  },
+  "hunt-event-task-83": {
+    "name": "Power Up Dice to Lv. 14"
+  },
+  "hunt-event-task-84": {
+    "name": "Win Arena"
+  },
+  "hunt-event-task-85": {
+    "name": "Log In"
+  },
+  "hunt-event-task-86": {
+    "name": "[Hard] Defeat Normal Monsters"
+  },
+  "hunt-event-task-87": {
+    "name": "Total Raid Coins Collected"
+  },
+  "hunt-event-task-88": {
+    "name": "Purchase Normal Rift Effects"
+  },
+  "hunt-event-task-89": {
+    "name": "Merge Dice"
+  },
+  "hunt-event-task-90": {
+    "name": "Play Arena"
+  },
+  "hunt-event-task-91": {
+    "name": "Defeat SP Golems"
+  },
+  "hunt-event-task-92": {
+    "name": "Purchase Rare Rift Effects"
+  },
+  "hunt-event-task-93": {
+    "name": "Use Dice Cores"
+  },
+  "hunt-event-task-94": {
+    "name": "Summon Dice"
+  },
+  "hunt-event-task-95": {
+    "name": "Log In"
+  },
+  "hunt-event-task-96": {
+    "name": "Unlock Transcended Dice"
+  },
+  "hunt-event-task-97": {
+    "name": "[Hard] Defeat Boss Monsters"
+  },
+  "hunt-event-task-98": {
+    "name": "Total Raid Coins Collected"
+  },
+  "hunt-event-task-99": {
+    "name": "[Hard] Reach a New Kill Record"
+  },
+  "hunt-event-task-100": {
+    "name": "[Hard] Defeat Normal Monsters"
+  },
+  "hunt-event-task-101": {
+    "name": "Purchase Normal Rift Effects"
+  },
+  "hunt-event-task-102": {
+    "name": "Purchase Rift Effects"
+  },
+  "hunt-event-task-103": {
+    "name": "Summon Dice"
+  },
+  "hunt-event-task-104": {
+    "name": "Win Arena"
+  },
+  "hunt-event-task-105": {
+    "name": "Log In"
+  },
+  "hunt-event-task-106": {
+    "name": "Merge Dice"
+  },
+  "hunt-event-task-107": {
+    "name": "Summon a 7-Dot Dice"
+  },
+  "hunt-event-task-108": {
+    "name": "Purchase Legendary Rift Effects"
+  },
+  "hunt-event-task-109": {
+    "name": "Defeat SP Golems"
+  },
+  "hunt-event-task-110": {
+    "name": "Merge Dice"
+  },
+  "hunt-event-task-111": {
+    "name": "[Hard] Defeat Boss Monsters"
+  },
+  "hunt-event-task-112": {
+    "name": "Total Raid Coins Collected"
+  },
+  "hunt-event-task-113": {
+    "name": "Purchase Rare Rift Effects"
+  },
+  "hunt-event-task-114": {
+    "name": "[Hard] Play Co-op Mode"
+  },
+  "hunt-event-task-115": {
+    "name": "Log In"
+  },
+  "hunt-event-task-116": {
+    "name": "Activate Tactical Effect"
+  },
+  "hunt-event-task-117": {
+    "name": "[Hard] Defeat Normal Monsters"
+  },
+  "hunt-event-task-118": {
+    "name": "Purchase Legendary Rift Effects"
+  },
+  "hunt-event-task-119": {
+    "name": "[Hard] Reach a New Kill Record"
+  },
+  "daily-task-139": {
+    "name": "Login"
+  },
+  "daily-task-140": {
+    "name": "Play Co-op Mode"
+  },
+  "daily-task-141": {
+    "name": "Merge Dice"
+  },
+  "daily-task-142": {
+    "name": "Defeat Normal Monsters"
+  },
+  "daily-task-143": {
+    "name": "Defeat Bosses"
+  },
+  "daily-task-144": {
+    "name": "SP Golem Hunt"
+  },
+  "daily-task-145": {
+    "name": "Use Emotes"
+  },
+  "daily-task-146": {
+    "name": "Play Arena"
+  },
+  "召喚骰子": {
+    "name": "Dice Summon"
+  },
+  "合成骰子": {
+    "name": "Dice Merge"
+  },
+  "強化骰子": {
+    "name": "Dice Power-Up"
+  },
+  "狩獵SP魔像": {
+    "name": "SP Golem Hunt"
+  },
+  "參加競技場": {
+    "name": "Play Arena"
+  },
+  "體驗戰術效果": {
+    "name": "Try Tactical Effect"
+  },
+  "達成【一般】難度合作擊殺怪物數": {
+    "name": "[Normal] Co-op Monster Kill"
+  },
+  "達成競技場3連勝": {
+    "name": "3-Win Streak in Arena"
+  },
+  "達成競技場4連勝": {
+    "name": "4-Win Streak in Arena"
+  },
+  "達成競技場5連勝": {
+    "name": "5-Win Streak in Arena"
+  },
+  "擊殺首領": {
+    "name": "Boss Kill"
+  },
+  "擊殺蛇王首領": {
+    "name": "Defeat: Boss Snake"
+  },
+  "擊殺騎士首領": {
+    "name": "Defeat: Boss Knight"
+  },
+  "擊殺軟泥怪首領": {
+    "name": "Defeat: Boss Sludge"
+  },
+  "擊殺極速狂影首領": {
+    "name": "Defeat: Boss Speed Pixie"
+  },
+  "擊殺熵魔首領": {
+    "name": "Defeeat: Boss Entropy"
+  },
+  "擊殺掠奪者首領": {
+    "name": "Defeat: Boss Snatcher"
+  },
+  "擊殺熔岩巨獸首領": {
+    "name": "Defeat: Boss Volcano"
+  },
+  "擊殺時空魔靈首領": {
+    "name": "Defeat: Boss Paradox"
+  },
+  "擊殺史萊姆首領": {
+    "name": "Defeat: Boss Slime"
+  },
+  "擊殺小丑首領": {
+    "name": "Defeat: Boss Joker"
+  },
+  "於任意模式擊殺怪物": {
+    "name": "Monster Kill (Any Mode)"
+  },
+  "達成【困難】難度合作擊殺怪物數": {
+    "name": "[Hard] Co-op Monster Kill"
+  },
+  "累積獲得討伐硬幣": {
+    "name": "Total Raid Coins Collected"
+  },
+  "累積購買裂縫效果": {
+    "name": "Total Rift Effects Purchased"
+  },
+  "累積購買一般階級裂縫效果": {
+    "name": "Total Normal Rift Effects Purchased"
+  },
+  "累積購買稀有階級裂縫效果": {
+    "name": "Total Rare Rift Effects Purchased"
+  },
+  "累積購買傳說階級裂縫效果": {
+    "name": "Total Legendary Rift Effects Purchased"
+  },
+  "累積持有超越骰子": {
+    "name": "Total Mythic Dice Owned"
+  },
+  "超越骰子特性節點排位總和": {
+    "name": "Total Mythic Dice Trait Node Rank"
+  },
+  "擊殺皇家騎士": {
+    "name": "Defeat Royal Knight"
+  },
+  "擊殺國王史萊姆": {
+    "name": "Defeat King Slime"
+  },
+  "擊殺深層軟泥怪": {
+    "name": "Defeat Deep Sludge"
+  },
+  "擊殺女王蛇": {
+    "name": "Defeat Queen Snake"
+  },
+  "擊殺幻影掠奪者": {
+    "name": "Defeat Phantom Snatcher"
+  },
+  "擊殺瘋狂小丑": {
+    "name": "Defeat Mad Joker"
+  },
+  "擊殺炙熱熔岩巨獸": {
+    "name": "Defeat Hot Volcano"
+  },
+  "擊殺疾風仙子": {
+    "name": "Defeat Quick Pixie"
+  },
+  "擊殺雷昂": {
+    "name": "Defeat Leon"
+  },
+  "repeatable": {
+    "name": "Repeatable Rewards"
+  },
+  "arena-streak": {
+    "title": "Arena Win Streak",
+    "metricLabel": "Win streak",
+    "note": "When a streak ends, you get the reward for the streak you reached. Tiers do not add up.",
+    "tierAlt": "{n}-win streak piggy bank"
+  },
+  "daily-points": {
+    "title": "Reward",
+    "metricLabel": "Total points",
+    "note": "The reward icons here are not identified yet; rewards follow the resource IDs and amounts in the source sheet."
+  },
+  "RAW:Profile_Banner_simple": {
+    "label": "Rookie Banner"
+  },
+  "RAW:Dice_Slow3": {
+    "label": "Greed Dice"
+  },
+  "RAW:Profile_Banner_spark": {
+    "label": "Veteran Banner"
+  },
+  "RAW:Profile_nature": {
+    "label": "Cheong"
+  },
+  "RAW:Profile_Banner_green": {
+    "label": "Green Banner"
+  },
+  "source:模式獎勵系統:44:13": {
+    "label": "STOP emote"
+  },
+  "RAW:Profile_engineering": {
+    "label": "Rick"
+  },
+  "RAW:Profile_Invader": {
+    "label": "Ian"
+  },
+  "source:模式獎勵系統:78:15": {
+    "label": "NO_SIGN emote"
+  },
+  "RAW:Profile_Magic": {
+    "label": "Echo"
+  },
+  "RAW:Profile_Banner_Hard_Clear": {
+    "label": "Master Banner"
+  },
+  "RAW:Dice_SPEEDGUN3": {
+    "label": "Void Dice"
+  },
+  "RAW:rd2_ui_profile_rank_base_bronze": {
+    "label": "Arena Bronze Icon"
+  },
+  "RAW:rd2_ui_profile_rank_border_bronze": {
+    "label": "Bronze Frame"
+  },
+  "RAW:rd2_ui_profile_rank_base_silver": {
+    "label": "Arena Silver Icon"
+  },
+  "RAW:rd2_ui_profile_rank_border_silver": {
+    "label": "Silver Frame"
+  },
+  "RAW:rd2_ui_profile_rank_base_gold": {
+    "label": "Arena Gold Icon"
+  },
+  "RAW:rd2_ui_profile_rank_border_gold": {
+    "label": "Gold Frame"
+  },
+  "RAW:profile_arena": {
+    "label": "King of the Arena"
+  },
+  "UNIQUE:Dice_BINGO3": {
+    "label": "Yin-Yang Dice"
+  },
+  "UNIQUE:target": {
+    "label": "target emote"
+  },
+  "UNIQUE:Dice_Predator3_skin1": {
+    "label": "Predator Dice Skin: Shark"
+  },
+  "currencies": {
+    "arenaTicket": "Arena Ticket",
+    "coopTicket": "Co-op Ticket",
+    "core": "Dice Core",
+    "gold": "Gold",
+    "luckyDiceTicket": "Lucky Dice Ticket",
+    "skinCoin": "Skin Coin",
+    "treeSeed": "Dice Tree Seed"
+  }
+}

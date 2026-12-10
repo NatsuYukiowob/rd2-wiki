@@ -17,6 +17,8 @@ import { encodeTree, encodeTreeNames, encodeTreeText } from '../src/lib/tree-wir
 import { localizeTree, type TreeLocale } from '../src/lib/localize-tree.js';
 import { readLocales } from './lib/locales.js';
 import { BATTLE_TEXT_FIELDS, RELIC_TEXT_FIELDS } from '../src/lib/tactics.js';
+import { REWARD_CURRENCY_KEY, allRewardGrants, rewardTextSlots } from '../src/lib/rewards-i18n.js';
+import type { RewardCatalog } from '../src/lib/types.js';
 
 interface BuildOpts {
   /** `data/keywords.json` 的內容：key ＝不含 `#` 的詞，同時是規則 8 的白名單與玩家看的解釋。 */
@@ -348,9 +350,18 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
         }
       }
     }
+    // /rewards（規則 35(h)）：rewardTextSlots() 列出的每一欄，加上發出去的每一種貨幣的名稱。
+    const rewards = JSON.parse(readFileSync('data/rewards.json', 'utf8')) as RewardCatalog;
+    const rloc = (files.rewards ?? {}) as Record<string, Record<string, unknown> | undefined>;
+    for (const slot of rewardTextSlots(rewards)) {
+      for (const k of Object.keys(slot.fields)) if (rloc[slot.id]?.[k] === undefined) battleMissing.push(`rewards/${slot.id}.${k}`);
+    }
+    for (const kind of new Set(allRewardGrants(rewards).flatMap(g => (g.type === 'currency' ? [g.kind] : [])))) {
+      if (rloc[REWARD_CURRENCY_KEY]?.[kind] === undefined) battleMissing.push(`rewards/${REWARD_CURRENCY_KEY}.${kind}`);
+    }
     console.log(battleMissing.length === 0
-      ? `譯文 ${lang}：戰術／怪物／裂縫商店／神器／賽季沒有缺譯`
-      : `⚠️ 譯文 ${lang}：戰術／怪物／裂縫商店／神器／賽季 ${battleMissing.length} 處沒有譯文、顯示繁中：${battleMissing.slice(0, 20).join('、')}${battleMissing.length > 20 ? '…' : ''}`);
+      ? `譯文 ${lang}：戰術／怪物／裂縫商店／神器／賽季／獎勵沒有缺譯`
+      : `⚠️ 譯文 ${lang}：戰術／怪物／裂縫商店／神器／賽季／獎勵 ${battleMissing.length} 處沒有譯文、顯示繁中：${battleMissing.slice(0, 20).join('、')}${battleMissing.length > 20 ? '…' : ''}`);
   }
 
   console.log(`tree.json ${(Buffer.byteLength(json) / 1024).toFixed(1)} KB, sprite ${(sprite.length / 1024).toFixed(0)} KB`);

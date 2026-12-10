@@ -368,3 +368,44 @@ test('EN21. 英文詞彙頁在 320／280 寬不橫捲', async ({ page }) => {
     expect(sw, `@${width}`).toBeLessThanOrEqual(iw!);
   }
 });
+
+const RW_EN = '/en/rewards/';
+
+test('EN22. /en/rewards/：lang、noindex；整頁（含收起的分類、aria-label、圖的 alt）沒有漢字；下拉裡的入口標成目前分頁', async ({ page }) => {
+  await page.goto(RW_EN);
+  await expect(page).toHaveTitle('Random Dice 2 wiki | Rewards');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  const text = await allText(page);
+  expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0]).toBeUndefined();
+  // allText 不讀 alt：這頁有資料來的 alt（連勝撲滿的圖）。
+  const alts = await page.locator('main img[alt]').evaluateAll(imgs => imgs.map(i => i.getAttribute('alt') ?? ''));
+  expect(alts.filter(a => a !== '').length).toBeGreaterThan(0);
+  expect(alts.filter(a => HAN.test(a))).toEqual([]);
+  const link = page.locator('#site-nav .nav-menu-items a:text-is("Rewards")');
+  await expect(link).toHaveAttribute('href', RW_EN);
+  await expect(link).toHaveAttribute('aria-current', 'page');
+});
+
+test('EN23. 切換分類時讀屏那句是英文；繁中頁不帶英文樣板', async ({ page }) => {
+  await page.goto(RW_EN);
+  await page.locator('[data-reward-mode-option="arena-pass"]').click();
+  await expect(page.locator('[data-reward-status]')).toHaveText('Switched to Arena Pass.');
+  await page.goto('/rewards');
+  await expect(page.locator('[data-rewards-page]')).not.toHaveAttribute('data-switched');
+  await page.locator('[data-reward-mode-option="arena-pass"]').click();
+  await expect(page.locator('[data-reward-status]')).toHaveText('已切換至競技場通行證。');
+});
+
+test('EN24. 英文獎勵頁在 320／280 寬不橫捲（每個分類都看）', async ({ page }) => {
+  for (const width of [320, 280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(RW_EN);
+    for (const id of await page.locator('[data-reward-mode-select] option').evaluateAll(os => os.map(o => (o as HTMLOptionElement).value))) {
+      await page.locator('[data-reward-mode-select]').selectOption(id);
+      const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      expect(sw, `${id} @${width}`).toBeLessThanOrEqual(iw!);
+    }
+  }
+});

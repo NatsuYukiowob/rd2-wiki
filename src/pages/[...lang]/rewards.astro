@@ -3,37 +3,48 @@
 // 每個分類頂端印「全部領完可拿到的資源總量」，建置時由 modeRewardTotals() 算好。
 // ⚠️ 面板在 HTML 裡全部不帶 hidden：沒有 JS 時七類全部攤開、切換選單不出現（CSS 看 `data-js`），
 // 腳本載入後才收成一次一類（同 /guide/keywords）。
-import Base from '../layouts/Base.astro';
-import RewardGrantView from '../components/RewardGrant.astro';
-import RewardTaskList from '../components/RewardTaskList.astro';
-import RewardReferenceList from '../components/RewardReferenceList.astro';
-import '../styles/rewards.css';
-import rewardsRaw from '../../data/rewards.json';
-import { rewardDisplay } from '../lib/reward-display';
-import { modeRewardTotals, sortedRewardTiers } from '../lib/rewards';
-import type { RewardCatalog } from '../lib/types';
+import Base from '../../layouts/Base.astro';
+import RewardGrantView from '../../components/RewardGrant.astro';
+import RewardTaskList from '../../components/RewardTaskList.astro';
+import RewardReferenceList from '../../components/RewardReferenceList.astro';
+import '../../styles/rewards.css';
+import rewardsRaw from '../../../data/rewards.json';
+import { langOfPath, langPaths } from '../../lib/i18n';
+import { rewardDisplay } from '../../lib/reward-display';
+import { modeRewardTotals, sortedRewardTiers } from '../../lib/rewards';
+import { localizeRewards, tw } from '../../lib/rewards-i18n';
+import type { RewardCatalog } from '../../lib/types';
 
-const catalog = rewardsRaw as RewardCatalog;
+export function getStaticPaths() {
+  return langPaths('/rewards/');
+}
+
+const lang = langOfPath(Astro.url.pathname);
+// 譯文頁只換看得見的字；合計以 `type:itemId` 分組（不看名稱），兩個語言算出同一份。
+const catalog = localizeRewards(rewardsRaw as RewardCatalog, lang);
+const num = (n: number) => n.toLocaleString('en-US');
 const defaultMode = catalog.modes[0]!;
 const navigation = [...catalog.modes, ...(catalog.repeatable ? [catalog.repeatable] : [])];
 const totalsByMode = new Map(catalog.modes.map(mode => [mode.id, modeRewardTotals(mode)]));
 ---
 
-<Base title="獎勵系統" description="Random Dice 2 各模式、活動與成就的里程碑獎勵，以及全部領完可拿到的資源總量。">
-  <section class="page rewards-page" data-rewards-page data-active-mode={defaultMode.id}>
-    <h1 class="page-head">獎勵系統</h1>
-    <p class="lede">各模式、活動與成就的里程碑獎勵，每個分類頂端列出全部領完的資源總量；可重複取得的獎勵另列。</p>
+<Base title={tw(lang, 'title')} description={tw(lang, 'description')}>
+  {/* 狀態列那句的樣板只在譯文頁輸出（繁中頁 HTML 不變，腳本缺值時用繁中原句）。 */}
+  <section class="page rewards-page" data-rewards-page data-active-mode={defaultMode.id}
+    data-switched={lang === 'zh-Hant' ? undefined : tw(lang, 'switched')}>
+    <h1 class="page-head">{tw(lang, 'title')}</h1>
+    <p class="lede">{tw(lang, 'lede')}</p>
 
     <label class="reward-mode-select" for="reward-mode-select">
-      <span>獎勵分類</span>
+      <span>{tw(lang, 'modes')}</span>
       <select id="reward-mode-select" data-reward-mode-select>
         {navigation.map(mode => <option value={mode.id}>{mode.name}</option>)}
       </select>
     </label>
 
     <div class="reward-layout">
-      <nav class="reward-mode-nav panel" aria-label="獎勵分類">
-        <p>獎勵分類</p>
+      <nav class="reward-mode-nav panel" aria-label={tw(lang, 'modes')}>
+        <p>{tw(lang, 'modes')}</p>
         {navigation.map((mode, index) => (
           <button type="button" class="reward-mode-button" data-reward-mode-option={mode.id}
             aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="reward-mode-content">
@@ -52,20 +63,22 @@ const totalsByMode = new Map(catalog.modes.map(mode => [mode.id, modeRewardTotal
             <div data-reward-mode-panel={mode.id}>
               <header class="reward-mode-heading">
                 <h2 class="sec-title">{mode.name}</h2>
-                <p>{mode.kind === 'threshold' ? `依${mode.requirementLabel}，共 ${stageCount} 階` : `${mode.groups.length} 項成就，共 ${stageCount} 階`}</p>
+                <p>{mode.kind === 'threshold'
+                  ? tw(lang, 'thresholdMeta', { label: mode.requirementLabel, n: stageCount })
+                  : tw(lang, 'achievementMeta', { groups: mode.groups.length, n: stageCount })}</p>
               </header>
 
               <section class="reward-mode-summary panel" aria-labelledby={`reward-total-${mode.id}`} data-reward-summary={mode.id}>
-                <h3 id={`reward-total-${mode.id}`}>全部領完可獲得</h3>
+                <h3 id={`reward-total-${mode.id}`}>{tw(lang, 'totals')}</h3>
                 {totals.currency.length > 0 && (
                   <section class="reward-summary-kind">
-                    <h4>固定貨幣</h4>
+                    <h4>{tw(lang, 'currency')}</h4>
                     <dl class="reward-totals" data-reward-totals="currency">
                       {totals.currency.map(({ key, reward, amount }) => (
                         <div data-total-reward={key}>
-                          <dt class="sr-only">{rewardDisplay(reward).label}</dt>
+                          <dt class="sr-only">{rewardDisplay(reward, lang).label}</dt>
                           {/* RewardGrantView 整段 aria-hidden，數量要另外給讀屏（列上的數量由 li 的 aria-label 給）。 */}
-                          <dd><RewardGrantView reward={reward} amount={amount} /><span class="sr-only">{amount.toLocaleString('en-US')}</span></dd>
+                          <dd><RewardGrantView reward={reward} amount={amount} lang={lang} /><span class="sr-only">{amount.toLocaleString('en-US')}</span></dd>
                         </div>
                       ))}
                     </dl>
@@ -73,13 +86,13 @@ const totalsByMode = new Map(catalog.modes.map(mode => [mode.id, modeRewardTotal
                 )}
                 {totals.collectible.length > 0 && (
                   <section class="reward-summary-kind">
-                    <h4>收藏型獎勵</h4>
+                    <h4>{tw(lang, 'collectible')}</h4>
                     <dl class="reward-totals reward-collected-items" data-reward-totals="collectible">
                       {totals.collectible.map(({ key, reward, amount }) => (
                         <div data-total-reward={key}>
-                          <dt class="sr-only">{rewardDisplay(reward).label}</dt>
+                          <dt class="sr-only">{rewardDisplay(reward, lang).label}</dt>
                           <dd>
-                            <RewardGrantView reward={reward} />
+                            <RewardGrantView reward={reward} lang={lang} />
                             {amount > 1 && <span class="reward-collected-count">×{amount.toLocaleString('en-US')}</span>}
                           </dd>
                         </div>
@@ -91,14 +104,14 @@ const totalsByMode = new Map(catalog.modes.map(mode => [mode.id, modeRewardTotal
 
               {mode.kind === 'threshold' && (mode.taskDays?.length ?? 0) > 0 && (
                 <details class="reward-task-panel panel" data-reward-task-panel={mode.id}>
-                  <summary>每日任務與點數</summary>
+                  <summary>{tw(lang, 'taskPanel')}</summary>
                   {mode.taskDays!.map(day => (
-                    <section class="reward-task-day" aria-label={`第${day.day}天任務`}>
+                    <section class="reward-task-day" aria-label={tw(lang, 'dayAria', { n: day.day })}>
                       <div class="reward-task-day-heading">
-                        <h4>第{day.day}天</h4>
-                        <span>當日合計 {day.totalPoints.toLocaleString('en-US')} 點</span>
+                        <h4>{tw(lang, 'day', { n: day.day })}</h4>
+                        <span>{tw(lang, 'dayTotal', { n: num(day.totalPoints) })}</span>
                       </div>
-                      <RewardTaskList tasks={day.tasks} />
+                      <RewardTaskList tasks={day.tasks} lang={lang} />
                     </section>
                   ))}
                 </details>
@@ -107,16 +120,16 @@ const totalsByMode = new Map(catalog.modes.map(mode => [mode.id, modeRewardTotal
               {mode.kind === 'threshold' ? (
                 <>
                   <div class="reward-list-head reward-reference-row" aria-hidden="true">
-                    <span>{mode.requirementLabel}</span><span>獎勵內容</span>
+                    <span>{mode.requirementLabel}</span><span>{tw(lang, 'rewards')}</span>
                   </div>
-                  <ol class="reward-list reward-milestone-list" aria-label={`${mode.name}獎勵階段`}>
+                  <ol class="reward-list reward-milestone-list" aria-label={tw(lang, 'tiersAria', { name: mode.name })}>
                     {sortedRewardTiers(mode.tiers).map(tier => (
                       <li class="reward-tier reward-reference-row row-card" data-reward-tier data-requirement={tier.requirement}>
                         <strong class="reward-requirement">{tier.requirement.toLocaleString('en-US')}</strong>
-                        <ul class="reward-grants" aria-label="獎勵內容">
+                        <ul class="reward-grants" aria-label={tw(lang, 'rewards')}>
                           {tier.rewards.map(reward => (
-                            <li aria-label={`${rewardDisplay(reward).label} ${reward.amount.toLocaleString('en-US')}`}>
-                              <RewardGrantView reward={reward} amount={reward.amount} />
+                            <li aria-label={`${rewardDisplay(reward, lang).label} ${reward.amount.toLocaleString('en-US')}`}>
+                              <RewardGrantView reward={reward} amount={reward.amount} lang={lang} />
                             </li>
                           ))}
                         </ul>
@@ -125,27 +138,27 @@ const totalsByMode = new Map(catalog.modes.map(mode => [mode.id, modeRewardTotal
                   </ol>
                 </>
               ) : (
-                <div class="reward-achievement-groups" aria-label="成就群組">
+                <div class="reward-achievement-groups" aria-label={tw(lang, 'groupsAria')}>
                   {mode.groups.map(group => (
                     <details class="reward-achievement-group panel" data-reward-achievement-group={group.id}>
                       <summary>
                         <span>{group.name}</span>
-                        <span class="reward-group-count">{group.stages.length} 階</span>
+                        <span class="reward-group-count">{tw(lang, 'groupCount', { n: group.stages.length })}</span>
                       </summary>
                       <div class="reward-list-head reward-reference-row" aria-hidden="true">
-                        <span>階段／目標</span><span>獎勵內容</span>
+                        <span>{tw(lang, 'stageGoal')}</span><span>{tw(lang, 'rewards')}</span>
                       </div>
-                      <ol class="reward-list" aria-label={`${group.name}階段`}>
+                      <ol class="reward-list" aria-label={tw(lang, 'stageAria', { name: group.name })}>
                         {group.stages.map(stage => (
                           <li class="reward-tier reward-reference-row row-card" data-reward-stage data-stage={stage.stage}>
                             <strong class="reward-requirement reward-stage-requirement">
                               <span>Stage {stage.stage}</span>
-                              <small>目標 {stage.requirement.toLocaleString('en-US')}</small>
+                              <small>{tw(lang, 'goal', { n: num(stage.requirement) })}</small>
                             </strong>
-                            <ul class="reward-grants" aria-label="獎勵內容">
+                            <ul class="reward-grants" aria-label={tw(lang, 'rewards')}>
                               {stage.rewards.map(reward => (
-                                <li aria-label={`${rewardDisplay(reward).label} ${reward.amount.toLocaleString('en-US')}`}>
-                                  <RewardGrantView reward={reward} amount={reward.amount} />
+                                <li aria-label={`${rewardDisplay(reward, lang).label} ${reward.amount.toLocaleString('en-US')}`}>
+                                  <RewardGrantView reward={reward} amount={reward.amount} lang={lang} />
                                 </li>
                               ))}
                             </ul>
@@ -165,17 +178,17 @@ const totalsByMode = new Map(catalog.modes.map(mode => [mode.id, modeRewardTotal
               <h2 class="sec-title">{catalog.repeatable.name}</h2>
             </header>
             <section aria-labelledby="reward-daily-heading">
-              <h3 class="sec-title" id="reward-daily-heading">每日任務</h3>
+              <h3 class="sec-title" id="reward-daily-heading">{tw(lang, 'daily')}</h3>
               <div class="reward-reference-card panel" data-repeatable-daily-rewards>
-                <RewardReferenceList section={catalog.repeatable.dailyTasks.rewards} showNote={false} />
+                <RewardReferenceList section={catalog.repeatable.dailyTasks.rewards} showNote={false} lang={lang} />
               </div>
               <details class="reward-task-panel panel" data-reward-task-panel={catalog.repeatable.id}>
-                <summary>每日任務與點數</summary>
-                <p class="reward-achievement-note">每日合計 {catalog.repeatable.dailyTasks.totalPoints.toLocaleString('en-US')} 點</p>
-                <RewardTaskList tasks={catalog.repeatable.dailyTasks.tasks} />
+                <summary>{tw(lang, 'taskPanel')}</summary>
+                <p class="reward-achievement-note">{tw(lang, 'dailyTotal', { n: num(catalog.repeatable.dailyTasks.totalPoints) })}</p>
+                <RewardTaskList tasks={catalog.repeatable.dailyTasks.tasks} lang={lang} />
               </details>
             </section>
-            {catalog.repeatable.sections.map(section => <RewardReferenceList section={section} card sectionTitle />)}
+            {catalog.repeatable.sections.map(section => <RewardReferenceList section={section} card sectionTitle lang={lang} />)}
           </div>
         )}
       </div>
@@ -186,5 +199,5 @@ const totalsByMode = new Map(catalog.modes.map(mode => [mode.id, modeRewardTotal
 </Base>
 
 <script>
-  import '../scripts/rewards';
+  import '../../scripts/rewards';
 </script>
