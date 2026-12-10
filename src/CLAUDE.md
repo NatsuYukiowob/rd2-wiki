@@ -162,6 +162,10 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
   減少動態時與載入那一次不做。連按時只取消還在滑的，淡入讓它跑完（C23）。**決策：不用 View Transitions**（過場期間整頁點不到，連按篩選鈕第二下會被吃掉，
   卡片還會畫到沾頂的導覽列與篩選列上面）。四步的順序不能換：量舊位置（不先取消上一輪）→ 套用篩選 → 取消上一輪 → 量新位置、起動畫。
   C17–C22 守；C19 把上一輪凍在中途才量得出順序寫錯，C22 只在多欄版面量得到。
+- **英文版 `/en/dice/` 是同一支頁面檔**（`src/pages/[...lang]/dice.astro`）。名稱、描述、詞彙表吃 `treeDataFor(lang)`／`keywordsFor(lang)`（`#關鍵字` 的鍵是譯名）；
+  數值名稱、備註、數值格式、檔位名走 `src/lib/dice-i18n.ts`（建置期專用）。數值的計算（四檔反推、`levelStep()`）仍吃繁中原文，只有印出來時換字。
+  頁面腳本要的「返回」「在骰子樹搜尋」與骰子樹網址由 `#codex-terms` 的 data 屬性帶，**只在譯文頁輸出**（繁中頁 HTML 不變，腳本缺值時用繁中原字）。
+  E2E：`i18n.spec.ts` EN10–EN12；C7b、C8、ST12 兩個語言各跑一次。
 - 圖鑑卡片是 `DiceCard.astro`，刻意不重用 `/tree` 的 `nodeViewHtml()`。這幾頁建置期直接讀 `data/`，不吃
   `tree.json` 的 gzip 預算。
 

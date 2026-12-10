@@ -315,6 +315,8 @@ PR 送出後，CI 會用 `npm run validate` 檢查正本與各資料檔的正確
   一筆、不能有對不到骰子的孤兒、名稱要跟 `data/nodes.json` 一致；數值欄位的型別要對（空字串不算有填）；
   四個強化檔位要嘛全有、要嘛全沒有，而且要能反推出一致的成長值，「每強化 1 級」那欄也必須等於反推
   出來的數字。認不得的欄位一樣擋（欄位名稱全拼錯時，「四檔全有或全無」那條會判成全無而不報錯）。
+  每一項都要有 `key`（遊戲客戶端裡這個數值名稱的代碼，客戶端沒有的詞用 `site_` 開頭）：英文字母開頭的
+  英數底線、同一顆骰子裡不重複、同一個 `key` 在不同骰子上名稱要一樣。譯文以它為鍵。
 
 ### 規則 24～25：戰術與 Boss
 
@@ -384,13 +386,15 @@ PR 送出後，CI 會用 `npm run validate` 檢查正本與各資料檔的正確
 ### 規則 35：譯文
 
 - **規則 35｜`data/locales/<語言>/`**。其他語言版本的文字，每個語言一個資料夾（例如 `data/locales/en/`），
-  裡面的 `nodes.json` 以節點 id 為鍵、`keywords.json` 以關鍵字的 `code` 為鍵。會擋下：資料夾名不是語言代碼；
+  裡面的 `nodes.json` 以節點 id 為鍵、`keywords.json` 以關鍵字的 `code` 為鍵、`dice-stats.json` 是
+  `{ stats: { key: 數值名稱 }, notes: { gameId: 備註 } }`。會擋下：資料夾名不是語言代碼；
   指到不存在的節點或關鍵字；未知欄位或空字串；不是骰子卻寫了覺醒；文字裡還留著客戶端樣板的 `{0}` 或 `<tag>`；
   關鍵字寫成 `#{CODE}`，而那個 code 不在 `data/keywords.json` 裡；畫在畫布上的標籤太寬（沒寫 `label` 時就是名稱，
-  中日韓文一個字算 2、英文字母算 1，上限 40）；兩個關鍵字譯成同一個名字，或譯名跟繁中詞一樣。
+  中日韓文一個字算 2、英文字母算 1，上限 40）；兩個關鍵字譯成同一個名字，或譯名跟繁中詞一樣；
+  骰子數值的 `key` 或備註的 `gameId` 在 `data/dice-stats.json` 裡找不到，或同一顆骰子的兩項譯成同一個名字。
   **少翻幾筆不會擋**：沒有譯文的地方顯示繁體中文，缺了哪些由 `npm run build:data` 列出來。
   遊戲裡有的文字（節點名稱、描述、關鍵字）由客戶端的語言欄產生，跟遊戲內顯示的譯名一致，**不要手改**；
-  客戶端沒有的（例如解鎖條件的說明）才手寫。
+  客戶端沒有的（例如解鎖條件的說明、骰子數值的備註）才手寫。
 
 以上規則 0～10 與 13～35 都是 `npm run validate` 實際會檢查的內容，本機先跑一次就能提早抓到，不用等 CI。
 
@@ -515,9 +519,9 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 ## 10. 翻譯（其他語言版本）
 
 英文版正在製作中，進度與討論在 [issue #146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146)。
-上線前英文頁不會被搜尋引擎收錄，網站上也不放連結，可以直接打開 `/en/tree/` 預覽。
+上線前英文頁不會被搜尋引擎收錄，網站上也不放連結，可以直接打開 `/en/tree/`、`/en/sim/`、`/en/dice/` 預覽。
 
-**遊戲裡有的文字不收手改**：節點名稱、描述、覺醒、關鍵字的名稱與解釋（`data/locales/<語言>/`）由維護者
+**遊戲裡有的文字不收手改**：節點名稱、描述、覺醒、關鍵字的名稱與解釋、骰子數值的名稱（`data/locales/<語言>/`）由維護者
 從遊戲客戶端的官方語言欄產生，譯名跟遊戲內顯示的一致；手改的內容在下次遊戲改版重產時會被蓋掉。
 覺得譯名有錯，請開 issue 並附上遊戲內的截圖（同一個詞遊戲裡怎麼寫），不要直接改 JSON。
 
@@ -525,7 +529,9 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 
 - **介面文字**：`src/lib/i18n.ts` 裡各語言的字典（導覽列、按鈕、詳情卡片上的說明句）。
   沒翻到的鍵會自動顯示繁體中文，所以可以只補一部分；`{n}` 這類佔位要原樣保留。
-- **客戶端沒有的說明**：`data/locales/<語言>/nodes.json` 的 `unlockNote`（解鎖條件的補充說明）。
+- **客戶端沒有的說明**：`data/locales/<語言>/nodes.json` 的 `unlockNote`（解鎖條件的補充說明）、
+  `dice-stats.json` 的 `notes`（骰子數值底下的備註）與 `site_` 開頭的數值名稱。
+- **數值的寫法**：`/dice` 卡片上的單位與「每提升1骰點」這類句子不在譯文檔，在 `src/lib/dice-i18n.ts`（建置期才用、不進瀏覽器）。
 - **新的語言**：遊戲客戶端另外還有韓文、日文、德文、法文、俄文、葡萄牙文、西班牙文。想做哪一種，
   請先在 issue 說一聲，遊戲文字由維護者產生，介面文字再請你補。
 
@@ -538,8 +544,8 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 
 > **For translators (English summary).** Game text (node names, descriptions, keywords) is generated from the
 > official language columns of the game client, so please do not edit `data/locales/` by hand: open an issue with
-> an in-game screenshot instead. PRs are welcome for UI strings in `src/lib/i18n.ts` (missing keys fall back to
-> Traditional Chinese, so partial translations are fine) and for `unlockNote`. Write keywords as `#{CODE}` and
+> an in-game screenshot instead. PRs are welcome for UI strings in `src/lib/i18n.ts` and `src/lib/dice-i18n.ts` (missing keys fall back to
+> Traditional Chinese, so partial translations are fine), for `unlockNote`, and for the dice stat `notes` and `site_` labels. Write keywords as `#{CODE}` and
 > never key anything by the Chinese source text. Missing translations do not fail CI. To start a new language,
 > please open an issue first. Progress: [#146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146).
 

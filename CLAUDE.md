@@ -183,7 +183,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 | 21 | `/board` 純骰子圖對應表（`data/board-icons.json`＋目錄）(a)–(h)：漏骰子、目錄、12 碼小寫 hex、檔不存在、**兩筆同圖**、對應表裡的非骰子 id。實作在 `checkDiceIconMap()`，跟規則 30 共用 |
 | 30 | `/dice` 3D 骰子圖（`data/dice3-icons.json`＋目錄）：同一支 `checkDiceIconMap()`，子規則字母一一對應。`validate.test.ts` 的規則 30 組**刻意不重抄規則 21**，只驗第二條路徑真的接上、且不與 `board-icons` 同圖 |
 | 22 | 玩家被動升級費用表：tier 形狀與區間連續、`(maxLevel, unlockGold)` 不撞號、**節點 ↔ tier 雙向對得到**、`special` 鍵是節點 id 且不與 tier 重疊、`mythic` 的 kind 要在 `MYTHIC_CORES`、**未知欄位一律擋**（舊寫法 `"solar": N` 會被指名） |
-| 23 | `data/dice-stats.json`（以 **gameId** 為鍵，規則 19 抓不到）：(a) 漏骰子 (b) 孤兒 (c) `name` 不符 (d) 結構 (e) stat 型別（`""` 不放行） (f) `label` 撞號 (g) 四檔位全有或全無 (h) 未知欄位——**(h) 是 (g) 的補完**，鍵全拼錯時 (g) 沉默 (i) 四檔位反推得出成長參數 (j) `spGrowth` 等於 (i) 的每級強化。(b) 要先讓路給規則 19／1 |
+| 23 | `data/dice-stats.json`（以 **gameId** 為鍵，規則 19 抓不到）：(a) 漏骰子 (b) 孤兒 (c) `name` 不符 (d) 結構 (e) stat 型別（`""` 不放行） (f) `label` 撞號 (g) 四檔位全有或全無 (h) 未知欄位——**(h) 是 (g) 的補完**，鍵全拼錯時 (g) 沉默 (i) 四檔位反推得出成長參數 (j) `spGrowth` 等於 (i) 的每級強化 (k) `key` 必填、ASCII 識別字、同顆骰子不重複、跨骰子同 `key` 同 `label`（譯文的鍵）。(b) 要先讓路給規則 19／1 |
 | 24 | `data/tactics.json`：(a) 非空陣列 (b)–(d) 圖示目錄（含子選項的圖）(e) 欄位型別、`stage` 合法 (f) 圖不存在 (g) 兩筆同圖——**只放行 `sharedIconIds`**，且那兩筆反過來必須同圖 (h) 編號與 **`gameId` 撞號** (i) 子選項形狀，id 是「母編號-序號」、含 `-` 卻在頂層也擋 (j) `availability` 三布林齊全且至少一 true、可用模式要有對應文本、未啟用編號指名擋 (k) `#標記` 在白名單 |
 | 25 | `data/boss.json`（怪物圖鑑）：通用檢查走 `checkIconedRecordList()`；**自己只寫** `difficulty` ∈ {一般, 困難}、`kind` ∈ {一般怪物, 首領}、一般怪物只能配一般（＝`/boss` 的三組），其餘不准複製 |
 | 26 | `data/prereq-ranks.json`：外層只有 note／source／ranks；內層鍵必須是外層節點的**祖先**且非自己；2 ≤ rank ≤ 該前置 `maxLevel`。`TreeNode.prereqRanks` **只在有值的節點上放欄位**（tree.json 預算） |
@@ -194,7 +194,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 | 32 | `data/relics.json`＋`data/relic-levels.json`（`/relic`）：圖示與文字走 `checkIconedRecordList()`（一種一張圖）；自己的語意檢查：(e) `values` 是「數字陣列的陣列」 (l) `relic-levels.json` 形狀：未知欄位擋、`pieces`／`gold` 等長、至少兩級、第 1 級是 0、非負整數 (m) 每組 `values` 的級數＝花費表級數 (n) `effect` 的 `{k}` 與 `values` 的組數一一對上 (o) 兩組以上數值必須有同樣多個互異的 `valueLabels`（逐級表表頭），單組不准寫 (p) **兩份檔互相對得上**：`critDamage` 段數 × `critStep` ＝ 神器數 × 等級上限 |
 | 33 | `data/relic-crystal.json`（`/relic` 的「取得裂縫結晶」）：(a) 外層 `{ pot, pass }`、未知欄位擋 (b) 甕的每一檔是 `{ points, goods, amount }`，`goods` 在 `src/lib/relic.ts` 的 `RELIC_GOODS` 內、`amount` 正整數 (c) **`points` 嚴格遞增**（它是累計門檻，頁面逐檔累加獎勵）(d) 重複獎勵的 `repeatPoints` 正整數、`repeatReward` 形狀 (e) 通行證每筆 `id` 不撞號、`mission` 非空且不留 `{n}`／標籤 (f) `free`／`paid` 形狀（獎勵物件的 `goods` 必須是字串、未知欄位擋）|
 | 34 | `data/seasons.json`（`/season`）：(a) 外層 `{ unlockKills, eras }`、至少一季、未知欄位擋 (b) 每季 `id` 不撞號、`name` 非空 (b) 的 `id` 是正整數字串（列的錨點）(c) `period` 走跟規則 29(e) 同一支 `checkPeriod()`，不准 `null`，而且**兩端都要寫到時刻** (d) 由舊到新、後一季的開始不早於前一季的結束 (e) **各季同一個 `tz`**（頁面只印一次時區）|
-| 35 | `data/locales/<語言>/`（譯文，`tools/lib/locales.ts` 讀）：(a) 資料夾名是語言代碼、檔案形狀 (b) `nodes.json` 的 id 在 `nodes.json`（SVG 還有的讓路給規則 19）、欄位只准 `name`／`label`／`description`／`awakening`／`unlockNote`、覺醒只給骰子、`unlockNote` 要有對應的 note (c) 非空、長度、不留 `{n}`／`<tag>`、`#{CODE}` 查得到；畫布標籤（沒寫 `label` 時是譯名）按**寬度**算（全形 2、其餘 1）≤ `MAX_LABEL_LENGTH`×2 (d) `keywords.json` 的鍵是 `code`、欄位只准 `name`／`desc`；譯名不准重複、不准跟繁中詞同名（譯名是譯文詞彙表的鍵）。**缺譯不報**（站台退回繁中，清單由 `build:data` 印；寫成警告會被黃金樣本擋） |
+| 35 | `data/locales/<語言>/`（譯文，`tools/lib/locales.ts` 讀）：(a) 資料夾名是語言代碼、檔案形狀 (b) `nodes.json` 的 id 在 `nodes.json`（SVG 還有的讓路給規則 19）、欄位只准 `name`／`label`／`description`／`awakening`／`unlockNote`、覺醒只給骰子、`unlockNote` 要有對應的 note (c) 非空、長度、不留 `{n}`／`<tag>`、`#{CODE}` 查得到；畫布標籤（沒寫 `label` 時是譯名）按**寬度**算（全形 2、其餘 1）≤ `MAX_LABEL_LENGTH`×2 (d) `keywords.json` 的鍵是 `code`、欄位只准 `name`／`desc`；譯名不准重複、不准跟繁中詞同名（譯名是譯文詞彙表的鍵） (e) `dice-stats.json` 是 `{stats: {key: 名}, notes?: {gameId: 備註}}`，鍵要在 `dice-stats.json` 用得到（備註要有對應的 `note`）、同顆骰子兩項不准同名。**缺譯不報**（站台退回繁中，清單由 `build:data` 印；寫成警告會被黃金樣本擋） |
 
 - ⚠️ **幾何規則吃 `nodes`，文案規則吃 `withText`**（文案規則＝1／3／4／8／9／14／15／16／17／31）。
   餵錯的話 `nodes.json` 漏一筆會變成幾十條假錯誤。規則 21(h)／30(h) 判斷「是不是骰子」也走 `withText`。
@@ -353,6 +353,9 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   文字包載 `src/generated/<語言>/tree-text.json`。繁中的 `tree.json` 只有一份，兩邊共用。E2E `i18n.spec.ts`（EN 系列）守。
 - `[...lang]/` 頁面的 `getStaticPaths()` 一律 `langPaths(page)`（從 `LOCALIZED_PAGES` 導出），不在頁面檔另寫語言清單。
 - 英文文案同樣不用破折號與 → ←（`tests/lib/i18n.test.ts` 掃字典）。
+- **只在建置期用的字串不進 `i18n.ts`**（瀏覽器會 import 它，字典進共用 chunk）：`/dice` 的放 `src/lib/dice-i18n.ts`，
+  頁面腳本要的幾句由 data 屬性帶過去。數值文字（`dice-stats.json` 的值）只在印出時用 `statText()` 換字，
+  認得的格式是封閉集合，**沒見過的形狀直接丟例外**（不要改成原樣放行，否則英文頁安靜地印出中文；`dice-i18n.test.ts` 掃全部值）。
 
 ## 資料解析
 
