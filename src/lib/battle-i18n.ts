@@ -39,7 +39,10 @@ const zh = {
   'boss.group.hardNote': '合作困難模式',
   'rift.title': '裂縫商店',
   'rift.description': 'Random Dice 2 合作困難模式的裂縫商店：用討伐硬幣兌換的 {n} 種裂縫效果。',
-  'rift.lede': '合作困難模式的局內商店。擊殺首領與 SP 魔像會掉落<strong>討伐硬幣</strong>，在裂縫商店兌換以下 {n} 種裂縫效果。',
+  // lede 的粗體由頁面加（字典值一律純文字，頁面不用 set:html）。
+  'rift.ledeBefore': '合作困難模式的局內商店。擊殺首領與 SP 魔像會掉落',
+  'rift.coin': '討伐硬幣',
+  'rift.ledeAfter': '，在裂縫商店兌換以下 {n} 種裂縫效果。',
   'rift.willsIntro': '困難模式的所有怪物都帶著兩種「意志」：',
   'rift.will1.name': '不屈意志',
   'rift.will1.effect': '僵硬效果產生 0.15 秒延遲',
@@ -65,7 +68,7 @@ const en: Partial<Record<BattleKey, string>> = {
   'tactic.lede': 'Tactical effects in PvP and co-op.',
   'tactic.modeGroup': 'Choose a mode',
   'tactic.stageGroup': 'Filter by stage',
-  'tactic.options': 'View {n} options',
+  'tactic.options': 'Options ({n})',
   'tactic.empty': 'No tactics match the current filters.',
   'mode.coopNormal': 'Co-op Normal',
   'mode.coopHard': 'Co-op Hard',
@@ -79,7 +82,7 @@ const en: Partial<Record<BattleKey, string>> = {
   'boss.title': 'Monster Codex',
   'boss.description': 'Random Dice 2 monster codex: the monsters and bosses of PvP and co-op, with their traits and skills.',
   'boss.lede': 'The monsters and bosses you meet in PvP and co-op, with their traits and skills.',
-  'boss.ledeCounts': '{normal} normal monsters, {boss} normal bosses and {hard} hard bosses.',
+  'boss.ledeCounts': 'Normal monsters: {normal}. Normal bosses: {boss}. Hard bosses: {hard}.',
   'boss.group.normal': 'Normal Monsters',
   'boss.group.normalNote': 'Every mode',
   'boss.group.boss': 'Bosses (Normal)',
@@ -88,7 +91,9 @@ const en: Partial<Record<BattleKey, string>> = {
   'boss.group.hardNote': 'Co-op Hard',
   'rift.title': 'Rift Shop',
   'rift.description': 'Random Dice 2 Rift Shop in Co-op Hard: the {n} rift effects you can buy with Raid Coins.',
-  'rift.lede': 'The in-match shop of Co-op Hard. Bosses and SP Golems drop <strong>Raid Coins</strong>, which you spend at the Rift Shop on these {n} rift effects.',
+  'rift.ledeBefore': 'The in-match shop of Co-op Hard. Bosses and SP Golems drop ',
+  'rift.coin': 'Raid Coins',
+  'rift.ledeAfter': ', which you spend at the Rift Shop on these {n} rift effects.',
   'rift.willsIntro': 'Every monster in Hard mode has two Wills:',
   'rift.will1.name': 'Will of Fortitude',
   'rift.will1.effect': 'Stun takes effect after a 0.15-sec delay',
@@ -132,7 +137,7 @@ const LOCALES: Record<'tactics' | 'boss' | 'rift-shop', Partial<Record<Lang, Rec
 /**
  * 把譯文套到 `items` 的 `fields` 上（以 `id` 為鍵），回傳新陣列；沒有譯文的欄位留繁中（缺譯清單由 build-data 印）。
  * 譯文裡的 `#{CODE}` 換成 `#譯名`，`keywords` 是那個語言的詞彙表（`keywordsFor(lang)`，鍵是譯名）。
- * 繁中直接回傳原陣列。
+ * 沒有這個語言的譯文（含繁中）時回傳原陣列的複本。
  */
 export function localizeRecords<T extends { id: string }>(
   file: keyof typeof LOCALES,

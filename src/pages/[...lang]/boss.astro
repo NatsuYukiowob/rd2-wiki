@@ -18,6 +18,7 @@ import { renderStaticText } from '../../lib/static-markup';
 import { extractKeywords } from '../../lib/keywords';
 import { langOfPath, langPaths } from '../../lib/i18n';
 import { BOSS_GROUPS, localizeRecords, tb } from '../../lib/battle-i18n';
+import { BATTLE_TEXT_FIELDS } from '../../lib/tactics';
 import type { Boss } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -27,7 +28,7 @@ export function getStaticPaths() {
 const lang = langOfPath(Astro.url.pathname);
 const keywords = keywordsFor(lang);
 const tree = treeDataFor(lang);
-const bosses = localizeRecords('boss', bossRaw as Boss[], ['name', 'effect'], lang, keywords);
+const bosses = localizeRecords('boss', bossRaw as Boss[], BATTLE_TEXT_FIELDS.boss, lang, keywords);
 const index = buildGlossary(keywords, tree.nodes);
 const glossary = displayGlossary(keywords);
 const whitelist = Object.keys(keywords);

@@ -222,7 +222,7 @@ test('EN12. /en/dice/ 英文卡片在 320／280 寬不橫捲', async ({ page }) 
   }
 });
 
-const BATTLE = [['/en/tactic/', 'Tactics'], ['/en/boss/', 'Monsters'], ['/en/rift-shop/', 'Rift Shop']] as const;
+const BATTLE = [['/en/tactic/', 'Tactics'], ['/en/boss/', 'Monster Codex'], ['/en/rift-shop/', 'Rift Shop']] as const;
 
 test('EN13. /en/tactic／boss／rift-shop：lang、noindex；整頁（含另一模式的文本、69 的子選項、aria-label）沒有漢字；導覽列連到英文版', async ({ page }) => {
   for (const [path, nav] of BATTLE) {
@@ -251,7 +251,7 @@ test('EN14. /en/boss/ 點 #關鍵字 就地展開英文解釋；/en/tactic/ 69 �
 
   await page.goto('/en/tactic/');
   await page.locator('#t69 summary').click();
-  await expect(page.locator('#t69 summary')).toHaveText('View 3 options');
+  await expect(page.locator('#t69 summary')).toHaveText('Options (3)');
   await expect(page.locator('#t69-1 .battle-name')).toBeVisible();
   expect(await page.locator('#t69 details').innerText()).not.toMatch(HAN);
 

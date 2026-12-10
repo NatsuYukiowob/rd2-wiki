@@ -6,7 +6,7 @@ import tacticsRaw from '../../../data/tactics.json';
 import { keywordsFor, treeDataFor } from '../../lib/tree-data';
 import { buildGlossary, displayGlossary } from '../../lib/glossary-groups';
 import { renderStaticText } from '../../lib/static-markup';
-import { DEFAULT_TACTIC_MODE, TACTIC_MODES, TACTIC_STAGES, tacticMatches } from '../../lib/tactics';
+import { BATTLE_TEXT_FIELDS, DEFAULT_TACTIC_MODE, TACTIC_MODES, TACTIC_STAGES, tacticMatches } from '../../lib/tactics';
 import { langOfPath, langPaths } from '../../lib/i18n';
 import { localizeRecords, tacticModeLabel, tacticStageLabel, tb } from '../../lib/battle-i18n';
 import type { Tactic } from '../../lib/types';
@@ -19,8 +19,8 @@ const lang = langOfPath(Astro.url.pathname);
 const keywords = keywordsFor(lang);
 const tree = treeDataFor(lang);
 // 子選項的 id（`69-1`）跟母戰術在同一份譯文檔裡，各自套。
-const tactics = localizeRecords('tactics', tacticsRaw as Tactic[], ['name', 'versus', 'coop'], lang, keywords).map(t =>
-  t.options ? { ...t, options: localizeRecords('tactics', t.options, ['name', 'text'], lang, keywords) } : t);
+const tactics = localizeRecords('tactics', tacticsRaw as Tactic[], BATTLE_TEXT_FIELDS.tactics, lang, keywords).map(t =>
+  t.options ? { ...t, options: localizeRecords('tactics', t.options, BATTLE_TEXT_FIELDS['tactic-options'], lang, keywords) } : t);
 const index = buildGlossary(keywords, tree.nodes);
 const glossary = displayGlossary(keywords);
 const whitelist = Object.keys(keywords);

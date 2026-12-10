@@ -17,8 +17,11 @@ describe('BATTLE_DICT', () => {
       expect(v, key).not.toMatch(/[—–→←]/);
     }
   });
+  it('字典值是純文字（頁面直接印、不走 set:html）', () => {
+    for (const dict of Object.values(BATTLE_DICT)) for (const [key, v] of Object.entries(dict)) expect(v, key).not.toMatch(/[<>&]/);
+  });
   it('缺鍵退回繁中、代入變數', () => {
-    expect(tb('en', 'tactic.options', { n: 3 })).toBe('View 3 options');
+    expect(tb('en', 'tactic.options', { n: 3 })).toBe('Options (3)');
     expect(tb('zh-Hant', 'tactic.options', { n: 3 })).toBe('查看 3 個選項');
   });
 });
@@ -43,6 +46,29 @@ describe('localizeRecords', () => {
     expect(snake.kind).toBe('首領');
     expect(rift.map(r => r.grade)).toEqual(read<RiftShopEffect[]>('data/rift-shop.json').map(r => r.grade));
     expect(tactics.map(t => t.stage)).toEqual(read<Tactic[]>('data/tactics.json').map(t => t.stage));
+  });
+  it('真實資料：英文跟繁中的數字一致、沒有破折號與箭頭（官方英文有寫死錯數字的，見產生器的 EN_TEMPLATE_FIX）', () => {
+    // 「1」不比：英文常寫成 a／the／once（「召喚1個」＝summon a）。
+    const nums = (s: string) => (s.replaceAll(',', '').match(/\d+(?:\.\d+)?/g) ?? []).filter(n => n !== '1').sort();
+    const check = <T extends { id: string }>(zh: T[], en: T[], fields: readonly (keyof T & string)[]) => {
+      zh.forEach((z, i) => {
+        for (const f of fields) {
+          const a = z[f], b = en[i]![f];
+          if (typeof a !== 'string' || typeof b !== 'string') continue;
+          expect(nums(b), `${z.id}.${f}: ${b}`).toEqual(nums(a));
+          expect(b, `${z.id}.${f}`).not.toMatch(/[—–→←]/);
+        }
+      });
+    };
+    const tz = read<Tactic[]>('data/tactics.json');
+    const te = localizeRecords('tactics', tz, ['name', 'versus', 'coop'], 'en', en);
+    check(tz, te, ['name', 'versus', 'coop']);
+    const oz = tz.flatMap(t => t.options ?? []);
+    check(oz, localizeRecords('tactics', oz, ['name', 'text'], 'en', en), ['name', 'text']);
+    const bz = read<Boss[]>('data/boss.json');
+    check(bz, localizeRecords('boss', bz, ['name', 'effect'], 'en', en), ['name', 'effect']);
+    const rz = read<RiftShopEffect[]>('data/rift-shop.json');
+    check(rz, localizeRecords('rift-shop', rz, ['name', 'effect'], 'en', en), ['name', 'effect']);
   });
   it('沒有譯文的 id 留繁中', () => {
     const fake = [{ id: 'nope', name: '繁中', effect: '效果' }];

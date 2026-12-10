@@ -18,6 +18,7 @@ import { renderStaticText } from '../../lib/static-markup';
 import { currencyIcon } from '../../lib/cost-html';
 import { langOfPath, langPaths } from '../../lib/i18n';
 import { localizeRecords, riftGradeLabel, tb } from '../../lib/battle-i18n';
+import { BATTLE_TEXT_FIELDS } from '../../lib/tactics';
 import type { RiftShopEffect, RiftShopGrade } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -28,7 +29,7 @@ const lang = langOfPath(Astro.url.pathname);
 
 const keywords = keywordsFor(lang);
 const tree = treeDataFor(lang);
-const effects = localizeRecords('rift-shop', riftShopRaw as RiftShopEffect[], ['name', 'effect'], lang, keywords);
+const effects = localizeRecords('rift-shop', riftShopRaw as RiftShopEffect[], BATTLE_TEXT_FIELDS['rift-shop'], lang, keywords);
 const index = buildGlossary(keywords, tree.nodes);
 const glossary = displayGlossary(keywords);
 const whitelist = Object.keys(keywords);
@@ -70,7 +71,9 @@ const WILLS = [
 <Base title={tb(lang, 'rift.title')} description={tb(lang, 'rift.description', { n: effects.length })}>
   <section class="page battle-page" id="rift-shop-page">
     <h1 class="page-head">{tb(lang, 'rift.title')}</h1>
-    <p class="lede" set:html={tb(lang, 'rift.lede', { n: effects.length })} />
+    <p class="lede">
+      {tb(lang, 'rift.ledeBefore')}<strong>{tb(lang, 'rift.coin')}</strong>{tb(lang, 'rift.ledeAfter', { n: effects.length })}
+    </p>
 
     {/* 困難模式的共通條件。⚠️ 這一段不是商品清單的一部分，所以在篩選器上面、不受篩選影響。 */}
     <div class="battle-intro">

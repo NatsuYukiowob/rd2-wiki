@@ -243,8 +243,8 @@
   },
   "62": {
     "name": "Demolitionist",
-    "versus": "For 40 sec, merging has a 50% chance to spawn a Bomb Dice",
-    "coop": "For 100 sec, merging has a 50% chance to spawn a Bomb Dice"
+    "versus": "For 40 sec, merging has a 20% chance to spawn a Bomb Dice",
+    "coop": "For 100 sec, merging has a 20% chance to spawn a Bomb Dice"
   },
   "64": {
     "name": "Tsunami Alert",
@@ -276,7 +276,7 @@
   },
   "69-3": {
     "name": "Gain Dice",
-    "text": "Gain a random 1–4-dot dice upon selection"
+    "text": "Gain a random 1 to 4-dot dice upon selection"
   },
   "71": {
     "name": "Dice Benefits",

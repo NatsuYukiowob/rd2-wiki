@@ -16,6 +16,7 @@ import { buildAdjacency, detectCycle, findRoots, prerequisiteChain, unreachableF
 import { readPngSize } from './lib/png.js';
 import { riftIconGroup } from './lib/icon-group.js';
 import { isGlossaryAlias } from '../src/lib/types.js';
+import { BATTLE_TEXT_FIELDS } from '../src/lib/tactics.js';
 import { expandTier, levelTableFor } from '../src/lib/upgrade-tiers.js';
 import { deriveParams, parseNumber, type StatParams } from '../src/lib/dice-calc.js';
 import { SP_STEP } from '../src/lib/dice-stats.js';
@@ -1810,8 +1811,8 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
         push(`規則 25(e): data/boss.json 的 ${rec.id as string} 的 kind ${JSON.stringify(kind)} 不是「一般怪物」或「首領」`);
       }
       // 兩欄各自合法還不夠：/boss 只有三組（一般怪物／首領・一般／首領・困難），兩欄分開驗會放行
-      // 第四種組合「一般怪物＋困難」，那一筆三組都不屬於、畫面上整筆消失。新增組合時 boss.astro
-      // 的 GROUPS 與這裡要一起改。
+      // 第四種組合「一般怪物＋困難」，那一筆三組都不屬於、畫面上整筆消失。新增組合時 `src/lib/battle-i18n.ts`
+      // 的 BOSS_GROUPS（與 `boss.group.*` 組名）和這裡要一起改。
       if (kind === '一般怪物' && difficulty !== '一般') {
         push(`規則 25(e): data/boss.json 的 ${rec.id as string} 的 kind「一般怪物」只能搭配 difficulty「一般」（/boss 沒有困難一般怪物這一組），目前是 ${JSON.stringify(difficulty)}`);
       }
@@ -2779,20 +2780,20 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
     // (f) 戰術／怪物圖鑑／裂縫商店：{ 資料檔的 id: { 欄位: 譯文 } }。欄位只准繁中那一筆真的有的文字欄（戰術的子選項是 name／text）。
     // 同名不擋：裂縫商店同一效果的三個階級本來就同名（規則 27(j)）。
     const battleFiles = [
-      ['tactics', opts.tactics, ['name', 'versus', 'coop']],
-      ['boss', opts.boss, ['name', 'effect']],
-      ['rift-shop', opts.riftShop, ['name', 'effect']],
+      ['tactics', opts.tactics, BATTLE_TEXT_FIELDS.tactics],
+      ['boss', opts.boss, BATTLE_TEXT_FIELDS.boss],
+      ['rift-shop', opts.riftShop, BATTLE_TEXT_FIELDS['rift-shop']],
     ] as const;
     for (const [name, source, fields] of battleFiles) {
       const file = files[name];
-      if (file === null || !Array.isArray(source)) continue;
+      if (file == null || !Array.isArray(source)) continue;
       if (!isPlainObject(file)) { push(`規則 35(a): ${dir}/${name}.json 必須是 { id: {…} }`); continue; }
       const zhById = new Map<string, { rec: Record<string, unknown>; fields: readonly string[] }>();
       for (const item of source) {
         if (!isPlainObject(item) || typeof item['id'] !== 'string') continue;
         zhById.set(item['id'], { rec: item, fields });
         if (Array.isArray(item['options'])) {
-          for (const o of item['options']) if (isPlainObject(o) && typeof o['id'] === 'string') zhById.set(o['id'], { rec: o, fields: ['name', 'text'] });
+          for (const o of item['options']) if (isPlainObject(o) && typeof o['id'] === 'string') zhById.set(o['id'], { rec: o, fields: BATTLE_TEXT_FIELDS['tactic-options'] });
         }
       }
       for (const [id, rec] of Object.entries(file)) {

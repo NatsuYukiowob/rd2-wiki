@@ -16,6 +16,7 @@ import type { Branch, DiceStatsTable, Edge, GlossaryDisplay, GlossaryRecord, Tre
 import { encodeTree, encodeTreeNames, encodeTreeText } from '../src/lib/tree-wire.js';
 import { localizeTree, type TreeLocale } from '../src/lib/localize-tree.js';
 import { readLocales } from './lib/locales.js';
+import { BATTLE_TEXT_FIELDS } from '../src/lib/tactics.js';
 
 interface BuildOpts {
   /** `data/keywords.json` 的內容：key ＝不含 `#` 的詞，同時是規則 8 的白名單與玩家看的解釋。 */
@@ -325,10 +326,13 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     // /tactic、/boss、/rift-shop（規則 35(f)）：以資料檔的 id 為鍵，繁中有的文字欄都要有譯文。
     const battleMissing = (['tactics', 'boss', 'rift-shop'] as const).flatMap(name => {
       const loc = (files[name] ?? {}) as Record<string, Record<string, string> | undefined>;
-      const items = JSON.parse(readFileSync(`data/${name}.json`, 'utf8')) as { id: string; options?: { id: string }[] }[];
-      return items.flatMap(it => [it, ...(it.options ?? [])]).flatMap(it =>
-        Object.entries(it).filter(([k, v]) => ['name', 'versus', 'coop', 'text', 'effect'].includes(k) && typeof v === 'string' && loc[it.id]?.[k] === undefined)
-          .map(([k]) => `${name}/${it.id}.${k}`));
+      const items = JSON.parse(readFileSync(`data/${name}.json`, 'utf8')) as (Record<string, unknown> & { id: string; options?: (Record<string, unknown> & { id: string })[] })[];
+      const missing = (it: Record<string, unknown> & { id: string }, fields: readonly string[]) =>
+        fields.filter(k => typeof it[k] === 'string' && loc[it.id]?.[k] === undefined).map(k => `${name}/${it.id}.${k}`);
+      return items.flatMap(it => [
+        ...missing(it, BATTLE_TEXT_FIELDS[name]),
+        ...(it.options ?? []).flatMap(o => missing(o, BATTLE_TEXT_FIELDS['tactic-options'])),
+      ]);
     });
     console.log(battleMissing.length === 0
       ? `譯文 ${lang}：戰術／怪物／裂縫商店沒有缺譯`

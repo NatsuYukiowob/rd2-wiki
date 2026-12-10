@@ -259,7 +259,7 @@ const en: Partial<Record<UiKey, string>> = {
   'nav.guide': 'Overview',
   'nav.keywords': 'Glossary',
   'nav.tactic': 'Tactics',
-  'nav.boss': 'Monsters',
+  'nav.boss': 'Monster Codex',
   'nav.riftShop': 'Rift Shop',
   'nav.relic': 'Relics',
   'nav.season': 'Seasons',
