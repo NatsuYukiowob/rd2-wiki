@@ -12,7 +12,7 @@ import { branchOfId, categoryOfZh, elementOfStroke, typeOfZh } from '../src/lib/
 import { buildAdjacency, findRoots } from '../src/lib/graph.js';
 import { isGlossaryAlias } from '../src/lib/types.js';
 import { textColor } from '../src/lib/glossary-groups.js';
-import type { Branch, Edge, GlossaryDisplay, GlossaryRecord, TreeData, TreeNode, UnlockVia, UpgradeCostTable } from '../src/lib/types.js';
+import type { Branch, DiceStatsTable, Edge, GlossaryDisplay, GlossaryRecord, TreeData, TreeNode, UnlockVia, UpgradeCostTable } from '../src/lib/types.js';
 import { encodeTree, encodeTreeNames, encodeTreeText } from '../src/lib/tree-wire.js';
 import { localizeTree, type TreeLocale } from '../src/lib/localize-tree.js';
 import { readLocales } from './lib/locales.js';
@@ -312,6 +312,16 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     console.log(missing.length === 0
       ? `譯文 ${lang}：骰子樹沒有缺譯`
       : `⚠️ 譯文 ${lang}：${missing.length} 處沒有譯文、顯示繁中：${missing.slice(0, 20).join('、')}${missing.length > 20 ? '…' : ''}`);
+    // /dice 的數值名稱與備註（`dice-stats.json`）：不進 tree.json，缺譯同樣退回繁中，清單一起印。
+    const statLoc = (files['dice-stats'] ?? {}) as { stats?: Record<string, string>; notes?: Record<string, string> };
+    const diceStats = JSON.parse(readFileSync('data/dice-stats.json', 'utf8')) as DiceStatsTable;
+    const statMissing = Object.entries(diceStats).flatMap(([gameId, e]) => [
+      ...e.stats.filter(st => st.key === undefined || statLoc.stats?.[st.key] === undefined).map(st => `${gameId}.${st.key ?? st.label}`),
+      ...(e.note !== undefined && statLoc.notes?.[gameId] === undefined ? [`${gameId}.note`] : []),
+    ]);
+    console.log(statMissing.length === 0
+      ? `譯文 ${lang}：骰子數值沒有缺譯`
+      : `⚠️ 譯文 ${lang}：骰子數值 ${statMissing.length} 處沒有譯文、顯示繁中：${statMissing.slice(0, 20).join('、')}${statMissing.length > 20 ? '…' : ''}`);
   }
 
   console.log(`tree.json ${(Buffer.byteLength(json) / 1024).toFixed(1)} KB, sprite ${(sprite.length / 1024).toFixed(0)} KB`);

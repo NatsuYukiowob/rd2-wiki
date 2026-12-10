@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { localizeKeywords, localizeTree, type TreeLocale } from '../../src/lib/localize-tree';
+import { localizeKeywords, localizeTree, pruneUnusedAliases, type TreeLocale } from '../../src/lib/localize-tree';
 import { applyTreeNames, encodeTreeNames } from '../../src/lib/tree-wire';
 import type { GlossaryRecord } from '../../src/lib/types';
 import { readTree } from '../helpers/read-tree';
@@ -93,10 +93,16 @@ describe('localizeKeywords', () => {
     凍結: { aliasOf: '冰凍' },
     中毒: { code: 'POISON', color: '#0f0', desc: '持續傷害，可疊 #冰凍' },
   } as Record<string, GlossaryRecord>;
-  it('鍵換成譯名、解釋的 #{CODE} 換成譯名；代碼與官方色不變；有譯名的詞不留繁中別名', () => {
+  it('鍵換成譯名、解釋的 #{CODE} 換成譯名；代碼與官方色不變', () => {
     const out = localizeKeywords(kw, { FROZEN: { name: 'Freeze', desc: 'Stops' }, POISON: { name: 'Poison', desc: 'DoT, stacks with #{FROZEN}' } });
-    expect(Object.keys(out).sort()).toEqual(['Freeze', 'Poison']);
+    expect(Object.keys(out).filter(k => !('aliasOf' in out[k]!)).sort()).toEqual(['Freeze', 'Poison']);
     expect(out['Poison']).toEqual({ code: 'POISON', color: '#0f0', desc: 'DoT, stacks with #Freeze' });
+  });
+  it('有譯名的詞：繁中詞與它的別名都留成指向譯名的別名（退回繁中的描述裡 #冰凍、#凍結 查得到，沒有鏈狀別名）', () => {
+    const out = localizeKeywords(kw, { FROZEN: { name: 'Freeze', desc: 'Stops' }, POISON: { name: 'Poison', desc: 'DoT' } });
+    expect(out['冰凍']).toEqual({ aliasOf: 'Freeze' });
+    expect(out['凍結']).toEqual({ aliasOf: 'Freeze' });
+    expect(out['中毒']).toEqual({ aliasOf: 'Poison' });
   });
   it('缺譯的詞沿用繁中詞與解釋，連同它的別名', () => {
     const out = localizeKeywords(kw, { POISON: { name: 'Poison', desc: 'DoT, stacks with #{FROZEN}' } });
@@ -108,7 +114,23 @@ describe('localizeKeywords', () => {
     const real = JSON.parse(readFileSync('data/keywords.json', 'utf8')) as Record<string, GlossaryRecord>;
     const loc = JSON.parse(readFileSync('data/locales/en/keywords.json', 'utf8')) as Record<string, { name?: string; desc?: string }>;
     const out = localizeKeywords(real, loc);
-    expect(Object.keys(out).filter(k => /[㐀-鿿]/.test(k))).toEqual([]);
-    expect(Object.keys(out).length).toBe(Object.values(real).filter(r => !('aliasOf' in r)).length);
+    const entries = Object.keys(out).filter(k => !('aliasOf' in out[k]!));
+    expect(entries.filter(k => /[㐀-鿿]/.test(k))).toEqual([]);
+    expect(entries.length).toBe(Object.values(real).filter(r => !('aliasOf' in r)).length);
+    // 每個繁中詞（本尊與別名）都還查得到，而且只差一跳就到本尊（規則 8(b) 禁鏈狀別名）。
+    for (const zh of Object.keys(real)) {
+      const rec = out[zh];
+      expect(rec, zh).toBeDefined();
+      if (rec && 'aliasOf' in rec) expect('aliasOf' in out[rec.aliasOf]!, zh).toBe(false);
+    }
+  });
+});
+
+describe('pruneUnusedAliases', () => {
+  const kw = { Freeze: { code: 'FROZEN', color: '#00f', desc: 'Stops' }, 冰凍: { aliasOf: 'Freeze' }, 凍結: { aliasOf: 'Freeze' } } as Record<string, GlossaryRecord>;
+  const payload = { Freeze: 1, 冰凍: 2, 凍結: 3 };
+  it('本尊全留；別名只留被引用到的', () => {
+    expect(pruneUnusedAliases(payload, kw, ['Inflicts #Freeze'])).toEqual({ Freeze: 1 });
+    expect(pruneUnusedAliases(payload, kw, ['Inflicts #Freeze', '造成 #凍結'])).toEqual({ Freeze: 1, 凍結: 3 });
   });
 });

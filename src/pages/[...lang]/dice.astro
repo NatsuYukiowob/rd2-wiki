@@ -22,6 +22,7 @@ import diceStatsRaw from '../../../data/dice-stats.json';
 import dice3IconsRaw from '../../../data/dice3-icons.json';
 import { buildGlossary, displayGlossary } from '../../lib/glossary-groups';
 import { buildTermPayload } from '../../lib/static-markup';
+import { pruneUnusedAliases } from '../../lib/localize-tree';
 import { BRANCH_ZH, branchLabel } from '../../lib/labels';
 import { statsOf } from '../../lib/dice-stats';
 import { langOfPath, langPaths, localizedPath } from '../../lib/i18n';
@@ -55,7 +56,12 @@ const glossary = displayGlossary(keywords);
 const whitelist = Object.keys(keywords);
 // 全部 62 個標記的解釋在建置期就渲染成 HTML，整包塞進頁面裡，卡片的就地視圖直接拿現成的用。
 // 這也是為什麼詞條文字仍然進得了 HTML：它就在下面那個 div 的文字內容裡。
-const termPayload = buildTermPayload(index, whitelist, glossary);
+const allTermPayload = buildTermPayload(index, whitelist, glossary);
+// 譯文頁：為退回繁中而備著的繁中別名，只留真的被引用到的（見 pruneUnusedAliases）；繁中頁照舊全留。
+const termPayload = lang === 'zh-Hant' ? allTermPayload : pruneUnusedAliases(
+  allTermPayload, keywords,
+  [...tree.nodes.flatMap(n => [n.description, n.awakening ?? '']), ...Object.values(keywords).flatMap(r => ('desc' in r ? [r.desc] : []))],
+);
 
 // 顯示順序＝節點 id。id 的編碼規律是「首碼＝分支、次碼＝層級」（規則 2），所以照 id 排
 // 本來就是照分支分區、區內由淺到深，不需要另外定義一套排序。

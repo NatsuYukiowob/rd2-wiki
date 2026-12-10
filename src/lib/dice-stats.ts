@@ -13,16 +13,16 @@ import type { DiceStat, DiceStatEntry, DiceStatsTable } from './types.js';
 export type StatMode = 'base' | 'dice7' | 'lv15' | 'lv15dice7';
 
 /**
- * 檔位的顯示順序與名稱。**第一個就是頁面的預設**，改順序等於改預設。
+ * 檔位的顯示順序。**第一個就是頁面的預設**，改順序等於改預設。名稱在 `src/lib/dice-i18n.ts` 的 `mode.*`（各語言一份）。
  *
  * `Lv.15` 指的是對局內的 SP 強化 15 級，不是骰子樹上的節點等級——兩者在遊戲裡都叫「等級」，
  * 所以頁面上一定要另外寫一句說明，只靠這個標籤會被讀成骰子樹的等級。
  */
-export const STAT_MODES: readonly { key: StatMode; label: string }[] = [
-  { key: 'base', label: '基礎' },
-  { key: 'dice7', label: '7 骰點' },
-  { key: 'lv15', label: 'Lv.15' },
-  { key: 'lv15dice7', label: 'Lv.15＋7 骰點' },
+export const STAT_MODES: readonly { key: StatMode }[] = [
+  { key: 'base' },
+  { key: 'dice7' },
+  { key: 'lv15' },
+  { key: 'lv15dice7' },
 ];
 
 /**

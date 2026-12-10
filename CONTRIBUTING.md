@@ -391,7 +391,8 @@ PR 送出後，CI 會用 `npm run validate` 檢查正本與各資料檔的正確
   指到不存在的節點或關鍵字；未知欄位或空字串；不是骰子卻寫了覺醒；文字裡還留著客戶端樣板的 `{0}` 或 `<tag>`；
   關鍵字寫成 `#{CODE}`，而那個 code 不在 `data/keywords.json` 裡；畫在畫布上的標籤太寬（沒寫 `label` 時就是名稱，
   中日韓文一個字算 2、英文字母算 1，上限 40）；兩個關鍵字譯成同一個名字，或譯名跟繁中詞一樣；
-  骰子數值的 `key` 或備註的 `gameId` 在 `data/dice-stats.json` 裡找不到，或同一顆骰子的兩項譯成同一個名字。
+  骰子數值的 `key` 或備註的 `gameId` 在 `data/dice-stats.json` 裡找不到，或同一顆骰子的兩項譯成同一個名字；
+  骰子數值的名稱或備註寫了 `#{CODE}`（那兩處是純文字，直接寫譯名）。
   **少翻幾筆不會擋**：沒有譯文的地方顯示繁體中文，缺了哪些由 `npm run build:data` 列出來。
   遊戲裡有的文字（節點名稱、描述、關鍵字）由客戶端的語言欄產生，跟遊戲內顯示的譯名一致，**不要手改**；
   客戶端沒有的（例如解鎖條件的說明、骰子數值的備註）才手寫。
@@ -537,7 +538,7 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 
 寫譯文時注意：
 
-- 關鍵字寫成 `#{CODE}`（`CODE` 是 `data/keywords.json` 裡那個詞的 `code`），不要寫譯名，
+- 關鍵字寫成 `#{CODE}`（`CODE` 是 `data/keywords.json` 裡那個詞的 `code`），不要寫譯名（骰子數值的名稱與備註例外：那兩處是純文字，直接寫譯名），
   也**不要拿中文原文當鍵**：中文文案一改，用中文當鍵的譯文就對不上了。
 - 少翻幾筆不會讓 CI 失敗（規則 35，見第 5 節），缺了哪些跑 `npm run build:data` 會列出來。
 - 英文同樣不用破折號與箭頭（`tests/lib/i18n.test.ts` 會檢查）。
@@ -545,7 +546,7 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 > **For translators (English summary).** Game text (node names, descriptions, keywords) is generated from the
 > official language columns of the game client, so please do not edit `data/locales/` by hand: open an issue with
 > an in-game screenshot instead. PRs are welcome for UI strings in `src/lib/i18n.ts` and `src/lib/dice-i18n.ts` (missing keys fall back to
-> Traditional Chinese, so partial translations are fine), for `unlockNote`, and for the dice stat `notes` and `site_` labels. Write keywords as `#{CODE}` and
+> Traditional Chinese, so partial translations are fine), for `unlockNote`, and for the dice stat `notes` and `site_` labels. Write keywords as `#{CODE}` (except in dice stat names and notes, which are plain text) and
 > never key anything by the Chinese source text. Missing translations do not fail CI. To start a new language,
 > please open an issue first. Progress: [#146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146).
 

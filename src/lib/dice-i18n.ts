@@ -7,7 +7,7 @@
 // 數值本身（`150`、`1 秒/次`、`每強化1級：+150`）是本站排出來的格式，由 `statText()` 在顯示時換字。
 // 計算（`deriveParams()`、`SP_STEP`、`levelStep()`）一律吃繁中原文，換字只發生在最後印出來的那一步。
 import enStatNames from '../../data/locales/en/dice-stats.json';
-import { t, type Lang } from './i18n.js';
+import type { Lang } from './i18n.js';
 import type { DiceStat, DiceStatEntry } from './types.js';
 import type { StatMode } from './dice-stats.js';
 
@@ -100,9 +100,9 @@ const UNITS: Record<string, Record<Exclude<Lang, 'zh-Hant'>, string>> = {
 };
 const UNIT_RE = new RegExp(`^(${NUM})(${Object.keys(UNITS).map(u => u.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|')})$`);
 
-/** 整句換字的固定詞（目標、成長規則的特例）。英文目標詞照抄客戶端 `target_*`；「範圍內」客戶端沒有。 */
+/** 整句換字的固定詞（目標、成長規則的特例）。英文目標詞照抄客戶端 `target_*`；「範圍內」客戶端沒有。英文不用破折號，「無此值」寫 N/A。 */
 const WORDS: Record<string, Record<Exclude<Lang, 'zh-Hant'>, string>> = {
-  '—': { en: '—' },
+  '—': { en: 'N/A' },
   '前方': { en: 'Front' },
   '隨機': { en: 'Random' },
   '高生命值': { en: 'High HP' },
@@ -140,5 +140,3 @@ export function growthNoteText(rule: string | null | undefined, lang: Lang): str
   return td(lang, 'growthNote', { rule: statText(rule, lang) });
 }
 
-/** 分支名稱：走全站字典（`/tree` 已經在用，不另抄一份）。 */
-export const diceBranch = (branch: 'nature' | 'engineering' | 'magic' | 'order' | 'chaos', lang: Lang): string => t(lang, `branch.${branch}`);

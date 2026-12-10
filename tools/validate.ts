@@ -2744,16 +2744,21 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
       else {
         const rec = file['stats'] as Record<string, unknown>;
         const notes = (file['notes'] ?? {}) as Record<string, unknown>;
+        // 卡片把數值名稱與備註當純文字印（`statLabel()`／`statNote()` 不斷詞），`#{CODE}` 會原樣出現在畫面上。
+        const checkStatText = (at: string, v: unknown) => {
+          checkLocaleText(`規則 35(e): ${at}`, v);
+          if (typeof v === 'string' && /#\{/.test(v)) push(`規則 35(e): ${at} 不能寫 #{CODE}（數值名稱與備註是純文字，不會展開成關鍵字；直接寫譯名）`);
+        };
         for (const [gameId, v] of Object.entries(notes)) {
           const at = `${dir}/dice-stats.json 的 notes.${gameId}`;
           const entry = isPlainObject(opts.diceStats) ? opts.diceStats[gameId] : undefined;
           if (!isPlainObject(entry) || typeof entry['note'] !== 'string') { push(`規則 35(e): ${at} 在 data/dice-stats.json 沒有對應的 note`); continue; }
-          checkLocaleText(`規則 35(e): ${at}`, v);
+          checkStatText(at, v);
         }
         for (const [key, v] of Object.entries(rec)) {
           const at = `${dir}/dice-stats.json 的 ${key}`;
           if (statKeyLabel.size > 0 && !statKeyLabel.has(key)) { push(`規則 35(e): ${at} 不是 data/dice-stats.json 用到的 key`); continue; }
-          checkLocaleText(`規則 35(e): ${at}`, v);
+          checkStatText(at, v);
         }
         if (isPlainObject(opts.diceStats)) {
           for (const [gameId, e] of Object.entries(opts.diceStats)) {

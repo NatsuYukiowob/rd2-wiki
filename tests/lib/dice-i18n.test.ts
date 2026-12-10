@@ -10,7 +10,7 @@ const HAN = /[㐀-鿿]/;
 const FIELDS = ['base', 'dice7', 'lv15', 'lv15dice7', 'diceGrowth', 'spGrowth'] as const;
 
 describe('statText：數值文字換字', () => {
-  it('dice-stats.json 的每一個值（含局內升級的增減）都認得，換完沒有漢字', () => {
+  it('dice-stats.json 的每一個值（含局內升級的增減）都認得，換完沒有漢字、破折號、箭頭', () => {
     const values = new Set<string>();
     for (const s of stats) {
       for (const f of FIELDS) if (s[f] !== undefined) values.add(s[f]!);
@@ -20,6 +20,7 @@ describe('statText：數值文字換字', () => {
     for (const v of values) {
       const out = statText(v, 'en');
       expect(out, v).not.toMatch(HAN);
+      expect(out, v).not.toMatch(/[—–→←]/); // 英文不用破折號與箭頭（根目錄 CLAUDE.md〈多語言〉）
     }
   });
 

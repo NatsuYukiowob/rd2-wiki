@@ -2624,6 +2624,11 @@ describe('規則 35：譯文', () => {
       expect(withEn({ 'dice-stats': statNames }).errors.some(e => /規則 35\(a\).*dice-stats\.json/.test(e))).toBe(true);
       expect(err35(statNames, { ...statFile.notes, D000: 'x' }).some(e => e.includes('notes.D000'))).toBe(true);
     });
+    it('數值名稱與備註不准寫 #{CODE}（卡片印純文字，不會展開成關鍵字）', () => {
+      const code = Object.values(JSON.parse(readFileSync('data/keywords.json', 'utf8')) as Record<string, { code?: string }>).find(r => r.code)!.code!;
+      expect(err35(statNames, { ...statFile.notes, D005: `No #{${code}}` }).some(e => /notes\.D005.*#\{/.test(e))).toBe(true);
+      expect(err35({ ...statNames, attack: `ATK #{${code}}` }).some(e => /attack.*#\{/.test(e))).toBe(true);
+    });
     it('鍵不是 dice-stats.json 用到的、譯名空白或帶 <br> 會被擋', () => {
       expect(err35({ ...statNames, nope_key: 'X' }).some(e => e.includes('nope_key'))).toBe(true);
       expect(err35({ ...statNames, attack: ' ' }).some(e => e.includes('attack') && e.includes('非空字串'))).toBe(true);
