@@ -1,5 +1,6 @@
 import { mythicEntries } from './cost.js';
-import { mythicCoreByKind, type MythicCoreDef } from './currency.js';
+import { mythicCoreByKind, mythicLabel, type MythicCoreDef } from './currency.js';
+import { t, type Lang } from './i18n.js';
 import type { Cost } from './types.js';
 
 /**
@@ -103,21 +104,21 @@ export function currencyIconDetails(kind: string): { label: string; html: string
   throw new Error(`未登記的貨幣圖種類 ${JSON.stringify(kind)}`);
 }
 
-function part(kind: CurrencyKind, n: number): string {
-  return `${currencyIcon(kind)}${CURRENCY[kind].label} ${n.toLocaleString('en-US')}`;
+function part(kind: CurrencyKind, n: number, lang: Lang = 'zh-Hant'): string {
+  return `${currencyIcon(kind)}${t(lang, `currency.${kind}`)} ${n.toLocaleString('en-US')}`;
 }
 
-function mythicPart(def: MythicCoreDef, n: number): string {
-  return `${mythicIcon(def)}${def.label} ${n.toLocaleString('en-US')}`;
+function mythicPart(def: MythicCoreDef, n: number, lang: Lang = 'zh-Hant'): string {
+  return `${mythicIcon(def)}${mythicLabel(def, lang)} ${n.toLocaleString('en-US')}`;
 }
 
 /** `formatCost()` 的帶圖版：有值的貨幣才印，順序核心→金幣→超越核心，皆為 0 印「免費」。 */
-export function costHtml(c: Cost): string {
+export function costHtml(c: Cost, lang: Lang = 'zh-Hant'): string {
   const parts: string[] = [];
-  if (c.core > 0) parts.push(part('core', c.core));
-  if (c.gold > 0) parts.push(part('gold', c.gold));
-  for (const [def, n] of mythicEntries(c)) parts.push(mythicPart(def, n));
-  return parts.length > 0 ? parts.join(' ＋ ') : '免費';
+  if (c.core > 0) parts.push(part('core', c.core, lang));
+  if (c.gold > 0) parts.push(part('gold', c.gold, lang));
+  for (const [def, n] of mythicEntries(c)) parts.push(mythicPart(def, n, lang));
+  return parts.length > 0 ? parts.join(lang === 'zh-Hant' ? ' ＋ ' : ' + ') : t(lang, 'cost.free');
 }
 
 /**
