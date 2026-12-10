@@ -338,6 +338,21 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   實際 CSS 寬高由 `canvas-tree.ts` 的 `measure()` 用 inline style 寫成「視口＋2×邊距」並 `translate(−邊距)`——
   **那個 inline width 不是多餘的，不要「修正」掉**。
 
+## 多語言
+
+- **繁中是正本，譯文只是顯示層**：圖結構、成本、成長值、解析（`parseCost`／`parseGrowth`）一律吃繁中正本，
+  譯文只換玩家看得到的字。遊戲文字的譯文在 `data/locales/<語言>/`（規則 35，由本機產生器從客戶端官方欄位產生），
+  介面字串在 `src/lib/i18n.ts`（繁中一份完整字典，其他語言 `Partial`、缺鍵退回繁中）。
+- **譯文裡的關鍵字寫 `#{CODE}`**，不寫譯名；`localizeTree()`（`src/lib/localize-tree.ts`）換成 `#譯名` 並造出譯名當鍵的詞彙表，
+  之後的斷詞、卡片、搜尋跟繁中同一條路。**缺譯不擋建置**：退回繁中，`build:data` 印缺譯清單。
+- **語言由網址決定**（`/en/…`），不用 Astro 的 i18n 設定。有譯文版的頁面列在 `i18n.ts` 的 `LOCALIZED_PAGES`，
+  同一支頁面檔用 `src/pages/[...lang]/` 輸出每個語言；站內連結一律 `localizedPath(lang, path)`（沒譯的頁連繁中版）。
+- **還沒上線的語言**（不在 `LAUNCHED_LANGS`）：頁面照建，但 `noindex`、不進 sitemap、繁中頁不放切換。
+- 函式的 `lang` 參數**預設繁中**，加語言參數時繁中頁的輸出不准變（驗法：改前後各 build 一次，扣掉空白與資產檔名雜湊比 HTML）。
+- 譯文頁的名稱層（`tree-names.json`）內嵌在頁面的 `#tree-names`，`tree-client.ts` 一載入就套上；
+  文字包載 `src/generated/<語言>/tree-text.json`。繁中的 `tree.json` 只有一份，兩邊共用。E2E `i18n.spec.ts` 的 EN1–EN5 守。
+- 英文文案同樣不用破折號與 → ←（`tests/lib/i18n.test.ts` 掃字典）。
+
 ## 資料解析
 
 ### 成本
@@ -389,7 +404,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 - `src/generated/tree.json`、`tree-text.json` 是 gitignored 產物，`pretest`／`pree2e` 會先產生，**不要拿掉**。
 - **tree.json 是傳輸形狀不是 `TreeData`**，而且不帶描述、覺醒、關鍵字解釋（那三樣在 `tree-text.json`）：
   讀它一律經 `decodeTree()`（`src/lib/tree-wire.ts`），**不可 `JSON.parse(...) as TreeData`**。入口三個：
-  - `.astro` 的 frontmatter（建置期）用 `src/lib/tree-data` 的 `treeData`，兩個檔都讀、資料完整。
+  - `.astro` 的 frontmatter（建置期）用 `src/lib/tree-data` 的 `treeData`，兩個檔都讀、資料完整；譯文頁用 `treeDataFor(lang)`。
   - 瀏覽器腳本（`src/scripts/`）用 `src/lib/tree-client` 的 `treeData`＋`treeTextReady`：文字包用動態 import
     晚一拍到，兌現前 `description` 是空字串、沒有 `awakening`、`meta.glossary` 是空物件。
     **⚠️ 瀏覽器腳本不可 import `tree-data`**：整份文字會被打進首屏的 JS，預算照樣綠但等於沒拆。
@@ -442,7 +457,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 ### SEO
 
 - `public/robots.txt` 的 `Sitemap:` 是絕對網址，換網域跟 `site` 一起改。
-- `@astrojs/sitemap` **不加 `filter`**（`astro.config.mjs` 註解）；`tests/e2e/seo.spec.ts` 的 `PAGES` 完全相等比對 `<loc>`，增刪頁面要同步改。
+- `@astrojs/sitemap` 的 `filter` **只排除還沒上線的語言頁**（`isUnlaunchedPath()`，見〈多語言〉），不要拿它排除 404（套件預設就排除，`astro.config.mjs` 註解）；`tests/e2e/seo.spec.ts` 的 `PAGES` 完全相等比對 `<loc>`，增刪頁面要同步改。
 - 404 頁是 `src/pages/404.astro`，**不是 `public/404.html`**。`<title>` 格式 `Random Dice 2 wiki | 分頁名`（半形 `|`，R 守）；
   `noIndex` 只給 404（省略 canonical＋`noindex`）。
 - `seo.spec.ts` 的「未知路徑回 404」本機是假綠；部署後驗：`curl -o /dev/null -w '%{http_code}\n' https://rd2wiki.org/no-such-page` 要 404。

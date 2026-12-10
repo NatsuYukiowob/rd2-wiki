@@ -83,6 +83,7 @@
 | `changelog.json` | 規則 20 | 規則 20 檢查**最新一筆帶 `data` 的條目**，不是 `entries[0]` |
 | `prereq-ranks.json` | 規則 26 | 同一祖先被多顆要求時取最大 rank |
 | `offgame-effects.json` | 規則 28 | 由本機產生腳本從客戶端表重產，**不要手改數字**；`target` 語意見 `src/lib/offgame-calc.ts` 檔頭；決策：`conditional` 不顯示；施加者自己那一列的加值（1206／3202／4207／4208／4308）是 `statAdd` 不是 `board`；`board` target 由 `src/lib/board-buffs.ts` 消費 |
+| `locales/<語言>/nodes.json`／`keywords.json` | 規則 35 | 由本機產生器從客戶端 `localization.json` 的官方欄位產生（遊戲有的詞照遊戲譯名，不自己翻）；**只有 `unlockNote` 是手寫的**，產生器重產時保留。骰子的 `label` 去掉 ` Dice`（畫布上常駐，全名會跟圖示重疊）。關鍵字寫 `#{CODE}`。遊戲改版重產繁中資料後要跟著重產，缺譯清單看 `build:data` 的輸出 |
 | `unlock-exceptions.json` | 規則 18 | 布林旗標必須是真布林（`build-data` 看 truthiness）；`note` 必須是字串（面板的 `escapeHtml()` 對非字串丟例外） |
 
 ### `dice-stats.json`
