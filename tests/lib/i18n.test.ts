@@ -27,7 +27,7 @@ describe('i18n', () => {
   });
 
   it('代入變數；缺譯的鍵退回繁中', () => {
-    expect(t('en', 'tree.filterCount', { n: 3 })).toBe('3 matching nodes');
+    expect(t('en', 'tree.filterCount', { n: 3 })).toBe('Matching nodes: 3');
     expect(t('zh-Hant', 'tree.filterCount', { n: 3 })).toBe('符合 3 個節點');
     const en = DICT.en as Record<string, string>;
     const saved = en['cost.free'];
