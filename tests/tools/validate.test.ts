@@ -2696,8 +2696,14 @@ describe('規則 35：譯文', () => {
       const f = real();
       expect(err35({ ...f, currencies: { ...f['currencies'], solar: 'Solar Core' } }).some(e => /35\(h\).*solar 不是 data\/rewards\.json 發的貨幣/.test(e))).toBe(true);
       expect(err35({ ...f, 'arena-streak': { ...f['arena-streak'], tierAlt: 'piggy bank' } }).some(e => /35\(h\).*tierAlt 要是帶 \{n\}/.test(e))).toBe(true);
-      expect(err35({ ...f, 'journey-7day-task-5': { name: 'Log in {0}' } }).some(e => /35\(h\).*留有樣板佔位/.test(e))).toBe(true);
+      expect(err35({ ...f, 'journey-7day-task-5': { name: 'Log in {0}' } }).some(e => /35\(h\).*name 是純文字/.test(e))).toBe(true);
+      expect(err35({ ...f, 'journey-7day-task-5': { name: 'Log <b>in</b>' } }).some(e => /35\(h\).*留有樣板佔位或標籤/.test(e))).toBe(true);
       expect(err35({ ...f, currencies: { ...f['currencies'], gold: '' } }).some(e => /35\(h\).*gold 必須是非空字串/.test(e))).toBe(true);
+      // 純文字：#{CODE} 與字母佔位不會被代入；繼承來的屬性名（toString）不算繁中有的欄位。
+      expect(err35({ ...f, 'arena-streak': { ...f['arena-streak'], note: 'Uses #{FROZEN} dice' } }).some(e => /35\(h\).*note 是純文字/.test(e))).toBe(true);
+      expect(err35({ ...f, 'journey-7day-task-5': { name: 'Win {n} games' } }).some(e => /35\(h\).*name 是純文字/.test(e))).toBe(true);
+      expect(err35({ ...f, currencies: { ...f['currencies'], gold: '{n} Gold' } }).some(e => /35\(h\).*gold 是純文字/.test(e))).toBe(true);
+      expect(err35({ ...f, 'raid-normal': { toString: 'Raid' } }).some(e => /35\(h\).*沒有的欄位 "toString"/.test(e))).toBe(true);
     });
   });
 

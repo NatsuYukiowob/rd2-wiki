@@ -2878,6 +2878,7 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
             if (!isPlainObject(rec)) { push(`規則 35(h): ${at} 必須是 { 貨幣種類: 名稱 }`); continue; }
             for (const [kind, v] of Object.entries(rec)) {
               if (!kinds.has(kind)) push(`規則 35(h): ${at} 的 ${kind} 不是 data/rewards.json 發的貨幣`);
+              else if (typeof v === 'string' && /#\{|\{\w+\}/.test(v)) push(`規則 35(h): ${at} 的 ${kind} 是純文字，不能寫 #{CODE} 或 {佔位}：${JSON.stringify(v)}`);
               else checkLocaleText(`規則 35(h): ${at} 的 ${kind}`, v);
             }
             continue;
@@ -2886,13 +2887,12 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
           if (!zh) { push(`規則 35(h): ${at} 不是 data/rewards.json 裡可以翻的 id`); continue; }
           if (!isPlainObject(rec)) { push(`規則 35(h): ${at} 必須是物件`); continue; }
           for (const [key, v] of Object.entries(rec)) {
-            if (!(key in zh)) { push(`規則 35(h): ${at} 有繁中那一筆沒有的欄位 ${JSON.stringify(key)}`); continue; }
-            if (key === TIER_ALT_FIELD) {
-              if (typeof v !== 'string' || !v.includes('{n}')) { push(`規則 35(h): ${at} 的 ${key} 要是帶 {n}（連勝數）的樣板`); continue; }
-              checkLocaleText(`規則 35(h): ${at} 的 ${key}`, v.replaceAll('{n}', 'N'));
-            } else {
-              checkLocaleText(`規則 35(h): ${at} 的 ${key}`, v);
-            }
+            if (!Object.hasOwn(zh, key)) { push(`規則 35(h): ${at} 有繁中那一筆沒有的欄位 ${JSON.stringify(key)}`); continue; }
+            if (key === TIER_ALT_FIELD && (typeof v !== 'string' || !v.includes('{n}'))) { push(`規則 35(h): ${at} 的 ${key} 要是帶 {n}（連勝數）的樣板`); continue; }
+            // 獎勵頁把這些字當純文字印（不斷詞、不代入），`#{CODE}` 與 `{n}` 會原樣出現在畫面上；只有 tierAlt 的 {n} 由頁面代入。
+            const plain = typeof v === 'string' && key === TIER_ALT_FIELD ? v.replaceAll('{n}', 'N') : v;
+            if (typeof plain === 'string' && /#\{|\{\w+\}/.test(plain)) { push(`規則 35(h): ${at} 的 ${key} 是純文字，不能寫 #{CODE} 或 {佔位}：${JSON.stringify(v)}`); continue; }
+            checkLocaleText(`規則 35(h): ${at} 的 ${key}`, plain);
           }
         }
       }

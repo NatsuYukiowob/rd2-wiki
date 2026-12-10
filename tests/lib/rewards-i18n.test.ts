@@ -61,4 +61,12 @@ describe('localizeRewards（真實資料）', () => {
       for (const [zh, ens] of seen) if (!officialPairs.has(`${mode}:${zh}`)) expect([...ens], `${mode} ${zh}`).toHaveLength(1);
     }
   });
+  it('每日任務八個名字都不同，上一條抓不到錯位：逐個釘住（客戶端 DailyQuestTable 的英文）', () => {
+    const names = enRewards as Record<string, { name?: string }>;
+    const got = Object.fromEntries(catalog.repeatable!.dailyTasks.tasks.map(t => [t.name, names[t.id]?.name]));
+    expect(got).toEqual({
+      '登入': 'Login', '進行合作': 'Play Co-op Mode', '合成骰子': 'Merge Dice', '擊殺一般怪物': 'Defeat Normal Monsters',
+      '擊殺首領怪物': 'Defeat Bosses', '狩獵SP魔像': 'SP Golem Hunt', '使用表情符號': 'Use Emotes', '進行競技場': 'Play Arena',
+    });
+  });
 });

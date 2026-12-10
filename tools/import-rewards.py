@@ -99,6 +99,9 @@ def main():
                     "icon": "/rewards/cosmetic/Dice_Predator3_skin1.png",
                     "amount": amount}
         if isinstance(item_id, str) and item_id.startswith("RAW:") and item_id in labels:
+            if item_id not in OFFICIAL_LABELS:
+                raise ValueError(f"No official label for {item_id}; add it to OFFICIAL_LABELS "
+                                 "(client ProfileIconTable / ProfileFrameTable / ProfileBannerTable Local_Name)")
             subtype = ("banner" if item_id.startswith("RAW:Profile_Banner_") else
                        "frame" if item_id.startswith("RAW:rd2_ui_profile_rank_border_") else "avatar")
             return {"type": "cosmetic", "subtype": subtype, "itemId": item_id,
