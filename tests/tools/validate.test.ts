@@ -1213,7 +1213,7 @@ describe('validate：邊與座標的守門（P2）', () => {
       dice3IconsDir: dice3Dir,
       // 規則 23(a) 對 wip 節點不放水，判準跟規則 21(a) 一致：`data-wip` 豁免的是「接不接得到
       // 根」（規則 6），不是「這顆骰子有沒有官方數值」。所以這裡也要補一筆，才回得到只驗 6(c)。
-      diceStats: { ...(diceStats as Record<string, unknown>), D999: { name: nodeText[copiedId]!['name'], stats: [{ label: '攻擊力', base: '1' }] } },
+      diceStats: { ...(diceStats as Record<string, unknown>), D999: { name: nodeText[copiedId]!['name'], stats: [{ label: '攻擊力', key: 'attack', base: '1' }] } },
     });
     expect(errors).toEqual([]);
     expect(warnings.some(w => /規則 6\(c\).*1099/.test(w))).toBe(true);
@@ -1460,6 +1460,28 @@ describe('規則 23：骰子基本能力值', () => {
 
   it('真實資料通過', () => {
     expect(validate(svg, opts).errors.filter(e => /規則 23/.test(e))).toEqual([]);
+  });
+
+  describe('(k) key', () => {
+    type S = { label: string; key?: string };
+    const err23k = (t: unknown) => validate(svg, withStats(t)).errors.filter(e => /規則 23\(k\)/.test(e));
+    it('缺 key、不是 ASCII 識別字都會被擋', () => {
+      const t = stats();
+      delete (t['D000']!.stats[0] as S).key;
+      (t['D000']!.stats[1] as S).key = '攻擊速度';
+      const errors = err23k(t);
+      expect(errors.filter(e => e.includes('D000')).length).toBe(2);
+    });
+    it('同一顆骰子兩項同 key 會被擋', () => {
+      const t = stats();
+      (t['D000']!.stats[1] as S).key = (t['D000']!.stats[0] as S).key;
+      expect(err23k(t).some(e => e.includes('D000') && e.includes('兩項數值的 key'))).toBe(true);
+    });
+    it('同一個 key 在兩顆骰子對到不同名稱會被擋（譯文一鍵一譯）', () => {
+      const t = stats();
+      t['D000']!.stats[0]!.label = '攻擊力改';
+      expect(err23k(t).some(e => e.includes('"attack"') && e.includes('攻擊力改'))).toBe(true);
+    });
   });
 
   it('最外層不是物件會被擋', () => {
@@ -2582,10 +2604,28 @@ describe('規則 35：譯文', () => {
   const en = readLocales('data/locales')['en']!;
   const nodes = en.nodes as Record<string, Record<string, string>>;
   const kws = en.keywords as Record<string, Record<string, string>>;
-  const withEn = (over: { nodes?: unknown; keywords?: unknown }, lang = 'en') =>
-    validate(svg, { ...opts, locales: { [lang]: { nodes: structuredClone(nodes), keywords: structuredClone(kws), ...over } } });
+  const statNames = en['dice-stats'] as Record<string, string>;
+  const withEn = (over: { nodes?: unknown; keywords?: unknown; 'dice-stats'?: unknown }, lang = 'en') =>
+    validate(svg, { ...opts, locales: { [lang]: { nodes: structuredClone(nodes), keywords: structuredClone(kws), 'dice-stats': structuredClone(statNames), ...over } } });
   const rune = Object.keys(nodeText).find(id => nodeText[id]!['type'] === '骰子符文')!;
   const zhTerm = Object.keys(JSON.parse(readFileSync('data/keywords.json', 'utf8')) as object)[0]!;
+
+  describe('(e) dice-stats.json', () => {
+    const err35 = (v: unknown) => withEn({ 'dice-stats': v }).errors.filter(e => /規則 35/.test(e));
+    it('真實譯文通過；缺譯不報', () => {
+      expect(err35(statNames)).toEqual([]);
+      const { attack: _a, ...rest } = statNames;
+      expect(err35(rest)).toEqual([]);
+    });
+    it('鍵不是 dice-stats.json 用到的、譯名空白或帶 <br> 會被擋', () => {
+      expect(err35({ ...statNames, nope_key: 'X' }).some(e => e.includes('nope_key'))).toBe(true);
+      expect(err35({ ...statNames, attack: ' ' }).some(e => e.includes('attack') && e.includes('非空字串'))).toBe(true);
+      expect(err35({ ...statNames, attack: 'Attack<br>Power' }).some(e => e.includes('樣板佔位或標籤'))).toBe(true);
+    });
+    it('同一顆骰子兩項譯成同一個名字會被擋', () => {
+      expect(err35({ ...statNames, attackspeed: statNames['attack'] }).some(e => e.includes('D000') && e.includes('都譯成'))).toBe(true);
+    });
+  });
 
   it('缺譯不報錯也不警告（站台退回繁中；清單由 build-data 印）', () => {
     const { ['1001']: _drop, ...rest } = nodes;

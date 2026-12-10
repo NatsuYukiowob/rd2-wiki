@@ -4,6 +4,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "150",
         "dice7": "750",
         "lv15": "2250",
@@ -13,6 +14,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -22,10 +24,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "範圍傷害",
+        "key": "pa_fire_splash_value",
         "base": "50%",
         "dice7": "410%",
         "lv15": "1170%",
@@ -40,6 +44,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "100",
         "dice7": "700",
         "lv15": "1500",
@@ -49,6 +54,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "0.45 秒/次",
         "dice7": "0.064 秒/次",
         "lv15": "0.1 秒/次",
@@ -58,6 +64,7 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       }
     ]
@@ -67,6 +74,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "120",
         "dice7": "480",
         "lv15": "1800",
@@ -76,6 +84,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.5 秒/次",
         "dice7": "0.214 秒/次",
         "lv15": "1.5 秒/次",
@@ -85,10 +94,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "隨機"
       },
       {
         "label": "冰凍",
+        "key": "pa_ice_slow_value",
         "base": "5%",
         "dice7": "17%",
         "lv15": "5%",
@@ -98,6 +109,7 @@
       },
       {
         "label": "持續時間",
+        "key": "pa_ice_slow_duration",
         "base": "0.5s",
         "dice7": "0.5s",
         "lv15": "7.5s",
@@ -112,6 +124,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "100",
         "dice7": "550",
         "lv15": "1500",
@@ -121,6 +134,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.5 秒/次",
         "dice7": "0.214 秒/次",
         "lv15": "1.5 秒/次",
@@ -130,10 +144,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "隨機"
       },
       {
         "label": "中毒傷害",
+        "key": "pa_poison_effect_value",
         "base": "50%",
         "dice7": "410%",
         "lv15": "1450%",
@@ -143,6 +159,7 @@
       },
       {
         "label": "中毒持續時間",
+        "key": "pa_poison_duration",
         "base": "10s",
         "dice7": "16s",
         "lv15": "10s",
@@ -152,6 +169,7 @@
       },
       {
         "label": "最大疊加",
+        "key": "pa_poison_effect_stackmax",
         "base": "3"
       }
     ]
@@ -161,6 +179,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "50",
         "dice7": "110",
         "lv15": "750",
@@ -170,6 +189,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "0.8 秒/次",
         "dice7": "0.114 秒/次",
         "lv15": "0.8 秒/次",
@@ -179,10 +199,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "攻擊速度增益",
+        "key": "diceskill_LightBoardEffect_name",
         "base": "6%",
         "dice7": "24%",
         "lv15": "20%",
@@ -197,6 +219,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "750",
         "dice7": "5250",
         "lv15": "11250",
@@ -206,14 +229,17 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "—"
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "—"
       },
       {
         "label": "尖刺持續時間",
+        "key": "diceskill_Trap_name",
         "base": "5s",
         "dice7": "17s",
         "lv15": "36.5s",
@@ -223,6 +249,7 @@
       },
       {
         "label": "技能冷卻時間",
+        "key": "diceskill_Trap_interval",
         "base": "7s"
       }
     ],
@@ -233,6 +260,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "100",
         "dice7": "30100",
         "lv15": "70100",
@@ -242,6 +270,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -251,6 +280,7 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       }
     ]
@@ -260,6 +290,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "50",
         "dice7": "350",
         "lv15": "750",
@@ -269,6 +300,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "0.8 秒/次",
         "dice7": "0.114 秒/次",
         "lv15": "0.8 秒/次",
@@ -278,10 +310,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "持續時間",
+        "key": "diceskill_Pillar_name",
         "base": "3s",
         "dice7": "3s",
         "lv15": "10s",
@@ -291,6 +325,7 @@
       },
       {
         "label": "技能冷卻時間",
+        "key": "diceskill_Pillar_interval",
         "base": "15s",
         "dice7": "12s",
         "lv15": "15s",
@@ -305,6 +340,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "9000",
         "dice7": "117000",
         "lv15": "114000",
@@ -314,6 +350,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "0.8 秒/次",
         "dice7": "0.114 秒/次",
         "lv15": "0.8 秒/次",
@@ -323,10 +360,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "太陽之力階段",
+        "key": "pa_Solar_value",
         "base": "10"
       }
     ],
@@ -337,6 +376,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "150",
         "dice7": "750",
         "lv15": "1550",
@@ -346,6 +386,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.2 秒/次",
         "dice7": "0.171 秒/次",
         "lv15": "1.2 秒/次",
@@ -355,10 +396,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "極致和諧傷害",
+        "key": "pa_Bingo_value",
         "base": "2000",
         "dice7": "17000",
         "lv15": "9000",
@@ -368,6 +411,7 @@
       },
       {
         "label": "橫排攻擊速度增加量",
+        "key": "diceskill_Bingo_name",
         "base": "50%",
         "dice7": "50%",
         "lv15": "330%",
@@ -377,6 +421,7 @@
       },
       {
         "label": "直排傷害增加量",
+        "key": "diceskill_Bingo02_name",
         "base": "50%",
         "dice7": "350%",
         "lv15": "330%",
@@ -391,6 +436,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "30",
         "dice7": "120",
         "lv15": "450",
@@ -400,6 +446,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "0.8 秒/次",
         "dice7": "0.114 秒/次",
         "lv15": "0.8 秒/次",
@@ -409,10 +456,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "持續時間",
+        "key": "diceskill_LockArea_name",
         "base": "3s",
         "dice7": "3s",
         "lv15": "10s",
@@ -427,6 +476,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "150",
         "dice7": "1350",
         "lv15": "850",
@@ -436,6 +486,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -445,10 +496,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "封印力量",
+        "key": "diceskill_Punch_name",
         "base": "250",
         "dice7": "18250",
         "lv15": "14250",
@@ -458,6 +511,7 @@
       },
       {
         "label": "最大補充量",
+        "key": "diceskill_Punch_CastCnt",
         "base": "3",
         "dice7": "9",
         "lv15": "3",
@@ -467,6 +521,7 @@
       },
       {
         "label": "拳擊最大補充量",
+        "key": "dicevalue_Punch_name",
         "base": "10"
       }
     ],
@@ -477,6 +532,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "20",
         "dice7": "80",
         "lv15": "300",
@@ -486,6 +542,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.3 秒/次",
         "dice7": "0.186 秒/次",
         "lv15": "1.3 秒/次",
@@ -495,10 +552,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "成長機率",
+        "key": "diceskill_BrokenGrowth_name",
         "base": "40%",
         "dice7": "40%",
         "lv15": "54%",
@@ -508,6 +567,7 @@
       },
       {
         "label": "技能冷卻時間",
+        "key": "diceskill_BrokenGrowth_interval",
         "base": "20s",
         "dice7": "20s",
         "lv15": "6s",
@@ -522,6 +582,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "500",
         "dice7": "1100",
         "lv15": "1900",
@@ -531,14 +592,17 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "—"
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "—"
       },
       {
         "label": "執行劍傷害",
+        "key": "diceskill_Executioner_name",
         "base": "200%",
         "dice7": "6200%",
         "lv15": "7200%",
@@ -554,6 +618,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "60",
         "dice7": "420",
         "lv15": "900",
@@ -563,6 +628,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.5 秒/次",
         "dice7": "0.214 秒/次",
         "lv15": "1.5 秒/次",
@@ -572,6 +638,7 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       }
     ]
@@ -581,6 +648,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "50",
         "dice7": "350",
         "lv15": "750",
@@ -590,6 +658,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -599,6 +668,7 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       }
     ]
@@ -608,6 +678,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "50",
         "dice7": "350",
         "lv15": "750",
@@ -617,6 +688,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -626,10 +698,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "傷害增益量",
+        "key": "diceskill_Alignment_name",
         "base": "15%",
         "dice7": "135%",
         "lv15": "365%",
@@ -644,6 +718,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "150",
         "dice7": "1590",
         "lv15": "2250",
@@ -653,6 +728,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "2 秒/次",
         "dice7": "0.286 秒/次",
         "lv15": "2 秒/次",
@@ -662,10 +738,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "高生命值"
       },
       {
         "label": "首領額外傷害",
+        "key": "diceskill_IronInfo_name",
         "base": "200%",
         "dice7": "200%",
         "lv15": "900%",
@@ -675,6 +753,7 @@
       },
       {
         "label": "首領傷害倍率",
+        "key": "site_BossAttackPer",
         "base": "200%",
         "dice7": "200%",
         "lv15": "900%",
@@ -689,18 +768,22 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "—"
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "—"
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "—"
       },
       {
         "label": "鋸齒傷害",
+        "key": "diceskill_SawBlade_name",
         "base": "1000",
         "dice7": "34000",
         "lv15": "64000",
@@ -716,6 +799,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "50",
         "dice7": "350",
         "lv15": "750",
@@ -725,6 +809,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "0.8 秒/次",
         "dice7": "0.114 秒/次",
         "lv15": "0.8 秒/次",
@@ -734,10 +819,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "SP獲得量",
+        "key": "diceskill_MineSp_name",
         "base": "10 SP",
         "dice7": "610 SP",
         "lv15": "150 SP",
@@ -747,6 +834,7 @@
       },
       {
         "label": "技能冷卻時間",
+        "key": "diceskill_MineSp_interval",
         "base": "12s",
         "dice7": "12s",
         "lv15": "5s",
@@ -761,6 +849,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "150",
         "dice7": "1350",
         "lv15": "2250",
@@ -770,6 +859,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -779,10 +869,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "連接額外傷害",
+        "key": "pa_gear_value",
         "base": "50%",
         "dice7": "350%",
         "lv15": "750%",
@@ -797,6 +889,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "20",
         "dice7": "260",
         "lv15": "20",
@@ -806,6 +899,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -815,10 +909,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "最大距離倍率",
+        "key": "diceskill_Sniper_name",
         "base": "400倍",
         "dice7": "400倍",
         "lv15": "1800倍",
@@ -828,6 +924,7 @@
       },
       {
         "label": "狙擊所需攻擊次數",
+        "key": "dicevalue_Sniper_name",
         "base": "25"
       }
     ]
@@ -837,6 +934,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "75",
         "dice7": "375",
         "lv15": "1125",
@@ -846,6 +944,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -855,10 +954,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "技能冷卻時間",
+        "key": "diceskill_SwitchInfo_interval",
         "base": "15s",
         "dice7": "12s",
         "lv15": "15s",
@@ -873,6 +974,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "100",
         "dice7": "1900",
         "lv15": "1500",
@@ -882,6 +984,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "0.3 秒/次",
@@ -891,10 +994,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "隨機"
       },
       {
         "label": "傷害增加量",
+        "key": "pa_Ray_value",
         "base": "50%",
         "dice7": "950%",
         "lv15": "3200%",
@@ -909,6 +1014,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "150",
         "dice7": "1950",
         "lv15": "850",
@@ -918,6 +1024,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.2 秒/次",
         "dice7": "0.171 秒/次",
         "lv15": "1.2 秒/次",
@@ -927,10 +1034,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "傷害增加量",
+        "key": "pa_neon_value",
         "base": "300%",
         "dice7": "2100%",
         "lv15": "7300%",
@@ -945,18 +1054,22 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "—"
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "—"
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "—"
       },
       {
         "label": "原子傷害",
+        "key": "diceskill_Element_name",
         "base": "5%",
         "dice7": "5%",
         "lv15": "12%",
@@ -966,6 +1079,7 @@
       },
       {
         "label": "原子旋轉速度",
+        "key": "diceskill_Element_interval",
         "base": "7s",
         "dice7": "4.6s",
         "lv15": "7s",
@@ -981,6 +1095,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "2000",
         "dice7": "20000",
         "lv15": "30000",
@@ -990,6 +1105,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.3 秒/次",
         "dice7": "0.186 秒/次",
         "lv15": "1.3 秒/次",
@@ -999,10 +1115,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "強化齒輪傷害增加",
+        "key": "pa_GearSecond_value",
         "base": "10%",
         "dice7": "70%",
         "lv15": "150%",
@@ -1012,6 +1130,7 @@
       },
       {
         "label": "變速齒輪攻擊速度增益量",
+        "key": "diceskill_GearSecond_name",
         "base": "5%",
         "dice7": "11%",
         "lv15": "5%",
@@ -1021,6 +1140,7 @@
       },
       {
         "label": "動力齒輪傷害增益量",
+        "key": "diceskill_GearSecond02_name",
         "base": "100%",
         "dice7": "100%",
         "lv15": "800%",
@@ -1036,6 +1156,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "80",
         "dice7": "560",
         "lv15": "1200",
@@ -1045,6 +1166,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -1054,10 +1176,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "連鎖傷害",
+        "key": "pa_electric_chain_value",
         "base": "40%",
         "dice7": "370%",
         "lv15": "1440%",
@@ -1072,6 +1196,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "50",
         "dice7": "200",
         "lv15": "750",
@@ -1081,6 +1206,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.5 秒/次",
         "dice7": "0.214 秒/次",
         "lv15": "1.5 秒/次",
@@ -1090,6 +1216,7 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       }
     ]
@@ -1099,6 +1226,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "150",
         "dice7": "1350",
         "lv15": "850",
@@ -1108,6 +1236,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -1117,10 +1246,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "需要攻擊次數",
+        "key": "pa_shuriken_count_value",
         "base": "20",
         "dice7": "14",
         "lv15": "20",
@@ -1130,6 +1261,7 @@
       },
       {
         "label": "魔彈傷害",
+        "key": "diceskill_Shuriken_name",
         "base": "1000%",
         "dice7": "25000%",
         "lv15": "43000%",
@@ -1139,6 +1271,7 @@
       },
       {
         "label": "魔彈發射數量",
+        "key": "diceskill_Shuriken_castcnt",
         "base": "2",
         "dice7": "8",
         "lv15": "2",
@@ -1153,6 +1286,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "50",
         "dice7": "350",
         "lv15": "750",
@@ -1162,6 +1296,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "0.8 秒/次",
         "dice7": "0.114 秒/次",
         "lv15": "0.8 秒/次",
@@ -1171,10 +1306,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "每次連擊傷害增加",
+        "key": "pa_combo_value",
         "base": "100",
         "dice7": "400",
         "lv15": "1220",
@@ -1189,6 +1326,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "50",
         "dice7": "200",
         "lv15": "750",
@@ -1198,6 +1336,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.5 秒/次",
         "dice7": "0.214 秒/次",
         "lv15": "1.5 秒/次",
@@ -1207,10 +1346,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "技能冷卻時間",
+        "key": "diceskill_AdjustInfo_interval",
         "base": "10s",
         "dice7": "7s",
         "lv15": "10s",
@@ -1225,6 +1366,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "50",
         "dice7": "200",
         "lv15": "750",
@@ -1234,6 +1376,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.5 秒/次",
         "dice7": "0.214 秒/次",
         "lv15": "1.5 秒/次",
@@ -1243,10 +1386,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "煉金增益量",
+        "key": "diceskill_Potion_name",
         "base": "15%",
         "dice7": "45%",
         "lv15": "155%",
@@ -1261,6 +1406,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "50",
         "dice7": "350",
         "lv15": "750",
@@ -1270,6 +1416,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -1279,10 +1426,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "攻擊速度增益量",
+        "key": "diceskill_Resonance_name",
         "base": "2%",
         "dice7": "20%",
         "lv15": "11.1%",
@@ -1297,6 +1446,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "1000",
         "dice7": "13000",
         "lv15": "15000",
@@ -1306,6 +1456,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "0.7 秒/次",
         "dice7": "0.1 秒/次",
         "lv15": "0.7 秒/次",
@@ -1315,10 +1466,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "每疊加傷害增加量",
+        "key": "pa_Extreme_value",
         "base": "10%",
         "dice7": "16%",
         "lv15": "24%",
@@ -1334,6 +1487,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "2000",
         "dice7": "14000",
         "lv15": "30000",
@@ -1343,6 +1497,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -1352,10 +1507,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "每等級傷害增益量",
+        "key": "diceskill_InfiniteTransmuteMerge_name",
         "base": "10%",
         "dice7": "10%",
         "lv15": "17%",
@@ -1371,6 +1528,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "50",
         "dice7": "350",
         "lv15": "750",
@@ -1380,6 +1538,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.2 秒/次",
         "dice7": "0.171 秒/次",
         "lv15": "1.2 秒/次",
@@ -1389,10 +1548,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "僵硬時間",
+        "key": "pa_Fear_duration",
         "base": "0.1s",
         "dice7": "0.7s",
         "lv15": "0.1s",
@@ -1402,10 +1563,12 @@
       },
       {
         "label": "僵硬範圍",
+        "key": "pa_Fear_Range",
         "base": "1.1"
       },
       {
         "label": "需要攻擊次數",
+        "key": "pa_Fear_value",
         "base": "40",
         "dice7": "40",
         "lv15": "26",
@@ -1420,6 +1583,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "1000",
         "dice7": "1000",
         "lv15": "1000",
@@ -1429,6 +1593,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "2.7 秒/次",
         "dice7": "0.386 秒/次",
         "lv15": "1.58 秒/次",
@@ -1438,10 +1603,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "範圍內"
       },
       {
         "label": "吞噬增加量",
+        "key": "pa_Predator_value",
         "base": "15 傷害/層",
         "dice7": "165 傷害/層",
         "lv15": "365 傷害/層",
@@ -1451,6 +1618,7 @@
       },
       {
         "label": "吞噬範圍",
+        "key": "diceskill_Predator_range",
         "base": "1.2",
         "dice7": "1.5",
         "lv15": "1.2",
@@ -1465,6 +1633,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "100",
         "dice7": "100",
         "lv15": "1500",
@@ -1474,6 +1643,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -1483,10 +1653,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "SP獲得量",
+        "key": "diceskill_Box_name",
         "base": "50 SP",
         "dice7": "350 SP",
         "lv15": "330 SP",
@@ -1501,6 +1673,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "20",
         "dice7": "80",
         "lv15": "300",
@@ -1510,6 +1683,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.5 秒/次",
         "dice7": "0.214 秒/次",
         "lv15": "1.5 秒/次",
@@ -1519,10 +1693,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "隨機"
       },
       {
         "label": "腐敗增幅量",
+        "key": "pa_decay_effect_value",
         "base": "5%",
         "dice7": "17%",
         "lv15": "26%",
@@ -1537,6 +1713,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "80",
         "dice7": "380",
         "lv15": "80",
@@ -1546,6 +1723,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -1555,10 +1733,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "變異傷害",
+        "key": "pa_Mutation_value",
         "base": "50%",
         "dice7": "950%",
         "lv15": "3550%",
@@ -1568,6 +1748,7 @@
       },
       {
         "label": "變種登場機率",
+        "key": "diceskill_Mutation_name",
         "base": "25%"
       }
     ]
@@ -1577,6 +1758,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "60",
         "dice7": "360",
         "lv15": "900",
@@ -1586,6 +1768,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.2 秒/次",
         "dice7": "0.171 秒/次",
         "lv15": "0.22 秒/次",
@@ -1595,10 +1778,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "隨機"
       },
       {
         "label": "暴斃機率",
+        "key": "pa_Death_value",
         "base": "10%",
         "dice7": "22%",
         "lv15": "24%",
@@ -1608,6 +1793,7 @@
       },
       {
         "label": "暴斃生命值",
+        "key": "diceskill_DeathHP_name",
         "base": "40%"
       }
     ]
@@ -1617,6 +1803,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "150",
         "dice7": "1050",
         "lv15": "150",
@@ -1626,6 +1813,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -1635,10 +1823,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "暴君化傷害",
+        "key": "diceskill_Tyrant_name",
         "base": "1000%",
         "dice7": "2500%",
         "lv15": "8000%",
@@ -1648,6 +1838,7 @@
       },
       {
         "label": "攻擊週期",
+        "key": "diceskill_Tyrant_interval",
         "base": "10s",
         "dice7": "7s",
         "lv15": "10s",
@@ -1662,6 +1853,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "200",
         "dice7": "920",
         "lv15": "200",
@@ -1671,6 +1863,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "0.8 秒/次",
         "dice7": "0.114 秒/次",
         "lv15": "0.8 秒/次",
@@ -1680,10 +1873,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "孤獨傷害",
+        "key": "pa_Solitude_value",
         "base": "250%",
         "dice7": "1750%",
         "lv15": "4450%",
@@ -1698,6 +1893,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "500",
         "dice7": "500",
         "lv15": "500",
@@ -1707,6 +1903,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1 秒/次",
         "dice7": "0.143 秒/次",
         "lv15": "1 秒/次",
@@ -1716,10 +1913,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "爆炸範圍",
+        "key": "diceskill_Doom_range",
         "base": "2",
         "dice7": "2",
         "lv15": "3.4",
@@ -1734,6 +1933,7 @@
     "stats": [
       {
         "label": "攻擊力",
+        "key": "attack",
         "base": "50",
         "dice7": "350",
         "lv15": "750",
@@ -1743,6 +1943,7 @@
       },
       {
         "label": "攻擊速度",
+        "key": "attackspeed",
         "base": "1.2 秒/次",
         "dice7": "0.171 秒/次",
         "lv15": "1.2 秒/次",
@@ -1752,10 +1953,12 @@
       },
       {
         "label": "目標",
+        "key": "targetingtype",
         "base": "前方"
       },
       {
         "label": "扭曲疊加上限",
+        "key": "diceskill_SpiderWeb_name",
         "base": "5",
         "dice7": "35",
         "lv15": "5",
@@ -1765,6 +1968,7 @@
       },
       {
         "label": "扭曲持續時間",
+        "key": "diceskill_SpiderWebMerge_interval",
         "base": "10s",
         "dice7": "10s",
         "lv15": "24s",
