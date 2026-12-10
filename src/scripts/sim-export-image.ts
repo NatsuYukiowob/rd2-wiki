@@ -3,15 +3,19 @@
 // 版面與「要畫什麼」全部在 src/lib/sim-image.ts（純函式、有測試）；這裡只負責把它畫出來。
 // 完整版直接呼叫畫面同一支 `drawStatic()`，精簡版的單顆圖示走 `drawNodeImage()`——
 // 圖示長相只有 painter 一份實作。
+import { docLang, t } from '../lib/i18n.js';
 import { AssetStore } from '../lib/canvas/assets.js';
 import { drawNodeImage, drawStatic } from '../lib/canvas/painter.js';
 import type { Scene } from '../lib/canvas/scene.js';
 import type { SimPaint } from '../lib/canvas/state.js';
 import { readTheme, type Theme } from '../lib/canvas/theme.js';
 import {
-  COMPACT, FULL, IMAGE_TITLE, compactLayout, exportPaintState, fitText, fixedView, fullImageSize,
+  COMPACT, FULL, imageTitle, compactLayout, exportPaintState, fitText, fixedView, fullImageSize,
   type CompactSection,
 } from '../lib/sim-image.js';
+
+/** 匯出圖上的字跟頁面同一個語言（`<html lang>`）。 */
+const lang = docLang();
 
 /** 跟 `mountCanvasTree()` 的預設 `hiresBase` 同一個路徑。 */
 const HIRES_BASE = '/assets/icons';
@@ -57,7 +61,7 @@ function drawHeader(ctx: CanvasRenderingContext2D, theme: Theme, width: number, 
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = theme.fg;
   ctx.font = `700 ${36 * k}px ${theme.font}`;
-  ctx.fillText(IMAGE_TITLE, x, 64 * k);
+  ctx.fillText(imageTitle(lang), x, 64 * k);
   ctx.fillStyle = theme.fg;
   ctx.font = `500 ${26 * k}px ${theme.fontNum}`;
   ctx.fillText(fitText(totalLine, width - x * 2, s => ctx.measureText(s).width), x, 112 * k);
@@ -79,7 +83,7 @@ export async function renderCompactImage(scene: Scene, sections: CompactSection[
   if (layout.sections.length === 0) {
     ctx.fillStyle = theme.fg;
     ctx.font = `500 22px ${theme.font}`;
-    ctx.fillText('尚未取得任何節點', pad, headerH + 44);
+    ctx.fillText(t(lang, 'image.empty'), pad, headerH + 44);
   }
   for (const s of layout.sections) {
     ctx.fillStyle = theme.fg;
@@ -101,7 +105,7 @@ export async function renderCompactImage(scene: Scene, sections: CompactSection[
       const maxW = c.x + c.w - cellPad - tx;
       ctx.fillStyle = theme.fg;
       ctx.font = `700 ${COMPACT.namePx}px ${theme.font}`;
-      ctx.fillText(fitText(c.entry.name, maxW, t => ctx.measureText(t).width), tx, c.entry.level ? c.y + 42 : c.y + c.h / 2 + 8);
+      ctx.fillText(fitText(c.entry.name, maxW, s => ctx.measureText(s).width), tx, c.entry.level ? c.y + 42 : c.y + c.h / 2 + 8);
       if (c.entry.level) {
         ctx.fillStyle = theme.muted;
         ctx.font = `500 20px ${theme.fontNum}`;

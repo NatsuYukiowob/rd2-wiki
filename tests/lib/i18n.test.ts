@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DICT, isUnlaunchedPath, langOfPath, localizedPath, pathWithoutLang, t, type UiKey } from '../../src/lib/i18n';
+import { DICT, isUnlaunchedPath, langOfPath, langPaths, localizedPath, pathWithoutLang, t, type UiKey } from '../../src/lib/i18n';
 
 const vars = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
 
@@ -16,9 +16,15 @@ describe('i18n', () => {
   it('有譯文版的頁才加前綴，沒有的連繁中版', () => {
     expect(localizedPath('en', '/tree/')).toBe('/en/tree/');
     expect(localizedPath('en', '/tree/?node=1001')).toBe('/en/tree/?node=1001');
-    expect(localizedPath('en', '/sim/')).toBe('/sim/');
+    expect(localizedPath('en', '/sim/')).toBe('/en/sim/');
+    expect(localizedPath('en', '/board/')).toBe('/board/');
     expect(localizedPath('en', '/')).toBe('/');
     expect(localizedPath('zh-Hant', '/tree/')).toBe('/tree/');
+  });
+
+  it('langPaths：繁中一定有，其他語言只在 LOCALIZED_PAGES 有這頁時才有', () => {
+    expect(langPaths('/sim/')).toEqual([{ params: { lang: undefined } }, { params: { lang: 'en' } }]);
+    expect(langPaths('/board/')).toEqual([{ params: { lang: undefined } }]);
   });
 
   it('還沒上線的語言頁排除（sitemap、noindex）', () => {

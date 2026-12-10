@@ -85,8 +85,96 @@ test('EN4. 英文搜尋不分大小寫', async ({ page }) => {
 test('EN5. 連結：有英文版的頁連 /en/，沒有的連繁中版；sitemap 不收 /en/', async ({ page, request }) => {
   await page.goto('/en/tree/');
   await expect(page.locator('#site-nav a', { hasText: 'Dice Tree' })).toHaveAttribute('href', '/en/tree/');
-  await expect(page.locator('#site-nav a', { hasText: 'Simulator' })).toHaveAttribute('href', '/sim/');
-  await expect(page.locator('.mode-switch a[data-mode-switch]')).toHaveAttribute('href', '/sim/');
+  await expect(page.locator('#site-nav a', { hasText: 'Simulator' })).toHaveAttribute('href', '/en/sim/');
+  await expect(page.locator('#site-nav a', { hasText: 'Board' })).toHaveAttribute('href', '/board/');
+  await expect(page.locator('.mode-switch a[data-mode-switch]')).toHaveAttribute('href', '/en/sim/');
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
   expect(sitemap).not.toContain('/en/');
+});
+
+// --- /en/sim/ ---------------------------------------------------------------
+// 挑的節點同 sim.spec.ts：初始就能取得（前置只有起始骰子）。
+const RUNE = '1201';      // 骰子符文，可升級
+const PASSIVE = '1109';   // 玩家被動（能力彙總用）
+const LOCKED = '5201';    // 前置一長串，詳情會列出缺的前置
+
+/** 用隱形按鈕選取／取得節點（Enter 跟點畫布同一條路徑），等詳情標題換成那顆的英文名。 */
+async function pick(page: Page, id: string): Promise<void> {
+  await page.locator(`.tree-a11y-node[data-id="${id}"]`).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#sim-detail h3')).toHaveText(EN[id]!.name);
+}
+
+test('EN6. /en/sim/：lang、noindex、名稱層；模式切換連回 /en/tree/；繁中 /sim/ 不帶名稱層', async ({ page }) => {
+  await page.goto('/en/sim/');
+  await ready(page);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.locator('#tree-names')).toHaveCount(1);
+  await expect(page.locator('.mode-switch a[data-mode-switch]')).toHaveAttribute('href', /^\/en\/tree\//);
+  await page.goto('/sim/');
+  await ready(page);
+  await expect(page.locator('#tree-names')).toHaveCount(0);
+  await expect(page.locator('.mode-switch a[data-mode-switch]')).toHaveAttribute('href', /^\/tree\//);
+});
+
+test('EN7. /en/sim/ 操作過程中整頁沒有漢字（詳情、等級、提示、差額、能力彙總、可選初始骰子）', async ({ page }) => {
+  await page.goto('/en/sim/');
+  await ready(page);
+  const noHan = async (step: string) => {
+    const text = await allText(page);
+    expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0], step).toBeUndefined();
+  };
+  await noHan('載入');
+
+  await page.locator('#sim-limit-toggle').click();
+  await page.locator('#sim-limit-core').fill('1');
+  await page.locator('#sim-limit-gold').fill('999999999');
+  await expect(page.locator('#sim-gap .sim-total-row')).toHaveCount(2);
+  await page.locator('#sim-limit-toggle').click();
+  await page.locator('#sim-initial-toggle').click();
+  await noHan('持有資源、初始骰子選單');
+  await page.locator('#sim-initial-toggle').click();
+
+  await pick(page, RUNE);                       // 取得
+  await expect(page.locator('#sim-toast')).toHaveText(`Took ${EN[RUNE]!.name}`);
+  await expect(page.locator('#sim-level-range')).toBeVisible();
+  await noHan('取得後的詳情與等級');
+  await expect(page.locator('#sim-gap [data-gap="core"] dd')).toHaveText(/^(Short|Left) /);
+
+  await pick(page, LOCKED);                     // 還不能取得：缺前置
+  await expect(page.locator('#sim-detail .note.warn').first()).toContainText('Missing prerequisites:');
+  await noHan('缺前置的詳情');
+
+  await pick(page, PASSIVE);
+  await page.locator('#sim-abilities').click();
+  await expect(page.locator('#sim-ability-modal')).toBeVisible();
+  await noHan('能力彙總');
+});
+
+test('EN8. 模式切換按下後組出的網址仍在同一個語言（/en/tree ⇄ /en/sim）', async ({ page }) => {
+  await page.goto('/en/tree/');
+  await ready(page);
+  await page.locator('.mode-switch a[data-mode-switch]').click();
+  await page.waitForURL(/\/en\/sim\//);
+  await ready(page);
+  await page.locator('.mode-switch a[data-mode-switch]').click();
+  await page.waitForURL(/\/en\/tree\//);
+});
+
+test('EN9. 英文字比較寬：320／390／1280 都不橫捲；1280 的 /sim 工具列折行後不壓到側欄', async ({ page }) => {
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ['/en/tree/', '/en/sim/']) {
+      await page.goto(path);
+      await ready(page);
+      const sw = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      expect(sw[0], `${path} @${width}`).toBeLessThanOrEqual(sw[1]!);
+    }
+  }
+  await page.goto('/en/sim/');
+  await ready(page);
+  const [tb, panel] = await Promise.all(['#sim-toolbar', '#sim-panel'].map(s => page.locator(s).boundingBox()));
+  expect(tb!.x + tb!.width).toBeLessThanOrEqual(panel!.x + 0.5);
 });

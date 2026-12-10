@@ -26,7 +26,7 @@ export function formatCost(c: Cost, lang: Lang = 'zh-Hant'): string {
   if (c.core > 0) parts.push(`${t(lang, 'currency.core')} ${c.core.toLocaleString('en-US')}`);
   if (c.gold > 0) parts.push(`${t(lang, 'currency.gold')} ${c.gold.toLocaleString('en-US')}`);
   for (const [def, n] of mythicEntries(c)) parts.push(`${mythicLabel(def, lang)} ${n.toLocaleString('en-US')}`);
-  return parts.length > 0 ? parts.join(lang === 'zh-Hant' ? ' ＋ ' : ' + ') : t(lang, 'cost.free');
+  return parts.length > 0 ? parts.join(t(lang, 'cost.plus')) : t(lang, 'cost.free');
 }
 
 /**

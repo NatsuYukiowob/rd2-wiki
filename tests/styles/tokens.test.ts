@@ -248,7 +248,7 @@ describe('import 順序＝層疊順序', () => {
   it('頁面級 CSS import 都排在該頁 `import Base` 之後', () => {
     const pages: { file: string; css: string[] }[] = [
       { file: 'src/pages/[...lang]/tree.astro', css: ['detail.css', 'canvas.css'] },
-      { file: 'src/pages/sim.astro', css: ['canvas.css'] },
+      { file: 'src/pages/[...lang]/sim.astro', css: ['canvas.css'] },
       { file: 'src/pages/dice.astro', css: ['dice.css'] },
       { file: 'src/pages/board.astro', css: ['board.css'] },
       { file: 'src/pages/rewards.astro', css: ['rewards.css'] },

@@ -285,6 +285,9 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
 逐顆解鎖、調等級，即時算核心／金幣／超越核心，對照玩家填的**持有資源**列出差額（輸入框 `sim-limit-*` 由 `sim.astro`
 依 `MYTHIC_CORES` 產生，id 沿用舊名；`resourceGap()` 收 `SimHoldings`，`#sim-gap` 只列有填的）。
 
+- **英文版 `/en/sim/` 是同一支頁面檔**（`src/pages/[...lang]/sim.astro`，契約同 /tree 的英文版）。計算（`buildSimContext()`、成本、能力彙總的分組）
+  吃的是套上名稱層的資料，能力彙總以名稱分組，兩個語言必須切出同一組（`sim.test.ts`「能力彙總分組（譯文）」守，重產譯文時會紅）；存檔 `rd2-sim-v1` 兩個語言共用。
+  文字報告與匯出圖跟著頁面語言（`simReport()`／`headerTotalLine()`／`compactSections()` 的 `lang`）。EN6–EN8 守。
 - **刻意不做**：戰鬥／機率模擬、骰子強度評分、網址編碼分享、分支點數統計。
 - **決策：進度存 `localStorage['rd2-sim-v1']`**（與 `/board` 刻意不存相反）。格式改了就換鍵名，不寫遷移。
   另兩份：`rd2-wiki:sim-holdings`、`rd2-wiki:sim-panel-h`——**不要塞進 `rd2-sim-v1`**（`/board` 讀那份）。

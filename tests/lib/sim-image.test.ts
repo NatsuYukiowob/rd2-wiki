@@ -153,3 +153,14 @@ describe('exportPaintState', () => {
     expect(ps.sim!.active).toBe(sim.active);
   });
 });
+
+describe('匯出圖文字（英文）', () => {
+  it('總計列與分支小標換成英文，數字不變', () => {
+    const s = all();
+    const t = simTotals(s, ctx).total;
+    const line = headerTotalLine(s, ctx, 'en');
+    expect(line.startsWith(`Total  Dice Core ${t.core.toLocaleString('en-US')} / Gold `)).toBe(true);
+    expect(line).not.toMatch(/[㐀-鿿]/);
+    expect(compactSections(s, ctx, 'en').map(x => x.title.split(' ')[0])).toEqual(['Nature', 'Engineer', 'Magic', 'Order', 'Chaos']);
+  });
+});

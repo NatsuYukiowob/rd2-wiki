@@ -3,6 +3,8 @@
 // 每個操作都回傳一份**新的**狀態而不是就地改：undo／redo 直接把整份狀態推進堆疊就好，
 // 不必為每種操作各寫一次反向操作（而反向操作正是最容易漏掉連帶效果的地方——取消一顆節點
 // 要連帶取消後續、清掉等級、扣回兩種成本）。239 個節點的 Set 複製一次是幾微秒的事。
+import { t, type Lang } from './i18n.js';
+import { mythicLabel } from './currency.js';
 import { buildAdjacency, sumUnlockCost } from './graph.js';
 import { levelTableFor, upgradeExtraCost } from './upgrade-tiers.js';
 import { addCost, mythicAmount, zeroCost } from './cost.js';
@@ -398,14 +400,14 @@ export interface GapEntry { key: string; label: string; need: number; held: numb
  * 操作；改成持有量之後「規劃超過手上的量」是常態（規劃本來就是在算還要肝多少），再擋就等於
  * 不准玩家規劃超過他現在有的東西。
  */
-export function resourceGap(total: Cost, held: SimHoldings): GapEntry[] {
+export function resourceGap(total: Cost, held: SimHoldings, lang: Lang = 'zh-Hant'): GapEntry[] {
   const out: GapEntry[] = [];
   const push = (key: string, label: string, need: number, h: number | null) => {
     if (h !== null) out.push({ key, label, need, held: h, short: need - h });
   };
-  push('core', '核心', total.core, held.core);
-  push('gold', '金幣', total.gold, held.gold);
-  for (const def of MYTHIC_CORES) push(def.kind, def.label, mythicAmount(total, def.kind), held.mythic[def.kind] ?? null);
+  push('core', t(lang, 'currency.core'), total.core, held.core);
+  push('gold', t(lang, 'currency.gold'), total.gold, held.gold);
+  for (const def of MYTHIC_CORES) push(def.kind, mythicLabel(def, lang), mythicAmount(total, def.kind), held.mythic[def.kind] ?? null);
   return out;
 }
 
@@ -414,9 +416,9 @@ export function resourceGap(total: Cost, held: SimHoldings): GapEntry[] {
  * ⚠️ 剛好夠用時 `short` 是 0，`-short` 是 **-0**，`toLocaleString` 會印成「-0」
  * （2026-09-24 review：太陽核心填 0、規劃沒用到 → 「剩餘 -0」）。`Math.max(0, …)` 回 +0。
  */
-export function gapText(g: Pick<GapEntry, 'short'>): string {
+export function gapText(g: Pick<GapEntry, 'short'>, lang: Lang = 'zh-Hant'): string {
   const n = (v: number) => v.toLocaleString('en-US');
-  return g.short > 0 ? `還差 ${n(g.short)}` : `剩餘 ${n(Math.max(0, -g.short))}`;
+  return g.short > 0 ? t(lang, 'sim.short', { n: n(g.short) }) : t(lang, 'sim.left', { n: n(Math.max(0, -g.short)) });
 }
 
 /**
