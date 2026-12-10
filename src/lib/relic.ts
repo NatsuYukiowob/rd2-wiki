@@ -12,11 +12,11 @@ export function relicUnit(effect: string, k: number): string {
 }
 
 /** 把 `{k}` 換成「1 級值～滿級值」。單位留在樣板原位，所以讀起來是「30～140%」。 */
-export function relicEffectRange(relic: Relic): string {
+export function relicEffectRange(relic: Relic, sep = '～'): string {
   return relic.effect.replace(/\{(\d+)\}/g, (_, k: string) => {
     // 規則 32(n) 保證每個佔位都有自己那組數值。
     const list = relic.values[Number(k)]!;
-    return `${list[0]}～${list[list.length - 1]}`;
+    return `${list[0]}${sep}${list[list.length - 1]}`;
   });
 }
 

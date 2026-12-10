@@ -203,6 +203,9 @@
   font-size: var(--fs-sm);
   text-align: center;
   text-decoration: none;
+  /* 英文名有單字比一格還寬（Necronomicon 在 320 寬的四欄格）：斷字，斷不了才硬折，不撐出橫捲。 */
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .relic-cell > img {

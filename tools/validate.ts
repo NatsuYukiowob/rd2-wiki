@@ -16,7 +16,7 @@ import { buildAdjacency, detectCycle, findRoots, prerequisiteChain, unreachableF
 import { readPngSize } from './lib/png.js';
 import { riftIconGroup } from './lib/icon-group.js';
 import { isGlossaryAlias } from '../src/lib/types.js';
-import { BATTLE_TEXT_FIELDS } from '../src/lib/tactics.js';
+import { BATTLE_TEXT_FIELDS, RELIC_TEXT_FIELDS } from '../src/lib/tactics.js';
 import { expandTier, levelTableFor } from '../src/lib/upgrade-tiers.js';
 import { deriveParams, parseNumber, type StatParams } from '../src/lib/dice-calc.js';
 import { SP_STEP } from '../src/lib/dice-stats.js';
@@ -2804,6 +2804,40 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
         for (const [key, v] of Object.entries(rec)) {
           if (!zh.fields.includes(key) || typeof zh.rec[key] !== 'string') { push(`規則 35(f): ${at} 有繁中那一筆沒有的欄位 ${JSON.stringify(key)}`); continue; }
           checkLocaleText(`規則 35(f): ${at} 的 ${key}`, v);
+        }
+      }
+    }
+    // (g) 神器／通行證任務／賽季：同 (f) 以 id 為鍵（通行證是 `relic-crystal.json` 的 `pass[].id`、賽季是 `eras[].id`）。
+    // 神器的 `effect` 本來就帶 `{k}`（頁面代入 1 級～滿級），佔位集合要跟繁中那一筆一樣；`valueLabels` 要跟繁中一樣長。
+    const holes = (s: string) => [...new Set(s.match(/\{\d+\}/g) ?? [])].sort().join(',');
+    const relicFiles = [
+      ['relics', opts.relics],
+      ['relic-crystal', isPlainObject(opts.relicCrystal) ? opts.relicCrystal['pass'] : undefined],
+      ['seasons', isPlainObject(opts.seasons) ? opts.seasons['eras'] : undefined],
+    ] as const;
+    for (const [name, source] of relicFiles) {
+      const file = files[name];
+      if (file == null || !Array.isArray(source)) continue;
+      if (!isPlainObject(file)) { push(`規則 35(a): ${dir}/${name}.json 必須是 { id: {…} }`); continue; }
+      const fields: readonly string[] = RELIC_TEXT_FIELDS[name];
+      const zhById = new Map(source.flatMap(it => (isPlainObject(it) && typeof it['id'] === 'string' ? [[it['id'], it] as const] : [])));
+      for (const [id, rec] of Object.entries(file)) {
+        const at = `${dir}/${name}.json 的 ${id}`;
+        const zh = zhById.get(id);
+        if (!zh) { push(`規則 35(g): ${at} 不是 data/${name}.json 裡的 id`); continue; }
+        if (!isPlainObject(rec)) { push(`規則 35(g): ${at} 必須是物件`); continue; }
+        for (const [key, v] of Object.entries(rec)) {
+          const zv = zh[key];
+          if (!fields.includes(key) || zv === undefined) { push(`規則 35(g): ${at} 有繁中那一筆沒有的欄位 ${JSON.stringify(key)}`); continue; }
+          if (Array.isArray(zv)) {
+            if (!Array.isArray(v) || v.length !== zv.length) { push(`規則 35(g): ${at} 的 ${key} 要是跟繁中一樣長（${zv.length}）的字串陣列`); continue; }
+            v.forEach((x, i) => checkLocaleText(`規則 35(g): ${at} 的 ${key}[${i}]`, x));
+          } else if (key === 'effect' && typeof zv === 'string' && typeof v === 'string') {
+            if (holes(v) !== holes(zv)) push(`規則 35(g): ${at} 的 effect 佔位 ${holes(v) || '（無）'} 跟繁中的 ${holes(zv)} 不一樣`);
+            checkLocaleText(`規則 35(g): ${at} 的 effect`, v.replace(/\{\d+\}/g, 'N'));
+          } else {
+            checkLocaleText(`規則 35(g): ${at} 的 ${key}`, v);
+          }
         }
       }
     }

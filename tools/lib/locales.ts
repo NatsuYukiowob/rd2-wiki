@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const LOCALE_FILES = ['nodes', 'keywords', 'dice-stats', 'tactics', 'boss', 'rift-shop'] as const;
+export const LOCALE_FILES = ['nodes', 'keywords', 'dice-stats', 'tactics', 'boss', 'rift-shop', 'relics', 'relic-crystal', 'seasons'] as const;
 export type LocaleFile = typeof LOCALE_FILES[number];
 /** 語言代碼 → 檔名 → 解析後的內容（檔案不存在時是 `null`）。型別刻意 `unknown`：規則 35 要擋的就是形狀不對的。 */
 export type LocaleData = Record<string, Record<LocaleFile, unknown>>;

@@ -10,23 +10,33 @@
 //
 // 最後一節「取得裂縫結晶」是製作神器的貨幣的兩個來源：覺醒之甕與神器通行證
 // （`data/relic-crystal.json`，規則 33）。
-import Base from '../layouts/Base.astro';
-import '../styles/battle.css';
-import '../styles/events.css';
-import relicsRaw from '../../data/relics.json';
-import levelsRaw from '../../data/relic-levels.json';
-import crystalRaw from '../../data/relic-crystal.json';
-import keywordsRaw from '../../data/keywords.json';
-import { treeData } from '../lib/tree-data';
-import { buildGlossary, displayGlossary } from '../lib/glossary-groups';
-import { renderStaticText } from '../lib/static-markup';
-import { costRows, critBands, potRows, relicEffectRange, relicUnit, rewardText, rewardTotals } from '../lib/relic';
-import type { GlossaryRecord, Relic, RelicCrystal, RelicLevels, TreeData } from '../lib/types';
+import Base from '../../layouts/Base.astro';
+import '../../styles/battle.css';
+import '../../styles/events.css';
+import relicsRaw from '../../../data/relics.json';
+import levelsRaw from '../../../data/relic-levels.json';
+import crystalRaw from '../../../data/relic-crystal.json';
+import { keywordsFor, treeDataFor } from '../../lib/tree-data';
+import { buildGlossary, displayGlossary } from '../../lib/glossary-groups';
+import { renderStaticText } from '../../lib/static-markup';
+import { costRows, critBands, potRows, relicEffectRange, relicUnit, rewardTotals } from '../../lib/relic';
+import { langOfPath, langPaths } from '../../lib/i18n';
+import { localizeRecords } from '../../lib/battle-i18n';
+import { goodsLabel, tr, unitLabel } from '../../lib/relic-i18n';
+import type { Relic, RelicCrystal, RelicLevels, RelicReward } from '../../lib/types';
 
-const relics = relicsRaw as Relic[];
+export function getStaticPaths() {
+  return langPaths('/relic/');
+}
+
+const lang = langOfPath(Astro.url.pathname);
+const keywords = keywordsFor(lang);
+const tree = treeDataFor(lang);
+// 逐級表的單位從繁中效果句讀（`relicUnit()` 認的是繁中單位），再換成這個語言的寫法。
+const zhEffect = new Map((relicsRaw as Relic[]).map(r => [r.id, r.effect]));
+const relics = localizeRecords('relics', relicsRaw as Relic[], ['name', 'effect', 'valueLabels'], lang, keywords);
+const unit = (r: Relic, k: number) => unitLabel(relicUnit(zhEffect.get(r.id)!, k), lang);
 const levels = levelsRaw as RelicLevels;
-const keywords = keywordsRaw as Record<string, GlossaryRecord>;
-const tree = treeData as unknown as TreeData;
 const index = buildGlossary(keywords, tree.nodes);
 const glossary = displayGlossary(keywords);
 const whitelist = Object.keys(keywords);
@@ -40,21 +50,25 @@ const critTotal = bands[bands.length - 1]!.total;
 const maxTotal = relics.length * maxRank;
 const num = (n: number) => n.toLocaleString('en-US');
 
-const crystal = crystalRaw as RelicCrystal;
+const crystalZh = crystalRaw as RelicCrystal;
+const crystal: RelicCrystal = { ...crystalZh, pass: localizeRecords('relic-crystal', crystalZh.pass, ['mission'], lang, keywords) };
 const pot = potRows(crystal.pot.tiers);
-const totalText = (list: Parameters<typeof rewardTotals>[0]) => rewardTotals(list).map(rewardText).join('、');
+// 「裂縫結晶 ×3」：同 `relic.ts` 的 `rewardText()`，名稱換成這個語言的。
+const rewardText = (r: RelicReward) => `${goodsLabel(r.goods, lang)} ×${num(r.amount)}`;
+const sep = tr(lang, 'listSep');
+const totalText = (list: Parameters<typeof rewardTotals>[0]) => rewardTotals(list).map(rewardText).join(sep);
 const passFree = totalText(crystal.pass.map(p => p.free));
 const passPaid = totalText(crystal.pass.map(p => p.paid));
 ---
 
-<Base title="神器" description={`Random Dice 2 的 ${relics.length} 種神器：效果、1 到 ${maxRank} 級的逐級數值、升級花費、收藏等級的暴擊傷害加成，以及裂縫結晶的取得方式。`}>
+<Base title={tr(lang, 'relic.title')} description={tr(lang, 'relic.description', { n: relics.length, max: maxRank })}>
   <section class="page battle-page" id="relic-page">
-    <h1 class="page-head">神器</h1>
+    <h1 class="page-head">{tr(lang, 'relic.title')}</h1>
     <p class="lede">
-      累積擊殺 {num(levels.unlockKills)} 隻怪物後解鎖。用<strong>裂縫結晶</strong>製作神器，重複取得的同名神器加上金幣可以升級，每種最高 {maxRank} 級。
+      {tr(lang, 'relic.ledeBefore', { kills: num(levels.unlockKills) })}<strong>{goodsLabel('crystal', lang)}</strong>{tr(lang, 'relic.ledeAfter', { max: maxRank })}
     </p>
 
-    <h2 class="sec-title" id="relic-list">神器一覽</h2>
+    <h2 class="sec-title" id="relic-list">{tr(lang, 'relic.listHeading')}</h2>
     <ul class="relic-grid">
       {relics.map(r => (
         <li>
@@ -67,8 +81,8 @@ const passPaid = totalText(crystal.pass.map(p => p.paid));
       ))}
     </ul>
 
-    <h2 class="battle-group-head sec-title" id="relic-effects">效果與逐級數值</h2>
-    <p class="note">效果裡的數值是 1 級到 {maxRank} 級的範圍，展開可以看每一級。</p>
+    <h2 class="battle-group-head sec-title" id="relic-effects">{tr(lang, 'relic.effectsHeading')}</h2>
+    <p class="note">{tr(lang, 'relic.effectsNote', { max: maxRank })}</p>
     <ul class="battle-list">
       {relics.map(r => (
         <li class="battle-item row-card" id={`r${r.id}`} data-id={r.id}>
@@ -77,19 +91,19 @@ const passPaid = totalText(crystal.pass.map(p => p.paid));
             <div class="battle-head">
               <h3 class="battle-name">{r.name}</h3>
             </div>
-            <p class="battle-text" set:html={renderStaticText(relicEffectRange(r), whitelist, glossary, index)} />
+            <p class="battle-text" set:html={renderStaticText(relicEffectRange(r, tr(lang, 'rangeSep')), whitelist, glossary, index)} />
           </div>
           {/* 逐級表是 li 的直屬子項、橫跨圖示欄與文字欄：放在文字欄裡的話，圖示底下會空一整條。 */}
           <details class="relic-levels">
-            <summary>逐級數值</summary>
-            <div class="event-table-wrap" tabindex="0" role="region" aria-label={`${r.name}的逐級數值`}>
+            <summary>{tr(lang, 'relic.levels')}</summary>
+            <div class="event-table-wrap" tabindex="0" role="region" aria-label={tr(lang, 'relic.levelsAria', { name: r.name })}>
               <table class="event-table">
                 <thead>
                   <tr>
-                    <th scope="col">等級</th>
+                    <th scope="col">{tr(lang, 'relic.level')}</th>
                     {/* 規則 32(o)：兩組以上數值時 valueLabels 一定齊全。 */}
                     {r.values.map((_, k) => (
-                      <th scope="col">{r.valueLabels?.[k] ?? '數值'}</th>
+                      <th scope="col">{r.valueLabels?.[k] ?? tr(lang, 'relic.value')}</th>
                     ))}
                   </tr>
                 </thead>
@@ -98,7 +112,7 @@ const passPaid = totalText(crystal.pass.map(p => p.paid));
                     <tr>
                       <th scope="row">{lv + 1}</th>
                       {r.values.map((list, k) => (
-                        <td>{list[lv]}{relicUnit(r.effect, k)}</td>
+                        <td>{list[lv]}{unit(r, k)}</td>
                       ))}
                     </tr>
                   ))}
@@ -110,26 +124,25 @@ const passPaid = totalText(crystal.pass.map(p => p.paid));
       ))}
     </ul>
 
-    <h2 class="battle-group-head sec-title" id="relic-cost">升級花費</h2>
+    <h2 class="battle-group-head sec-title" id="relic-cost">{tr(lang, 'relic.costHeading')}</h2>
     <p class="note">
-      {relics.length} 種神器的升級花費相同。一種神器從 1 級升到 {maxRank} 級，
-      共需要 {num(fullCost.sumPieces)} 個同名神器與 {num(fullCost.sumGold)} 金幣。
+      {tr(lang, 'relic.costNote', { n: relics.length, max: maxRank, pieces: num(fullCost.sumPieces), gold: num(fullCost.sumGold) })}
     </p>
     <div class="event-table-wrap" tabindex="0" role="region" aria-labelledby="relic-cost">
       <table class="event-table">
         <thead>
           <tr>
-            <th scope="col">升到</th>
-            <th scope="col">同名神器</th>
-            <th scope="col">金幣</th>
-            <th scope="col">累計神器</th>
-            <th scope="col">累計金幣</th>
+            <th scope="col">{tr(lang, 'relic.costTo')}</th>
+            <th scope="col">{tr(lang, 'relic.costPieces')}</th>
+            <th scope="col">{tr(lang, 'relic.costGold')}</th>
+            <th scope="col">{tr(lang, 'relic.costSumPieces')}</th>
+            <th scope="col">{tr(lang, 'relic.costSumGold')}</th>
           </tr>
         </thead>
         <tbody>
           {costs.map(c => (
             <tr>
-              <th scope="row">{c.level} 級</th>
+              <th scope="row">{tr(lang, 'relic.costRow', { level: c.level })}</th>
               <td>{num(c.pieces)}</td>
               <td>{num(c.gold)}</td>
               <td>{num(c.sumPieces)}</td>
@@ -140,24 +153,23 @@ const passPaid = totalText(crystal.pass.map(p => p.paid));
       </table>
     </div>
 
-    <h2 class="battle-group-head sec-title" id="relic-collection">收藏等級</h2>
+    <h2 class="battle-group-head sec-title" id="relic-collection">{tr(lang, 'relic.collectionHeading')}</h2>
     <p class="note">
-      全部神器的等級加總，每滿 {levels.critStep} 級增加一次暴擊傷害，加到總等級 {maxTotal}
-      （{relics.length} 種都 {maxRank} 級）為止，合計 +{num(critTotal)}%。總等級不到 {levels.critStep} 時沒有加成。
+      {tr(lang, 'relic.collectionNote', { step: levels.critStep, maxTotal, n: relics.length, max: maxRank, total: num(critTotal) })}
     </p>
     <div class="event-table-wrap" tabindex="0" role="region" aria-labelledby="relic-collection">
       <table class="event-table">
         <thead>
           <tr>
-            <th scope="col">神器總等級</th>
-            <th scope="col">每 {levels.critStep} 級增加</th>
-            <th scope="col">到這一段結束的累計</th>
+            <th scope="col">{tr(lang, 'relic.collectionTotal')}</th>
+            <th scope="col">{tr(lang, 'relic.collectionPer', { step: levels.critStep })}</th>
+            <th scope="col">{tr(lang, 'relic.collectionSum')}</th>
           </tr>
         </thead>
         <tbody>
           {bands.map(b => (
             <tr>
-              <th scope="row">{b.from === b.to ? b.from : `${b.from}～${b.to}`}</th>
+              <th scope="row">{b.from === b.to ? b.from : `${b.from}${tr(lang, 'rangeSep')}${b.to}`}</th>
               <td>+{b.per}%</td>
               <td>+{num(b.total)}%</td>
             </tr>
@@ -166,20 +178,20 @@ const passPaid = totalText(crystal.pass.map(p => p.paid));
       </table>
     </div>
 
-    <h2 class="battle-group-head sec-title" id="relic-crystal">取得裂縫結晶</h2>
-    <p class="note">製作神器用的裂縫結晶，可以從覺醒之甕與神器通行證取得。</p>
+    <h2 class="battle-group-head sec-title" id="relic-crystal">{tr(lang, 'relic.crystalHeading')}</h2>
+    <p class="note">{tr(lang, 'relic.crystalNote')}</p>
 
-    <h3 class="relic-sub" id="relic-pot">覺醒之甕</h3>
+    <h3 class="relic-sub" id="relic-pot">{tr(lang, 'relic.potHeading')}</h3>
     <p class="note">
-      對戰或合作戰中，牌組裡的骰子合成到 7 骰點就得到 1 點覺醒點數，每顆骰子每場各算一次，一場最多 5 點；倍數遊玩時點數乘上倍數。點數一直累計，達到門檻就能領取那一檔，{pot.length} 檔全部領完共 {totalText(crystal.pot.tiers)}。之後每再累積 {num(crystal.pot.repeatPoints)} 點可以再領 {rewardText(crystal.pot.repeatReward)}。
+      {tr(lang, 'relic.potNote', { count: pot.length, total: totalText(crystal.pot.tiers), repeat: num(crystal.pot.repeatPoints), repeatReward: rewardText(crystal.pot.repeatReward) })}
     </p>
     <div class="event-table-wrap" tabindex="0" role="region" aria-labelledby="relic-pot">
       <table class="event-table">
         <thead>
           <tr>
-            <th scope="col">累計覺醒點數</th>
-            <th scope="col">獎勵</th>
-            <th scope="col">累計獎勵</th>
+            <th scope="col">{tr(lang, 'relic.potPoints')}</th>
+            <th scope="col">{tr(lang, 'relic.potReward')}</th>
+            <th scope="col">{tr(lang, 'relic.potSum')}</th>
           </tr>
         </thead>
         <tbody>
@@ -187,24 +199,24 @@ const passPaid = totalText(crystal.pass.map(p => p.paid));
             <tr>
               <th scope="row">{num(t.points)}</th>
               <td>{rewardText(t)}</td>
-              <td>{t.total.map(rewardText).join('、')}</td>
+              <td>{t.total.map(rewardText).join(sep)}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
 
-    <h3 class="relic-sub" id="relic-pass">神器通行證</h3>
+    <h3 class="relic-sub" id="relic-pass">{tr(lang, 'relic.passHeading')}</h3>
     <p class="note">
-      {crystal.pass.length} 項任務，完成後可以領免費獎勵；購買通行證後每項再多一份高級獎勵。全部完成，免費獎勵共 {passFree}，高級獎勵共 {passPaid}。
+      {tr(lang, 'relic.passNote', { n: crystal.pass.length, free: passFree, paid: passPaid })}
     </p>
     <div class="event-table-wrap" tabindex="0" role="region" aria-labelledby="relic-pass">
       <table class="event-table">
         <thead>
           <tr>
-            <th scope="col">任務</th>
-            <th scope="col">免費獎勵</th>
-            <th scope="col">高級獎勵</th>
+            <th scope="col">{tr(lang, 'relic.passMission')}</th>
+            <th scope="col">{tr(lang, 'relic.passFree')}</th>
+            <th scope="col">{tr(lang, 'relic.passPaid')}</th>
           </tr>
         </thead>
         <tbody>

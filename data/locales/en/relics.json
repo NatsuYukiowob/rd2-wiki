@@ -1,0 +1,126 @@
+{
+  "1": {
+    "name": "Fortune Charm",
+    "effect": "Starting SP +{0}%"
+  },
+  "2": {
+    "name": "Dice Sprout",
+    "effect": "1~3-Dot Dice Bullet DMG +{0}%"
+  },
+  "3": {
+    "name": "Dice Blossom",
+    "effect": "4~6-Dot Dice Bullet DMG +{0}%"
+  },
+  "4": {
+    "name": "Dice Fruit",
+    "effect": "7-Dot Dice Bullet DMG +{0}%"
+  },
+  "5": {
+    "name": "Ninja Cloak",
+    "effect": "{0}% chance for summons to cost no SP. (Summon Cost does not increase)"
+  },
+  "6": {
+    "name": "Power Cube",
+    "effect": "All Dice Bullet DMG +{0}%"
+  },
+  "7": {
+    "name": "Lonely Doll",
+    "effect": "Bullet DMG +{0}% per empty tile on the board"
+  },
+  "8": {
+    "name": "Mecha Heart",
+    "effect": "Final DMG +{0}% while HP is 50% or higher"
+  },
+  "9": {
+    "name": "Hourglass",
+    "effect": "All Monster Move SPD -{0}%"
+  },
+  "10": {
+    "name": "Golem Biscuit",
+    "effect": "#{GOLEM_MONSTER} Spawn Cooldown -{0}%"
+  },
+  "11": {
+    "name": "Kill Counter",
+    "effect": "Random Dice Power Up for every {0} Monsters defeated"
+  },
+  "12": {
+    "name": "777 Charm",
+    "effect": "7-Dot Dice ATK SPD +{0}% per each 7-Dot Dice on the board"
+  },
+  "13": {
+    "name": "Dot Counter",
+    "effect": "Final DMG +{0}% per Dot on the board"
+  },
+  "14": {
+    "name": "Whistle",
+    "effect": "Supporter Cooldown -{0}s"
+  },
+  "15": {
+    "name": "Wrestling Mask",
+    "effect": "#{BOSS_MONSTER} & #{GOLEM_MONSTER} Reward +{0}%"
+  },
+  "16": {
+    "name": "Critical Lens",
+    "effect": "All Dice CRIT Rate +{0}%"
+  },
+  "17": {
+    "name": "Echo Cloak",
+    "effect": "{0}% chance to evade #{BOSS_MONSTER} skills"
+  },
+  "18": {
+    "name": "Cloud Bonsai",
+    "effect": "Nature Dice Final DMG +{0}%"
+  },
+  "19": {
+    "name": "Homunculus",
+    "effect": "Engineer Dice Final DMG +{0}%"
+  },
+  "20": {
+    "name": "Necronomicon",
+    "effect": "Magic Dice Final DMG +{0}%"
+  },
+  "21": {
+    "name": "Chalice of Radiance",
+    "effect": "Chaos Dice Final DMG +{0}%"
+  },
+  "22": {
+    "name": "Omni Dice",
+    "effect": "Order Dice Final DMG +{0}%"
+  },
+  "23": {
+    "name": "Berserker Mask",
+    "effect": "For every 10 HP lost, gain {0}x the current Summon Cost as SP"
+  },
+  "24": {
+    "name": "Buddy Knot",
+    "effect": "After use, {0}% chance for Supporter Cooldown -{1}%",
+    "valueLabels": [
+      "Chance",
+      "Cooldown reduction"
+    ]
+  },
+  "25": {
+    "name": "Berserker Whip",
+    "effect": "Monster Kill Reward +{0}% while HP is below 50%. (Includes Greed Monsters)"
+  },
+  "26": {
+    "name": "Skill Cube",
+    "effect": "All Dice Skill Power +{0}%"
+  },
+  "27": {
+    "name": "Wind Cushion",
+    "effect": "At game start, creates a [Wind Zone] on a random tile, granting ATK SPD +{0}%"
+  },
+  "28": {
+    "name": "Dragon Dice",
+    "effect": "Final DMG +{0}% for a Dice type when all dot counts from 1~7 are on the board"
+  },
+  "29": {
+    "name": "Combo Potion",
+    "effect": "On each merge, Dice DMG +{0}"
+  },
+  "30": {
+    "name": "Signal Booster",
+    "effect": "#{AREA_DAMAGE} +{0}%"
+  }
+}

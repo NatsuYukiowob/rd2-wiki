@@ -1,0 +1,150 @@
+// `/relic`、`/season` 的頁面字（只在建置期用，理由同 `dice-i18n.ts`：不要從瀏覽器腳本 import）。
+//
+// 遊戲文字（神器名稱與效果、通行證任務、賽季名稱）的譯文在 `data/locales/<語言>/{relics,relic-crystal,seasons}.json`
+// （規則 35(g)），由 `battle-i18n.ts` 的 `localizeRecords()` 套用；這裡只有頁面自己寫的句子、表頭、單位與獎勵名稱。
+// 數字一律由頁面從資料算好再代入（同繁中頁），字典值是純文字，粗體由頁面加。
+import type { Lang } from './i18n.js';
+import type { RelicReward } from './types.js';
+
+const zh = {
+  'relic.title': '神器',
+  'relic.description': 'Random Dice 2 的 {n} 種神器：效果、1 到 {max} 級的逐級數值、升級花費、收藏等級的暴擊傷害加成，以及裂縫結晶的取得方式。',
+  'relic.ledeBefore': '累積擊殺 {kills} 隻怪物後解鎖。用',
+  'relic.ledeAfter': '製作神器，重複取得的同名神器加上金幣可以升級，每種最高 {max} 級。',
+  'relic.listHeading': '神器一覽',
+  'relic.effectsHeading': '效果與逐級數值',
+  'relic.effectsNote': '效果裡的數值是 1 級到 {max} 級的範圍，展開可以看每一級。',
+  'relic.levels': '逐級數值',
+  'relic.levelsAria': '{name}的逐級數值',
+  'relic.level': '等級',
+  'relic.value': '數值',
+  'relic.costHeading': '升級花費',
+  'relic.costNote': '{n} 種神器的升級花費相同。一種神器從 1 級升到 {max} 級，共需要 {pieces} 個同名神器與 {gold} 金幣。',
+  'relic.costTo': '升到',
+  'relic.costPieces': '同名神器',
+  'relic.costGold': '金幣',
+  'relic.costSumPieces': '累計神器',
+  'relic.costSumGold': '累計金幣',
+  'relic.costRow': '{level} 級',
+  'relic.collectionHeading': '收藏等級',
+  'relic.collectionNote': '全部神器的等級加總，每滿 {step} 級增加一次暴擊傷害，加到總等級 {maxTotal}（{n} 種都 {max} 級）為止，合計 +{total}%。總等級不到 {step} 時沒有加成。',
+  'relic.collectionTotal': '神器總等級',
+  'relic.collectionPer': '每 {step} 級增加',
+  'relic.collectionSum': '到這一段結束的累計',
+  'relic.crystalHeading': '取得裂縫結晶',
+  'relic.crystalNote': '製作神器用的裂縫結晶，可以從覺醒之甕與神器通行證取得。',
+  'relic.potHeading': '覺醒之甕',
+  'relic.potNote': '對戰或合作戰中，牌組裡的骰子合成到 7 骰點就得到 1 點覺醒點數，每顆骰子每場各算一次，一場最多 5 點；倍數遊玩時點數乘上倍數。點數一直累計，達到門檻就能領取那一檔，{count} 檔全部領完共 {total}。之後每再累積 {repeat} 點可以再領 {repeatReward}。',
+  'relic.potPoints': '累計覺醒點數',
+  'relic.potReward': '獎勵',
+  'relic.potSum': '累計獎勵',
+  'relic.passHeading': '神器通行證',
+  'relic.passNote': '{n} 項任務，完成後可以領免費獎勵；購買通行證後每項再多一份高級獎勵。全部完成，免費獎勵共 {free}，高級獎勵共 {paid}。',
+  'relic.passMission': '任務',
+  'relic.passFree': '免費獎勵',
+  'relic.passPaid': '高級獎勵',
+  'goods.crystal': '裂縫結晶',
+  'goods.gold': '金幣',
+  'listSep': '、',
+  'rangeSep': '～',
+  'unit.%': '%',
+  'unit.秒': '秒',
+  'unit.次': '次',
+  'unit.個': '個',
+  'unit.倍': '倍',
+  'unit.隻': '隻',
+  'season.title': '賽季',
+  'season.description': 'Random Dice 2 的賽季時間表：每一季的開始與結束時間、開放條件，以及換季時會發生的事。',
+  'season.lede': '賽季是競技場與合作戰排行榜的結算週期，累積擊殺 {kills} 隻怪物後開放。遊戲裡每月一期的骰子通行證也叫「賽季」，跟這裡的賽季是兩回事。',
+  'season.scheduleHeading': '賽季時間表',
+  'season.season': '賽季',
+  'season.begin': '開始',
+  'season.finish': '結束',
+  'season.tz': '時間是 {tz}。',
+  'season.notesHeading': '賽季裡有什麼',
+  'season.note1': '競技場點數分成「最高競技場點數」與「賽季競技場點數」，賽季競技場點數只算當季。',
+  'season.note2': '競技場、合作戰、合作戰困難模式各有一份當季的排行榜。',
+  'season.note3': '賽季1開始時，骰子樹可以免費重置 1 次。',
+};
+type RelicKey = keyof typeof zh;
+
+// 官方用語：Artifact（common_relic）、Artifact Pass（common_relicpass）、Jar of Awakening（menu_relicpass）、
+// Rift Crystal（common_crystal）、Awakening Points（menu_relicpass_info_*）、Artifact Collection（relic_collection_total_title）、
+// Arena／Co-op、Highest Arena／Season Arena（common_arena_pt_*）、Dice Pass（common_dicepass）。
+// 範圍用 `~`（英文不用破折號；遊戲英文的「1~3-Dot」也是這個寫法）。數量會隨改版變，句子避開單複數。
+const en: Partial<Record<RelicKey, string>> = {
+  'relic.title': 'Artifacts',
+  'relic.description': 'Random Dice 2 artifacts ({n} in total): effects, values for every level from 1 to {max}, upgrade costs, the CRIT DMG bonus from your collection level, and where to get Rift Crystals.',
+  'relic.ledeBefore': 'Unlocks after {kills} total kills. Craft artifacts with ',
+  'relic.ledeAfter': '; duplicates plus Gold level them up, up to Lv.{max} each.',
+  'relic.listHeading': 'All Artifacts',
+  'relic.effectsHeading': 'Effects and Values per Level',
+  'relic.effectsNote': 'The numbers in each effect run from Lv.1 to Lv.{max}. Expand an artifact to see every level.',
+  'relic.levels': 'Values per level',
+  'relic.levelsAria': 'Values per level: {name}',
+  'relic.level': 'Level',
+  'relic.value': 'Value',
+  'relic.costHeading': 'Upgrade Cost',
+  'relic.costNote': 'Every artifact ({n} in total) costs the same to upgrade. Taking one from Lv.1 to Lv.{max} takes {pieces} duplicates and {gold} Gold.',
+  'relic.costTo': 'To',
+  'relic.costPieces': 'Duplicates',
+  'relic.costGold': 'Gold',
+  'relic.costSumPieces': 'Total duplicates',
+  'relic.costSumGold': 'Total Gold',
+  'relic.costRow': 'Lv.{level}',
+  'relic.collectionHeading': 'Collection Level',
+  'relic.collectionNote': 'The levels of all your artifacts add up. Every {step} levels add CRIT DMG, up to a total of {maxTotal} (all {n} at Lv.{max}), for +{total}% in all. Below a total of {step} there is no bonus.',
+  'relic.collectionTotal': 'Total artifact level',
+  'relic.collectionPer': 'Per {step} levels',
+  'relic.collectionSum': 'Total at the end of the range',
+  'relic.crystalHeading': 'Getting Rift Crystals',
+  'relic.crystalNote': 'Rift Crystals, used to craft artifacts, come from the Jar of Awakening and the Artifact Pass.',
+  'relic.potHeading': 'Jar of Awakening',
+  'relic.potNote': 'In PvP or Co-op, each dice in your deck that reaches 7 dots earns 1 Awakening Point, once per dice per match, up to 5 per match; reward multipliers multiply the points. Points keep adding up, and each milestone you reach can be claimed. All {count} milestones give {total} in total. After that, every {repeat} more points give {repeatReward}.',
+  'relic.potPoints': 'Total Awakening Points',
+  'relic.potReward': 'Reward',
+  'relic.potSum': 'Total rewards',
+  'relic.passHeading': 'Artifact Pass',
+  'relic.passNote': 'Complete each of the {n} quests for a free reward; buying the pass adds a premium reward to each. Completing them all gives {free} free and {paid} premium.',
+  'relic.passMission': 'Quest',
+  'relic.passFree': 'Free reward',
+  'relic.passPaid': 'Premium reward',
+  'goods.crystal': 'Rift Crystal',
+  'goods.gold': 'Gold',
+  'listSep': ', ',
+  'rangeSep': '~',
+  'unit.秒': 's',
+  'unit.次': '',
+  'unit.個': '',
+  'unit.倍': 'x',
+  'unit.隻': '',
+  'season.title': 'Seasons',
+  'season.description': 'Random Dice 2 season schedule: when each season starts and ends, when seasons unlock, and what happens at a new season.',
+  'season.lede': 'A season is the ranking period for the Arena and Co-op leaderboards. Seasons unlock after {kills} total kills. The monthly Dice Pass is also split into seasons in the game, but those are a different thing.',
+  'season.scheduleHeading': 'Season Schedule',
+  'season.season': 'Season',
+  'season.begin': 'Start',
+  'season.finish': 'End',
+  'season.tz': 'Times are in {tz}.',
+  'season.notesHeading': 'What a Season Includes',
+  'season.note1': 'Arena Points are split into Highest Arena and Season Arena; Season Arena only counts the current season.',
+  'season.note2': 'The Arena, Co-op and Co-op Hard each have their own leaderboard for the season.',
+  'season.note3': 'When Season 1 started, the Dice Tree could be reset for free once.',
+};
+
+/** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
+export const RELIC_DICT: Record<Lang, Partial<Record<RelicKey, string>>> = { 'zh-Hant': zh, en };
+
+export function tr(lang: Lang, key: RelicKey, vars?: Record<string, string | number>): string {
+  const s = RELIC_DICT[lang][key] ?? zh[key];
+  return vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s;
+}
+
+/** 逐級表格子的單位：從繁中效果句讀出 `{k}` 後面的單位（`relicUnit()`），再換成這個語言的寫法。 */
+export function unitLabel(zhUnit: string, lang: Lang): string {
+  if (zhUnit === '') return '';
+  const key = `unit.${zhUnit}` as RelicKey;
+  return key in zh ? tr(lang, key) : zhUnit;
+}
+
+export const goodsLabel = (goods: RelicReward['goods'], lang: Lang): string => tr(lang, `goods.${goods}`);

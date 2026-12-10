@@ -6,6 +6,9 @@
 import enTactics from '../../data/locales/en/tactics.json';
 import enBoss from '../../data/locales/en/boss.json';
 import enRiftShop from '../../data/locales/en/rift-shop.json';
+import enRelics from '../../data/locales/en/relics.json';
+import enRelicCrystal from '../../data/locales/en/relic-crystal.json';
+import enSeasons from '../../data/locales/en/seasons.json';
 import type { Lang } from './i18n.js';
 import type { BossDifficulty, GlossaryRecord, MonsterKind, RiftShopGrade, TacticMode, TacticStage } from './types.js';
 import { isGlossaryAlias } from './types.js';
@@ -127,11 +130,15 @@ export const BOSS_GROUPS: { key: BossGroupKey; kind: MonsterKind; difficulty: Bo
   { key: 'hard', kind: '首領', difficulty: '困難' },
 ];
 
-type RecordLocale = Record<string, Record<string, string>>;
-const LOCALES: Record<'tactics' | 'boss' | 'rift-shop', Partial<Record<Lang, RecordLocale>>> = {
+type RecordLocale = Record<string, Record<string, string | string[]>>;
+// `/relic`、`/season` 的三份（規則 35(g)）也走這裡：`relic-crystal` 的鍵是通行證任務的 id、`seasons` 的鍵是賽季 id。
+const LOCALES: Record<'tactics' | 'boss' | 'rift-shop' | 'relics' | 'relic-crystal' | 'seasons', Partial<Record<Lang, RecordLocale>>> = {
   'tactics': { en: enTactics as RecordLocale },
   'boss': { en: enBoss as RecordLocale },
   'rift-shop': { en: enRiftShop as RecordLocale },
+  'relics': { en: enRelics as RecordLocale },
+  'relic-crystal': { en: enRelicCrystal as RecordLocale },
+  'seasons': { en: enSeasons as RecordLocale },
 };
 
 /**
@@ -162,6 +169,8 @@ export function localizeRecords<T extends { id: string }>(
     for (const f of fields) {
       const v = rec[f];
       if (typeof v === 'string' && typeof item[f] === 'string') (out as Record<string, unknown>)[f] = expand(v);
+      // 字串陣列（神器的 `valueLabels`）：長度要跟繁中一樣才換（規則 35(g) 擋），不一樣就留繁中。
+      else if (Array.isArray(v) && Array.isArray(item[f]) && v.length === (item[f] as unknown[]).length) (out as Record<string, unknown>)[f] = v.map(expand);
     }
     return out;
   });

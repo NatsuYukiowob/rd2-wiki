@@ -270,3 +270,47 @@ test('EN15. 英文戰術／怪物／裂縫商店在 320／280 寬不橫捲', asy
     }
   }
 });
+
+const RELIC_PAGES = [['/en/relic/', 'Artifacts'], ['/en/season/', 'Seasons']] as const;
+
+test('EN16. /en/relic／season：lang、noindex；整頁（含收合的逐級表、aria-label）沒有漢字；下拉裡的入口連到英文版並標成目前分頁', async ({ page }) => {
+  for (const [path, nav] of RELIC_PAGES) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    const text = await allText(page);
+    expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0], path).toBeUndefined();
+    expect(text, path).not.toMatch(/\{\d+\}|undefined|NaN/);
+    const link = page.locator(`#site-nav .nav-menu-items a:text-is("${nav}")`);
+    await expect(link).toHaveAttribute('href', path);
+    await expect(link).toHaveAttribute('aria-current', 'page');
+  }
+});
+
+test('EN17. /en/relic/ 的逐級表：表頭與單位是英文（兩組數值的表頭是譯名），效果的範圍用 ~；#關鍵字 連到英文詞', async ({ page }) => {
+  const relics = JSON.parse(readFileSync('data/relics.json', 'utf8')) as { id: string; effect: string; valueLabels?: string[] }[];
+  const enRelics = JSON.parse(readFileSync('data/locales/en/relics.json', 'utf8')) as Record<string, { valueLabels?: string[] }>;
+  await page.goto('/en/relic/');
+  const two = relics.find(r => r.valueLabels)!;
+  const head = await page.locator(`#r${two.id} table thead th`).evaluateAll(els => els.map(el => el.textContent!.trim()));
+  expect(head).toEqual(['Level', ...enRelics[two.id]!.valueLabels!]);
+  // 「秒」換成 s：找一種單位是秒的神器，逐級表的格子結尾是 s。
+  const sec = relics.find(r => /\{0\}秒/.test(r.effect))!;
+  const cells = await page.locator(`#r${sec.id} tbody td`).allTextContents();
+  expect(cells.length).toBeGreaterThan(0);
+  for (const c of cells) expect(c, sec.id).toMatch(/^[\d.]+s$/);
+  await expect(page.locator(`#r${relics[0]!.id} .battle-text`)).toContainText('~');
+  await expect(page.locator('#relic-cost tbody th, #relic-cost + .note + .event-table-wrap tbody th').first()).toHaveText('Lv.2');
+});
+
+test('EN18. 英文神器／賽季在 320／280 寬不橫捲', async ({ page }) => {
+  for (const [path] of RELIC_PAGES) {
+    for (const width of [320, 280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      expect(sw, `${path} @${width}`).toBeLessThanOrEqual(iw!);
+    }
+  }
+});
