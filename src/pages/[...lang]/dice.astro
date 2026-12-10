@@ -56,7 +56,7 @@ const glossary = displayGlossary(keywords);
 const whitelist = Object.keys(keywords);
 // 全部 62 個標記的解釋在建置期就渲染成 HTML，整包塞進頁面裡，卡片的就地視圖直接拿現成的用。
 // 這也是為什麼詞條文字仍然進得了 HTML：它就在下面那個 div 的文字內容裡。
-const allTermPayload = buildTermPayload(index, whitelist, glossary);
+const allTermPayload = buildTermPayload(index, whitelist, glossary, lang);
 // 譯文頁：為退回繁中而備著的繁中別名，只留真的被引用到的（見 pruneUnusedAliases）；繁中頁照舊全留。
 const termPayload = lang === 'zh-Hant' ? allTermPayload : pruneUnusedAliases(
   allTermPayload, keywords,

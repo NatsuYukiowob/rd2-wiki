@@ -8,32 +8,21 @@
 // 矮視窗例外，見 tree.astro）。代價是展開期間畫布變矮，卡片與置中的下界讓到清單上緣（`bottomLimit()`）。
 // ⚠️ 資料讀 `tree-data`（建置期、兩包都讀）。這是 .astro frontmatter，不會進瀏覽器的 JS。
 //
-// 譯文頁（`lang` 不是繁中）讀那個語言的 TreeData；關鍵字只上色不連結（詞彙頁還沒有譯文版，
-// 連過去是一整頁繁中，而且錨點要查 code，譯文詞彙表裡沒有）。
-import { treeDataFor } from '../lib/tree-data';
-import keywordsRaw from '../../data/keywords.json';
+// 譯文頁（`lang` 不是繁中）讀那個語言的 TreeData 與詞彙表，`#關鍵字` 連到那個語言的詞彙頁。
+import { keywordsFor, treeDataFor } from '../lib/tree-data';
 import { buildGlossary, displayGlossary } from '../lib/glossary-groups';
 import { renderStaticText } from '../lib/static-markup';
-import { escapeHtml, renderTaggedText } from '../lib/markup';
 import { BRANCH_ZH, branchLabel, typeLabel } from '../lib/labels';
 import { t, type Lang } from '../lib/i18n';
-import type { GlossaryRecord } from '../lib/types';
 
 interface Props { lang?: Lang }
 const { lang = 'zh-Hant' } = Astro.props;
 const tree = treeDataFor(lang);
-const keywords = keywordsRaw as Record<string, GlossaryRecord>;
-const text = (() => {
-  if (lang !== 'zh-Hant') {
-    const g = tree.meta.glossary;
-    return (s: string) => renderTaggedText(s, Object.keys(g), g, (term, e) =>
-      `<span class="kw-link"${e ? ` style="color:${escapeHtml(e.color)}"` : ''}>#${escapeHtml(term)}</span>`);
-  }
-  const index = buildGlossary(keywords, tree.nodes);
-  const whitelist = Object.keys(keywords);
-  const glossary = displayGlossary(keywords);
-  return (s: string) => renderStaticText(s, whitelist, glossary, index);
-})();
+const keywords = keywordsFor(lang);
+const index = buildGlossary(keywords, tree.nodes);
+const whitelist = Object.keys(keywords);
+const glossary = displayGlossary(keywords);
+const text = (s: string) => renderStaticText(s, whitelist, glossary, index, lang);
 const nameOf = new Map(tree.nodes.map(n => [n.id, n.name]));
 // 直接前置（邊是 [前置, 後繼]）。`bypassPrereq` 不改圖結構，那條邊照印。
 const prereqs = new Map<string, string[]>();

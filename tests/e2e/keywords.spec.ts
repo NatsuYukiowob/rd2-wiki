@@ -25,18 +25,21 @@ test('KW1. 預設顯示第一個分類，按鈕切換後只剩該分類，網址
   await expect(visiblePanels(page)).toHaveAttribute('data-kw-panel', GUIDE_TABS.at(-1)!.slug);
 });
 
-test('KW2. ?tab= 與 #錨點 都會切到對應分類，錨點的詞條捲進畫面', async ({ page }) => {
-  await page.goto('/guide/keywords?tab=status');
+// 英文版是同一支頁面檔，分類切換與錨點的行為兩個語言各跑一次。
+const PAGES = ['/guide/keywords', '/en/guide/keywords/'] as const;
+
+for (const path of PAGES) test(`KW2. ?tab= 與 #錨點 都會切到對應分類，錨點的詞條捲進畫面（${path}）`, async ({ page }) => {
+  await page.goto(`${path}?tab=status`);
   await expect(visiblePanels(page)).toHaveAttribute('data-kw-panel', 'status');
 
   const id = await page.locator('[data-kw-panel="monsters"] .kw-entry').first().getAttribute('id');
-  await page.goto(`/guide/keywords#${id}`);
+  await page.goto(`${path}#${id}`);
   await expect(visiblePanels(page)).toHaveAttribute('data-kw-panel', 'monsters');
   await expect(page.locator(`#${id}`)).toBeInViewport();
 });
 
-test('KW3. 詞條解釋裡連到別的分類的 #關鍵字，點下去切到那個分類', async ({ page }) => {
-  await page.goto('/guide/keywords');
+for (const path of PAGES) test(`KW3. 詞條解釋裡連到別的分類的 #關鍵字，點下去切到那個分類（${path}）`, async ({ page }) => {
+  await page.goto(path);
   // 找一條「連結目標在別的分類」的連結；資料一改就換一條，不寫死詞。
   const cross = await page.evaluate(() => {
     for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-kw-panel] .kw-entry a.kw-link')) {
@@ -52,6 +55,8 @@ test('KW3. 詞條解釋裡連到別的分類的 #關鍵字，點下去切到那�
   await page.locator(`[data-kw-panel="${cross!.from}"] .kw-entry a.kw-link[href$="#${cross!.id}"]`).first().click();
   await expect(visiblePanels(page)).toHaveAttribute('data-kw-panel', cross!.to);
   await expect(page.locator(`#${cross!.id}`)).toBeInViewport();
+  // 換分類是同頁錨點跳轉，不是換到另一個語言的詞彙頁。
+  expect(new URL(page.url()).pathname.replace(/\/$/, '')).toBe(path.replace(/\/$/, ''));
 });
 
 test('KW4. 沒有 JS 時四個分類全部攤開、切換鈕不出現', async ({ browser }, testInfo) => {

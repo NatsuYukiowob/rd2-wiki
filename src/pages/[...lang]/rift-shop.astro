@@ -136,7 +136,7 @@ const WILLS = [
                     <span class="battle-tag"><Fragment set:html={coin} />{e.cost}</span>
                   </span>
                 </div>
-                <p class="battle-text" set:html={renderStaticText(e.effect, whitelist, glossary, index)} />
+                <p class="battle-text" set:html={renderStaticText(e.effect, whitelist, glossary, index, lang)} />
               </div>
             </li>
           ))}
