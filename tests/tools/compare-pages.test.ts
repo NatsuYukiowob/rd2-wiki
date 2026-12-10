@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { COMPARE_PAGES } from '../../tools/lib/compare-pages';
 
-/** `src/pages` 下的 .astro 檔 → 它的路由（`[id]` 換成任意一段）。 */
+/** `src/pages` 下的 .astro 檔 → 它的路由（`[id]` 換成任意一段，`[...x]` 換成零到多段）。 */
 function routeOf(file: string): RegExp {
   const path = ('/' + file.replace(/\.astro$/, '')).replace(/\/index$/, '') || '/';
-  return new RegExp(`^${path.replace(/\[[^\]]+\]/g, '[^/]+')}$`);
+  return new RegExp(`^${path.replace(/\/\[\.\.\.[^\]]+\]/g, '(?:/.+)?').replace(/\[[^\]]+\]/g, '[^/]+')}$`);
 }
 
 describe('COMPARE_PAGES', () => {

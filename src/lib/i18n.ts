@@ -233,7 +233,8 @@ const en: Partial<Record<UiKey, string>> = {
   'list.sep': ', ',
 };
 
-const DICT: Record<Lang, Partial<Record<UiKey, string>>> = { 'zh-Hant': zh, en };
+/** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
+export const DICT: Record<Lang, Partial<Record<UiKey, string>>> = { 'zh-Hant': zh, en };
 
 /** 執行期才知道的鍵（例如貨幣種類組出來的）先問有沒有。 */
 export function hasUiKey(key: string): key is UiKey {

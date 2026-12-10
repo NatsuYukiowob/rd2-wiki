@@ -147,7 +147,7 @@ await page.setContent(`<!doctype html><html><body style="margin:0;background:tra
 // 夾帶一塊實心底色，於是站台上每個節點都變成一個不透明方塊：蓋掉從底下穿過的線、蓋掉鄰近
 // 節點的標籤，focus 外框與前置鏈的金色光暈也會去描那個方塊而不是按鈕本身。
 // `.node-body{filter:none}` 把原圖的投影（`#node-shadow`）從截圖裡拿掉，改由站台用 CSS 畫
-// （見 src/pages/tree.astro 的 `.node .icon`）。理由是**圖示的框要剛好等於看得見的底板**：
+// （見 src/pages/[...lang]/tree.astro 的 `.node .icon`）。理由是**圖示的框要剛好等於看得見的底板**：
 // 投影是往外糊開的半透明區塊，留在圖裡的話，框會比底板大一圈，於是鍵盤 focus 的外框、前置鏈
 // 的金色光暈都會去描那一圈空白而不是按鈕本身（image8 回報）。投影改成 CSS 還多一個好處——
 // 它會跟著縮放走，不會在放大後變成一塊糊掉的貼圖。

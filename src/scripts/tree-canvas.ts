@@ -221,7 +221,7 @@ if (isMobile) {
 }
 
 // 桌機側欄（#branch-nav）與手機底部分支列（#branch-chips）是同一組 5 個
-// button[data-branch]，靠 CSS 媒體查詢互斥顯示（見 src/pages/tree.astro），這裡用同一個
+// button[data-branch]，靠 CSS 媒體查詢互斥顯示（見 src/pages/[...lang]/tree.astro），這裡用同一個
 // querySelectorAll 把兩邊的按鈕一次接上同一個 jumpToBranch()，不寫兩份監聽器。
 for (const btn of document.querySelectorAll<HTMLButtonElement>('#branch-chips button, #branch-nav button')) {
   btn.addEventListener('click', () => jumpToBranch(btn.dataset.branch as Branch));
@@ -703,7 +703,7 @@ function openNode(id: string | null): void {
  * 被卡片蓋住。翻面只是把問題丟給另一邊（1 系與 3 系反過來），真正沒有鏈的方向是上下。
  * 搭配 `centerOnSelected()`（選取時把節點平移到畫面中央）之後，節點上方永遠有一整塊空地。
  *
- * 只在桌機做。手機版的 #detail 是從螢幕底部升起的抽屜（見 src/pages/tree.astro 的媒體
+ * 只在桌機做。手機版的 #detail 是從螢幕底部升起的抽屜（見 src/pages/[...lang]/tree.astro 的媒體
  * 查詢），窄螢幕上根本沒有「節點旁邊」這種空間，硬擠只會兩邊都看不清。
  *
  * 位置規則：卡片**下緣**貼節點上緣（GAP），水平**中心**對齊節點中心；兩個方向都夾回可視

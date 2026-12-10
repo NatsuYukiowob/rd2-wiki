@@ -473,5 +473,5 @@ README 是產品頁形式（banner ＋ 徽章 ＋ `> [!WARNING]` 免責 ＋ 分�
 
 **待辦正本是 [GitHub Issues](https://github.com/NatsuYukiowob/rd2-wiki/issues)**，不在這裡另列。以下是不要退回去的結論：
 
-- **畫面上常駐標籤只有骰子與支援**，符文與被動只在 hover／聚焦／進前置鏈時顯示；縮字級解決不了重疊（E2E 的 M 守，量測在 `src/pages/tree.astro` 註解）。
+- **畫面上常駐標籤只有骰子與支援**，符文與被動只在 hover／聚焦／進前置鏈時顯示；縮字級解決不了重疊（E2E 的 M 守，量測在 `src/pages/[...lang]/tree.astro` 註解）。
 - **自動化只在 Chromium 驗過**，iOS Safari 沒有覆蓋；改 `shadowBlur`、離屏 canvas、sprite `drawImage` 這條路徑時要另找實機看。
