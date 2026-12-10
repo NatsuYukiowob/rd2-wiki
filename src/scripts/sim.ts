@@ -49,7 +49,10 @@ const data = rawData as unknown as TreeData;
 const tables = rawTables as unknown as PassiveUpgradeCost;
 const ctx = buildSimContext(data, tables);
 
-/** 頁面語言（`<html lang>`）。計算吃繁中正本，只有顯示的字跟著它。 */
+/**
+ * 頁面語言（`<html lang>`）。⚠️ 上面的 `ctx` 是從套上名稱層的 `treeData` 建的：成本與圖結構跟語言無關，
+ * 但能力彙總以 `node.name` 分組，兩個語言切出同一組是靠 `sim.test.ts`「能力彙總分組（譯文）」守。
+ */
 const lang = docLang();
 const SEP = t(lang, 'list.sep');
 const groupLabel = (g: AbilityGroup): string => g === 'global' ? t(lang, 'sim.groupGlobal') : branchLabel(g, lang);
