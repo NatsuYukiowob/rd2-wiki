@@ -398,8 +398,8 @@ test('ST13. 整張可點的卡片不帶連結的底線：共用的 .card／.row-
   expect(bare, '只掛 .card／.row-card 的連結有底線').toEqual(['none', 'none']);
 });
 
-test('ST12. 圖鑑卡片的數值是一項一列：名稱靠左、數值靠右，沒有底、沒有框、沒有影子', { tag: '@mobile' }, async ({ page }) => {
-  await page.goto('/dice');
+for (const path of ['/dice', '/en/dice/']) test(`ST12. 圖鑑卡片的數值是一項一列：名稱靠左、數值靠右，沒有底、沒有框、沒有影子${path.startsWith('/en') ? ' [en]' : ''}`, { tag: '@mobile' }, async ({ page }) => {
+  await page.goto(path);
   const r = await page.locator('.dice-card .stat-pills').first().evaluate(ul => {
     const u = ul.getBoundingClientRect();
     return [...ul.querySelectorAll(':scope > .stat-pill')].map(li => {

@@ -361,8 +361,13 @@ test('C7. 每顆骰子的四個檔位數值全部是伺服器輸出的 HTML', as
   expect(html, '吞噬骰子的目標是正規化過的「範圍內」').toContain('範圍內');
 });
 
-test('C7b. 「局內升級」按住時數值左邊浮出每級增減、不佔版面，放開就收', { tag: '@mobile' }, async ({ page, isMobile }) => {
-  await page.goto('/dice');
+const CODEX_LANGS = [
+  { tag: '', path: '/dice', fire: '火骰子', atk: '攻擊力', spd: '攻擊速度' },
+  { tag: ' [en]', path: '/en/dice/', fire: 'Fire Dice', atk: 'Attack Power', spd: 'Attack Speed' },
+] as const;
+
+for (const L of CODEX_LANGS) test(`C7b. 「局內升級」按住時數值左邊浮出每級增減、不佔版面，放開就收${L.tag}`, { tag: '@mobile' }, async ({ page, isMobile }) => {
+  await page.goto(L.path);
   const card = page.locator('#n1005');   // 風骰子：攻擊力 +100、攻擊速度 -0.025s
   const up = (label: string) => card.locator('.stat-pill', { hasText: label }).locator('.stat-v > [data-m]:visible .stat-up');
   const btn = card.locator('.stat-up-btn');
@@ -390,12 +395,12 @@ test('C7b. 「局內升級」按住時數值左邊浮出每級增減、不佔版
   };
 
   await press();
-  await expect(up('攻擊力')).toHaveText('+100');
-  await expect(up('攻擊速度')).toHaveText('-0.025s');
+  await expect(up(L.atk)).toHaveText('+100');
+  await expect(up(L.spd)).toHaveText('-0.025s');
   // 不佔版面：數值區塊與整張卡片的尺寸一個像素都不變
   expect(await layout()).toEqual(before);
   // 小標在同一列、緊貼在數值左邊：純文字，--bonus 色，沒有框也沒有影子。
-  const look = await up('攻擊力').evaluate(el => {
+  const look = await up(L.atk).evaluate(el => {
     const c = getComputedStyle(el);
     const b = el.getBoundingClientRect();
     const v = el.closest('[data-m]')!.firstChild!;
@@ -419,7 +424,7 @@ test('C7b. 「局內升級」按住時數值左邊浮出每級增減、不佔版
     // 7 骰點：攻擊間隔的增減 ÷ 7
     await card.locator('.stat-modes input[value="dice7"]').check();
     await press();
-    await expect(up('攻擊速度')).toHaveText('-0.0036s');
+    await expect(up(L.spd)).toHaveText('-0.0036s');
     await lift();
     await card.locator('.stat-modes input[value="base"]').check();
   }
@@ -456,16 +461,16 @@ test('C7b. 「局內升級」按住時數值左邊浮出每級增減、不佔版
   expect(sweep.bad, '小標壓到名稱（或超出數值區塊）的列').toEqual([]);
 });
 
-test('C8. 切檔只換數字：每張卡片的數值區塊高度在四個檔位全都不動，也沒有任何一列折成兩行', { tag: '@mobile' }, async ({ page }) => {
-  await page.goto('/dice');
-  const card = page.locator('.dice-card').filter({ hasText: '火骰子' }).first();
+for (const L of CODEX_LANGS) test(`C8. 切檔只換數字：每張卡片的數值區塊高度在四個檔位全都不動，也沒有任何一列折成兩行${L.tag}`, { tag: '@mobile' }, async ({ page }) => {
+  await page.goto(L.path);
+  const card = page.locator('.dice-card').filter({ hasText: L.fire }).first();
   const pills = card.locator('.stat-pill');
 
   // 先驗一次真的使用者動線：點下去、數字換掉、pill 數量與卡片高度不變。
   const before = { count: await pills.count(), h: (await card.boundingBox())!.height };
-  await expect(pills.first()).toHaveText(/攻擊力\s*150/, { useInnerText: true });
+  await expect(pills.first()).toHaveText(new RegExp(`${L.atk}\\s*150`), { useInnerText: true });
   await card.locator('.stat-modes input[value="lv15dice7"]').check();
-  await expect(pills.first()).toHaveText(/攻擊力\s*2850/, { useInnerText: true });
+  await expect(pills.first()).toHaveText(new RegExp(`${L.atk}\\s*2850`), { useInnerText: true });
   expect(await pills.count(), 'pill 數量不可以隨檔位改變').toBe(before.count);
   // ⚠️ 這裡不可以用 toBe：boundingBox 回的是裝置像素換算後的浮點數，同一個版面重量一次就會
   // 差到 3e-5（實測 424.625 vs 424.6249694824219）。用嚴格相等的話這一行會在版面完全沒變時
