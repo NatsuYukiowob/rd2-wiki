@@ -16,7 +16,7 @@ export const DEFAULT_LANG: Lang = 'zh-Hant';
  * （缺譯退回繁中，跟資料層同一個原則）。
  */
 const LOCALIZED_PAGES: Record<Exclude<Lang, 'zh-Hant'>, readonly string[]> = {
-  en: ['/tree/', '/sim/', '/dice/', '/tactic/', '/boss/', '/rift-shop/', '/relic/', '/season/'],
+  en: ['/tree/', '/sim/', '/dice/', '/tactic/', '/boss/', '/rift-shop/', '/relic/', '/season/', '/guide/keywords/'],
 };
 
 /**

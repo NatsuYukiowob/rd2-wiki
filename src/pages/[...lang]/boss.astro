@@ -99,7 +99,7 @@ const termsOf = (text: string) =>
                 <div class="battle-head">
                   <h3 class="battle-name">{b.name}</h3>
                 </div>
-                <p class="battle-text" set:html={renderStaticText(b.effect, whitelist, glossary, index)} />
+                <p class="battle-text" set:html={renderStaticText(b.effect, whitelist, glossary, index, lang)} />
                 {termsOf(b.effect).map(t => (
                   /* 就地展開的解釋。⚠️ hidden 而不是 display:none 由腳本切換——這段是伺服器輸出的
                      真文字，沒有 JS 時它就跟著卡片一起顯示（多一行解釋不會壞事），有 JS 時才收起來

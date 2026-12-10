@@ -38,8 +38,8 @@ interface Props {
 
 const { node, gameId, index, whitelist, glossary, upgradeCostTable, stats, icon3Hash, lang = 'zh-Hant' } = Astro.props;
 
-const desc = renderStaticText(node.description, whitelist, glossary, index);
-const awakening = node.awakening ? renderStaticText(node.awakening, whitelist, glossary, index) : null;
+const desc = renderStaticText(node.description, whitelist, glossary, index, lang);
+const awakening = node.awakening ? renderStaticText(node.awakening, whitelist, glossary, index, lang) : null;
 const growth = formatGrowth(node, lang);
 // 練滿累計只適用骰子符文（見 UpgradeCostTable 的說明）：玩家被動的等級上限與單價各不相同，
 // 套這張表會算出一個看起來很專業的錯數字，所以套不上就整列不顯示。

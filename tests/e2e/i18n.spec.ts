@@ -12,15 +12,15 @@ const DICE = '1002';   // 描述與覺醒都有關鍵字
 
 const ready = (page: Page) => page.waitForFunction(() => Boolean(window.__tree));
 
-/** 頁面上所有文字（含收合的節點一覽與 aria-label），不含 script／style。 */
-function allText(page: Page): Promise<string> {
-  return page.evaluate(() => {
+/** 頁面上所有文字（含收合的節點一覽與 aria-label），不含 script／style 與 `exclude` 選到的元素。 */
+function allText(page: Page, exclude = ''): Promise<string> {
+  return page.evaluate(exclude => {
     const body = document.body.cloneNode(true) as HTMLElement;
-    body.querySelectorAll('script, style').forEach(e => e.remove());
+    body.querySelectorAll(`script, style${exclude ? `, ${exclude}` : ''}`).forEach(e => e.remove());
     const labels = [...body.querySelectorAll('[aria-label], [placeholder], [aria-description]')]
       .map(e => `${e.getAttribute('aria-label') ?? ''} ${e.getAttribute('placeholder') ?? ''} ${e.getAttribute('aria-description') ?? ''}`);
     return `${document.title} ${body.textContent ?? ''} ${labels.join(' ')}`;
-  });
+  }, exclude);
 }
 
 test('EN1. /en/tree/：lang、noindex、沒有 canonical；繁中頁不帶名稱層', async ({ page }) => {
@@ -312,5 +312,59 @@ test('EN18. 英文神器／賽季在 320／280 寬不橫捲', async ({ page }) =
       const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
       expect(sw, `${path} @${width}`).toBeLessThanOrEqual(iw!);
     }
+  }
+});
+
+const KW_EN = '/en/guide/keywords/';
+
+test('EN19. /en/guide/keywords/：lang、noindex；頁面自己的字（含隱藏的分類、aria-label）沒有漢字、不列繁中別名；下拉裡的入口標成目前分頁；搜尋連到英文骰子樹', async ({ page }) => {
+  await page.goto(KW_EN);
+  await expect(page).toHaveTitle('Random Dice 2 wiki | Glossary');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  // 詞條本身（名稱、解釋、帶著詞名的搜尋連結）是遊戲文字，缺譯時照設計退回繁中、不擋 CI；這裡只掃頁面自己的字。
+  const text = await allText(page, '.kw-term, .kw-desc, .kw-used');
+  expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0]).toBeUndefined();
+  await expect(page.locator('.kw-alias')).toHaveCount(0);
+  const link = page.locator('#site-nav .nav-menu-items a:text-is("Glossary")');
+  await expect(link).toHaveAttribute('href', KW_EN);
+  await expect(link).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('#site-nav .nav-menu > summary')).toHaveAttribute('aria-current', 'page');
+  const search = page.locator('.kw-used a').first();
+  expect(await search.getAttribute('href')).toMatch(/^\/en\/tree\/\?q=/);
+  // 點過去落在英文骰子樹，搜尋框帶著這個英文詞（有沒有命中由 kw-used 本身保證：只有英文節點文字用到的詞才有這條連結）。
+  const term = new URL(await search.getAttribute('href') ?? '', 'http://x').searchParams.get('q')!;
+  expect(term).not.toMatch(HAN);
+  await search.click();
+  await ready(page);
+  expect(new URL(page.url()).pathname).toBe('/en/tree/');
+  await expect(page.locator('#search')).toHaveValue(new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+});
+
+test('EN20. 英文頁的 #關鍵字 連到英文詞彙頁的同一個錨點（/en/boss、/en/tree 的節點一覽、/en/dice 的詞彙負載），錨點在那一頁存在', async ({ request }) => {
+  const anchors = new Set(
+    [...(await (await request.get(KW_EN)).text()).matchAll(/<article class="kw-entry" id="([^"]+)"/g)].map(m => m[1]!),
+  );
+  expect(anchors.size).toBeGreaterThan(0);
+  for (const path of ['/en/boss/', '/en/tree/', '/en/dice/', '/en/relic/']) {
+    // /en/dice/ 的詞彙負載是 HTML 轉義過的 JSON（`&quot;href&quot;:&quot;/en/guide/…`），先解開再找。
+    const html = (await (await request.get(path)).text()).replaceAll('&amp;', '&').replaceAll('&quot;', '"');
+    // code 的字元集同規則 8(b)／codex.spec（英文字母開頭的 ASCII）。每一個都要帶 /en/ 前綴，錨點要在英文詞彙頁上。
+    const hrefs = [...html.matchAll(/(\/en)?\/guide\/keywords\/#([A-Za-z][A-Za-z0-9_-]*)/g)];
+    expect(hrefs.length, path).toBeGreaterThan(0);
+    for (const m of hrefs) {
+      expect(m[1], `${path}: ${m[0]}`).toBe('/en');
+      expect(anchors.has(m[2]!), `${path} → #${m[2]}`).toBe(true);
+    }
+  }
+});
+
+test('EN21. 英文詞彙頁在 320／280 寬不橫捲', async ({ page }) => {
+  for (const width of [320, 280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(KW_EN);
+    const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(sw, `@${width}`).toBeLessThanOrEqual(iw!);
   }
 });

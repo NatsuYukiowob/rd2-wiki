@@ -536,7 +536,7 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 - **客戶端沒有的說明**：`data/locales/<語言>/nodes.json` 的 `unlockNote`（解鎖條件的補充說明）、
   `dice-stats.json` 的 `notes`（骰子數值底下的備註）與 `site_` 開頭的數值名稱。
 - **數值的寫法**：`/dice` 卡片上的單位與「每提升1骰點」這類句子不在譯文檔，在 `src/lib/dice-i18n.ts`（建置期才用、不進瀏覽器）。
-  `/tactic`、`/boss`、`/rift-shop` 的頁面文字（標題、篩選、分組名）在 `src/lib/battle-i18n.ts`，`/relic`、`/season` 的在 `src/lib/relic-i18n.ts`。
+  `/tactic`、`/boss`、`/rift-shop` 的頁面文字（標題、篩選、分組名）在 `src/lib/battle-i18n.ts`，`/relic`、`/season` 的在 `src/lib/relic-i18n.ts`，`/guide/keywords` 的（含分組名稱）在 `src/lib/guide-i18n.ts`。
 - **客戶端沒有的表頭**：`data/locales/<語言>/relics.json` 的 `valueLabels`（有兩組數值的神器，逐級表的欄名）。
 - **新的語言**：遊戲客戶端另外還有韓文、日文、德文、法文、俄文、葡萄牙文、西班牙文。想做哪一種，
   請先在 issue 說一聲，遊戲文字由維護者產生，介面文字再請你補。
@@ -550,7 +550,7 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 
 > **For translators (English summary).** Game text (node names, descriptions, keywords) is generated from the
 > official language columns of the game client, so please do not edit `data/locales/` by hand: open an issue with
-> an in-game screenshot instead. PRs are welcome for UI strings in `src/lib/i18n.ts`, `src/lib/dice-i18n.ts`, `src/lib/battle-i18n.ts` and `src/lib/relic-i18n.ts` (missing keys fall back to
+> an in-game screenshot instead. PRs are welcome for UI strings in `src/lib/i18n.ts`, `src/lib/dice-i18n.ts`, `src/lib/battle-i18n.ts`, `src/lib/relic-i18n.ts` and `src/lib/guide-i18n.ts` (missing keys fall back to
 > Traditional Chinese, so partial translations are fine), for `unlockNote`, the dice stat `notes` and `site_` labels, and the artifact `valueLabels`. Write keywords as `#{CODE}` (except in dice stat names and notes, which are plain text) and
 > never key anything by the Chinese source text. Missing translations do not fail CI. To start a new language,
 > please open an issue first. Progress: [#146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146).

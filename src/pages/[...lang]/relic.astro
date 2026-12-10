@@ -92,7 +92,7 @@ const passPaid = totalText(crystal.pass.map(p => p.paid));
             <div class="battle-head">
               <h3 class="battle-name">{r.name}</h3>
             </div>
-            <p class="battle-text" set:html={renderStaticText(relicEffectRange(r, tr(lang, 'rangeSep')), whitelist, glossary, index)} />
+            <p class="battle-text" set:html={renderStaticText(relicEffectRange(r, tr(lang, 'rangeSep')), whitelist, glossary, index, lang)} />
           </div>
           {/* 逐級表是 li 的直屬子項、橫跨圖示欄與文字欄：放在文字欄裡的話，圖示底下會空一整條。 */}
           <details class="relic-levels">

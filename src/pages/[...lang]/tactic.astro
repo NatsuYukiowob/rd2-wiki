@@ -73,8 +73,8 @@ const initialCount = tactics.filter(t => tacticMatches(t, DEFAULT_TACTIC_MODE, T
               <h2 class="battle-name">{t.name}</h2>
               <span class="battle-meta"><span class="battle-tag">{tacticStageLabel(t.stage, lang)}</span></span>
             </div>
-            {t.versus && <p class="battle-text" data-mode="versus" set:html={renderStaticText(t.versus, whitelist, glossary, index)} />}
-            {t.coop && <p class="battle-text" data-mode="coop" set:html={renderStaticText(t.coop, whitelist, glossary, index)} />}
+            {t.versus && <p class="battle-text" data-mode="versus" set:html={renderStaticText(t.versus, whitelist, glossary, index, lang)} />}
+            {t.coop && <p class="battle-text" data-mode="coop" set:html={renderStaticText(t.coop, whitelist, glossary, index, lang)} />}
             {t.options && (
               <details class="tactic-options">
                 <summary>{tb(lang, 'tactic.options', { n: t.options.length })}</summary>
@@ -84,7 +84,7 @@ const initialCount = tactics.filter(t => tacticMatches(t, DEFAULT_TACTIC_MODE, T
                       <img class="battle-icon" src={`/assets/tactic-icons/${option.icon}.webp`} alt="" loading="lazy" decoding="async" />
                       <div class="tactic-content">
                         <h3 class="battle-name">{option.name}</h3>
-                        <p class="battle-text" set:html={renderStaticText(option.text, whitelist, glossary, index)} />
+                        <p class="battle-text" set:html={renderStaticText(option.text, whitelist, glossary, index, lang)} />
                       </div>
                     </li>
                   ))}

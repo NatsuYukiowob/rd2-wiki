@@ -186,12 +186,12 @@ export const GUIDE_TABS: readonly { slug: string; title: string; groups: GroupSl
  * 一個關鍵字的連結。錨點＝官方 code，全部詞條在同一頁；頁面腳本依錨點切到它所在的分類。
  * 同頁的錨點也照樣寫完整路徑——瀏覽器對同文件的 `/dice#COMBO` 就是
  * 純錨點跳轉、不會重新載入，換一種寫法只是多一條分支。查不到（不該發生，規則 8 擋著）
- * 時回 null，呼叫端就不要包連結。
+ * 時回 null，呼叫端就不要包連結。`page` 是詞彙頁在這個語言的網址（譯文頁傳 `localizedPath()` 過的；錨點是 code，兩個語言同一個）。
  */
-export function termHref(index: GlossaryIndex, term: string): string | null {
+export function termHref(index: GlossaryIndex, term: string, page: string = KEYWORDS_PATH): string | null {
   const item = index.byTerm.get(term);
   if (!item) return null;
-  return `${KEYWORDS_PATH}#${item.anchor}`;
+  return `${page}#${item.anchor}`;
 }
 
 /**

@@ -353,7 +353,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   文字包載 `src/generated/<語言>/tree-text.json`。繁中的 `tree.json` 只有一份，兩邊共用。E2E `i18n.spec.ts`（EN 系列）守。
 - `[...lang]/` 頁面的 `getStaticPaths()` 一律 `langPaths(page)`（從 `LOCALIZED_PAGES` 導出），不在頁面檔另寫語言清單。
 - 英文文案同樣不用破折號與 → ←（`tests/lib/i18n.test.ts` 掃字典）。
-- **只在建置期用的字串不進 `i18n.ts`**（瀏覽器會 import 它，字典進共用 chunk）：`/dice` 的放 `src/lib/dice-i18n.ts`、`/tactic`／`/boss`／`/rift-shop` 的放 `src/lib/battle-i18n.ts`、`/relic`／`/season` 的放 `src/lib/relic-i18n.ts`（記錄型譯文共用 `battle-i18n.ts` 的 `localizeRecords()`），
+- **只在建置期用的字串不進 `i18n.ts`**（瀏覽器會 import 它，字典進共用 chunk）：`/dice` 的放 `src/lib/dice-i18n.ts`、`/tactic`／`/boss`／`/rift-shop` 的放 `src/lib/battle-i18n.ts`、`/relic`／`/season` 的放 `src/lib/relic-i18n.ts`（記錄型譯文共用 `battle-i18n.ts` 的 `localizeRecords()`）、`/guide/keywords` 的放 `src/lib/guide-i18n.ts`，
   頁面腳本要的幾句由 data 屬性帶過去。數值文字（`dice-stats.json` 的值）只在印出時用 `statText()` 換字，
   認得的格式是封閉集合，**沒見過的形狀直接丟例外**（不要改成原樣放行，否則英文頁安靜地印出中文；`dice-i18n.test.ts` 掃全部值）。
 
