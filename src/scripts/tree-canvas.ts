@@ -21,7 +21,7 @@ import { cssMs } from '../lib/css-ms.js';
 import { DESKTOP_ICON_TARGET_PX, MOBILE_ICON_TARGET_PX, minReadableScale } from '../lib/canvas/view.js';
 import { computeSelection } from '../lib/selection.js';
 import { renderDetail, nodeViewHtml, termViewHtml, awakeningViewHtml } from '../components/NodeDetail.js';
-import { docLang, t } from '../lib/i18n.js';
+import { docLang, localizedPath, t } from '../lib/i18n.js';
 import { matchesFilter, stateToQueryString, queryStringToState, isTypingTarget } from '../lib/filter.js';
 import type { Branch, NodeType, PassiveUpgradeCost, TreeData, TreeNode } from '../lib/types.js';
 import { updateNavHeight } from '../lib/nav-height.js';
@@ -1585,4 +1585,4 @@ void treeTextReady.then(() => {
   else centerOnSelected();
 });
 
-wireModeLink('/sim/', () => currentSelected, tree.view, undefined, () => saveTreeFilter(stateToQueryString(filterState, null), lang));
+wireModeLink(localizedPath(lang, '/sim/'), () => currentSelected, tree.view, undefined, () => saveTreeFilter(stateToQueryString(filterState, null), lang));

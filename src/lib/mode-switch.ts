@@ -57,8 +57,8 @@ export function wireModeLink(
  */
 const TREE_FILTER_KEY = 'rd2-wiki:tree-filter';
 /**
- * 每個語言各存一份：英文頁搜尋 `fire` 之後經 /sim 回到繁中 /tree（/sim 還沒有英文版），補回 `q=fire`
- * 會把整棵繁中樹篩成灰的。繁中沿用原本的鍵。
+ * 每個語言各存一份：`q=` 是那個語言的名稱，同一個分頁裡先用英文頁搜 `fire`、再從繁中頁進 /sim 又回來時，
+ * 補回 `q=fire` 會把整棵繁中樹篩成灰的。繁中沿用原本的鍵。
  */
 const filterKey = (lang: Lang) => (lang === 'zh-Hant' ? TREE_FILTER_KEY : `${TREE_FILTER_KEY}:${lang}`);
 

@@ -147,3 +147,20 @@ describe('文字報告', () => {
     expect(simReport(s, ctx)).not.toMatch(/^1001 /m);
   });
 });
+
+describe('simReport（英文）', () => {
+  it('ctx 用英文名稱層建、lang=en：整份報告沒有漢字，貨幣用官方英文名', async () => {
+    const { treeDataFor } = await import('../../src/lib/tree-data');
+    const ctxEn = buildSimContext(treeDataFor('en'), tables);
+    let s = initialSimState(ctxEn);
+    for (const id of ctxEn.optional) s = setInitialDice(s, ctxEn, id, true) ?? s;
+    for (const id of ctxEn.byId.keys()) { const p = pathTo(id, s, ctxEn); if (p.need.length) s = unlockMany(s, ctxEn, p); }
+    const text = simReport(s, ctxEn, 'en');
+    expect(text.split('\n')[0]).toBe('Random Dice 2 Dice Tree plan');
+    expect(text).toMatch(/^Total: Dice Core [\d,]+ \/ Gold [\d,]+ \/ Solar Core /m);
+    expect(text).not.toMatch(/[㐀-鿿]/);
+  });
+  it('繁中預設不變', () => {
+    expect(simReport(initialSimState(ctx), ctx).split('\n')[0]).toBe('Random Dice 2 骰子樹模擬結果');
+  });
+});

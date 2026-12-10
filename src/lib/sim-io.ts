@@ -1,5 +1,7 @@
 // `/sim` 的存檔與文字報告。純函式——`localStorage` 的實際讀寫在 src/scripts/sim.ts，
 // 這裡只負責「狀態 ↔ 字串」，才測得動（jsdom 的 storage 替身跟真的瀏覽器行為不完全一樣）。
+import { t, type Lang } from './i18n.js';
+import { mythicLabel } from './currency.js';
 import { mythicAmount, mythicEntries } from './cost.js';
 import { maxSelectableLevel, minSelectableLevel, ownedIds, simTotals } from './sim.js';
 import type { SaveContext, SimContext, SimState } from './sim.js';
@@ -91,14 +93,16 @@ export function deserializeSim(text: string | null, ctx: SaveContext): SimState 
 const num = (n: number) => n.toLocaleString('en-US');
 
 /** 可貼進聊天室的純文字報告。刻意不含表格或色碼——它會被貼到哪裡我們控制不了。 */
-export function simReport(state: SimState, ctx: SimContext): string {
-  const t = simTotals(state, ctx);
+export function simReport(state: SimState, ctx: SimContext, lang: Lang = 'zh-Hant'): string {
+  const tot = simTotals(state, ctx);
   // 超越核心只在這份規劃真的用得到時才進報告——沒用到就一個字都不多印，既有的報告格式
   // 逐位元組不變。⚠️ 判準是**總計**而不是逐行：三行是同一個區塊，只有其中一行多一段的話
   // 讀報告的人得自己去推「另外兩行是 0 還是這個欄位不適用」。
-  const shown = mythicEntries(t.total).map(([def]) => def);
+  const shown = mythicEntries(tot.total).map(([def]) => def);
+  const sep = t(lang, 'cost.sep');
   const money = (c: Cost) =>
-    `核心 ${num(c.core)} ／金幣 ${num(c.gold)}` + shown.map(d => ` ／${d.label} ${num(mythicAmount(c, d.kind))}`).join('');
+    `${t(lang, 'currency.core')} ${num(c.core)}${sep}${t(lang, 'currency.gold')} ${num(c.gold)}`
+    + shown.map(d => `${sep}${mythicLabel(d, lang)} ${num(mythicAmount(c, d.kind))}`).join('');
   const owned = ownedIds(state, ctx);
   const initialNames = [...state.initial].map(id => ctx.byId.get(id)?.name ?? id);
   // 起始骰子不列進清單：玩家沒有為它們做過任何選擇，列出來只是稀釋掉真正的規劃內容。
@@ -107,15 +111,15 @@ export function simReport(state: SimState, ctx: SimContext): string {
     .filter((x): x is NonNullable<typeof x> => x !== undefined)
     .sort((a, b) => a.id.localeCompare(b.id));
   const lines = [
-    'Random Dice 2 骰子樹模擬結果',
-    `初始骰子：${initialNames.length > 0 ? initialNames.join('、') : '無（只有起始的 5 顆）'}`,
-    `已取得節點：${owned.size} / ${ctx.byId.size}`,
+    t(lang, 'report.title'),
+    t(lang, 'report.initial', { list: initialNames.length > 0 ? initialNames.join(t(lang, 'list.sep')) : t(lang, 'report.initialNone') }),
+    t(lang, 'report.owned', { n: owned.size, total: ctx.byId.size }),
     '',
-    `總資源：${money(t.total)}`,
-    `解鎖：${money(t.unlock)}`,
-    `升級：${money(t.upgrade)}`,
+    t(lang, 'report.total', { cost: money(tot.total) }),
+    t(lang, 'report.unlock', { cost: money(tot.unlock) }),
+    t(lang, 'report.upgrade', { cost: money(tot.upgrade) }),
     '',
-    '取得節點：',
+    t(lang, 'report.nodes'),
   ];
   for (const n of picked) {
     const cap = maxSelectableLevel(n, ctx);

@@ -118,7 +118,7 @@ export function costHtml(c: Cost, lang: Lang = 'zh-Hant'): string {
   if (c.core > 0) parts.push(part('core', c.core, lang));
   if (c.gold > 0) parts.push(part('gold', c.gold, lang));
   for (const [def, n] of mythicEntries(c)) parts.push(mythicPart(def, n, lang));
-  return parts.length > 0 ? parts.join(lang === 'zh-Hant' ? ' ＋ ' : ' + ') : t(lang, 'cost.free');
+  return parts.length > 0 ? parts.join(t(lang, 'cost.plus')) : t(lang, 'cost.free');
 }
 
 /**
@@ -126,9 +126,10 @@ export function costHtml(c: Cost, lang: Lang = 'zh-Hant'): string {
  * 「核心 0」是資訊不是雜訊），超越核心只在有值時多接一段——文字跟 `src/scripts/sim.ts`
  * 原本的 `cost()` 逐字相同。
  */
-export function simCostHtml(c: Cost): string {
+export function simCostHtml(c: Cost, lang: Lang = 'zh-Hant'): string {
   // 每一段包一層：側欄把它設成不折行，四種貨幣排不下時只在兩段之間換行，名稱不會跟自己的數字拆開。
   const seg = (html: string) => `<span class="sim-cost-part">${html}</span>`;
-  return `${seg(part('core', c.core))} ／${seg(part('gold', c.gold))}`
-    + mythicEntries(c).map(([def, n]) => ` ／${seg(mythicPart(def, n))}`).join('');
+  const sep = t(lang, 'cost.sep');
+  return `${seg(part('core', c.core, lang))}${sep}${seg(part('gold', c.gold, lang))}`
+    + mythicEntries(c).map(([def, n]) => `${sep}${seg(mythicPart(def, n, lang))}`).join('');
 }

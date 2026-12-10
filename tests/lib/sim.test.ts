@@ -363,6 +363,12 @@ describe('資源差額', () => {
     expect(gapText({ short: -2000 })).toBe('剩餘 2,000');
   });
 
+  it('英文：貨幣名與差額文字換字，數字與 short 不變', () => {
+    const gap = resourceGap({ core: 10, gold: 0, mythic: { solar: 3 } }, { core: 4, gold: 0, mythic: { solar: 5 } }, 'en');
+    expect(gap.map(g => [g.label, g.short])).toEqual([['Dice Core', 6], ['Gold', 0], ['Solar Core', -2]]);
+    expect(gap.map(g => gapText(g, 'en'))).toEqual(['Short 6', 'Left 0', 'Left 2']);
+  });
+
   it('表裡沒登記的超越核心 kind 不列', () => {
     expect(resourceGap({ core: 0, gold: 0 }, { core: null, gold: null, mythic: { nope: 5 } })).toEqual([]);
   });
@@ -466,5 +472,18 @@ describe('能力彙總', () => {
     s = unlockMany(s, real, pathTo('1102', s, real));
     const g = summarizeAbilities(s, real).find(x => x.group === 'global')!;
     expect(g.entries.some(e => e.name === '所有骰子傷害')).toBe(true);
+  });
+});
+
+describe('能力彙總分組（譯文）', () => {
+  it('英文名稱層切出的「同名」分組跟繁中完全相同（譯名合併或拆開兩個繁中名都會改變分組）', async () => {
+    const { treeDataFor } = await import('../../src/lib/tree-data');
+    const en = treeDataFor('en');
+    const partition = (d: TreeData) => {
+      const by = new Map<string, string[]>();
+      for (const n of d.nodes) if (n.type === 'passive' || n.type === 'support') by.set(n.name, [...(by.get(n.name) ?? []), n.id]);
+      return [...by.values()].map(ids => ids.sort().join(',')).sort();
+    };
+    expect(partition(en)).toEqual(partition(realData));
   });
 });

@@ -9,13 +9,13 @@ import Base from '../../layouts/Base.astro';
 import ModeSwitch from '../../components/ModeSwitch.astro';
 import NodeIndex from '../../components/NodeIndex.astro';
 import { BRANCH_ZH, TYPE_ZH } from '../../lib/labels';
-import { langOfPath, t } from '../../lib/i18n';
+import { langOfPath, langPaths, t } from '../../lib/i18n';
 import { treeNamesFor } from '../../lib/tree-data';
 import '../../styles/detail.css';
 import '../../styles/canvas.css';
 
 export function getStaticPaths() {
-  return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
+  return langPaths('/tree/');
 }
 
 const lang = langOfPath(Astro.url.pathname);
