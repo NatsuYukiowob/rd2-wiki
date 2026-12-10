@@ -225,6 +225,9 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
 - **`69` 的子選項收在父卡裡的原生 `<details>`**，不另算筆數、沒有自己的階段；計數與篩選只看 `#tactic-list` 的
   直屬子項。T7 守。
 - `.battle-icon` `object-fit: contain`，B5 守。
+- **英文版 `/en/tactic/`、`/en/boss/`、`/en/rift-shop/` 是同一支頁面檔**（`src/pages/[...lang]/`）。名稱與效果吃 `localizeRecords()`
+  （`src/lib/battle-i18n.ts`，譯文以 `id` 為鍵），頁面字與階段／階級／模式的名稱也在那一檔。**篩選與 CSS 吃的值（`value`、`data-stage`、
+  `data-grade`、`kind`／`difficulty`）兩個語言都是繁中正本**，只換看得見的標籤；T5、T6、RS2 兩個語言各跑一次，`i18n.spec.ts` EN13–EN15。
 
 ## /rewards
 

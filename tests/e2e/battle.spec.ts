@@ -83,59 +83,65 @@ test('T4. 無 JS 仍顯示合作一般文字且可原生展開 69', async ({ bro
   }
 });
 
-test('T5. 三模式單選與完整可用池、文字切換 @mobile', async ({ page }) => {
-  await page.goto('/tactic');
-  await expect(page.locator('input[name=tactic-mode]:checked')).toHaveValue('coopNormal');
-  const expected: Record<string, string[]> = {
-    coopNormal: ['35', '50'],
-    coopHard: ['1', '6'],
-    versus: ['6', '17', '21', '22', '24', '35', '50'],
-  };
-  for (const mode of ['coopNormal', 'coopHard', 'versus'] as const) {
-    await page.locator(`input[name=tactic-mode][value=${mode}]`).check();
-    await expect(page.locator('input[name=tactic-mode]:checked')).toHaveCount(1);
-    const pool = tactics.filter(t => t.availability[mode]);
-    await expect(page.locator('#tactic-list > .battle-item:visible')).toHaveCount(pool.length);
-    const ids = await page.locator('#tactic-list > .battle-item:visible').evaluateAll(els => els.map(el => el.getAttribute('data-id')));
-    expect(ids).toEqual(pool.map(t => t.id));
-    for (const id of ['1', '6', '17', '21', '22', '24', '35', '50']) {
-      if (expected[mode]!.includes(id)) await expect(page.locator(`#t${id}`)).toBeVisible();
-      else await expect(page.locator(`#t${id}`)).toBeHidden();
+// 篩選吃的值（value、data-*）兩個語言都是繁中正本，英文版跑同一組斷言。
+for (const base of ['/tactic', '/en/tactic/']) {
+  test(`T5. 三模式單選與完整可用池、文字切換（${base}） @mobile`, async ({ page }) => {
+    await page.goto(base);
+    await expect(page.locator('input[name=tactic-mode]:checked')).toHaveValue('coopNormal');
+    const expected: Record<string, string[]> = {
+      coopNormal: ['35', '50'],
+      coopHard: ['1', '6'],
+      versus: ['6', '17', '21', '22', '24', '35', '50'],
+    };
+    for (const mode of ['coopNormal', 'coopHard', 'versus'] as const) {
+      await page.locator(`input[name=tactic-mode][value=${mode}]`).check();
+      await expect(page.locator('input[name=tactic-mode]:checked')).toHaveCount(1);
+      const pool = tactics.filter(t => t.availability[mode]);
+      await expect(page.locator('#tactic-list > .battle-item:visible')).toHaveCount(pool.length);
+      const ids = await page.locator('#tactic-list > .battle-item:visible').evaluateAll(els => els.map(el => el.getAttribute('data-id')));
+      expect(ids).toEqual(pool.map(t => t.id));
+      for (const id of ['1', '6', '17', '21', '22', '24', '35', '50']) {
+        if (expected[mode]!.includes(id)) await expect(page.locator(`#t${id}`)).toBeVisible();
+        else await expect(page.locator(`#t${id}`)).toBeHidden();
+      }
+      await expect(page.locator('#t7 .battle-text[data-mode=coop]'))[mode === 'versus' ? 'toBeHidden' : 'toBeVisible']();
+      await expect(page.locator('#t7 .battle-text[data-mode=versus]'))[mode === 'versus' ? 'toBeVisible' : 'toBeHidden']();
+      await expect(page.locator('#tactic-count')).toHaveText(String(pool.length));
     }
-    await expect(page.locator('#t7 .battle-text[data-mode=coop]'))[mode === 'versus' ? 'toBeHidden' : 'toBeVisible']();
-    await expect(page.locator('#t7 .battle-text[data-mode=versus]'))[mode === 'versus' ? 'toBeVisible' : 'toBeHidden']();
-    await expect(page.locator('#tactic-count')).toHaveText(String(pool.length));
-  }
-});
+  });
+}
 
-test('T6. 四階段多選與全部總控制 @mobile', async ({ page }) => {
-  await page.goto('/tactic');
-  const all = page.locator('#tactic-all');
-  const boxes = page.locator('input[name=stage]');
-  await expect(boxes).toHaveCount(4);
-  await expect(page.locator('input[name=stage][value=選項]')).toHaveCount(0);
-  await expect(all).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('input[name=stage]:checked')).toHaveCount(4);
-  const early = page.locator('input[name=stage][value=前期]');
-  await early.uncheck();
-  await expect(all).toHaveAttribute('aria-pressed', 'false');
-  await expect(all).not.toHaveAttribute('data-active');
-  await early.check();
-  await expect(all).toHaveAttribute('aria-pressed', 'true');
-  await expect(all).toHaveAttribute('data-active');
-  await all.click();
-  await expect(page.locator('input[name=stage]:checked')).toHaveCount(0);
-  await expect(page.locator('#tactic-list > .battle-item:visible')).toHaveCount(0);
-  await expect(page.locator('#tactic-count')).toHaveText('0');
-  await expect(page.locator('#tactic-empty')).toBeVisible();
-  await early.check();
-  await all.click();
-  await expect(page.locator('input[name=stage]:checked')).toHaveCount(4);
-  await expect(all).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#tactic-empty')).toBeHidden();
-  for (const stage of ['前期', '中期', '終盤']) await page.locator(`input[name=stage][value=${stage}]`).uncheck();
-  await expect(page.locator('#tactic-list > .battle-item:visible')).toHaveCount(tactics.filter(t => t.availability.coopNormal && t.stage === '後期').length);
-});
+// 篩選吃的值（value、data-*）兩個語言都是繁中正本，英文版跑同一組斷言。
+for (const base of ['/tactic', '/en/tactic/']) {
+  test(`T6. 四階段多選與全部總控制（${base}） @mobile`, async ({ page }) => {
+    await page.goto(base);
+    const all = page.locator('#tactic-all');
+    const boxes = page.locator('input[name=stage]');
+    await expect(boxes).toHaveCount(4);
+    await expect(page.locator('input[name=stage][value=選項]')).toHaveCount(0);
+    await expect(all).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('input[name=stage]:checked')).toHaveCount(4);
+    const early = page.locator('input[name=stage][value=前期]');
+    await early.uncheck();
+    await expect(all).toHaveAttribute('aria-pressed', 'false');
+    await expect(all).not.toHaveAttribute('data-active');
+    await early.check();
+    await expect(all).toHaveAttribute('aria-pressed', 'true');
+    await expect(all).toHaveAttribute('data-active');
+    await all.click();
+    await expect(page.locator('input[name=stage]:checked')).toHaveCount(0);
+    await expect(page.locator('#tactic-list > .battle-item:visible')).toHaveCount(0);
+    await expect(page.locator('#tactic-count')).toHaveText('0');
+    await expect(page.locator('#tactic-empty')).toBeVisible();
+    await early.check();
+    await all.click();
+    await expect(page.locator('input[name=stage]:checked')).toHaveCount(4);
+    await expect(all).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tactic-empty')).toBeHidden();
+    for (const stage of ['前期', '中期', '終盤']) await page.locator(`input[name=stage][value=${stage}]`).uncheck();
+    await expect(page.locator('#tactic-list > .battle-item:visible')).toHaveCount(tactics.filter(t => t.availability.coopNormal && t.stage === '後期').length);
+  });
+}
 
 test('T7. 69 在前期父卡內展開／收起三個 Augment @mobile', async ({ page }) => {
   await page.goto('/tactic');
@@ -327,30 +333,33 @@ test('RS1b. /rift-shop 與 /tactic 是兩批不重疊的資料', async () => {
   expect(shared.map(e => e.gameId)).toEqual([]);
 });
 
-test('RS2. 三組的條數等於資料裡該階級的筆數，篩到只剩傳說時計數跟著變', async ({ page }) => {
-  await page.goto('/rift-shop');
-  for (const grade of GRADES) {
-    await expect(page.locator(`ul.battle-list[data-grade="${grade}"] > li`)).toHaveCount(shopBy(grade).length);
-  }
-  await expect(page.locator('#rift-count')).toHaveText(String(riftShop.length));
+// 篩選吃的值（value、data-*）兩個語言都是繁中正本，英文版跑同一組斷言。
+for (const base of ['/rift-shop', '/en/rift-shop/']) {
+  test(`RS2. 三組的條數等於資料裡該階級的筆數，篩到只剩傳說時計數跟著變（${base}）`, async ({ page }) => {
+    await page.goto(base);
+    for (const grade of GRADES) {
+      await expect(page.locator(`ul.battle-list[data-grade="${grade}"] > li`)).toHaveCount(shopBy(grade).length);
+    }
+    await expect(page.locator('#rift-count')).toHaveText(String(riftShop.length));
 
-  for (const grade of ['一般', '稀有']) {
-    await page.locator(`#rift-filters input[name=grade][value="${grade}"]`).uncheck();
-  }
-  await expect(page.locator('#rift-count')).toHaveText(String(shopBy('傳說').length));
-  // 組標題要跟著它管的清單一起藏，否則畫面上會剩兩個孤零零的標題。
-  await expect(page.locator('h2.battle-group-head[data-grade="一般"]')).toBeHidden();
-  await expect(page.locator('ul.battle-list[data-grade="一般"]')).toBeHidden();
-  await expect(page.locator('h2.battle-group-head[data-grade="傳說"]')).toBeVisible();
+    for (const grade of ['一般', '稀有']) {
+      await page.locator(`#rift-filters input[name=grade][value="${grade}"]`).uncheck();
+    }
+    await expect(page.locator('#rift-count')).toHaveText(String(shopBy('傳說').length));
+    // 組標題要跟著它管的清單一起藏，否則畫面上會剩兩個孤零零的標題。
+    await expect(page.locator('h2.battle-group-head[data-grade="一般"]')).toBeHidden();
+    await expect(page.locator('ul.battle-list[data-grade="一般"]')).toBeHidden();
+    await expect(page.locator('h2.battle-group-head[data-grade="傳說"]')).toBeVisible();
 
-  // 傳說階級的兩種價格都要看得到（200 的那兩條是這一頁唯一的例外）。
-  const legendary = shopBy('傳說');
-  const pricey = legendary.filter(e => e.cost === 200);
-  expect(pricey.length).toBeGreaterThan(0);
-  for (const e of pricey) {
-    await expect(page.locator(`#r${e.id} .battle-tag`).first()).toContainText('200');
-  }
-});
+    // 傳說階級的兩種價格都要看得到（200 的那兩條是這一頁唯一的例外）。
+    const legendary = shopBy('傳說');
+    const pricey = legendary.filter(e => e.cost === 200);
+    expect(pricey.length).toBeGreaterThan(0);
+    for (const e of pricey) {
+      await expect(page.locator(`#r${e.id} .battle-tag`).first()).toContainText('200');
+    }
+  });
+}
 
 test('RS3. 沒有 JS 時全部裂縫效果仍然完整顯示', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });

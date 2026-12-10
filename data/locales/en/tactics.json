@@ -1,0 +1,294 @@
+{
+  "1": {
+    "name": "A Bountiful Start",
+    "coop": "Start the game with 500 SP"
+  },
+  "6": {
+    "name": "Elite Summon",
+    "versus": "At the game start, summon a 2-Dot Dice",
+    "coop": "At the game start, summon a 2-Dot Dice"
+  },
+  "7": {
+    "name": "Joker",
+    "versus": "For 60s, merging has a 50% chance to summon a Joker",
+    "coop": "For 100s, merging has a 50% chance to summon a Joker"
+  },
+  "9": {
+    "name": "Master of Merging",
+    "versus": "On merge, grants a 25% chance to summon an extra 1-dot dice",
+    "coop": "On merge, grants a 25% chance to summon an extra 1-dot dice"
+  },
+  "10": {
+    "name": "Lucky Merge",
+    "versus": "On merge, 10% chance to add +1 dot",
+    "coop": "On merge, 10% chance to add +1 dot"
+  },
+  "11": {
+    "name": "Berserker",
+    "versus": "When placed in the left-end, greatly increases DMG",
+    "coop": "When placed in the left-end, greatly increases DMG"
+  },
+  "12": {
+    "name": "The Throne",
+    "versus": "When placed in the center, Greatly increases ATK SPD and DMG",
+    "coop": "When placed in the center, Greatly increases ATK SPD and DMG"
+  },
+  "14": {
+    "name": "Majority Rule",
+    "versus": "Randomly upgrade 1 dice from the type with the most dice by +1 dot",
+    "coop": "Randomly upgrade 1 dice from the type with the most dice by +1 dot"
+  },
+  "16": {
+    "name": "Ninja Secrets",
+    "versus": "For 55 sec, 50% chance to trigger Assassinate"
+  },
+  "17": {
+    "name": "Dice Inspection",
+    "versus": "After 40 sec, reduces the Dot Count of one of the highest-Dot dice by 1",
+    "coop": "After 60 sec, reduces the Dot Count of one of the highest-Dot dice by 1"
+  },
+  "18": {
+    "name": "Cataclysm",
+    "versus": "Shuffles the positions of all dice on the field",
+    "coop": "Shuffles the positions of all dice on the field"
+  },
+  "19": {
+    "name": "Sabotage",
+    "versus": "On Boss defeat, destroys 3 dice",
+    "coop": "On Boss defeat, destroys 3 dice"
+  },
+  "20": {
+    "name": "Redistribution",
+    "versus": "Immediately swaps the Dot Counts of the highest and lowest Dot dice",
+    "coop": "Immediately swaps the Dot Counts of the highest and lowest Dot dice"
+  },
+  "21": {
+    "name": "Faction War",
+    "versus": "Immediately changes all dice on the field into 2 dice types",
+    "coop": "Immediately changes all dice on the field into 2 dice types"
+  },
+  "22": {
+    "name": "Rooftop",
+    "versus": "Changes the top row into the same dice type",
+    "coop": "Changes the top row into the same dice type"
+  },
+  "23": {
+    "name": "Basilisk",
+    "versus": "When a Boss appears, spawns 1 additional Boss"
+  },
+  "24": {
+    "name": "Pacifist",
+    "versus": "After 30 sec, dice on 3 random tiles cannot attack",
+    "coop": "After 60 sec, dice on 3 random tiles cannot attack"
+  },
+  "25": {
+    "name": "Soul Transfer",
+    "versus": "After 30 sec, destroys 1 random dice and transfers its Dot Count to another dice",
+    "coop": "After 70 sec, destroys 1 random dice and transfers its Dot Count to another dice"
+  },
+  "26": {
+    "name": "Godfather",
+    "versus": "When a Boss appears, spawns 7 Big Monsters",
+    "coop": "When a Boss appears, spawns 7 Big Monsters"
+  },
+  "27": {
+    "name": "Haste",
+    "versus": "Monster Move SPD x2",
+    "coop": "Monster Move SPD x2"
+  },
+  "28": {
+    "name": "Healing Magic",
+    "versus": "Merging or summoning dice with the button restores the Boss HP",
+    "coop": "Merging or summoning dice with the button restores the Boss HP"
+  },
+  "29": {
+    "name": "Cryptocurrency",
+    "versus": "Gain 10000 SP, then reset SP to 0 after 30 sec",
+    "coop": "Gain 10000 SP, then reset SP to 0 after 100 sec"
+  },
+  "30": {
+    "name": "Accelerator",
+    "versus": "On merge, ATK SPD +50% for 3 sec",
+    "coop": "On merge, ATK SPD +50% for 3 sec"
+  },
+  "31": {
+    "name": "Reserve Funds",
+    "versus": "After 40 sec, gain SP equal to current SP",
+    "coop": "After 60 sec, gain SP equal to current SP"
+  },
+  "32": {
+    "name": "Limit Break",
+    "versus": "After 50 sec, the highest-Dot dice gains +1 Dot",
+    "coop": "After 70 sec, the highest-Dot dice gains +1 Dot"
+  },
+  "33": {
+    "name": "Emergency Reinforcement",
+    "versus": "After 30 sec, fills all empty tiles with 1-dot dice",
+    "coop": "After 60 sec, fills all empty tiles with 1-dot dice"
+  },
+  "34": {
+    "name": "Bingo",
+    "versus": "After 55 sec, if a row or column consists of the same dice type, all dice in that line gain +1 Dot",
+    "coop": "After 90 sec, if a row or column consists of the same dice type, all dice in that line gain +1 Dot"
+  },
+  "35": {
+    "name": "Austerity",
+    "versus": "Monster Kill SP +75% when there are 4 or fewer dice on the field",
+    "coop": "Monster Kill SP +75% when there are 4 or fewer dice on the field"
+  },
+  "36": {
+    "name": "Balanced Diet",
+    "versus": "When 5 different 1-dot dice are on the field, all dice Power-Up +1",
+    "coop": "When 5 different 1-dot dice are on the field, all dice Power-Up +1"
+  },
+  "37": {
+    "name": "Four of a Kind",
+    "versus": "When 4 identical 2-dot dice are on the field, those dice gain +1 Dot",
+    "coop": "When 4 identical 2-dot dice are on the field, those dice gain +1 Dot"
+  },
+  "38": {
+    "name": "Revive!",
+    "versus": "When HP is 20 or lower, summons a Miracle Stone. Miracle Stone: Insta-kills all monsters, transforms all dice, and adds +1 dot to all dice",
+    "coop": "When HP is 20 or lower, summons a Miracle Stone. Miracle Stone: Insta-kills all monsters, transforms all dice, and adds +1 dot to all dice"
+  },
+  "39": {
+    "name": "Mana Extraction",
+    "versus": "Summons 3 SP Ores on random tiles. Gain SP when dice are merged within an Ore's range",
+    "coop": "Summons 3 SP Ores on random tiles. Gain SP when dice are merged within an Ore's range"
+  },
+  "40": {
+    "name": "Equivalent Exchange",
+    "versus": "When merging a dice into the Grinder, reduces the dot count of the opponent's dice"
+  },
+  "41": {
+    "name": "Mine Party",
+    "versus": "For 40 sec, summoning via button places a Mine at the back of the field",
+    "coop": "For 40 sec, summoning via button places a Mine at the back of the field"
+  },
+  "42": {
+    "name": "Big Mobs",
+    "versus": "For 55 sec, 50% chance to send a Big Monster on merge"
+  },
+  "43": {
+    "name": "Crazy Sale",
+    "versus": "For 50 sec, each button summon reduces Summon Cost by 10",
+    "coop": "For 50 sec, each button summon reduces Summon Cost by 10"
+  },
+  "44": {
+    "name": "No Kids Allowed",
+    "versus": "After 30 sec, if there are no 1-dot dice on the field, a random dice gains +2 Dots",
+    "coop": "After 90 sec, if there are no 1-dot dice on the field, a random dice gains +2 Dots"
+  },
+  "45": {
+    "name": "Perfect Timing",
+    "versus": "For 40 sec, summoning at the right timing summons a 2-dot dice",
+    "coop": "For 70 sec, summoning at the right timing summons a 2-dot dice"
+  },
+  "46": {
+    "name": "Terrifying Merge",
+    "versus": "On merge, inflicts Stun on all monsters"
+  },
+  "47": {
+    "name": "Payback",
+    "versus": "After 50 sec, refunds all SP spent on summoning",
+    "coop": "After 60 sec, refunds all SP spent on summoning"
+  },
+  "48": {
+    "name": "Blood Donation",
+    "versus": "For 40 sec, consumes 20 HP to gain a large amount of SP",
+    "coop": "For 90 sec, consumes 20 HP to gain a large amount of SP"
+  },
+  "49": {
+    "name": "Sacrifice",
+    "versus": "After 40s, destroys the 3 lowest-dot dice and copies 1 highest-dot dice",
+    "coop": "After 40s, destroys the 3 lowest-dot dice and copies 1 highest-dot dice"
+  },
+  "50": {
+    "name": "Minimalism",
+    "versus": "When fewer dice are on the field than the opponent, SP Gain increases",
+    "coop": "When fewer dice are on the field than the opponent, SP Gain increases"
+  },
+  "51": {
+    "name": "Clicker Game",
+    "versus": "Tapping the summon button when short on SP grants +1 SP",
+    "coop": "Tapping the summon button when short on SP grants +1 SP"
+  },
+  "52": {
+    "name": "Fully Charged",
+    "versus": "When the last empty tile is filled, adjacent dice gain +1 Dot"
+  },
+  "53": {
+    "name": "Bomber",
+    "versus": "Bomb Dice appears! When merged, Insta-Kill all monsters except Bosses and SP Golems",
+    "coop": "Bomb Dice appears! When merged, Insta-Kill all monsters except Bosses and SP Golems"
+  },
+  "54": {
+    "name": "Corner Guardian",
+    "versus": "If the same type of dice are placed on all 4 corner tiles, increases their Bullet DMG",
+    "coop": "If the same type of dice are placed on all 4 corner tiles, increases their Bullet DMG"
+  },
+  "55": {
+    "name": "Master Miner",
+    "versus": "Gain SP every second based on the Dot Count of dice on Mining Tiles",
+    "coop": "Gain SP every second based on the Dot Count of dice on Mining Tiles"
+  },
+  "56": {
+    "name": "Monster Frenzy",
+    "versus": "Monster SPD x2 & HP -50%"
+  },
+  "57": {
+    "name": "SP Gamble!",
+    "versus": "For 50 sec, bet SP on a dice. 2x at 5 or 6 dots, 3x at 7 dots! (Lose at 1, 2, or 3 dots!)",
+    "coop": "For 100 sec, bet SP on a dice. 2x at 5 or 6 dots, 3x at 7 dots! (Lose at 1, 2, or 3 dots!)"
+  },
+  "62": {
+    "name": "Demolitionist",
+    "versus": "For 40 sec, merging has a 20% chance to spawn a Bomb Dice",
+    "coop": "For 100 sec, merging has a 20% chance to spawn a Bomb Dice"
+  },
+  "64": {
+    "name": "Tsunami Alert",
+    "versus": "When HP reaches 50 or lower, triggers Tsunami (Once per game)",
+    "coop": "When HP reaches 50 or lower, triggers Tsunami (Once per game)"
+  },
+  "67": {
+    "name": "Conveyor Belt",
+    "versus": "Creates a buff tile that greatly increases ATK SPD and DMG. Each press of the Summon button moves the buff tile by 1 tile",
+    "coop": "Creates a buff tile that greatly increases ATK SPD and DMG. Each press of the Summon button moves the buff tile by 1 tile"
+  },
+  "68": {
+    "name": "Poker Time",
+    "versus": "DMG increases based on the Dot combination in the first row",
+    "coop": "DMG increases based on the Dot combination in the first row"
+  },
+  "69": {
+    "name": "Make Your Choice",
+    "versus": "Choose 1 of 3 Tactical Effects",
+    "coop": "Choose 1 of 3 Tactical Effects"
+  },
+  "69-1": {
+    "name": "Bountiful Start",
+    "text": "Immediately gain 1,000 SP"
+  },
+  "69-2": {
+    "name": "Bomb Support",
+    "text": "Grants 2 Bomb Dice at the start of the game"
+  },
+  "69-3": {
+    "name": "Gain Dice",
+    "text": "Gain a random 1 to 4-dot dice upon selection"
+  },
+  "71": {
+    "name": "Dice Benefits",
+    "versus": "Immediately grants +2 Dots to the lowest-dot dice",
+    "coop": "Immediately grants +2 Dots to the lowest-dot dice"
+  },
+  "127": {
+    "name": "Adrenaline",
+    "versus": "Bosses spawn in a Frenzy state"
+  },
+  "128": {
+    "name": "Wail of Torment",
+    "versus": "Certain bosses use a skill on death"
+  }
+}

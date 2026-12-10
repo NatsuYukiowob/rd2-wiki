@@ -16,7 +16,7 @@ export const DEFAULT_LANG: Lang = 'zh-Hant';
  * （缺譯退回繁中，跟資料層同一個原則）。
  */
 const LOCALIZED_PAGES: Record<Exclude<Lang, 'zh-Hant'>, readonly string[]> = {
-  en: ['/tree/', '/sim/', '/dice/'],
+  en: ['/tree/', '/sim/', '/dice/', '/tactic/', '/boss/', '/rift-shop/'],
 };
 
 /**
@@ -259,7 +259,7 @@ const en: Partial<Record<UiKey, string>> = {
   'nav.guide': 'Overview',
   'nav.keywords': 'Glossary',
   'nav.tactic': 'Tactics',
-  'nav.boss': 'Monsters',
+  'nav.boss': 'Monster Codex',
   'nav.riftShop': 'Rift Shop',
   'nav.relic': 'Relics',
   'nav.season': 'Seasons',

@@ -9,19 +9,27 @@
 //
 // 版面共用 battle.css（圖左文右的橫列清單），分組方式抄 /boss 的難度分組。
 // 同樣不進 tree.json：靜態頁建置期直接讀 data/，不吃那 20 KB gzip 預算。
-import Base from '../layouts/Base.astro';
-import '../styles/battle.css';
-import riftShopRaw from '../../data/rift-shop.json';
-import keywordsRaw from '../../data/keywords.json';
-import { treeData } from '../lib/tree-data';
-import { buildGlossary, displayGlossary } from '../lib/glossary-groups';
-import { renderStaticText } from '../lib/static-markup';
-import { currencyIcon } from '../lib/cost-html';
-import type { GlossaryRecord, RiftShopEffect, RiftShopGrade, TreeData } from '../lib/types';
+import Base from '../../layouts/Base.astro';
+import '../../styles/battle.css';
+import riftShopRaw from '../../../data/rift-shop.json';
+import { keywordsFor, treeDataFor } from '../../lib/tree-data';
+import { buildGlossary, displayGlossary } from '../../lib/glossary-groups';
+import { renderStaticText } from '../../lib/static-markup';
+import { currencyIcon } from '../../lib/cost-html';
+import { langOfPath, langPaths } from '../../lib/i18n';
+import { localizeRecords, riftGradeLabel, tb } from '../../lib/battle-i18n';
+import { BATTLE_TEXT_FIELDS } from '../../lib/tactics';
+import type { RiftShopEffect, RiftShopGrade } from '../../lib/types';
 
-const effects = riftShopRaw as RiftShopEffect[];
-const keywords = keywordsRaw as Record<string, GlossaryRecord>;
-const tree = treeData as unknown as TreeData;
+export function getStaticPaths() {
+  return langPaths('/rift-shop/');
+}
+
+const lang = langOfPath(Astro.url.pathname);
+
+const keywords = keywordsFor(lang);
+const tree = treeDataFor(lang);
+const effects = localizeRecords('rift-shop', riftShopRaw as RiftShopEffect[], BATTLE_TEXT_FIELDS['rift-shop'], lang, keywords);
 const index = buildGlossary(keywords, tree.nodes);
 const glossary = displayGlossary(keywords);
 const whitelist = Object.keys(keywords);
@@ -55,22 +63,21 @@ const coin = currencyIcon('tacticcoin');
  * 進 rift-shop.json 就得為這幾筆特例放寬規則 27 的每一條欄位檢查。
  */
 const WILLS = [
-  { name: '不屈意志', effect: '僵硬效果產生 0.15 秒延遲' },
-  { name: '守護意志', effect: '生命值等比傷害減少 50%' },
+  { name: tb(lang, 'rift.will1.name'), effect: tb(lang, 'rift.will1.effect') },
+  { name: tb(lang, 'rift.will2.name'), effect: tb(lang, 'rift.will2.effect') },
 ];
 ---
 
-<Base title="裂縫商店" description={`Random Dice 2 合作困難模式的裂縫商店：用討伐硬幣兌換的 ${effects.length} 種裂縫效果。`}>
+<Base title={tb(lang, 'rift.title')} description={tb(lang, 'rift.description', { n: effects.length })}>
   <section class="page battle-page" id="rift-shop-page">
-    <h1 class="page-head">裂縫商店</h1>
+    <h1 class="page-head">{tb(lang, 'rift.title')}</h1>
     <p class="lede">
-      合作困難模式的局內商店。擊殺首領與 SP 魔像會掉落<strong>討伐硬幣</strong>，
-      在裂縫商店兌換以下 {effects.length} 種裂縫效果。
+      {tb(lang, 'rift.ledeBefore')}<strong>{tb(lang, 'rift.coin')}</strong>{tb(lang, 'rift.ledeAfter', { n: effects.length })}
     </p>
 
     {/* 困難模式的共通條件。⚠️ 這一段不是商品清單的一部分，所以在篩選器上面、不受篩選影響。 */}
     <div class="battle-intro">
-      <p class="note">困難模式的所有怪物都帶著兩種「意志」：</p>
+      <p class="note">{tb(lang, 'rift.willsIntro')}</p>
       <ul class="battle-intro-list">
         {WILLS.map(w => (
           <li><strong>{w.name}</strong>　{w.effect}</li>
@@ -79,20 +86,20 @@ const WILLS = [
     </div>
 
     <div class="filter-bar" id="rift-filters">
-      <div class="filter-group" role="group" aria-label="依階級篩選">
+      <div class="filter-group" role="group" aria-label={tb(lang, 'rift.gradeGroup')}>
         {/* 切換鈕跟 /tactic、/dice 用同一個 .chip：外觀是按鈕、骨子裡是 <label> 包真的
             checkbox，鍵盤、螢幕閱讀器的「已勾選」、沒有 JS 時仍可操作全部免費。 */}
-        <button type="button" id="rift-all" class="chip">全部</button>
+        <button type="button" id="rift-all" class="chip">{tb(lang, 'all')}</button>
         {grouped.map(g => (
           <label class="chip">
             <input type="checkbox" name="grade" value={g.grade} checked />
-            {g.grade} {g.items.length}
+            {riftGradeLabel(g.grade, lang)} {g.items.length}
           </label>
         ))}
       </div>
 
       <p class="filter-count" aria-live="polite">
-        顯示 <span id="rift-count">{effects.length}</span> / {effects.length}
+        {tb(lang, 'count')} <span id="rift-count">{effects.length}</span> / {effects.length}
       </p>
     </div>
 
@@ -101,9 +108,9 @@ const WILLS = [
         {/* 組標題與底下那一份清單一起藏（`data-grade` 同時掛在兩者上）——只藏清單的話，
             篩掉的那一組會剩下一個標題孤零零地掛在畫面上。 */}
         <h2 class="battle-group-head sec-title" data-grade={g.grade}>
-          {g.grade}階級
+          {tb(lang, 'rift.groupTitle', { grade: riftGradeLabel(g.grade, lang) })}
           <span class="battle-group-note">
-            <Fragment set:html={coin} />{g.costs.join('／')} 討伐硬幣 · 出現權重 {g.weights.join('／')}
+            <Fragment set:html={coin} />{tb(lang, 'rift.groupNote', { costs: g.costs.join(tb(lang, 'rift.costSep')), weights: g.weights.join(tb(lang, 'rift.costSep')) })}
           </span>
         </h2>
         <ul class="battle-list" data-grade={g.grade}>
@@ -137,7 +144,7 @@ const WILLS = [
       </>
     ))}
 
-    <p class="battle-empty" id="rift-empty" hidden>目前的篩選條件沒有符合的裂縫效果。</p>
+    <p class="battle-empty" id="rift-empty" hidden>{tb(lang, 'rift.empty')}</p>
   </section>
 </Base>
 

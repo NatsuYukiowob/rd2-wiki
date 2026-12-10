@@ -9,19 +9,26 @@
 // ⚠️ 蛇王的效果文字裡有一個 `#一般怪物`——那是這個 repo 既有的 `#關鍵字` 標記，
 // **不是上游漏填的佔位符**（2026-08-26 一度誤判過）。全站的戰術與 Boss 文字裡只有這一個標記，
 // 規則 25(k) 守它落在 data/keywords.json 的白名單內。
-import Base from '../layouts/Base.astro';
-import '../styles/battle.css';
-import bossRaw from '../../data/boss.json';
-import keywordsRaw from '../../data/keywords.json';
-import { treeData } from '../lib/tree-data';
-import { buildGlossary, displayGlossary } from '../lib/glossary-groups';
-import { renderStaticText } from '../lib/static-markup';
-import { extractKeywords } from '../lib/keywords';
-import type { Boss, BossDifficulty, GlossaryRecord, MonsterKind, TreeData } from '../lib/types';
+import Base from '../../layouts/Base.astro';
+import '../../styles/battle.css';
+import bossRaw from '../../../data/boss.json';
+import { keywordsFor, treeDataFor } from '../../lib/tree-data';
+import { buildGlossary, displayGlossary } from '../../lib/glossary-groups';
+import { renderStaticText } from '../../lib/static-markup';
+import { extractKeywords } from '../../lib/keywords';
+import { langOfPath, langPaths } from '../../lib/i18n';
+import { BOSS_GROUPS, localizeRecords, tb } from '../../lib/battle-i18n';
+import { BATTLE_TEXT_FIELDS } from '../../lib/tactics';
+import type { Boss } from '../../lib/types';
 
-const bosses = bossRaw as Boss[];
-const keywords = keywordsRaw as Record<string, GlossaryRecord>;
-const tree = treeData as unknown as TreeData;
+export function getStaticPaths() {
+  return langPaths('/boss/');
+}
+
+const lang = langOfPath(Astro.url.pathname);
+const keywords = keywordsFor(lang);
+const tree = treeDataFor(lang);
+const bosses = localizeRecords('boss', bossRaw as Boss[], BATTLE_TEXT_FIELDS.boss, lang, keywords);
 const index = buildGlossary(keywords, tree.nodes);
 const glossary = displayGlossary(keywords);
 const whitelist = Object.keys(keywords);
@@ -41,12 +48,13 @@ const whitelist = Object.keys(keywords);
  * 分組本身用 `kind`／`difficulty` 欄而不是 `gameId.endsWith('_hard')`：後者是 join key 不是難度來源，
  * 上游哪天改命名就整批分錯組，而畫面上「這一組多幾隻」看起來完全正常。
  */
-const GROUPS: { kind: MonsterKind; difficulty: BossDifficulty; title: string; note: string }[] = [
-  { kind: '一般怪物', difficulty: '一般', title: '一般怪物', note: '各模式都會出現' },
-  { kind: '首領', difficulty: '一般', title: '首領・一般', note: '對戰與一般合作模式' },
-  { kind: '首領', difficulty: '困難', title: '首領・困難', note: '合作困難模式' },
-];
-const grouped = GROUPS.map(g => ({ ...g, items: bosses.filter(b => b.kind === g.kind && b.difficulty === g.difficulty) }));
+// 組的定義（`BOSS_GROUPS`）與組名在 `battle-i18n.ts`。
+const grouped = BOSS_GROUPS.map(g => ({
+  ...g,
+  title: tb(lang, `boss.group.${g.key}`),
+  note: tb(lang, `boss.group.${g.key}Note`),
+  items: bosses.filter(b => b.kind === g.kind && b.difficulty === g.difficulty),
+}));
 
 const termsOf = (text: string) =>
   extractKeywords(text, whitelist).map(term => ({
@@ -58,14 +66,14 @@ const termsOf = (text: string) =>
   }));
 ---
 
-<Base title="怪物圖鑑" description="Random Dice 2 怪物圖鑑：對戰與合作模式的怪物與首領，以及各自的特性與技能效果。">
+<Base title={tb(lang, 'boss.title')} description={tb(lang, 'boss.description')}>
   <section class="page battle-page">
-    <h1 class="page-head">怪物圖鑑</h1>
+    <h1 class="page-head">{tb(lang, 'boss.title')}</h1>
     <p class="lede">
       {/* ⚠️ 三個數字都從資料算，不要寫死——收一批新怪物時忘了改這一句，畫面上跟「這次沒更新」
           長得一模一樣，而 CI 一個字都不會說。 */}
-      對戰與合作模式中會出現的怪物與首領，以及各自的特性與技能效果。
-      一般怪物 {grouped[0]!.items.length} 種、一般首領 {grouped[1]!.items.length} 隻、困難首領 {grouped[2]!.items.length} 隻。
+      {tb(lang, 'boss.lede')}
+      {tb(lang, 'boss.ledeCounts', { normal: grouped[0]!.items.length, boss: grouped[1]!.items.length, hard: grouped[2]!.items.length })}
     </p>
 
     {grouped.map(g => (

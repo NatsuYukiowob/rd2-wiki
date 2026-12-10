@@ -1,12 +1,24 @@
 import type { Tactic, TacticMode, TacticStage } from './types';
 
+/** 模式的順序＝畫面上 radio 的順序。名稱在 `battle-i18n.ts` 的 `mode.*`。 */
 export const TACTIC_MODES = [
-  { key: 'coopNormal', label: '合作一般' },
-  { key: 'coopHard', label: '合作困難' },
-  { key: 'versus', label: '對戰' },
+  { key: 'coopNormal' },
+  { key: 'coopHard' },
+  { key: 'versus' },
 ] as const;
 export const TACTIC_STAGES: readonly TacticStage[] = ['前期', '中期', '後期', '終盤'];
 export const DEFAULT_TACTIC_MODE: TacticMode = 'coopNormal';
+
+/**
+ * `/tactic`、`/boss`、`/rift-shop` 有譯文的文字欄（`data/locales/<語言>/` 的同名檔，規則 35(f)）。
+ * 頁面套譯文、validate、build-data 的缺譯清單都讀這一份；加一個文字欄要改這裡。
+ */
+export const BATTLE_TEXT_FIELDS = {
+  'tactics': ['name', 'versus', 'coop'],
+  'tactic-options': ['name', 'text'],
+  'boss': ['name', 'effect'],
+  'rift-shop': ['name', 'effect'],
+} as const;
 
 export function tacticMatches(tactic: Pick<Tactic, 'stage' | 'availability'>, mode: TacticMode, stages: readonly string[]): boolean {
   return tactic.availability[mode] && stages.includes(tactic.stage);
