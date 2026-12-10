@@ -7,6 +7,7 @@ import { tmpDir } from '../helpers/tmp';
 import { validate, webpMetadataChunks } from '../../tools/validate';
 import type { GlossaryEntry, MaxLevelOfficial, UpgradeCostTable } from '../../src/lib/types';
 import { riftIconGroup } from '../../tools/lib/icon-group';
+import { readLocales } from '../../tools/lib/locales';
 
 const svg = readFileSync('data/dice-tree.svg', 'utf8');
 const nodeText: Record<string, Record<string, unknown>> = JSON.parse(readFileSync('data/nodes.json', 'utf8'));
@@ -44,6 +45,7 @@ const opts = {
   boardIcons, boardIconsDir, dice3Icons, dice3IconsDir, passiveUpgradeCost, diceStats,
   tactics, tacticIconsDir, boss, bossIconsDir, prereqRanks, riftShop, riftShopIconsDir, offgameEffects,
   events, eventShotsDir, relics, relicIconsDir, relicLevels, relicCrystal, seasons,
+  locales: readLocales('data/locales'),
 };
 
 /** 換掉升級費用表、其餘照舊。深拷貝理由同 patch()。 */
@@ -2573,5 +2575,45 @@ describe('規則 34：賽季', () => {
     const withPeriod = list.find(e => e.period !== null)!;
     withPeriod.period!.tz = 'KST';
     expect(validate(svg, { ...opts, events: list }).errors.some(e => /規則 29\(e\).*period\.tz/.test(e))).toBe(true);
+  });
+});
+
+describe('規則 35：譯文', () => {
+  const en = readLocales('data/locales')['en']!;
+  const nodes = en.nodes as Record<string, Record<string, string>>;
+  const kws = en.keywords as Record<string, Record<string, string>>;
+  const withEn = (over: { nodes?: unknown; keywords?: unknown }, lang = 'en') =>
+    validate(svg, { ...opts, locales: { [lang]: { nodes: structuredClone(nodes), keywords: structuredClone(kws), ...over } } });
+  const rune = Object.keys(nodeText).find(id => nodeText[id]!['type'] === '骰子符文')!;
+
+  it('缺譯不報錯也不警告（站台退回繁中；清單由 build-data 印）', () => {
+    const { ['1001']: _drop, ...rest } = nodes;
+    const { ACTIVATION: _k, ...restKw } = kws;
+    const r = withEn({ nodes: rest, keywords: restKw });
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([]);
+  });
+
+  it.each([
+    ['孤兒節點 id', { nodes: { ...nodes, '9999': { name: 'x' } } }, /35\(b\).*9999 不是 data\/nodes\.json/],
+    ['未知欄位', { nodes: { ...nodes, '1001': { ...nodes['1001'], title: 'x' } } }, /35\(b\).*未知欄位 "title"/],
+    ['空字串', { nodes: { ...nodes, '1001': { ...nodes['1001'], name: ' ' } } }, /35\(c\).*name 必須是非空字串/],
+    ['殘留 {0}', { nodes: { ...nodes, '1001': { ...nodes['1001'], description: 'Deals {0}% DMG' } } }, /35\(c\).*留有樣板佔位/],
+    ['殘留 <tag>', { nodes: { ...nodes, '1001': { ...nodes['1001'], description: 'Applies <tag>BURN</tag>' } } }, /35\(c\).*留有樣板佔位/],
+    ['關鍵字 code 不存在', { nodes: { ...nodes, '1001': { ...nodes['1001'], description: 'Applies #{NOPE}' } } }, /35\(c\).*#\{NOPE\} 不是/],
+    ['非骰子有覺醒', { nodes: { ...nodes, [rune]: { ...nodes[rune], awakening: 'x' } } }, /35\(b\).*不是骰子，不該有 awakening/],
+    ['unlockNote 沒有對應的 note', { nodes: { ...nodes, [rune]: { ...nodes[rune], unlockNote: 'x' } } }, /35\(b\).*unlockNote 在 data\/unlock-exceptions\.json 沒有對應/],
+    ['label 過長', { nodes: { ...nodes, '1001': { ...nodes['1001'], label: 'x'.repeat(21) } } }, /35\(c\).*label 超過 20 字/],
+    ['形狀不對', { nodes: [] }, /35\(a\).*nodes\.json 必須是/],
+    ['關鍵字孤兒 code', { keywords: { ...kws, NOPE: { name: 'x' } } }, /35\(d\).*NOPE 不是/],
+    ['關鍵字未知欄位', { keywords: { ...kws, BURN: { ...kws['BURN'], color: '#fff' } } }, /35\(d\).*未知欄位 "color"/],
+    ['關鍵字解釋引用不存在的 code', { keywords: { ...kws, BURN: { ...kws['BURN'], desc: 'See #{NOPE}' } } }, /35\(d\).*#\{NOPE\} 不是/],
+  ])('%s → 錯誤', (_name, over, re) => {
+    const r = withEn(over);
+    expect(r.errors.some(e => re.test(e)), r.errors.join('\n')).toBe(true);
+  });
+
+  it('資料夾名不是語言代碼 → 錯誤', () => {
+    expect(withEn({}, 'english').errors.some(e => /35\(a\).*不是語言代碼/.test(e))).toBe(true);
   });
 });

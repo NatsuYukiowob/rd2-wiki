@@ -3,7 +3,8 @@ import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { parseTree, COORD_TOLERANCE } from './lib/svg-parse.js';
-import { MAX_TEXT_LENGTH, checkNodeTextRecord, mergeNodes, type NodeTextMap, type RawNode } from './lib/node-text.js';
+import { MAX_LABEL_LENGTH, MAX_TEXT_LENGTH, checkNodeTextRecord, mergeNodes, type NodeTextMap, type RawNode } from './lib/node-text.js';
+import { readLocales, type LocaleData } from './lib/locales.js';
 import { parseCost } from '../src/lib/cost.js';
 import { mythicCoreByKind } from '../src/lib/currency.js';
 import { growthIssue, maxLevelValue, parseGrowth, round2 } from '../src/lib/growth.js';
@@ -659,6 +660,8 @@ export interface ValidateOpts {
   events: unknown;
   /** `public/events/` 所在目錄：活動的遊戲內截圖（規則 29(j) 驗引用得到、順帶警告孤兒檔）。 */
   eventShotsDir: string;
+  /** `data/locales/` 底下各語言的譯文（規則 35，`tools/lib/locales.ts` 的 `readLocales()`）。沒有譯文時傳 `{}`。 */
+  locales: LocaleData;
 }
 
 export interface ValidateResult {
@@ -2645,6 +2648,61 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
     });
   }
 
+  // 規則 35：譯文（`data/locales/<語言>/nodes.json`、`keywords.json`）。譯文只是顯示層：計算與解析一律吃繁中正本，
+  // 所以這裡只擋「譯文指到不存在的東西」與「譯文本身壞掉」。**缺譯不在這裡報**（站台退回繁中，
+  // 清單由 build-data 印）：寫成警告的話，繁中先改、譯文晚一步補的 PR 會被黃金樣本測試擋下。
+  const LOCALE_NODE_FIELDS = ['name', 'label', 'description', 'awakening', 'unlockNote'];
+  const kwCodes = new Set(Object.values(opts.keywords).flatMap(v => (v && 'code' in v && typeof v.code === 'string' ? [v.code] : [])));
+  const checkLocaleText = (at: string, v: unknown) => {
+    if (typeof v !== 'string' || v.trim() === '') { push(`${at} 必須是非空字串`); return; }
+    if ([...v].length > MAX_TEXT_LENGTH) push(`${at} 超過 ${MAX_TEXT_LENGTH} 字`);
+    // 客戶端樣板沒填完的痕跡：{0}、<tag>、<color=…>、<br>。關鍵字一律寫成 #{CODE}（語言無關，改譯名不必動描述）。
+    if (/\{\d+\}|<\/?[a-z][^>]*>/i.test(v)) push(`${at} 留有樣板佔位或標籤：${JSON.stringify(v)}`);
+    for (const m of v.matchAll(/#\{([^}]*)\}/g)) {
+      if (!kwCodes.has(m[1]!)) push(`${at} 的 #{${m[1]}} 不是 data/keywords.json 裡的 code`);
+    }
+  };
+  for (const [lang, files] of Object.entries(opts.locales)) {
+    const dir = `data/locales/${lang}`;
+    if (!/^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(lang)) push(`規則 35(a): ${dir} 的資料夾名不是語言代碼`);
+    if (files.nodes !== null) {
+      if (!isPlainObject(files.nodes)) push(`規則 35(a): ${dir}/nodes.json 必須是 { 節點 id: {…} }`);
+      else for (const [id, rec] of Object.entries(files.nodes)) {
+        const at = `${dir}/nodes.json 的 ${id}`;
+        const zh = isPlainObject(opts.nodeText) ? opts.nodeText[id] : undefined;
+        if (!isPlainObject(zh)) {
+          // 正本 SVG 還有這顆、只是 nodes.json 少了它：那是規則 19 的地盤，這裡不再報一次。
+          if (!geomIds.has(id)) push(`規則 35(b): ${at} 不是 data/nodes.json 裡的節點`);
+          continue;
+        }
+        if (!isPlainObject(rec)) { push(`規則 35(b): ${at} 必須是物件`); continue; }
+        for (const key of Object.keys(rec)) {
+          if (!LOCALE_NODE_FIELDS.includes(key)) { push(`規則 35(b): ${at} 有未知欄位 ${JSON.stringify(key)}`); continue; }
+          checkLocaleText(`規則 35(c): ${at} 的 ${key}`, rec[key]);
+        }
+        if ('awakening' in rec && zh['type'] !== '骰子') push(`規則 35(b): ${at} 不是骰子，不該有 awakening`);
+        if ('unlockNote' in rec && typeof opts.unlockExceptions?.[id]?.note !== 'string') {
+          push(`規則 35(b): ${at} 的 unlockNote 在 data/unlock-exceptions.json 沒有對應的 note`);
+        }
+        if (typeof rec['label'] === 'string' && [...rec['label']].length > MAX_LABEL_LENGTH) {
+          push(`規則 35(c): ${at} 的 label 超過 ${MAX_LABEL_LENGTH} 字`);
+        }
+      }
+    }
+    if (files.keywords !== null) {
+      if (!isPlainObject(files.keywords)) push(`規則 35(a): ${dir}/keywords.json 必須是 { code: {…} }`);
+      else for (const [code, rec] of Object.entries(files.keywords)) {
+        const at = `${dir}/keywords.json 的 ${code}`;
+        if (!kwCodes.has(code)) { push(`規則 35(d): ${at} 不是 data/keywords.json 裡的 code`); continue; }
+        if (!isPlainObject(rec)) { push(`規則 35(d): ${at} 必須是物件`); continue; }
+        for (const key of Object.keys(rec)) {
+          if (key !== 'name' && key !== 'desc') { push(`規則 35(d): ${at} 有未知欄位 ${JSON.stringify(key)}`); continue; }
+          checkLocaleText(`規則 35(d): ${at} 的 ${key}`, rec[key]);
+        }
+      }
+    }
+  }
+
   return { errors, warnings };
 }
 
@@ -2712,6 +2770,12 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     offgameEffects: readDataFile('data/offgame-effects.json', true),
     events: readDataFile('data/events.json', true),
     eventShotsDir: 'public/events',
+    locales: (() => {
+      try { return readLocales('data/locales'); } catch (e) {
+        fileErrors.push(`data/locales/ 底下有譯文不是合法的 JSON：${(e as Error).message}`);
+        return {};
+      }
+    })(),
   };
 
   // 有資料檔讀不到時就停在這裡：接下來每一條規則都會拿著一份空殼在猜，噴出來的幾百條錯誤

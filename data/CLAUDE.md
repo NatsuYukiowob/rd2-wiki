@@ -9,7 +9,7 @@
 
 - 從 Android 客戶端（`split_base_assets.apk`）用 UnityPy 讀 `assets/bin/Data` 的 `*Table` TextAsset——每張表有
   CSV 源檔＋編譯二進位兩份，取 CSV；表頭三列＝註解／欄名／型別，資料從第 4 列起。文字在 `localization_text`
-  （`ko,en,ja,zh-tw` 四欄）。解包工具、解出的 CSV、各產生腳本**不進版控**（維護者本機）。
+  （1.2.1 起 `ko,en,ja,zh-tw,de,fr,ru,pt,es` 九欄；`data/locales/<語言>/` 的譯文從對應欄產生，見規則 35）。解包工具、解出的 CSV、各產生腳本**不進版控**（維護者本機）。
 - **對照鍵**：節點 id ＝ `DiceTreeNodeTable.Id`；成本 ＝ `RankUpGoldArr[0]`／`RankUpGoodsArr[0]`（`RankUpGoodsType`：
   `NODE_STONE` 核心、`CORE_SOLAR` 太陽核心、`CORE_GEAR_SECOND` 齒輪二階核心、`CORE_EXTREME` 極限核心、`CORE_TRANSMUTE` 無限冶煉核心）；骰子 ＝ `DefenderTable` 第 KindId 列；
   符文 ＝ `RuneTable.Id`；被動 ＝ `PlayerPassiveTable` 第 KindId 列。
