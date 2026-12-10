@@ -44,6 +44,12 @@ describe('localizeRewards（真實資料）', () => {
       expect(keys(en.modes[i]!)).toEqual(keys(mode));
     }
   });
+  it('譯文的鍵不含中文：可翻的 id 與收藏品 itemId 都是 ASCII（繁中文案一改，用中文當鍵的譯文就對不上）', () => {
+    const keys = rewardTextSlots(catalog).map(slot => slot.id);
+    expect(keys.length).toBeGreaterThan(0);
+    expect(keys.filter(k => !/^[\x21-\x7e]+$/.test(k))).toEqual([]);
+    expect(Object.keys(enRewards).filter(k => !/^[\x21-\x7e]+$/.test(k))).toEqual([]);
+  });
   it('任務的 id 是主表列號：同一個模式裡繁中同名的任務，英文也同名（重匯時插一列造成錯位會在這裡紅）', () => {
     // 客戶端本來就給了兩種英文的那一個（7 日旅程第 1 天與第 7 天是不同的任務文字）。
     const officialPairs = new Set(['journey-7day:解鎖骰子節點']);

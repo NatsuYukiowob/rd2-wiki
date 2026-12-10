@@ -31,6 +31,51 @@ DICE_NODES = {
 # Collectible names are the game's own (client ProfileIconTable / ProfileFrameTable /
 # ProfileBannerTable `Local_Name`, zh-tw), keyed by reward ID. The workbook's labels are
 # its own shorthand ("simple 橫幅", faction avatar names) and are not used for these.
+# Achievement group id = the client's ArchiveKind (AchievementsTable), so translations
+# are not keyed by the Chinese name. The sheet only has the Chinese name; a group missing
+# here stops the import.
+ACHIEVEMENT_KINDS = {
+    "召喚骰子": "DiceSpawn",
+    "合成骰子": "DiceMerge",
+    "強化骰子": "DiceUpgrade",
+    "狩獵SP魔像": "KillMonsterHunt",
+    "參加競技場": "ArenaMatch",
+    "體驗戰術效果": "TacticsShow",
+    "達成【一般】難度合作擊殺怪物數": "CoopKillCountHigh",
+    "達成競技場3連勝": "ArenaWinStreak3",
+    "達成競技場4連勝": "ArenaWinStreak4",
+    "達成競技場5連勝": "ArenaWinStreak5",
+    "擊殺首領": "KillMonsterBoss",
+    "擊殺蛇王首領": "KillMonsterSnake",
+    "擊殺騎士首領": "KillMonsterRoyal",
+    "擊殺軟泥怪首領": "KillMonsterBubble",
+    "擊殺極速狂影首領": "KillMonsterQuick",
+    "擊殺熵魔首領": "KillMonsterRecovery",
+    "擊殺掠奪者首領": "KillMonsterThief",
+    "擊殺熔岩巨獸首領": "KillMonsterAssassin",
+    "擊殺時空魔靈首領": "KillMonsterHacking",
+    "擊殺史萊姆首領": "KillMonsterSlime",
+    "擊殺小丑首領": "KillMonsterJoker",
+    "於任意模式擊殺怪物": "KillMonster",
+    "達成【困難】難度合作擊殺怪物數": "CoopKillCountHigh_Hard",
+    "累積獲得討伐硬幣": "TacticsCoinAccum",
+    "累積購買裂縫效果": "TacticsBuyAccum",
+    "累積購買一般階級裂縫效果": "TacticsNormalBuyAccum",
+    "累積購買稀有階級裂縫效果": "TacticsRairBuyAccum",
+    "累積購買傳說階級裂縫效果": "TacticsLegendBuyAccum",
+    "累積持有超越骰子": "MythicDiceCount",
+    "超越骰子特性節點排位總和": "MythicNodeRankSum",
+    "擊殺皇家騎士": "KillMonsterRoyal_Hard",
+    "擊殺國王史萊姆": "KillMonsterSlime_Hard",
+    "擊殺深層軟泥怪": "KillMonsterBubble_Hard",
+    "擊殺女王蛇": "KillMonsterSnake_Hard",
+    "擊殺幻影掠奪者": "KillMonsterThief_Hard",
+    "擊殺瘋狂小丑": "KillMonsterJoker_Hard",
+    "擊殺炙熱熔岩巨獸": "KillMonsterAssassin_Hard",
+    "擊殺疾風仙子": "KillMonsterQuick_Hard",
+    "擊殺雷昂": "KillMonsterLeon_Hard",
+}
+
 OFFICIAL_LABELS = {
     "RAW:Profile_Banner_simple": "新手橫幅",
     "RAW:Profile_Banner_spark": "高手橫幅",
@@ -124,12 +169,12 @@ def main():
                 if item_id:
                     rewards.append(grant(item_id, amount))
                 elif amount is not None:
-                    # The master has no official ID for these two emotes. The
-                    # source-cell key is an internal slot, not an invented game ID.
+                    # The master has no official ID for these two emotes. `emote:<name>`
+                    # is the site's own key (named after the icon), not an invented game ID.
                     assert sheet_name == "模式獎勵系統" and row in (44, 78)
                     label = "STOP 表情" if row == 44 else "NO_SIGN 表情"
                     emote = "STOP" if row == 44 else "NO_SIGN"
-                    rewards.append({"type": "emote", "itemId": f"source:{sheet_name}:{row}:{id_col}",
+                    rewards.append({"type": "emote", "itemId": f"emote:{emote}",
                                     "label": label, "assetStatus": "ready",
                                     "icon": f"/rewards/emote/{emote}.png", "amount": integer(amount)})
             assert rewards, (sheet_name, row)
@@ -176,7 +221,10 @@ def main():
         match = re.fullmatch(r"(\d+)\s*/\s*(\d+)", str(stage_text).strip())
         assert match, (row, stage_text)
         stage_number, total_stages = map(int, match.groups())
-        group = groups.setdefault(current_name, {"id": current_name, "name": current_name, "stages": []})
+        if current_name not in ACHIEVEMENT_KINDS:
+            raise ValueError(f"No ArchiveKind for achievement group {current_name!r}; add it to ACHIEVEMENT_KINDS "
+                             "(client AchievementsTable)")
+        group = groups.setdefault(current_name, {"id": ACHIEVEMENT_KINDS[current_name], "name": current_name, "stages": []})
         assert stage_number == len(group["stages"]) + 1, (row, current_name, stage_number)
         assert stage_number <= total_stages
         group["stages"].append({"id": f"achievement-{row}", "stage": stage_number,

@@ -361,121 +361,121 @@
   "daily-task-146": {
     "name": "Play Arena"
   },
-  "召喚骰子": {
+  "DiceSpawn": {
     "name": "Dice Summon"
   },
-  "合成骰子": {
+  "DiceMerge": {
     "name": "Dice Merge"
   },
-  "強化骰子": {
+  "DiceUpgrade": {
     "name": "Dice Power-Up"
   },
-  "狩獵SP魔像": {
+  "KillMonsterHunt": {
     "name": "SP Golem Hunt"
   },
-  "參加競技場": {
+  "ArenaMatch": {
     "name": "Play Arena"
   },
-  "體驗戰術效果": {
+  "TacticsShow": {
     "name": "Try Tactical Effect"
   },
-  "達成【一般】難度合作擊殺怪物數": {
+  "CoopKillCountHigh": {
     "name": "[Normal] Co-op Monster Kill"
   },
-  "達成競技場3連勝": {
+  "ArenaWinStreak3": {
     "name": "3-Win Streak in Arena"
   },
-  "達成競技場4連勝": {
+  "ArenaWinStreak4": {
     "name": "4-Win Streak in Arena"
   },
-  "達成競技場5連勝": {
+  "ArenaWinStreak5": {
     "name": "5-Win Streak in Arena"
   },
-  "擊殺首領": {
+  "KillMonsterBoss": {
     "name": "Boss Kill"
   },
-  "擊殺蛇王首領": {
+  "KillMonsterSnake": {
     "name": "Defeat: Boss Snake"
   },
-  "擊殺騎士首領": {
+  "KillMonsterRoyal": {
     "name": "Defeat: Boss Knight"
   },
-  "擊殺軟泥怪首領": {
+  "KillMonsterBubble": {
     "name": "Defeat: Boss Sludge"
   },
-  "擊殺極速狂影首領": {
+  "KillMonsterQuick": {
     "name": "Defeat: Boss Speed Pixie"
   },
-  "擊殺熵魔首領": {
+  "KillMonsterRecovery": {
     "name": "Defeeat: Boss Entropy"
   },
-  "擊殺掠奪者首領": {
+  "KillMonsterThief": {
     "name": "Defeat: Boss Snatcher"
   },
-  "擊殺熔岩巨獸首領": {
+  "KillMonsterAssassin": {
     "name": "Defeat: Boss Volcano"
   },
-  "擊殺時空魔靈首領": {
+  "KillMonsterHacking": {
     "name": "Defeat: Boss Paradox"
   },
-  "擊殺史萊姆首領": {
+  "KillMonsterSlime": {
     "name": "Defeat: Boss Slime"
   },
-  "擊殺小丑首領": {
+  "KillMonsterJoker": {
     "name": "Defeat: Boss Joker"
   },
-  "於任意模式擊殺怪物": {
+  "KillMonster": {
     "name": "Monster Kill (Any Mode)"
   },
-  "達成【困難】難度合作擊殺怪物數": {
+  "CoopKillCountHigh_Hard": {
     "name": "[Hard] Co-op Monster Kill"
   },
-  "累積獲得討伐硬幣": {
+  "TacticsCoinAccum": {
     "name": "Total Raid Coins Collected"
   },
-  "累積購買裂縫效果": {
+  "TacticsBuyAccum": {
     "name": "Total Rift Effects Purchased"
   },
-  "累積購買一般階級裂縫效果": {
+  "TacticsNormalBuyAccum": {
     "name": "Total Normal Rift Effects Purchased"
   },
-  "累積購買稀有階級裂縫效果": {
+  "TacticsRairBuyAccum": {
     "name": "Total Rare Rift Effects Purchased"
   },
-  "累積購買傳說階級裂縫效果": {
+  "TacticsLegendBuyAccum": {
     "name": "Total Legendary Rift Effects Purchased"
   },
-  "累積持有超越骰子": {
+  "MythicDiceCount": {
     "name": "Total Mythic Dice Owned"
   },
-  "超越骰子特性節點排位總和": {
+  "MythicNodeRankSum": {
     "name": "Total Mythic Dice Trait Node Rank"
   },
-  "擊殺皇家騎士": {
+  "KillMonsterRoyal_Hard": {
     "name": "Defeat Royal Knight"
   },
-  "擊殺國王史萊姆": {
+  "KillMonsterSlime_Hard": {
     "name": "Defeat King Slime"
   },
-  "擊殺深層軟泥怪": {
+  "KillMonsterBubble_Hard": {
     "name": "Defeat Deep Sludge"
   },
-  "擊殺女王蛇": {
+  "KillMonsterSnake_Hard": {
     "name": "Defeat Queen Snake"
   },
-  "擊殺幻影掠奪者": {
+  "KillMonsterThief_Hard": {
     "name": "Defeat Phantom Snatcher"
   },
-  "擊殺瘋狂小丑": {
+  "KillMonsterJoker_Hard": {
     "name": "Defeat Mad Joker"
   },
-  "擊殺炙熱熔岩巨獸": {
+  "KillMonsterAssassin_Hard": {
     "name": "Defeat Hot Volcano"
   },
-  "擊殺疾風仙子": {
+  "KillMonsterQuick_Hard": {
     "name": "Defeat Quick Pixie"
   },
-  "擊殺雷昂": {
+  "KillMonsterLeon_Hard": {
     "name": "Defeat Leon"
   },
   "repeatable": {
@@ -507,7 +507,7 @@
   "RAW:Profile_Banner_green": {
     "label": "Green Banner"
   },
-  "source:模式獎勵系統:44:13": {
+  "emote:STOP": {
     "label": "STOP emote"
   },
   "RAW:Profile_engineering": {
@@ -516,7 +516,7 @@
   "RAW:Profile_Invader": {
     "label": "Ian"
   },
-  "source:模式獎勵系統:78:15": {
+  "emote:NO_SIGN": {
     "label": "NO_SIGN emote"
   },
   "RAW:Profile_Magic": {
