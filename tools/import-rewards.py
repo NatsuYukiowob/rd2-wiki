@@ -28,12 +28,25 @@ DICE_NODES = {
     "RAW:Dice_Slow3": "5006",
     "RAW:Dice_SPEEDGUN3": "5008",
 }
-# User-confirmed character labels; source workbook stays untouched.
-AVATAR_LABELS = {
-    "自然系頭像": "青兒頭像",
-    "秩序系頭像": "迪奇頭像", "入侵系頭像": "迪奇頭像",
-    "工學系頭像": "里克頭像", "工程系頭像": "里克頭像",
-    "魔法系頭像": "艾科頭像", "渾沌系頭像": "伊安頭像",
+# Collectible names are the game's own (client ProfileIconTable / ProfileFrameTable /
+# ProfileBannerTable `Local_Name`, zh-tw), keyed by reward ID. The workbook's labels are
+# its own shorthand ("simple 橫幅", faction avatar names) and are not used for these.
+OFFICIAL_LABELS = {
+    "RAW:Profile_Banner_simple": "新手橫幅",
+    "RAW:Profile_Banner_spark": "高手橫幅",
+    "RAW:Profile_Banner_green": "綠色橫幅",
+    "RAW:Profile_Banner_Hard_Clear": "大師橫幅",
+    "RAW:Profile_nature": "青兒",
+    "RAW:Profile_engineering": "里克",
+    "RAW:Profile_Magic": "艾科",
+    "RAW:Profile_Invader": "伊安",
+    "RAW:profile_arena": "競技場霸王",
+    "RAW:rd2_ui_profile_rank_base_gold": "競技場黃金圖示",
+    "RAW:rd2_ui_profile_rank_base_silver": "競技場白銀圖示",
+    "RAW:rd2_ui_profile_rank_base_bronze": "競技場青銅圖示",
+    "RAW:rd2_ui_profile_rank_border_gold": "黃金邊框",
+    "RAW:rd2_ui_profile_rank_border_silver": "白銀邊框",
+    "RAW:rd2_ui_profile_rank_border_bronze": "青銅邊框",
 }
 MODE_RANGES = [
     ("raid-normal", "討伐一般", "累計擊殺", "模式獎勵系統", 5, 35),
@@ -89,7 +102,7 @@ def main():
             subtype = ("banner" if item_id.startswith("RAW:Profile_Banner_") else
                        "frame" if item_id.startswith("RAW:rd2_ui_profile_rank_border_") else "avatar")
             return {"type": "cosmetic", "subtype": subtype, "itemId": item_id,
-                    "label": AVATAR_LABELS.get(labels[item_id], labels[item_id]),
+                    "label": OFFICIAL_LABELS[item_id],
                     "icon": f"/rewards/cosmetic/{item_id[4:]}.png", "assetStatus": "ready",
                     "amount": amount}
         raise ValueError(f"Unmapped reward ID: {item_id}")

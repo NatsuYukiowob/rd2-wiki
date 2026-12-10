@@ -139,7 +139,7 @@
               "type": "cosmetic",
               "subtype": "banner",
               "itemId": "RAW:Profile_Banner_simple",
-              "label": "simple 橫幅",
+              "label": "新手橫幅",
               "icon": "/rewards/cosmetic/Profile_Banner_simple.png",
               "assetStatus": "ready",
               "amount": 1
@@ -328,7 +328,7 @@
               "type": "cosmetic",
               "subtype": "banner",
               "itemId": "RAW:Profile_Banner_spark",
-              "label": "spark 橫幅",
+              "label": "高手橫幅",
               "icon": "/rewards/cosmetic/Profile_Banner_spark.png",
               "assetStatus": "ready",
               "amount": 1
@@ -467,7 +467,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:Profile_nature",
-              "label": "青兒頭像",
+              "label": "青兒",
               "icon": "/rewards/cosmetic/Profile_nature.png",
               "assetStatus": "ready",
               "amount": 1
@@ -476,7 +476,7 @@
               "type": "cosmetic",
               "subtype": "banner",
               "itemId": "RAW:Profile_Banner_green",
-              "label": "green 橫幅",
+              "label": "綠色橫幅",
               "icon": "/rewards/cosmetic/Profile_Banner_green.png",
               "assetStatus": "ready",
               "amount": 1
@@ -786,7 +786,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:Profile_engineering",
-              "label": "里克頭像",
+              "label": "里克",
               "icon": "/rewards/cosmetic/Profile_engineering.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1122,7 +1122,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:Profile_Invader",
-              "label": "迪奇頭像",
+              "label": "伊安",
               "icon": "/rewards/cosmetic/Profile_Invader.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1472,7 +1472,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:Profile_Magic",
-              "label": "艾科頭像",
+              "label": "艾科",
               "icon": "/rewards/cosmetic/Profile_Magic.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1481,7 +1481,7 @@
               "type": "cosmetic",
               "subtype": "banner",
               "itemId": "RAW:Profile_Banner_Hard_Clear",
-              "label": "Hard Clear 橫幅",
+              "label": "大師橫幅",
               "icon": "/rewards/cosmetic/Profile_Banner_Hard_Clear.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1556,7 +1556,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:rd2_ui_profile_rank_base_bronze",
-              "label": "銅牌頭像",
+              "label": "競技場青銅圖示",
               "icon": "/rewards/cosmetic/rd2_ui_profile_rank_base_bronze.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1576,7 +1576,7 @@
               "type": "cosmetic",
               "subtype": "frame",
               "itemId": "RAW:rd2_ui_profile_rank_border_bronze",
-              "label": "銅牌框飾",
+              "label": "青銅邊框",
               "icon": "/rewards/cosmetic/rd2_ui_profile_rank_border_bronze.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1634,7 +1634,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:rd2_ui_profile_rank_base_silver",
-              "label": "銀牌頭像",
+              "label": "競技場白銀圖示",
               "icon": "/rewards/cosmetic/rd2_ui_profile_rank_base_silver.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1654,7 +1654,7 @@
               "type": "cosmetic",
               "subtype": "frame",
               "itemId": "RAW:rd2_ui_profile_rank_border_silver",
-              "label": "銀牌框飾",
+              "label": "白銀邊框",
               "icon": "/rewards/cosmetic/rd2_ui_profile_rank_border_silver.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1712,7 +1712,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:rd2_ui_profile_rank_base_gold",
-              "label": "金牌頭像",
+              "label": "競技場黃金圖示",
               "icon": "/rewards/cosmetic/rd2_ui_profile_rank_base_gold.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1732,7 +1732,7 @@
               "type": "cosmetic",
               "subtype": "frame",
               "itemId": "RAW:rd2_ui_profile_rank_border_gold",
-              "label": "金牌框飾",
+              "label": "黃金邊框",
               "icon": "/rewards/cosmetic/rd2_ui_profile_rank_border_gold.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1779,7 +1779,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:profile_arena",
-              "label": "競技場頭像",
+              "label": "競技場霸王",
               "icon": "/rewards/cosmetic/profile_arena.png",
               "assetStatus": "ready",
               "amount": 1
