@@ -1,0 +1,13 @@
+{
+  "1202": { "template": "{V2}% chance to create {V} additional Thorns" },
+  "2204": { "template": "Atomic Minimum DMG {V}" },
+  "2206": { "template": "Saw Move SPD +{V}%" },
+  "3203": { "template": "When Hex Bullet activates, {V2}% chance to fire {V} additional" },
+  "3207": { "template": "Potion DMG Buff +{V}%" },
+  "3605": { "template": "Additional Combo Stack Efficiency on Transcendence: +{V}x" },
+  "3607": { "template": "DMG Up Buff Effect per Transmutation Level: additional +{V}%" },
+  "4203": { "template": "On attack, also hits the {V} nearest monsters within 0.7 range (same DMG as that attack)" },
+  "4206": { "template": "Legendary Blessing Chance +{V}%" },
+  "4301": { "template": "Bubble Cooldown -{V} sec (minimum 1 sec)" },
+  "5210": { "template": "Distortion Base SPD Down Effect +{V}%" }
+}
