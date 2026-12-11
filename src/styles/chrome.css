@@ -82,6 +82,18 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* 語言切換（Base.astro 的 `.nav-lang`）：長相就是一般的導覽列連結（`#site-nav a` 那幾條），這裡不另外畫。
+   它在導覽列最右端、捲動盒外面；桌機接在「上次更新」後面，手機（日期隱藏）接在「遊戲介紹」後面。 */
+
+/* 英文的連結比較寬：721px 起不再隱藏「上次更新」的話，英文頁的導覽列在 763px 以下會把日期擠成兩行
+   （實測，含語言切換）。英文頁把隱藏日期的門檻拉到 50em，繁中不受影響。
+   ⚠️ `:lang(en)` 掛在 #site-nav 上，理由同下面標記線那一段。 */
+@media (max-width: 50em) {
+  #site-nav:lang(en) .nav-updated {
+    display: none;
+  }
+}
+
 @media (max-width: 720px) {
   #site-nav {
     gap: var(--space-3);
@@ -208,9 +220,17 @@
 }
 /* 連結列塞不下、開始橫捲的寬度：目前分頁的連結可能有一部分在捲動盒外面，而過場的快照不受
    捲動盒裁切，標記會畫到框外（實測 320 寬的 /sim）。這個寬度以下不滑，直接換。
-   用 em 是因為連結的寬度跟著字級走。門檻有沒有過期由 MO7 守。 */
-@media (width < 22.5em) {
+   用 em 是因為連結的寬度跟著字級走。門檻跟著字走：英文的連結比較寬，另一個門檻。
+   實測（Chromium、本機字型）繁中從 387px、英文從 492px 起塞得下（右端多了語言切換之後），
+   兩個門檻各留一截餘裕。門檻有沒有過期由 MO7 守。
+   ⚠️ `:lang(en)` 要掛在 #site-nav 上：語言切換的連結自己帶 `lang`，繁中頁上它也是 `:lang(en)`。 */
+@media (width < 25em) {
   #site-nav [aria-current='page']::before {
+    view-transition-name: none;
+  }
+}
+@media (width < 32em) {
+  #site-nav:lang(en) [aria-current='page']::before {
     view-transition-name: none;
   }
 }

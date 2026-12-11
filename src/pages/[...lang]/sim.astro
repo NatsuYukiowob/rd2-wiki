@@ -254,6 +254,11 @@ const optional = [...ctx.optional]
       --sim-search-open-w: 14rem;
       padding: var(--space-2) var(--space-4);
     }
+    /* 英文的工具列在 1280 寬也折成兩行（/tree 也是）：列距跟 /tree 一樣是 --space-3，兩頁才同高（EN32）。
+       只給英文：繁中 /sim 在 721–1200 寬折行時的高度維持原樣。 */
+    #sim-toolbar:lang(en) {
+      row-gap: var(--space-3);
+    }
     .sim-search-icon {
       position: relative;
       z-index: 2;
