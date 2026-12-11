@@ -15,12 +15,14 @@
 // - 盤面加成（BoardBonus，board-buffs.ts 算）：攻擊%跟被動同一個池；陰陽直排是狀態效果池，另外 ceil（客戶端
 //   DefenderComp.CheckStatBuff）；每個盤面攻速來源各自減；霓虹在攻速%符文之後再 ÷(1+x)、再夾一次 0.01。
 // ⚠️ 遊戲內部是 Q48.16 定點數，這裡用 double：個別組合可能差 1。
+import { tb } from './board-i18n.js';
 import { cardTitle } from './board-card.js';
 import { decimalsOf, formatNumber, numericAt, round9, valueAt, type StatParams } from './dice-calc.js';
 import {
   ROW_TARGETS, effectValue, effectValue2, scopeApplies,
   type NamedEffect, type OffgameTarget,
 } from './offgame.js';
+import type { Lang } from './i18n.js';
 import type { Branch } from './types.js';
 
 export type OffgameMode = 'none' | 'sim' | 'max';
@@ -53,6 +55,7 @@ export const NO_BOARD: BoardBonus = { attackPct: 0, statusPct: 0, intervalPcts: 
 
 /** 客戶端 GameConstantsFP.MIN_ATTACK_INTERVAL。 */
 export const MIN_INTERVAL = 0.01;
+/** 卡片「子彈實際」那一列的繁中標籤（測試用它找列）；畫面上的字走 board-i18n 的 detail.bulletActual，兩邊要同字。 */
 export const BULLET_LABEL = '子彈實際';
 const ATTACK = '攻擊力';
 const SPEED = '攻擊速度';
@@ -189,38 +192,40 @@ export function bonusCardModel(
   params: readonly StatParams[],
   applied: readonly AppliedEffect[],
   board: BoardBonus = NO_BOARD,
+  lang: Lang = 'zh-Hant',
 ): BonusCard {
   const rows: BonusRow[] = [];
   for (const p of params) {
     const value = valueAt(p, pips, level);
+    const shown = p.shown ?? p.label;
     const n = numericAt(p, pips, level);
     if (!n) {
-      rows.push({ label: p.label, value, bonus: null });
+      rows.push({ label: shown, value, bonus: null });
       continue;
     }
     if (p.label === ATTACK && p.kind === 'linear') {
       const pool = round9(sumOf(applied, 'attackPct') + board.attackPct);
       const panel = n.value + ceilClean((n.value * pool) / 100) + ceilClean((n.value * board.statusPct) / 100);
-      rows.push({ label: p.label, value, bonus: formatDelta(panel - n.value, 0) });
+      rows.push({ label: shown, value, bonus: formatDelta(panel - n.value, 0) });
       if (applied.some(a => BULLET_TARGETS.includes(a.effect.target))) {
-        rows.push({ label: BULLET_LABEL, value: String(bulletAttack(panel, applied)), bonus: null, sub: true });
+        rows.push({ label: tb(lang, 'detail.bulletActual'), value: String(bulletAttack(panel, applied)), bonus: null, sub: true });
       }
       continue;
     }
     if (p.label === SPEED && p.kind === 'interval') {
       const final = intervalAfter(n.value, applied, board);
-      rows.push({ label: p.label, value, bonus: formatDelta(round9(roundTo(final, n.decimals) - roundTo(n.value, n.decimals)), n.decimals) });
+      rows.push({ label: shown, value, bonus: formatDelta(round9(roundTo(final, n.decimals) - roundTo(n.value, n.decimals)), n.decimals) });
       continue;
     }
     const fx = rowEffects(applied, p.label);
     if (fx.length === 0) {
-      rows.push({ label: p.label, value, bonus: null });
+      rows.push({ label: shown, value, bonus: null });
       continue;
     }
     const d = rowDecimals(n.decimals, fx);
-    rows.push({ label: p.label, value, bonus: formatDelta(round9(roundTo(rowAfter(n.value, fx), d) - roundTo(n.value, d)), d) });
+    rows.push({ label: shown, value, bonus: formatDelta(round9(roundTo(rowAfter(n.value, fx), d) - roundTo(n.value, d)), d) });
   }
-  return { title: cardTitle(name, pips, level), rows };
+  return { title: cardTitle(name, pips, level, lang), rows };
 }
 
 const fmt = (n: number): string => formatNumber(n, 3);
@@ -231,24 +236,25 @@ function head(group: readonly AppliedEffect[]): string {
   return a.effect.maxLevel > 1 ? `${a.effect.name} Lv.${a.level}` : a.effect.name;
 }
 
-function numericText(group: readonly AppliedEffect[], params: readonly StatParams[], pips: number, level: number): string {
+function numericText(group: readonly AppliedEffect[], params: readonly StatParams[], pips: number, level: number, lang: Lang): string {
   const e = group[0]!.effect;
   const v = round9(group.reduce((s, a) => s + effectValue(a.effect, a.level), 0));
   const p = params.find(x => x.label === e.label);
   const unit = (p && numericAt(p, pips, level)?.unit) ?? '';
+  const label = p?.shown ?? e.label;
   switch (e.target) {
-    case 'attackPct': return `攻擊 +${fmt(v)}%`;
-    case 'intervalPct': return `攻速 +${fmt(v)}%`;
-    case 'bulletIntervalPct': return `子彈攻速 +${fmt(v)}%`;
-    case 'critPct': return `暴擊率 +${fmt(v)}%`;
+    case 'attackPct': return tb(lang, 'fx.attackPct', { v: fmt(v) });
+    case 'intervalPct': return tb(lang, 'fx.intervalPct', { v: fmt(v) });
+    case 'bulletIntervalPct': return tb(lang, 'fx.bulletIntervalPct', { v: fmt(v) });
+    case 'critPct': return tb(lang, 'fx.critPct', { v: fmt(v) });
     case 'bulletPct':
-    case 'hitAttackMul': return `子彈 ×${fmt(1 + v / 100)}`;
-    case 'hitAttackFlat': return `子彈 +${fmt(Math.ceil(v))}`;
-    case 'statMul': return `${e.label} ×${fmt(1 + v / 100)}`;
-    case 'statSet': return `${e.label} ${fmt((e.setBase ?? 0) + Math.trunc(v))}${unit}`;
+    case 'hitAttackMul': return tb(lang, 'fx.bulletMul', { v: fmt(1 + v / 100) });
+    case 'hitAttackFlat': return tb(lang, 'fx.bulletFlat', { v: fmt(Math.ceil(v)) });
+    case 'statMul': return `${label} ×${fmt(1 + v / 100)}`;
+    case 'statSet': return `${label} ${fmt((e.setBase ?? 0) + Math.trunc(v))}${unit}`;
     case 'statAdd': {
       const d = (e.sign ?? 1) * (e.int ? Math.trunc(v) : v);
-      return `${e.label} ${d < 0 ? MINUS : '+'}${fmt(Math.abs(d))}${unit}`;
+      return `${label} ${d < 0 ? MINUS : '+'}${fmt(Math.abs(d))}${unit}`;
     }
     default:
       return '';
@@ -270,17 +276,19 @@ export function detailLines(
   pips: number,
   level: number,
   applied: readonly AppliedEffect[],
+  lang: Lang = 'zh-Hant',
 ): DetailLines {
+  const sep = tb(lang, 'detail.sep');
   const mechanic: string[] = [];
   const groups = new Map<string, AppliedEffect[]>();
   for (const a of applied) {
     if (a.effect.target === 'mechanic') {
-      mechanic.push(`${head([a])}：${mechanicText(a)}`);
+      mechanic.push(`${head([a])}${sep}${mechanicText(a)}`);
       continue;
     }
     const key = `${a.effect.target} ${a.effect.name} ${a.effect.label ?? ''}`;
     groups.set(key, [...(groups.get(key) ?? []), a]);
   }
-  const offgame = [...groups.values()].map(g => `${head(g)}：${numericText(g, params, pips, level)}`);
+  const offgame = [...groups.values()].map(g => `${head(g)}${sep}${numericText(g, params, pips, level, lang)}`);
   return { offgame, mechanic };
 }

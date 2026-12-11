@@ -12,6 +12,8 @@ import {
   type Board, type Deck, type Placed,
 } from '../lib/board.js';
 import { boardRunes, type BuffSide } from '../lib/board-buffs.js';
+import { tb } from '../lib/board-i18n.js';
+import { docLang } from '../lib/i18n.js';
 import type { StatParams } from '../lib/dice-calc.js';
 import type { NamedEffect } from '../lib/offgame.js';
 import {
@@ -136,8 +138,6 @@ export interface Side {
   onSaveChanged(): void;
 }
 
-const MODE_NAME: Record<OffgameMode, string> = { none: '不含', sim: '我的 /sim', max: '全滿' };
-
 export function createSide(dom: SideDom, opts: SideOptions): Side {
   const state: SideState = {
     board: emptyBoard(),
@@ -150,6 +150,7 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
 
   /** 這一盤的播報。**這一支裡所有的播報都要走它**，直接呼叫 `opts.announce` 會掉了前綴。 */
   const say = (msg: string): void => opts.announce(opts.announcePrefix + msg);
+  const lang = docLang();
 
   function appliedFor(diceId: string): AppliedEffect[] {
     const branch = opts.offgame.branches[diceId];
@@ -251,20 +252,20 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
         btn.append(img);
         // I4（Yuki 拍板）：已填槽的 Enter 拿起、Space 才是換骰子——見下方 #deck-row 的
         // keydown 委派。aria-label 要照實描述兩個鍵各做什麼，不能再寫含糊的「按下更換」。
-        btn.setAttribute('aria-label', `${opts.namePrefix}第 ${slot + 1} 槽，${meta?.name ?? p.diceId} ${p.pips} 骰點，Enter 拿起，Space 更換`);
+        btn.setAttribute('aria-label', tb(lang, 'side.slotFilled', { prefix: opts.namePrefix, slot: slot + 1, name: meta?.name ?? p.diceId, pips: p.pips }));
         value.textContent = String(p.pips);
         const lv = spLevelOf(p.diceId);
         const name = meta?.name ?? p.diceId;
         spNum.textContent = String(lv);
-        spDec.setAttribute('aria-label', `${opts.namePrefix}第 ${slot + 1} 槽${name}降低強化等級，目前 Lv.${lv}，最低 1`);
-        spInc.setAttribute('aria-label', `${opts.namePrefix}第 ${slot + 1} 槽${name}提高強化等級，目前 Lv.${lv}，最高 ${MAX_SP_LEVEL}`);
+        spDec.setAttribute('aria-label', tb(lang, 'side.spDec', { prefix: opts.namePrefix, slot: slot + 1, name, lv }));
+        spInc.setAttribute('aria-label', tb(lang, 'side.spInc', { prefix: opts.namePrefix, slot: slot + 1, name, lv, max: MAX_SP_LEVEL }));
       } else {
         btn.innerHTML = '<span class="deck-dice-empty" aria-hidden="true">＋</span>';
-        btn.setAttribute('aria-label', `${opts.namePrefix}第 ${slot + 1} 槽，尚未選擇骰子，按下選擇`);
+        btn.setAttribute('aria-label', tb(lang, 'side.slotEmpty', { prefix: opts.namePrefix, slot: slot + 1 }));
         value.textContent = '1';
         spNum.textContent = '1';
-        spDec.setAttribute('aria-label', `${opts.namePrefix}第 ${slot + 1} 槽降低強化等級`);
-        spInc.setAttribute('aria-label', `${opts.namePrefix}第 ${slot + 1} 槽提高強化等級`);
+        spDec.setAttribute('aria-label', tb(lang, 'side.spDecEmpty', { prefix: opts.namePrefix, slot: slot + 1 }));
+        spInc.setAttribute('aria-label', tb(lang, 'side.spIncEmpty', { prefix: opts.namePrefix, slot: slot + 1 }));
       }
       // 空槽不能調等級：等級是「這一槽的骰子」的屬性，沒有骰子就沒有等級可言。
       dec.disabled = !p;
@@ -296,7 +297,7 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
         pips.textContent = String(p.pips);
         cell.append(img, pips);
         // 角標：7 骰點以下的排序（方向）／齒輪二階（種類）。狀態由格子的 aria-label 說，角標本身 aria-hidden。
-        const b = badgeText(p);
+        const b = badgeText(p, lang);
         if (b) {
           const el = document.createElement('span');
           el.className = b.glyph === '?' ? 'cell-badge unset' : 'cell-badge';
@@ -304,9 +305,9 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
           el.textContent = b.glyph;
           cell.append(el);
         }
-        cell.setAttribute('aria-label', `${opts.namePrefix}第 ${row} 列第 ${col} 格，${meta?.name ?? p.diceId} ${p.pips} 骰點${b ? `，${b.spoken}，按 R 切換` : ''}`);
+        cell.setAttribute('aria-label', tb(lang, 'side.cellFilled', { prefix: opts.namePrefix, row, col, name: meta?.name ?? p.diceId, pips: p.pips, extra: b ? tb(lang, 'side.cellExtra', { spoken: b.spoken }) : '' }));
       } else {
-        cell.setAttribute('aria-label', `${opts.namePrefix}第 ${row} 列第 ${col} 格，空`);
+        cell.setAttribute('aria-label', tb(lang, 'side.cellEmpty', { prefix: opts.namePrefix, row, col }));
       }
     }
   }
@@ -327,7 +328,7 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
     state.board = next;
     renderCells();
     opts.onChange();
-    say(badgeText(state.board[i])!.announce);
+    say(badgeText(state.board[i], lang)!.announce);
   }
 
   dom.deckRow.addEventListener('click', e => {
@@ -353,7 +354,7 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
       renderDeck();
       // ⚠️ 改的是別種骰子也可能變：光的強化 Lv 會改到它照到的鄰格，所以整張卡片重算而不是只改這一列。
       opts.onChange();
-      say(`${opts.diceMeta.get(p.diceId)?.name ?? p.diceId}強化 Lv.${lv}，同種骰子共用`);
+      say(tb(lang, 'say.spLevel', { name: opts.diceMeta.get(p.diceId)?.name ?? p.diceId, lv }));
       return;
     }
     const step = target.closest<HTMLButtonElement>('.pips-inc, .pips-dec');
@@ -364,7 +365,7 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
     const delta = step.classList.contains('pips-inc') ? 1 : -1;
     state.deck = setDeckSlot(state.deck, slot, { diceId: current.diceId, pips: clampPips(current.pips + delta) });
     renderDeck();
-    say(`第 ${slot + 1} 槽改為 ${state.deck[slot]!.pips} 骰點`);
+    say(tb(lang, 'say.pipsSet', { slot: slot + 1, pips: state.deck[slot]!.pips }));
   });
 
   dom.offgameEl.addEventListener('click', e => {
@@ -372,14 +373,14 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
     if (!btn) return;
     const next = btn.dataset.mode as OffgameMode;
     if (next === 'sim' && !opts.simSave()) {
-      say('沒有找到 /sim 的存檔');
+      say(tb(lang, 'mode.nosave'));
       return;
     }
     state.mode = next;
     renderMode();
     // 開著的卡片原地重算：切換鈕在 pointerdown／focusout 的豁免清單裡，卡片不會先被收掉。
     opts.onChange();
-    say(`局外加成：${MODE_NAME[state.mode]}`);
+    say(tb(lang, 'mode.say', { mode: tb(lang, `mode.name.${state.mode}`) }));
   });
 
   /** 目前正在拖的東西。`from` 是來源格 index，來自組合列時為 null。
@@ -481,7 +482,7 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
     // ⚠️ 但**不能靜靜不作用**：畫面上骰子彈回原處看得出來，螢幕閱讀器使用者卻分不出
     // 「我沒瞄準」與「這一頁不理我」——所以這條路徑要自己說一句。
     if (target === 'other') {
-      say('不能把骰子搬到另一盤，骰子留在原處');
+      say(tb(lang, 'say.crossBoard'));
       return;
     }
     if (target === null) {
@@ -489,20 +490,20 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
       if (from !== null) {
         state.board = clear(state.board, from);
         renderBoard();
-        say('已移除一顆骰子');
+        say(tb(lang, 'say.removed'));
       }
       return;
     }
     if (from === null) {
       state.board = place(state.board, target, payload);
-      say(`${opts.diceMeta.get(payload.diceId)?.name ?? payload.diceId} ${payload.pips} 骰點放到第 ${Math.floor(target / 5) + 1} 列第 ${(target % 5) + 1} 格`);
+      say(tb(lang, 'say.placedAt', { name: opts.diceMeta.get(payload.diceId)?.name ?? payload.diceId, pips: payload.pips, row: Math.floor(target / 5) + 1, col: (target % 5) + 1 }));
     } else {
       // ⚠️ swap() 在 from === target 時是 no-op（回原陣列）。無條件播報的話，在已有骰子的
       // 格子上「原地點一下」就會讓螢幕閱讀器收到一句「兩格已交換」，而畫面上什麼都沒動。
       const next = swap(state.board, from, target);
       if (next !== state.board) {
         state.board = next;
-        say('兩格已交換');
+        say(tb(lang, 'say.swapped'));
       }
     }
     renderBoard();
@@ -602,7 +603,7 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
     }
     e.preventDefault();
     held = { payload: p, from: null };
-    say(`拿起 ${opts.diceMeta.get(p.diceId)?.name ?? p.diceId} ${p.pips} 骰點，移到骰盤上按 Enter 放下`);
+    say(tb(lang, 'say.pickedUp', { name: opts.diceMeta.get(p.diceId)?.name ?? p.diceId, pips: p.pips }));
   });
 
   dom.grid.addEventListener('keydown', e => {
@@ -646,7 +647,7 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
         // place() 一定會真的寫入（組合列來源沒有「原地」這回事），只有 swap 分支需要這層保護。
         if (next !== state.board) {
           state.board = next;
-          say(`${name} 放到第 ${row + 1} 列第 ${col + 1} 格`);
+          say(tb(lang, 'say.droppedAt', { name, row: row + 1, col: col + 1 }));
         }
         renderBoard();
         focusCell(i);
@@ -654,7 +655,7 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
         opts.syncCardToFocus();
       } else if (state.board[i]) {
         held = { payload: state.board[i]!, from: i };
-        say(`拿起第 ${row + 1} 列第 ${col + 1} 格的骰子，移到目標格按 Enter 放下`);
+        say(tb(lang, 'say.pickedUpCell', { row: row + 1, col: col + 1 }));
       }
       return;
     }
@@ -666,14 +667,14 @@ export function createSide(dom: SideDom, opts: SideOptions): Side {
       held = null;
       renderBoard();
       focusCell(i);
-      say(`已移除第 ${row + 1} 列第 ${col + 1} 格的骰子`);
+      say(tb(lang, 'say.removedCell', { row: row + 1, col: col + 1 }));
       return;
     }
 
     if (e.key === 'Escape' && held) {
       e.preventDefault();
       held = null;
-      say('已放下');
+      say(tb(lang, 'say.dropped'));
     }
   });
 

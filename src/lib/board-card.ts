@@ -1,20 +1,22 @@
 // /board 數值卡片的純邏輯：卡片內容（標題＋數值列）與浮層擺位。不碰 DOM 所以測得到；
 // DOM 組裝在 src/scripts/board.ts。
+import { tb } from './board-i18n.js';
 import { valueAt, type StatParams } from './dice-calc.js';
+import type { Lang } from './i18n.js';
 
 export interface CardRow { label: string; value: string }
 export interface CardModel { title: string; rows: CardRow[] }
 
 /** 卡片與明細面板共用的標題，格式固定為「火骰子 · 3 骰點 · 強化 Lv.5」。只留這一份。 */
-export function cardTitle(name: string, pips: number, level: number): string {
-  return `${name} · ${pips} 骰點 · 強化 Lv.${level}`;
+export function cardTitle(name: string, pips: number, level: number, lang: Lang = 'zh-Hant'): string {
+  return tb(lang, 'card.title', { name, pips, level });
 }
 
-/** 卡片內容。標題見 cardTitle()；列的順序照 dice-stats.json。 */
-export function cardModel(name: string, pips: number, level: number, params: readonly StatParams[]): CardModel {
+/** 卡片內容。標題見 cardTitle()；列的順序照 dice-stats.json；列名用譯文頁的 `shown`（繁中頁沒有，就是 `label`），同 bonusCardModel()。 */
+export function cardModel(name: string, pips: number, level: number, params: readonly StatParams[], lang: Lang = 'zh-Hant'): CardModel {
   return {
-    title: cardTitle(name, pips, level),
-    rows: params.map(p => ({ label: p.label, value: valueAt(p, pips, level) })),
+    title: cardTitle(name, pips, level, lang),
+    rows: params.map(p => ({ label: p.shown ?? p.label, value: valueAt(p, pips, level) })),
   };
 }
 

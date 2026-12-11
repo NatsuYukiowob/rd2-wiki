@@ -10,6 +10,7 @@ import enStatNames from '../../data/locales/en/dice-stats.json';
 import type { Lang } from './i18n.js';
 import type { DiceStat, DiceStatEntry } from './types.js';
 import type { StatMode } from './dice-stats.js';
+import type { StatParams } from './dice-calc.js';
 
 const zh = {
   'title': '骰子圖鑑',
@@ -93,6 +94,7 @@ const NUM = String.raw`[-+]?\d[\d,]*(?:\.\d+)?%?`;
 const UNITS: Record<string, Record<Exclude<Lang, 'zh-Hant'>, string>> = {
   '': { en: '' },
   's': { en: 's' },
+  '%': { en: '%' },
   ' SP': { en: ' SP' },
   ' 秒/次': { en: ' s/hit' },
   ' 傷害/層': { en: ' DMG/stack' },
@@ -132,6 +134,34 @@ export function statText(v: string, lang: Lang): string {
     if (m) return g.en(m[1]!, statText(m[2]!, lang));
   }
   throw new Error(`dice-i18n: 不認得的數值格式 ${JSON.stringify(v)}（在 src/lib/dice-i18n.ts 的 UNITS／WORDS／GROWTH 補上它）`);
+}
+
+/**
+ * `/board` 數值卡片的參數換成頁面語言（建置期，`deriveTable()` 的輸出）。`params` 與 `stats` 是同一顆骰子、
+ * 同一順序（`deriveTable()` 逐列對應）。繁中原樣回傳。
+ * `label` 不動（它是局外加成與盤面加成比對用的鍵），另外填 `shown`；單位與常數文字換成該語言的寫法。
+ * 「待實測」只在繁中頁支援：譯文頁遇到就丟例外，不讓卡片安靜地印出中文。
+ */
+export function localizeStatParams(params: readonly StatParams[], stats: readonly DiceStat[], lang: Lang): StatParams[] {
+  if (lang === 'zh-Hant') return [...params];
+  if (params.length !== stats.length) throw new Error(`dice-i18n: 數值參數 ${params.length} 列，dice-stats 有 ${stats.length} 列`);
+  return params.map((p, i): StatParams => {
+    const stat = stats[i]!;
+    if (stat.label !== p.label) throw new Error(`dice-i18n: 第 ${i + 1} 列是「${p.label}」，dice-stats 是「${stat.label}」`);
+    const shown = statLabel(stat, lang);
+    switch (p.kind) {
+      case 'const': return { ...p, text: statText(p.text, lang), shown };
+      case 'pending': throw new Error(`dice-i18n: 「${p.label}」是待實測，譯文頁的數值卡片沒有這個寫法（在 localizeStatParams() 補上）`);
+      default: return { ...p, unit: unitText(p.unit, lang), shown };
+    }
+  });
+}
+
+/** 數字後面接的單位換成頁面語言。沒見過的單位丟例外（同 `statText()`）。 */
+function unitText(u: string, lang: Exclude<Lang, 'zh-Hant'>): string {
+  const t = UNITS[u];
+  if (!t) throw new Error(`dice-i18n: 不認得的單位 ${JSON.stringify(u)}（在 src/lib/dice-i18n.ts 的 UNITS 補上它）`);
+  return t[lang];
 }
 
 /** 數值格的 title：骰點成長規則（同 `growthNote()`，換字版）。 */

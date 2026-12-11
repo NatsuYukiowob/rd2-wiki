@@ -20,7 +20,7 @@ describe('i18n', () => {
     expect(localizedPath('en', '/tree/')).toBe('/en/tree/');
     expect(localizedPath('en', '/tree/?node=1001')).toBe('/en/tree/?node=1001');
     expect(localizedPath('en', '/sim/')).toBe('/en/sim/');
-    expect(localizedPath('en', '/board/')).toBe('/board/');
+    expect(localizedPath('en', '/board/')).toBe('/en/board/');
     expect(localizedPath('en', '/')).toBe('/en/');
     expect(localizedPath('en', '/about/')).toBe('/en/about/');
     expect(localizedPath('en', '/events/')).toBe('/events/');
@@ -31,7 +31,8 @@ describe('i18n', () => {
 
   it('langPaths：繁中一定有，其他語言只在 LOCALIZED_PAGES 有這頁時才有', () => {
     expect(langPaths('/sim/')).toEqual([{ params: { lang: undefined } }, { params: { lang: 'en' } }]);
-    expect(langPaths('/board/')).toEqual([{ params: { lang: undefined } }]);
+    expect(langPaths('/board/')).toEqual([{ params: { lang: undefined } }, { params: { lang: 'en' } }]);
+    expect(langPaths('/events/')).toEqual([{ params: { lang: undefined } }]);
   });
 
   it('還沒上線的語言頁排除（sitemap、noindex）', () => {

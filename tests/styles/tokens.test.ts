@@ -250,7 +250,7 @@ describe('import 順序＝層疊順序', () => {
       { file: 'src/pages/[...lang]/tree.astro', css: ['detail.css', 'canvas.css'] },
       { file: 'src/pages/[...lang]/sim.astro', css: ['canvas.css'] },
       { file: 'src/pages/[...lang]/dice.astro', css: ['dice.css'] },
-      { file: 'src/pages/board.astro', css: ['board.css'] },
+      { file: 'src/pages/[...lang]/board.astro', css: ['board.css'] },
       { file: 'src/pages/[...lang]/rewards.astro', css: ['rewards.css'] },
     ];
     for (const { file, css } of pages) {

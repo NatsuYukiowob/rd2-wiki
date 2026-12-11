@@ -2707,6 +2707,36 @@ describe('規則 35：譯文', () => {
     });
   });
 
+  describe('(i) offgame-effects.json', () => {
+    const err35 = (file: unknown) => withEn({ 'offgame-effects': file }).errors.filter(e => /規則 35/.test(e));
+    const real = () => structuredClone(en['offgame-effects']) as Record<string, Record<string, string>>;
+    it('真實譯文通過；缺譯不報', () => {
+      expect(err35(real())).toEqual([]);
+      const { 1202: _t, ...rest } = real();
+      expect(err35(rest)).toEqual([]);
+    });
+    it('繁中 offgame-effects.json 缺席或形狀不對時不看（讓規則 28 報，不報一串假錯）', () => {
+      for (const og of [null, { effects: [] }]) {
+        const r = validate(svg, { ...opts, offgameEffects: og, locales: { en: structuredClone(en) } });
+        expect(r.errors.filter(e => /規則 35/.test(e)), JSON.stringify(og)).toEqual([]);
+      }
+    });
+    it('template 裡的裸 # 會被擋（明細原樣印，# 會出現在畫面上）', () => {
+      expect(err35({ ...real(), 1202: { template: '{V2}% chance to create {V} additional #Thorns' } }).some(e => /35\(i\).*template 是純文字/.test(e))).toBe(true);
+    });
+    it('鍵要是有 template 的節點、只准 template 欄位、{V}／{V2} 跟繁中一樣、純文字', () => {
+      const f = real();
+      expect(err35([]).some(e => /35\(a\).*offgame-effects\.json 必須是/.test(e))).toBe(true);
+      // 1101 有局外效果但沒有 template（明細用節點描述）。
+      expect(err35({ ...f, 1101: { template: 'X {V}' } }).some(e => /35\(i\).*1101 不是.*有 template 的節點/.test(e))).toBe(true);
+      expect(err35({ ...f, 2204: { template: 'Min DMG {V}', name: 'X' } }).some(e => /35\(i\).*只能有 template/.test(e))).toBe(true);
+      expect(err35({ ...f, 1202: { template: '{V}% chance' } }).some(e => /35\(i\).*佔位 V 跟繁中的 V,V2 不一樣/.test(e))).toBe(true);
+      expect(err35({ ...f, 2204: { template: 'Min DMG {V} #{ELEMENT}' } }).some(e => /35\(i\).*template 是純文字/.test(e))).toBe(true);
+      expect(err35({ ...f, 2204: { template: 'Min DMG {n}' } }).some(e => /35\(i\).*佔位/.test(e))).toBe(true);
+      expect(err35({ ...f, 2204: { template: '' } }).some(e => /35\(i\).*非空字串/.test(e))).toBe(true);
+    });
+  });
+
   describe('(e) dice-stats.json', () => {
     const err35 = (stats: unknown, notes: unknown = statFile.notes) => withEn({ 'dice-stats': { stats, notes } }).errors.filter(e => /規則 35/.test(e));
     it('真實譯文通過；缺譯不報', () => {
