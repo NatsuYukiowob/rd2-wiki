@@ -305,8 +305,8 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 
 - ⚠️ **頁面級 `import '../styles/x.css'` 一定寫在 `import Base` 之後**；`Base.astro` 那五行 CSS import 的順序也是層疊順序。
   寫反是零錯誤零警告（`tokens.test.ts`「import 順序＝層疊順序」守）。
-- **導覽列 sticky，不准換行**：每項 `white-space: nowrap`、≤720px 隱藏「上次更新」（D9）；塞不下時是**內層
-  `.nav-links` 橫向捲動**，不換行、不縮字、不拿掉入口；「遊戲介紹」`<details>` 留在捲動盒外（D13、D19、
+- **導覽列 sticky，不准換行**：每項 `white-space: nowrap`、≤720px 隱藏「上次更新」（D9；英文頁 `50em` 以下就隱藏，EN34）；塞不下時是**內層
+  `.nav-links` 橫向捲動**，不換行、不縮字、不拿掉入口；「遊戲介紹」`<details>` 與語言切換留在捲動盒外（D13、D19、
   `tests/e2e/navigation.spec.ts`，`webkit-nav` project 只在 CI 有 WebKit）。點外面關閉聽 `pointerdown` 也聽 `click`。≤720px 品牌只留圖示（`.brand-text` 用 clip-path，
   不能 `display:none`）；**露出半截的最後一項是唯一的「還能滑」線索**，加寬任何一項前先看 D21。
 - **`/tree` 工具列尺寸不准隨篩選狀態改變**：圓點 `::before` 一直存在只是透明；`清除篩選` 用 `visibility: hidden` 佔位（O2、O3）。
@@ -347,7 +347,13 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   之後的斷詞、卡片、搜尋跟繁中同一條路。**缺譯不擋建置**：退回繁中，`build:data` 印缺譯清單。
 - **語言由網址決定**（`/en/…`），不用 Astro 的 i18n 設定。有譯文版的頁面列在 `i18n.ts` 的 `LOCALIZED_PAGES`，
   同一支頁面檔用 `src/pages/[...lang]/` 輸出每個語言；站內連結一律 `localizedPath(lang, path)`（沒譯的頁連繁中版）。
-- **還沒上線的語言**（不在 `LAUNCHED_LANGS`）：頁面照建，但 `noindex`、不進 sitemap、繁中頁不放切換。
+- **上線＝在 `i18n.ts` 的 `LAUNCHED_LANGS`**（目前繁中、英文）。新語言一開始不放進去：頁面照建（可直接開網址驗收），
+  但 `noindex`、不進 sitemap、沒有 hreflang、別的語言頁不放切換。加進去之後 canonical、sitemap、hreflang、切換全部跟著它走。
+- **hreflang**（`Base.astro` 的 `<head>`）：只在可收錄、而且有 ≥2 個語言版本的頁輸出（`/events/` 沒有英文版，不輸出），
+  每個版本一條（含自己），網址＝各版本的 canonical。決策：`x-default` 指英文版（不要改回繁中）。版本從
+  `pageVersions()` 來（`LOCALIZED_PAGES`）。SEO-11／SEO-12 守雙向與自我指涉。
+- **語言切換**是導覽列右端的一般連結（同一頁的另一語言，沒有就連那個語言的首頁）：不依瀏覽器語言轉址、不記住選擇。
+  契約在 `src/CLAUDE.md`〈跨頁共通〉。
 - 函式的 `lang` 參數**預設繁中**，加語言參數時繁中頁的輸出不准變（驗法：改前後各 build 一次，扣掉空白與資產檔名雜湊比 HTML）。
 - 譯文頁的名稱層（`tree-names.json`）內嵌在頁面的 `#tree-names`，`tree-client.ts` 一載入就套上；
   文字包載 `src/generated/<語言>/tree-text.json`。繁中的 `tree.json` 只有一份，兩邊共用。E2E `i18n.spec.ts`（EN 系列）守。
@@ -461,7 +467,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 ### SEO
 
 - `public/robots.txt` 的 `Sitemap:` 是絕對網址，換網域跟 `site` 一起改。
-- `@astrojs/sitemap` 的 `filter` 排除還沒上線的語言頁（`isUnlaunchedPath()`，見〈多語言〉）與譯文版 404；根目錄的 404 不要拿它排除（套件預設就排除，`astro.config.mjs` 註解）；`tests/e2e/seo.spec.ts` 的 `PAGES` 完全相等比對 `<loc>`，增刪頁面要同步改。
+- `@astrojs/sitemap` 的 `filter` 排除還沒上線的語言頁（`isUnlaunchedPath()`，見〈多語言〉）與譯文版 404；已上線語言的頁互相用 hreflang 指向（見〈多語言〉）；根目錄的 404 不要拿它排除（套件預設就排除，`astro.config.mjs` 註解）；`tests/e2e/seo.spec.ts` 的 `PAGES` 完全相等比對 `<loc>`，增刪頁面要同步改。
 - 404 頁是 `src/pages/404.astro`（繁中，**不要併進 `[...lang]/`**：`astro dev` 只認根目錄的 `/404`），**不是 `public/404.html`**；內容在 `src/components/NotFound.astro`。譯文版 `src/pages/[...lang]/404.astro`（`translatedLangPaths()`，不列進 `LOCALIZED_PAGES`）由 `astro.config.mjs` 的 `lang404` 在建置後搬到 `<語言>/404.html`（Cloudflare Pages 找最近一層目錄的 404.html，EN27 守產物）。`<title>` 格式 `Random Dice 2 wiki | 分頁名`（半形 `|`，R 守）；
   `noIndex` 只給 404（省略 canonical＋`noindex`）。
 - `seo.spec.ts` 的「未知路徑回 404」本機是假綠；部署後驗：`curl -o /dev/null -w '%{http_code}\n' https://rd2wiki.org/no-such-page` 要 404。
