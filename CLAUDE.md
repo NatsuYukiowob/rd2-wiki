@@ -150,7 +150,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   狀態不是每條線的屬性；顏色透明度仍走 `state.ts` 的 `edgeColor()`／`edgeAlpha()`）。站台沒有全站圖例，虛線由詳情面板那句「鏈上有 N 顆可直接領的骰子」說明。
   ⚠️ **那句綁 `Selection.bypassNodes`，不可以綁 `bypassed`**（理由見 `src/lib/selection.ts`；E2E X2 守）。
   面板三句話講三件事不要混：「已排除 N 個非成本解鎖節點」／「鏈上有 N 顆可直接領的骰子」／「因此已跳過 N 個前置」。
-- **首頁（`src/pages/index.astro`）的資料版本戳記用 `changelog.entries.find(e => e.data)`**（跟規則 20 的 `checkChangelog()` 同一個 `find`），
+- **首頁（`src/pages/[...lang]/index.astro`）的資料版本戳記用 `changelog.entries.find(e => e.data)`**（跟規則 20 的 `checkChangelog()` 同一個 `find`），
   不要為了讓帶 `data` 的條目留在前 3 筆去調排序；日誌由新到舊，同一天可多筆。`tests/e2e/codex.spec.ts` 的 C5 守。
 
 ## CI 規則（`tools/validate.ts`）
@@ -353,7 +353,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   文字包載 `src/generated/<語言>/tree-text.json`。繁中的 `tree.json` 只有一份，兩邊共用。E2E `i18n.spec.ts`（EN 系列）守。
 - `[...lang]/` 頁面的 `getStaticPaths()` 一律 `langPaths(page)`（從 `LOCALIZED_PAGES` 導出），不在頁面檔另寫語言清單。
 - 英文文案同樣不用破折號與 → ←（`tests/lib/i18n.test.ts` 掃字典）。
-- **只在建置期用的字串不進 `i18n.ts`**（瀏覽器會 import 它，字典進共用 chunk）：`/dice` 的放 `src/lib/dice-i18n.ts`、`/tactic`／`/boss`／`/rift-shop` 的放 `src/lib/battle-i18n.ts`、`/relic`／`/season` 的放 `src/lib/relic-i18n.ts`（記錄型譯文共用 `battle-i18n.ts` 的 `localizeRecords()`）、`/guide/keywords` 的放 `src/lib/guide-i18n.ts`、`/rewards` 的放 `src/lib/rewards-i18n.ts`（獎勵的遊戲文字用 `localizeRewards()` 套整份資料），
+- **只在建置期用的字串不進 `i18n.ts`**（瀏覽器會 import 它，字典進共用 chunk）：`/dice` 的放 `src/lib/dice-i18n.ts`、`/tactic`／`/boss`／`/rift-shop` 的放 `src/lib/battle-i18n.ts`、`/relic`／`/season` 的放 `src/lib/relic-i18n.ts`（記錄型譯文共用 `battle-i18n.ts` 的 `localizeRecords()`）、`/guide/keywords` 的放 `src/lib/guide-i18n.ts`、`/rewards` 的放 `src/lib/rewards-i18n.ts`（獎勵的遊戲文字用 `localizeRewards()` 套整份資料），首頁、`/guide`、`/about`、404 的放 `src/lib/pages-i18n.ts`，
   頁面腳本要的幾句由 data 屬性帶過去。數值文字（`dice-stats.json` 的值）只在印出時用 `statText()` 換字，
   認得的格式是封閉集合，**沒見過的形狀直接丟例外**（不要改成原樣放行，否則英文頁安靜地印出中文；`dice-i18n.test.ts` 掃全部值）。
 
@@ -461,8 +461,8 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 ### SEO
 
 - `public/robots.txt` 的 `Sitemap:` 是絕對網址，換網域跟 `site` 一起改。
-- `@astrojs/sitemap` 的 `filter` **只排除還沒上線的語言頁**（`isUnlaunchedPath()`，見〈多語言〉），不要拿它排除 404（套件預設就排除，`astro.config.mjs` 註解）；`tests/e2e/seo.spec.ts` 的 `PAGES` 完全相等比對 `<loc>`，增刪頁面要同步改。
-- 404 頁是 `src/pages/404.astro`，**不是 `public/404.html`**。`<title>` 格式 `Random Dice 2 wiki | 分頁名`（半形 `|`，R 守）；
+- `@astrojs/sitemap` 的 `filter` 排除還沒上線的語言頁（`isUnlaunchedPath()`，見〈多語言〉）與譯文版 404；根目錄的 404 不要拿它排除（套件預設就排除，`astro.config.mjs` 註解）；`tests/e2e/seo.spec.ts` 的 `PAGES` 完全相等比對 `<loc>`，增刪頁面要同步改。
+- 404 頁是 `src/pages/404.astro`（繁中，**不要併進 `[...lang]/`**：`astro dev` 只認根目錄的 `/404`），**不是 `public/404.html`**；內容在 `src/components/NotFound.astro`。譯文版 `src/pages/[...lang]/404.astro`（`translatedLangPaths()`，不列進 `LOCALIZED_PAGES`）由 `astro.config.mjs` 的 `lang404` 在建置後搬到 `<語言>/404.html`（Cloudflare Pages 找最近一層目錄的 404.html，EN27 守產物）。`<title>` 格式 `Random Dice 2 wiki | 分頁名`（半形 `|`，R 守）；
   `noIndex` 只給 404（省略 canonical＋`noindex`）。
 - `seo.spec.ts` 的「未知路徑回 404」本機是假綠；部署後驗：`curl -o /dev/null -w '%{http_code}\n' https://rd2wiki.org/no-such-page` 要 404。
 

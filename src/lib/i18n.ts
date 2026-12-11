@@ -16,7 +16,7 @@ export const DEFAULT_LANG: Lang = 'zh-Hant';
  * （缺譯退回繁中，跟資料層同一個原則）。
  */
 const LOCALIZED_PAGES: Record<Exclude<Lang, 'zh-Hant'>, readonly string[]> = {
-  en: ['/tree/', '/sim/', '/dice/', '/tactic/', '/boss/', '/rift-shop/', '/relic/', '/season/', '/guide/keywords/', '/rewards/'],
+  en: ['/tree/', '/sim/', '/dice/', '/tactic/', '/boss/', '/rift-shop/', '/relic/', '/season/', '/guide/keywords/', '/rewards/', '/', '/guide/', '/about/'],
 };
 
 /**
@@ -26,6 +26,15 @@ const LOCALIZED_PAGES: Record<Exclude<Lang, 'zh-Hant'>, readonly string[]> = {
 export function langPaths(page: string): { params: { lang: string | undefined } }[] {
   const langs = (Object.keys(LOCALIZED_PAGES) as Exclude<Lang, 'zh-Hant'>[]).filter(l => LOCALIZED_PAGES[l].includes(page));
   return [{ params: { lang: undefined } }, ...langs.map(l => ({ params: { lang: PREFIX[l].slice(1) } }))];
+}
+
+/**
+ * 每個譯文語言各一條（不含繁中）。給不看 `LOCALIZED_PAGES` 的頁面用：目前只有譯文版 404
+ * （`src/pages/[...lang]/404.astro`，建置後被搬成 `<語言>/404.html`，所以不列進 `LOCALIZED_PAGES`，
+ * 否則 `localizedPath()` 會連到不存在的 `/en/404/`）。
+ */
+export function translatedLangPaths(): { params: { lang: string } }[] {
+  return (Object.keys(LOCALIZED_PAGES) as Exclude<Lang, 'zh-Hant'>[]).map(l => ({ params: { lang: PREFIX[l].slice(1) } }));
 }
 
 /**

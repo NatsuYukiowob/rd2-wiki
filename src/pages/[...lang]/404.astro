@@ -1,0 +1,15 @@
+---
+// 404 頁的譯文版（繁中版是 `src/pages/404.astro`，內容共用 `src/components/NotFound.astro`）。
+//
+// Cloudflare Pages 對未知路徑回「最近一層目錄的 404.html」，所以英文版要落在 `dist/en/404.html`。
+// Astro 只把根目錄的 404 當特例，這裡產出的是 `en/404/index.html`，由 `astro.config.mjs` 的
+// `lang404` 在建置後搬到 `en/404.html`。每個譯文語言都有一份，不看 `LOCALIZED_PAGES`。
+import NotFound from '../../components/NotFound.astro';
+import { langOfPath, translatedLangPaths } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return translatedLangPaths();
+}
+---
+
+<NotFound lang={langOfPath(Astro.url.pathname)} />

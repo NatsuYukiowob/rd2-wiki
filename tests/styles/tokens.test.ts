@@ -450,7 +450,7 @@ describe('進場動畫已整套拿掉', () => {
     expect(read('src/layouts/Base.astro')).not.toContain('data-enter');
   });
   it('模板不再寫 --i', () => {
-    for (const f of ['src/pages/index.astro', 'src/pages/guide/index.astro', 'src/pages/events/index.astro',
+    for (const f of ['src/pages/[...lang]/index.astro', 'src/pages/[...lang]/guide/index.astro', 'src/pages/events/index.astro',
       'src/pages/[...lang]/rewards.astro', 'src/pages/[...lang]/dice.astro', 'src/components/DiceCard.astro']) {
       expect(read(f), `${f} 還在寫 --i`).not.toMatch(/--i\s*:/);
     }

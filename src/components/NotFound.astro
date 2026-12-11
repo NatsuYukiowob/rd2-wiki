@@ -1,0 +1,20 @@
+---
+// 404 頁的內容：繁中版 `src/pages/404.astro` 與譯文版 `src/pages/[...lang]/404.astro` 共用。
+import Base from '../layouts/Base.astro';
+import { localizedPath, type Lang } from '../lib/i18n';
+import { tp } from '../lib/pages-i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Base title={tp(lang, '404.title')} noIndex>
+  <section class="page">
+    <h1 class="page-head">{tp(lang, '404.heading')}</h1>
+    <p class="lede">{tp(lang, '404.lede')}</p>
+    <p><a href={localizedPath(lang, '/tree/')}>{tp(lang, '404.tree')}</a></p>
+    <p><a href={localizedPath(lang, '/')}>{tp(lang, '404.home')}</a></p>
+  </section>
+</Base>

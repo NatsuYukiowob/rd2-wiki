@@ -2,13 +2,25 @@
 // 貢獻頁：正本只有 repo 根目錄的 CONTRIBUTING.md 一份，避免網站文字與檔案內容日後各自漂移。
 // 用 Astro 內建的 Markdown 匯入（.md 檔可直接 import 取得 <Content />）渲染成排版後的
 // HTML，不需要額外安裝 Markdown 解析套件。
-import Base from '../layouts/Base.astro';
-import { Content } from '../../CONTRIBUTING.md';
+//
+// 英文版不翻 CONTRIBUTING.md（整份翻會多一份沒人守的正本）：`src/components/about-en.md` 是一頁手寫的短版
+// （回報錯誤、翻譯、連到完整的繁中指南）。
+import Base from '../../layouts/Base.astro';
+import { Content } from '../../../CONTRIBUTING.md';
+import { Content as ContentEn } from '../../components/about-en.md';
+import { langOfPath, langPaths } from '../../lib/i18n';
+import { tp } from '../../lib/pages-i18n';
+
+export function getStaticPaths() {
+  return langPaths('/about/');
+}
+
+const lang = langOfPath(Astro.url.pathname);
 ---
 
-<Base title="貢獻" description="如何回報 Random Dice 2 wiki 的資料錯誤、參與資料維護與送出修改。">
+<Base title={tp(lang, 'about.title')} description={tp(lang, 'about.description')}>
   <article class="contributing">
-    <Content />
+    {lang === 'en' ? <ContentEn /> : <Content />}
   </article>
 </Base>
 

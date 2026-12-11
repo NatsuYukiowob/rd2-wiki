@@ -1,0 +1,72 @@
+---
+// 遊戲介紹的索引頁：卡片跟導覽列「遊戲介紹」下拉的項目一一對應、順序相同（2026-09-27 Yuki 裁決），
+// 每張補一句說明與條數——下拉選單塞不下這些。
+import Base from '../../../layouts/Base.astro';
+import { treeData as data } from '../../../lib/tree-data';
+import keywordsRaw from '../../../../data/keywords.json';
+import { buildGlossary, GROUPS, KEYWORDS_PATH } from '../../../lib/glossary-groups';
+import tacticsRaw from '../../../../data/tactics.json';
+import bossRaw from '../../../../data/boss.json';
+import riftShopRaw from '../../../../data/rift-shop.json';
+import relicsRaw from '../../../../data/relics.json';
+import seasonsRaw from '../../../../data/seasons.json';
+import eventsRaw from '../../../../data/events.json';
+import rewardsRaw from '../../../../data/rewards.json';
+import type { Boss, GlossaryRecord, Tactic, TreeData } from '../../../lib/types';
+import { DEFAULT_LANG, langOfPath, langPaths, localizedPath } from '../../../lib/i18n';
+import { tp } from '../../../lib/pages-i18n';
+
+export function getStaticPaths() {
+  return langPaths('/guide/');
+}
+
+const lang = langOfPath(Astro.url.pathname);
+// 譯文頁連到還沒有這個語言版本的頁面時，名稱後面加 `tp(lang, 'zhOnly')`（英文是 ` (in Chinese)`）。
+const zhOnly = (p: string) => (lang !== DEFAULT_LANG && localizedPath(lang, p) === p ? tp(lang, 'zhOnly') : '');
+
+const tree = data as unknown as TreeData;
+const keywords = keywordsRaw as Record<string, GlossaryRecord>;
+const index = buildGlossary(keywords, tree.nodes);
+
+// ⚠️ 不能寫 `index.byTerm.size`：那份表為了讓別名也查得到本尊，會把 2 個別名（播種、傳送）
+// 也指到同一筆詞條上，數出來是 64 而不是 62 條解釋。
+const termCount = new Set(index.byTerm.values()).size;
+
+// 條數當場算，不寫死在文案裡：這個 repo 記過「文件裡不要寫會隨改動漂移的數字」，
+// 而首頁 banner 就是為此說過謊一次。
+const tacticCount = (tacticsRaw as Tactic[]).length;
+const bossCount = (bossRaw as Boss[]).length;
+// 條數是繁中正本的數（譯文頁同一份資料，條數一樣）。
+const cards = [
+  { href: KEYWORDS_PATH, key: 'keywords', count: termCount, colors: GROUPS.map(g => g.color) },
+  { href: '/tactic/', key: 'tactic', count: tacticCount },
+  { href: '/boss/', key: 'boss', count: bossCount },
+  { href: '/rift-shop/', key: 'rift', count: riftShopRaw.length },
+  { href: '/relic/', key: 'relic', count: relicsRaw.length },
+  { href: '/season/', key: 'season', count: seasonsRaw.eras.length },
+  { href: '/events/', key: 'events', count: eventsRaw.length },
+  { href: '/rewards/', key: 'rewards', count: rewardsRaw.modes.length + (rewardsRaw.repeatable ? 1 : 0) },
+] as const;
+---
+
+<Base title={tp(lang, 'guide.title')} description={tp(lang, 'guide.description')}>
+  <section class="page">
+    <h1 class="page-head">{tp(lang, 'guide.title')}</h1>
+    <p class="lede">{tp(lang, 'guide.lede')}</p>
+
+    <div class="guide-cards is-content">
+      {cards.map(card => (
+        <a class="guide-card card" href={localizedPath(lang, card.href)}>
+          {'colors' in card && card.colors && (
+            <span class="guide-swatch" aria-hidden="true">
+              {card.colors.map(c => <span style={`background:${c}`}></span>)}
+            </span>
+          )}
+          <h2>{tp(lang, `guide.${card.key}Title`)}{zhOnly(card.href)}</h2>
+          <p>{tp(lang, `guide.${card.key}Intro`)}</p>
+          <p class="note">{tp(lang, `guide.${card.key}Count`, { n: card.count })}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
