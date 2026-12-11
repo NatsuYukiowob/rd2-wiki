@@ -212,6 +212,11 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
   `tests/lib/board-image.test.ts` 讀 `board.css` 釘住。分享圖（`board-export.ts`）用 `src/lib/board-image.ts` 的
   `iconRect()` 等比置中；`imgW`／`imgH` 刻意必填；`ratio` 預設 0.78 與 `.board-cell img { width: 78% }` 由測試比對。
 - `board.ts` 的 `diceMeta` 從 `#dice-picker` 的 `<img src>` 讀回，不維護第二份路徑。
+- **英文版 `/en/board/` 是同一支頁面檔**（`src/pages/[...lang]/board.astro`）。靜態字串在 `src/lib/pages-i18n.ts` 的 `board.*`（建置期專用），瀏覽器端組出來的句子、aria-label、播報、卡片標題在 `src/lib/board-i18n.ts`
+  （只准 board 的腳本與 lib import，腳本的 `lang` 讀 `<html lang>`）；頁面靜態標記裡跟執行期同一句的（空槽、空格的 aria-label、模式名稱）直接 `tb()`，不抄第二份。骰子名稱吃 `treeDataFor(lang)`
+  （選擇網格的名稱就是 `diceMeta` 的來源）。卡片的列名與單位由 `localizeStatParams()` 在建置期換好，放進 `shown`，**`label` 仍是繁中、是對局外加成列與 `dice-stats.json` 的 join key**，所以
+  `#board-stats`／`#board-offgame` 兩份隱藏資料合法地含漢字。局外加成的手寫說明樣板的譯文在 `data/locales/en/offgame-effects.json`（規則 35(i)，`namedEffects()` 第三個參數）；
+  繁中頁傳 `undefined`，HTML 不變。EN29（整頁無漢字，掃描排除那兩份資料）、EN30（卡片、「全滿」的明細、合作播報）、EN31（320／280 不橫捲）守。
 
 ## /tactic 與 /boss
 

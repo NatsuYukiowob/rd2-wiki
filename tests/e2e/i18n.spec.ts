@@ -86,7 +86,7 @@ test('EN5. 連結：有英文版的頁連 /en/，沒有的連繁中版；sitemap
   await page.goto('/en/tree/');
   await expect(page.locator('#site-nav a', { hasText: 'Dice Tree' })).toHaveAttribute('href', '/en/tree/');
   await expect(page.locator('#site-nav a', { hasText: 'Simulator' })).toHaveAttribute('href', '/en/sim/');
-  await expect(page.locator('#site-nav a', { hasText: 'Board' })).toHaveAttribute('href', '/board/');
+  await expect(page.locator('#site-nav a', { hasText: 'Board' })).toHaveAttribute('href', '/en/board/');
   await expect(page.locator('.mode-switch a[data-mode-switch]')).toHaveAttribute('href', '/en/sim/');
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
   expect(sitemap).not.toContain('/en/');
@@ -434,7 +434,7 @@ test('EN26. 英文首頁與總覽的入口：有英文版的連英文版，沒�
   await expect(page.locator('a.home-tree')).toHaveAttribute('href', '/en/tree/');
   await expect(page.locator('a.home-tree')).toHaveAttribute('aria-label', /^Prerequisite chain of [A-Za-z]/);
   const home = await page.locator('a.home-card').evaluateAll(as => as.map(a => [a.getAttribute('href'), a.querySelector('h2')!.textContent!.trim()]));
-  expect(home).toEqual([['/board/', 'Board (in Chinese)'], ['/en/sim/', 'Dice Tree Simulator'], ['/events/', 'Events (in Chinese)'], ['/en/guide/', 'Game Guide']]);
+  expect(home).toEqual([['/en/board/', 'Board'], ['/en/sim/', 'Dice Tree Simulator'], ['/events/', 'Events (in Chinese)'], ['/en/guide/', 'Game Guide']]);
   await page.goto('/en/guide/');
   const cards = await page.locator('a.guide-card').evaluateAll(as => as.map(a => [a.getAttribute('href'), a.querySelector('h2')!.textContent!.trim()]));
   expect(cards.filter(([, t]) => t!.endsWith('(in Chinese)'))).toEqual([['/events/', 'Events (in Chinese)']]);
@@ -463,6 +463,98 @@ test('EN28. 英文首頁、總覽、貢獻頁在 320／280 寬不橫捲', async 
       await page.goto(path);
       const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
       expect(sw, `${path} @${width}`).toBeLessThanOrEqual(iw!);
+    }
+  }
+});
+
+// --- /en/board/ -------------------------------------------------------------
+
+const BOARD_EN = '/en/board/';
+/** 建置期塞進頁面的兩份隱藏資料：`label` 是繁中 join key（對 dice-stats.json 的列名），合法地含漢字。 */
+const BOARD_PAYLOADS = '#board-stats, #board-offgame';
+// 3003（Hex Bullet 系）在 data/offgame-effects.json 的 3203 有手寫樣板（規則 35(i)），「全滿」時明細會印出來。
+const BOARD_DIE = '3003';
+
+/** 整頁文字（排除兩份隱藏資料）加上 title 屬性與 img alt，allText 沒讀這兩樣。 */
+async function boardHan(page: Page): Promise<string | undefined> {
+  const text = await allText(page, BOARD_PAYLOADS);
+  const attrs = await page.evaluate(() => [...document.querySelectorAll('[title], img[alt]')]
+    .map(e => `${e.getAttribute('title') ?? ''} ${e.getAttribute('alt') ?? ''}`).join(' '));
+  return `${text} ${attrs}`.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0];
+}
+
+test('EN29. /en/board/：lang、noindex；整頁（含 aria-label、title、alt、收起的選擇網格）沒有漢字；導覽與入口連英文版', async ({ page }) => {
+  await page.goto(BOARD_EN);
+  await expect(page).toHaveTitle('Random Dice 2 wiki | Board');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  expect(await boardHan(page)).toBeUndefined();
+  // 掃描真的讀到了東西：選擇網格 46 顆、名稱是英文。
+  await expect(page.locator('#dice-picker .picker-dice')).toHaveCount(46);
+  await expect(page.locator(`.picker-dice[data-dice-id="${BOARD_DIE}"] span`)).toHaveText(/^[A-Za-z]/);
+  await expect(page.locator('#site-nav a', { hasText: 'Board' })).toHaveAttribute('href', BOARD_EN);
+  await expect(page.locator('#offgame-nosave a')).toHaveAttribute('href', '/en/sim/');
+  // 繁中頁不受影響。
+  await page.goto('/board');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hant');
+  await expect(page.locator('h1')).toHaveText('骰盤');
+});
+
+test('EN30. /en/board/ 互動：數值卡片、局外加成明細、合作模式播報都沒有漢字', async ({ page }) => {
+  await page.goto(BOARD_EN);
+  await page.locator('#deck-row .deck-dice[data-slot="0"]').click();
+  await page.locator(`.picker-dice[data-dice-id="${BOARD_DIE}"]`).click();
+  for (let i = 1; i < 7; i++) await page.locator('#deck-row .pips-inc[data-slot="0"]').click();
+  const src = await page.locator('#deck-row .deck-dice[data-slot="0"]').boundingBox();
+  const dst = await page.locator('#board-grid .board-cell[data-index="6"]').boundingBox();
+  await page.mouse.move(src!.x + src!.width / 2, src!.y + src!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(dst!.x + dst!.width / 2, dst!.y + dst!.height / 2, { steps: 12 });
+  await page.mouse.up();
+  await page.locator('#board-grid .board-cell[data-index="6"]').click();
+
+  const card = page.locator('#dice-card');
+  await expect(card).toBeVisible();
+  const cardText = async () => ({
+    title: await card.locator('.dice-card-title').innerText(),
+    rows: await card.locator('dt, dd').allInnerTexts(),
+    note: await card.locator('.dice-card-note').innerText(),
+  });
+  let c = await cardText();
+  expect(c.title).toMatch(/^[A-Za-z].* · 7 dots · Power-Up Lv\.1$/);
+  expect(c.rows).toContain('Attack Power');
+  expect(c.rows.length).toBeGreaterThan(2);
+  expect(JSON.stringify(c).match(HAN)).toBeNull();
+  expect(c.note).toBe('Dice Tree bonuses (runes, passives) not included');
+
+  await page.locator('#offgame-mode button[data-mode="max"]').click();
+  await expect(page.locator('#offgame-mode button[data-mode="max"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#board-live')).toHaveText('Out-of-match bonuses: All maxed');
+  c = await cardText();
+  expect(JSON.stringify(c).match(HAN)).toBeNull();
+  expect(c.note).toBe('Out-of-match bonuses: everything maxed');
+  const detail = page.locator('#dice-detail');
+  await expect(detail.locator('.detail-offgame li').first()).toBeVisible();
+  // 手寫樣板那一條（3203）：英文樣板的句子出現在「局外」或「機制」清單。
+  await expect(detail.locator('.detail-offgame li, .detail-mechanic li').filter({ hasText: /additional/ })).not.toHaveCount(0);
+  expect((await detail.innerText()).match(HAN)).toBeNull();
+  expect(await boardHan(page)).toBeUndefined();
+
+  await page.locator('#board-coop-mode button[data-coop="on"]').click();
+  await expect(page.locator('#board-live')).toHaveText('Switched to Co-op; teammate board added');
+  await expect(page.locator('#partner-grid')).toBeVisible();
+  expect(await boardHan(page)).toBeUndefined();
+});
+
+test('EN31. 英文骰盤頁在 320／280 寬不橫捲（對戰與合作模式）', async ({ page }) => {
+  for (const width of [320, 280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(BOARD_EN);
+    for (const coop of [false, true]) {
+      if (coop) await page.locator('#board-coop-mode button[data-coop="on"]').click();
+      const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      expect(sw, `${coop ? 'coop' : 'pvp'} @${width}`).toBeLessThanOrEqual(iw!);
     }
   }
 });
