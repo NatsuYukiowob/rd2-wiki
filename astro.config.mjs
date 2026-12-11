@@ -4,7 +4,25 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import devEditor from './tools/dev-editor/integration.ts';
-import { isUnlaunchedPath } from './src/lib/i18n.ts';
+import { renameSync, rmdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { isUnlaunchedPath, langPaths } from './src/lib/i18n.ts';
+
+// 譯文版 404：Astro 只把根目錄的 404 當特例（產出 `404.html`），`src/pages/[...lang]/404.astro` 的譯文版產出的是
+// `en/404/index.html`。Cloudflare Pages 對未知路徑找的是最近一層目錄的 `404.html`，所以建置後搬過去。
+const lang404 = {
+  name: 'lang-404',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      for (const { params } of langPaths('/404/')) {
+        if (!params.lang) continue;
+        const base = fileURLToPath(new URL(`${params.lang}/`, dir));
+        renameSync(`${base}404/index.html`, `${base}404.html`);
+        rmdirSync(`${base}404`);
+      }
+    },
+  },
+};
 
 export default defineConfig({
   // `site` 同時餵三個地方：sitemap 裡的 <loc>、Base.astro 的 canonical 與 og:url。
@@ -24,5 +42,5 @@ export default defineConfig({
   // 以為「排除 404」是我們設定的功勞。`tests/e2e/seo.spec.ts` 的 SEO-2 仍然斷言 sitemap
   // 不含 404——那條守的是上游哪天改掉這個預設。
   // devEditor 只在 `astro dev` 生效（本機文字編輯器，見 CLAUDE.md），build 時是空操作。
-  integrations: [sitemap({ filter: page => !isUnlaunchedPath(new URL(page).pathname) }), devEditor()],
+  integrations: [sitemap({ filter: page => !isUnlaunchedPath(new URL(page).pathname) }), devEditor(), lang404],
 });

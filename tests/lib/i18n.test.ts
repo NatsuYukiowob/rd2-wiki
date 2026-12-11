@@ -18,7 +18,9 @@ describe('i18n', () => {
     expect(localizedPath('en', '/tree/?node=1001')).toBe('/en/tree/?node=1001');
     expect(localizedPath('en', '/sim/')).toBe('/en/sim/');
     expect(localizedPath('en', '/board/')).toBe('/board/');
-    expect(localizedPath('en', '/')).toBe('/');
+    expect(localizedPath('en', '/')).toBe('/en/');
+    expect(localizedPath('en', '/about/')).toBe('/en/about/');
+    expect(localizedPath('en', '/events/')).toBe('/events/');
     expect(localizedPath('zh-Hant', '/tree/')).toBe('/tree/');
   });
 

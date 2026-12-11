@@ -409,3 +409,60 @@ test('EN24. 英文獎勵頁在 320／280 寬不橫捲（每個分類都看）', 
     }
   }
 });
+
+const PROSE_EN = [['/en/', 'Home'], ['/en/guide/', 'Overview'], ['/en/about/', 'Contribute']] as const;
+
+test('EN25. /en/、/en/guide/、/en/about/：lang、noindex；整頁（含 aria-label）沒有漢字；首頁不嵌入繁中更新日誌', async ({ page }) => {
+  for (const [path, title] of PROSE_EN) {
+    await page.goto(path);
+    await expect(page, path).toHaveTitle(`Random Dice 2 wiki | ${title}`);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    const text = await allText(page);
+    expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0], path).toBeUndefined();
+  }
+  await page.goto('/en/');
+  await expect(page.locator('.log-entry')).toHaveCount(0);
+  await expect(page.locator('.home-changelog a[href="/"]')).toHaveText('Update log (in Traditional Chinese)');
+  await expect(page.locator('#site-nav a.brand')).toHaveAttribute('href', '/en/');
+});
+
+test('EN26. 英文首頁與總覽的入口：有英文版的連英文版，沒有的連繁中版並標 (in Chinese)；繁中頁不標', async ({ page }) => {
+  await page.goto('/en/');
+  await expect(page.locator('.home-cta a.btn-pri')).toHaveAttribute('href', '/en/tree/');
+  await expect(page.locator('a.home-tree')).toHaveAttribute('href', '/en/tree/');
+  await expect(page.locator('a.home-tree')).toHaveAttribute('aria-label', /^Prerequisite chain of [A-Za-z]/);
+  const home = await page.locator('a.home-card').evaluateAll(as => as.map(a => [a.getAttribute('href'), a.querySelector('h2')!.textContent!.trim()]));
+  expect(home).toEqual([['/board/', 'Board (in Chinese)'], ['/en/sim/', 'Dice Tree Simulator'], ['/events/', 'Events (in Chinese)'], ['/en/guide/', 'Game Guide']]);
+  await page.goto('/en/guide/');
+  const cards = await page.locator('a.guide-card').evaluateAll(as => as.map(a => [a.getAttribute('href'), a.querySelector('h2')!.textContent!.trim()]));
+  expect(cards.filter(([, t]) => t!.endsWith('(in Chinese)'))).toEqual([['/events/', 'Events (in Chinese)']]);
+  for (const [href] of cards.filter(([h]) => h !== '/events/')) expect(href).toMatch(/^\/en\//);
+  await expect(page.locator('a.guide-card .note').first()).toHaveText(/^Terms: \d+$/);
+  for (const path of ['/', '/guide']) {
+    await page.goto(path);
+    await expect(page.locator('main')).not.toContainText('(in Chinese)');
+  }
+});
+
+test('EN27. 英文 404 落在 dist/en/404.html（Cloudflare Pages 找最近一層目錄的 404.html），連結指向英文版', async () => {
+  // `serve dist` 對未知路徑只回根目錄的 404，這裡驗產物本身；正式站的行為要部署後 curl 驗。
+  const html = readFileSync('dist/en/404.html', 'utf8');
+  expect(html).toContain('<html lang="en"');
+  expect(html).toContain('<meta name="robots" content="noindex">');
+  expect(html).toContain('href="/en/tree/"');
+  const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+  expect(body.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0]).toBeUndefined();
+});
+
+test('EN28. 英文首頁、總覽、貢獻頁在 320／280 寬不橫捲', async ({ page }) => {
+  for (const width of [320, 280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const [path] of PROSE_EN) {
+      await page.goto(path);
+      const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      expect(sw, `${path} @${width}`).toBeLessThanOrEqual(iw!);
+    }
+  }
+});

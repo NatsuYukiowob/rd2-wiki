@@ -1,0 +1,34 @@
+---
+// 404 頁。
+//
+// ⚠️ 為什麼是 `src/pages/404.astro` 而不是 `public/404.html`：兩者的產物同樣是
+// `dist/404.html`，Cloudflare Pages 一樣會拿它來回未知路徑，但走 Astro 這條路才吃得到
+// Base.astro 的導覽列、頁尾與全站樣式。寫成 public/ 底下的靜態 HTML 就得複製一份樣式，
+// 那份副本沒有任何東西守著，改版面時一定會漂移。
+//
+// 它解掉的是 soft 404：在這個檔案存在之前，未知路徑回的是 HTTP 200 ＋ 首頁內容，
+// 於是無限多個不存在的網址都被判成首頁的重複內容，`/robots.txt` 與 `/sitemap.xml`
+// 也因此「看起來存在」（見 tests/e2e/seo.spec.ts 的說明）。
+//
+// 譯文版：Cloudflare Pages 對未知路徑回「最近一層目錄的 404.html」，所以英文版要落在 `dist/en/404.html`。
+// Astro 只把根目錄的 404 當特例，`[...lang]` 產出的是 `en/404/index.html`，由 `astro.config.mjs` 的
+// `lang404` 在建置後搬到 `en/404.html`。
+import Base from '../../layouts/Base.astro';
+import { langOfPath, langPaths, localizedPath } from '../../lib/i18n';
+import { tp } from '../../lib/pages-i18n';
+
+export function getStaticPaths() {
+  return langPaths('/404/');
+}
+
+const lang = langOfPath(Astro.url.pathname);
+---
+
+<Base title={tp(lang, '404.title')} noIndex>
+  <section class="page">
+    <h1 class="page-head">{tp(lang, '404.heading')}</h1>
+    <p class="lede">{tp(lang, '404.lede')}</p>
+    <p><a href={localizedPath(lang, '/tree/')}>{tp(lang, '404.tree')}</a></p>
+    <p><a href={localizedPath(lang, '/')}>{tp(lang, '404.home')}</a></p>
+  </section>
+</Base>
