@@ -461,8 +461,8 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 ### SEO
 
 - `public/robots.txt` 的 `Sitemap:` 是絕對網址，換網域跟 `site` 一起改。
-- `@astrojs/sitemap` 的 `filter` **只排除還沒上線的語言頁**（`isUnlaunchedPath()`，見〈多語言〉），不要拿它排除 404（套件預設就排除，`astro.config.mjs` 註解）；`tests/e2e/seo.spec.ts` 的 `PAGES` 完全相等比對 `<loc>`，增刪頁面要同步改。
-- 404 頁是 `src/pages/[...lang]/404.astro`，**不是 `public/404.html`**；譯文版由 `astro.config.mjs` 的 `lang404` 在建置後搬到 `<語言>/404.html`（Cloudflare Pages 找最近一層目錄的 404.html，Astro 只把根目錄的 404 當特例，EN27 守產物）。`<title>` 格式 `Random Dice 2 wiki | 分頁名`（半形 `|`，R 守）；
+- `@astrojs/sitemap` 的 `filter` 排除還沒上線的語言頁（`isUnlaunchedPath()`，見〈多語言〉）與譯文版 404；根目錄的 404 不要拿它排除（套件預設就排除，`astro.config.mjs` 註解）；`tests/e2e/seo.spec.ts` 的 `PAGES` 完全相等比對 `<loc>`，增刪頁面要同步改。
+- 404 頁是 `src/pages/404.astro`（繁中，**不要併進 `[...lang]/`**：`astro dev` 只認根目錄的 `/404`），**不是 `public/404.html`**；內容在 `src/components/NotFound.astro`。譯文版 `src/pages/[...lang]/404.astro`（`translatedLangPaths()`，不列進 `LOCALIZED_PAGES`）由 `astro.config.mjs` 的 `lang404` 在建置後搬到 `<語言>/404.html`（Cloudflare Pages 找最近一層目錄的 404.html，EN27 守產物）。`<title>` 格式 `Random Dice 2 wiki | 分頁名`（半形 `|`，R 守）；
   `noIndex` 只給 404（省略 canonical＋`noindex`）。
 - `seo.spec.ts` 的「未知路徑回 404」本機是假綠；部署後驗：`curl -o /dev/null -w '%{http_code}\n' https://rd2wiki.org/no-such-page` 要 404。
 

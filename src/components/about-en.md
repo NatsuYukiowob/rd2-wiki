@@ -18,7 +18,7 @@ The English version is a work in progress; progress and discussion are in
 - **Game text** (node names, descriptions, keywords, tactics, monsters, artifacts, rewards) is generated from the
   official language columns of the game client, so it always matches what the game shows. Please do not edit
   `data/locales/` by hand; if a translated name looks wrong, open an issue with a screenshot instead.
-- **Site text** (menus, buttons, explanations) lives in the `src/lib/*-i18n.ts` files. Pull requests are welcome;
+- **Site text** (menus, buttons, explanations) lives in `src/lib/i18n.ts` and the `src/lib/*-i18n.ts` files. Pull requests are welcome;
   missing strings fall back to Traditional Chinese, so partial translations are fine.
 - **A new language**: the game client also has Korean, Japanese, German, French, Russian, Portuguese and Spanish.
   Please open an issue first, so the game text can be generated before you translate the site text.

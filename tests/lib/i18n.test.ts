@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DICT, isUnlaunchedPath, langOfPath, langPaths, localizedPath, pathWithoutLang, t, type UiKey } from '../../src/lib/i18n';
+import { DICT, isUnlaunchedPath, langOfPath, langPaths, localizedPath, pathWithoutLang, t, translatedLangPaths, type UiKey } from '../../src/lib/i18n';
 
 const vars = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
 
@@ -13,6 +13,9 @@ describe('i18n', () => {
     expect(pathWithoutLang('/tree/')).toBe('/tree/');
   });
 
+  it('translatedLangPaths：每個譯文語言一條，不含繁中', () => {
+    expect(translatedLangPaths()).toEqual([{ params: { lang: 'en' } }]);
+  });
   it('有譯文版的頁才加前綴，沒有的連繁中版', () => {
     expect(localizedPath('en', '/tree/')).toBe('/en/tree/');
     expect(localizedPath('en', '/tree/?node=1001')).toBe('/en/tree/?node=1001');
@@ -21,6 +24,8 @@ describe('i18n', () => {
     expect(localizedPath('en', '/')).toBe('/en/');
     expect(localizedPath('en', '/about/')).toBe('/en/about/');
     expect(localizedPath('en', '/events/')).toBe('/events/');
+    // 譯文版 404 建置後被搬成 /en/404.html，/en/404/ 不存在，不准連過去。
+    expect(localizedPath('en', '/404/')).toBe('/404/');
     expect(localizedPath('zh-Hant', '/tree/')).toBe('/tree/');
   });
 

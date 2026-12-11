@@ -21,7 +21,7 @@ export function getStaticPaths() {
 }
 
 const lang = langOfPath(Astro.url.pathname);
-// 譯文頁連到還沒有這個語言版本的頁面時，名稱後面標「（繁中）」。
+// 譯文頁連到還沒有這個語言版本的頁面時，名稱後面加 `tp(lang, 'zhOnly')`（英文是 ` (in Chinese)`）。
 const zhOnly = (p: string) => (lang !== DEFAULT_LANG && localizedPath(lang, p) === p ? tp(lang, 'zhOnly') : '');
 
 const tree = data as unknown as TreeData;
