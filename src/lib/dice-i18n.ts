@@ -94,6 +94,7 @@ const NUM = String.raw`[-+]?\d[\d,]*(?:\.\d+)?%?`;
 const UNITS: Record<string, Record<Exclude<Lang, 'zh-Hant'>, string>> = {
   '': { en: '' },
   's': { en: 's' },
+  '%': { en: '%' },
   ' SP': { en: ' SP' },
   ' 秒/次': { en: ' s/hit' },
   ' 傷害/層': { en: ' DMG/stack' },
