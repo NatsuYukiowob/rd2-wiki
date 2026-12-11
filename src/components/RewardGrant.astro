@@ -1,14 +1,16 @@
 ---
+import type { Lang } from '../lib/i18n';
 import { rewardDisplay, rewardAmountVisible } from '../lib/reward-display';
 import type { RewardGrant } from '../lib/types';
 
 interface Props {
   reward: RewardGrant;
   amount?: number;
+  lang?: Lang;
 }
 
-const { reward, amount } = Astro.props;
-const display = rewardDisplay(reward);
+const { reward, amount, lang = 'zh-Hant' } = Astro.props;
+const display = rewardDisplay(reward, lang);
 const formatted = amount === undefined ? '' : amount.toLocaleString('en-US');
 ---
 

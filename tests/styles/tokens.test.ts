@@ -251,7 +251,7 @@ describe('import 順序＝層疊順序', () => {
       { file: 'src/pages/[...lang]/sim.astro', css: ['canvas.css'] },
       { file: 'src/pages/[...lang]/dice.astro', css: ['dice.css'] },
       { file: 'src/pages/board.astro', css: ['board.css'] },
-      { file: 'src/pages/rewards.astro', css: ['rewards.css'] },
+      { file: 'src/pages/[...lang]/rewards.astro', css: ['rewards.css'] },
     ];
     for (const { file, css } of pages) {
       // Windows checkout 可能是 CRLF；只用 split('\n') 會讓每行尾端留著 `\r`，下面的整行
@@ -451,7 +451,7 @@ describe('進場動畫已整套拿掉', () => {
   });
   it('模板不再寫 --i', () => {
     for (const f of ['src/pages/index.astro', 'src/pages/guide/index.astro', 'src/pages/events/index.astro',
-      'src/pages/rewards.astro', 'src/pages/[...lang]/dice.astro', 'src/components/DiceCard.astro']) {
+      'src/pages/[...lang]/rewards.astro', 'src/pages/[...lang]/dice.astro', 'src/components/DiceCard.astro']) {
       expect(read(f), `${f} 還在寫 --i`).not.toMatch(/--i\s*:/);
     }
   });

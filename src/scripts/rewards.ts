@@ -14,7 +14,8 @@ if (root) {
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.rewardModeOption === modeId)));
     panels.forEach(panel => { panel.hidden = panel.dataset.rewardModePanel !== modeId; });
     if (select) select.value = modeId;
-    if (announce && status) status.textContent = `已切換至${names.get(modeId)}。`;
+    // 譯文頁的句子由頁面的 data-switched 帶（建置期字典不進瀏覽器）；繁中頁沒有這個屬性。
+    if (announce && status) status.textContent = (root!.dataset.switched ?? '已切換至{name}。').replace('{name}', names.get(modeId) ?? '');
   }
 
   buttons.forEach(button => button.addEventListener('click', () => setMode(button.dataset.rewardModeOption ?? '')));

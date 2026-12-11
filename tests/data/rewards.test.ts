@@ -75,13 +75,16 @@ describe('data/rewards.json 正式里程碑', () => {
     expect(allRewards.every(reward => Number.isInteger(reward.amount) && reward.amount > 0)).toBe(true);
   });
 
-  it('系屬頭像改用已確認角色名稱，所有外觀都有排序子類型', () => {
+  it('外觀用遊戲內的名稱（客戶端 Profile*Table），所有外觀都有排序子類型', () => {
     const cosmetics = allRewards.filter((reward): reward is RewardCollectibleGrant => reward.type === 'cosmetic');
     expect(cosmetics.every(reward => reward.subtype)).toBe(true);
-    const labels = cosmetics.map(reward => reward.label);
-    for (const label of ['青兒頭像', '迪奇頭像', '里克頭像', '艾科頭像']) expect(labels).toContain(label);
-    expect(labels.some(label => /(?:工程|入侵|自然|魔法|渾沌)系頭像/.test(label))).toBe(false);
-    // 此版正式里程碑沒有渾沌頭像，不新增未存在的 reward。
+    const labelOf = (itemId: string) => cosmetics.find(reward => reward.itemId === itemId)?.label;
+    // 工作簿的自取名（「simple 橫幅」、以系別角色命名的頭像）不上站：Profile_Invader 遊戲內叫「伊安」。
+    expect(labelOf('RAW:Profile_Invader')).toBe('伊安');
+    expect(labelOf('RAW:Profile_Banner_simple')).toBe('新手橫幅');
+    expect(labelOf('RAW:rd2_ui_profile_rank_border_gold')).toBe('黃金邊框');
+    expect(cosmetics.some(reward => /橫幅$/.test(reward.label) && /[A-Za-z]/.test(reward.label))).toBe(false);
+    expect(cosmetics.some(reward => /系頭像/.test(reward.label))).toBe(false);
     expect(cosmetics.find(reward => reward.itemId === 'UNIQUE:Dice_Predator3_skin1'))
       .toMatchObject({ label: '吞噬骰子－鯊魚造型', subtype: 'dice-skin', assetStatus: 'ready', icon: '/rewards/cosmetic/Dice_Predator3_skin1.png' });
     expect(cosmetics.some(reward => reward.label === 'Predator3 skin1')).toBe(false);

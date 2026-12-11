@@ -139,7 +139,7 @@
               "type": "cosmetic",
               "subtype": "banner",
               "itemId": "RAW:Profile_Banner_simple",
-              "label": "simple 橫幅",
+              "label": "新手橫幅",
               "icon": "/rewards/cosmetic/Profile_Banner_simple.png",
               "assetStatus": "ready",
               "amount": 1
@@ -328,7 +328,7 @@
               "type": "cosmetic",
               "subtype": "banner",
               "itemId": "RAW:Profile_Banner_spark",
-              "label": "spark 橫幅",
+              "label": "高手橫幅",
               "icon": "/rewards/cosmetic/Profile_Banner_spark.png",
               "assetStatus": "ready",
               "amount": 1
@@ -467,7 +467,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:Profile_nature",
-              "label": "青兒頭像",
+              "label": "青兒",
               "icon": "/rewards/cosmetic/Profile_nature.png",
               "assetStatus": "ready",
               "amount": 1
@@ -476,7 +476,7 @@
               "type": "cosmetic",
               "subtype": "banner",
               "itemId": "RAW:Profile_Banner_green",
-              "label": "green 橫幅",
+              "label": "綠色橫幅",
               "icon": "/rewards/cosmetic/Profile_Banner_green.png",
               "assetStatus": "ready",
               "amount": 1
@@ -602,7 +602,7 @@
             },
             {
               "type": "emote",
-              "itemId": "source:模式獎勵系統:44:13",
+              "itemId": "emote:STOP",
               "label": "STOP 表情",
               "assetStatus": "ready",
               "icon": "/rewards/emote/STOP.png",
@@ -786,7 +786,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:Profile_engineering",
-              "label": "里克頭像",
+              "label": "里克",
               "icon": "/rewards/cosmetic/Profile_engineering.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1122,7 +1122,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:Profile_Invader",
-              "label": "迪奇頭像",
+              "label": "伊安",
               "icon": "/rewards/cosmetic/Profile_Invader.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1282,7 +1282,7 @@
             },
             {
               "type": "emote",
-              "itemId": "source:模式獎勵系統:78:15",
+              "itemId": "emote:NO_SIGN",
               "label": "NO_SIGN 表情",
               "assetStatus": "ready",
               "icon": "/rewards/emote/NO_SIGN.png",
@@ -1472,7 +1472,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:Profile_Magic",
-              "label": "艾科頭像",
+              "label": "艾科",
               "icon": "/rewards/cosmetic/Profile_Magic.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1481,7 +1481,7 @@
               "type": "cosmetic",
               "subtype": "banner",
               "itemId": "RAW:Profile_Banner_Hard_Clear",
-              "label": "Hard Clear 橫幅",
+              "label": "大師橫幅",
               "icon": "/rewards/cosmetic/Profile_Banner_Hard_Clear.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1556,7 +1556,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:rd2_ui_profile_rank_base_bronze",
-              "label": "銅牌頭像",
+              "label": "競技場青銅圖示",
               "icon": "/rewards/cosmetic/rd2_ui_profile_rank_base_bronze.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1576,7 +1576,7 @@
               "type": "cosmetic",
               "subtype": "frame",
               "itemId": "RAW:rd2_ui_profile_rank_border_bronze",
-              "label": "銅牌框飾",
+              "label": "青銅邊框",
               "icon": "/rewards/cosmetic/rd2_ui_profile_rank_border_bronze.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1634,7 +1634,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:rd2_ui_profile_rank_base_silver",
-              "label": "銀牌頭像",
+              "label": "競技場白銀圖示",
               "icon": "/rewards/cosmetic/rd2_ui_profile_rank_base_silver.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1654,7 +1654,7 @@
               "type": "cosmetic",
               "subtype": "frame",
               "itemId": "RAW:rd2_ui_profile_rank_border_silver",
-              "label": "銀牌框飾",
+              "label": "白銀邊框",
               "icon": "/rewards/cosmetic/rd2_ui_profile_rank_border_silver.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1712,7 +1712,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:rd2_ui_profile_rank_base_gold",
-              "label": "金牌頭像",
+              "label": "競技場黃金圖示",
               "icon": "/rewards/cosmetic/rd2_ui_profile_rank_base_gold.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1732,7 +1732,7 @@
               "type": "cosmetic",
               "subtype": "frame",
               "itemId": "RAW:rd2_ui_profile_rank_border_gold",
-              "label": "金牌框飾",
+              "label": "黃金邊框",
               "icon": "/rewards/cosmetic/rd2_ui_profile_rank_border_gold.png",
               "assetStatus": "ready",
               "amount": 1
@@ -1779,7 +1779,7 @@
               "type": "cosmetic",
               "subtype": "avatar",
               "itemId": "RAW:profile_arena",
-              "label": "競技場頭像",
+              "label": "競技場霸王",
               "icon": "/rewards/cosmetic/profile_arena.png",
               "assetStatus": "ready",
               "amount": 1
@@ -2909,7 +2909,7 @@
       "name": "成就",
       "groups": [
         {
-          "id": "召喚骰子",
+          "id": "DiceSpawn",
           "name": "召喚骰子",
           "stages": [
             {
@@ -3131,7 +3131,7 @@
           ]
         },
         {
-          "id": "合成骰子",
+          "id": "DiceMerge",
           "name": "合成骰子",
           "stages": [
             {
@@ -3353,7 +3353,7 @@
           ]
         },
         {
-          "id": "強化骰子",
+          "id": "DiceUpgrade",
           "name": "強化骰子",
           "stages": [
             {
@@ -3719,7 +3719,7 @@
           ]
         },
         {
-          "id": "狩獵SP魔像",
+          "id": "KillMonsterHunt",
           "name": "狩獵SP魔像",
           "stages": [
             {
@@ -3965,7 +3965,7 @@
           ]
         },
         {
-          "id": "參加競技場",
+          "id": "ArenaMatch",
           "name": "參加競技場",
           "stages": [
             {
@@ -4043,7 +4043,7 @@
           ]
         },
         {
-          "id": "體驗戰術效果",
+          "id": "TacticsShow",
           "name": "體驗戰術效果",
           "stages": [
             {
@@ -4169,7 +4169,7 @@
           ]
         },
         {
-          "id": "達成【一般】難度合作擊殺怪物數",
+          "id": "CoopKillCountHigh",
           "name": "達成【一般】難度合作擊殺怪物數",
           "stages": [
             {
@@ -4271,7 +4271,7 @@
           ]
         },
         {
-          "id": "達成競技場3連勝",
+          "id": "ArenaWinStreak3",
           "name": "達成競技場3連勝",
           "stages": [
             {
@@ -4289,7 +4289,7 @@
           ]
         },
         {
-          "id": "達成競技場4連勝",
+          "id": "ArenaWinStreak4",
           "name": "達成競技場4連勝",
           "stages": [
             {
@@ -4307,7 +4307,7 @@
           ]
         },
         {
-          "id": "達成競技場5連勝",
+          "id": "ArenaWinStreak5",
           "name": "達成競技場5連勝",
           "stages": [
             {
@@ -4325,7 +4325,7 @@
           ]
         },
         {
-          "id": "擊殺首領",
+          "id": "KillMonsterBoss",
           "name": "擊殺首領",
           "stages": [
             {
@@ -4451,7 +4451,7 @@
           ]
         },
         {
-          "id": "擊殺蛇王首領",
+          "id": "KillMonsterSnake",
           "name": "擊殺蛇王首領",
           "stages": [
             {
@@ -4517,7 +4517,7 @@
           ]
         },
         {
-          "id": "擊殺騎士首領",
+          "id": "KillMonsterRoyal",
           "name": "擊殺騎士首領",
           "stages": [
             {
@@ -4583,7 +4583,7 @@
           ]
         },
         {
-          "id": "擊殺軟泥怪首領",
+          "id": "KillMonsterBubble",
           "name": "擊殺軟泥怪首領",
           "stages": [
             {
@@ -4649,7 +4649,7 @@
           ]
         },
         {
-          "id": "擊殺極速狂影首領",
+          "id": "KillMonsterQuick",
           "name": "擊殺極速狂影首領",
           "stages": [
             {
@@ -4715,7 +4715,7 @@
           ]
         },
         {
-          "id": "擊殺熵魔首領",
+          "id": "KillMonsterRecovery",
           "name": "擊殺熵魔首領",
           "stages": [
             {
@@ -4781,7 +4781,7 @@
           ]
         },
         {
-          "id": "擊殺掠奪者首領",
+          "id": "KillMonsterThief",
           "name": "擊殺掠奪者首領",
           "stages": [
             {
@@ -4847,7 +4847,7 @@
           ]
         },
         {
-          "id": "擊殺熔岩巨獸首領",
+          "id": "KillMonsterAssassin",
           "name": "擊殺熔岩巨獸首領",
           "stages": [
             {
@@ -4913,7 +4913,7 @@
           ]
         },
         {
-          "id": "擊殺時空魔靈首領",
+          "id": "KillMonsterHacking",
           "name": "擊殺時空魔靈首領",
           "stages": [
             {
@@ -4979,7 +4979,7 @@
           ]
         },
         {
-          "id": "擊殺史萊姆首領",
+          "id": "KillMonsterSlime",
           "name": "擊殺史萊姆首領",
           "stages": [
             {
@@ -5045,7 +5045,7 @@
           ]
         },
         {
-          "id": "擊殺小丑首領",
+          "id": "KillMonsterJoker",
           "name": "擊殺小丑首領",
           "stages": [
             {
@@ -5111,7 +5111,7 @@
           ]
         },
         {
-          "id": "於任意模式擊殺怪物",
+          "id": "KillMonster",
           "name": "於任意模式擊殺怪物",
           "stages": [
             {
@@ -5249,7 +5249,7 @@
           ]
         },
         {
-          "id": "達成【困難】難度合作擊殺怪物數",
+          "id": "CoopKillCountHigh_Hard",
           "name": "達成【困難】難度合作擊殺怪物數",
           "stages": [
             {
@@ -5447,7 +5447,7 @@
           ]
         },
         {
-          "id": "累積獲得討伐硬幣",
+          "id": "TacticsCoinAccum",
           "name": "累積獲得討伐硬幣",
           "stages": [
             {
@@ -5525,7 +5525,7 @@
           ]
         },
         {
-          "id": "累積購買裂縫效果",
+          "id": "TacticsBuyAccum",
           "name": "累積購買裂縫效果",
           "stages": [
             {
@@ -5591,7 +5591,7 @@
           ]
         },
         {
-          "id": "累積購買一般階級裂縫效果",
+          "id": "TacticsNormalBuyAccum",
           "name": "累積購買一般階級裂縫效果",
           "stages": [
             {
@@ -5657,7 +5657,7 @@
           ]
         },
         {
-          "id": "累積購買稀有階級裂縫效果",
+          "id": "TacticsRairBuyAccum",
           "name": "累積購買稀有階級裂縫效果",
           "stages": [
             {
@@ -5723,7 +5723,7 @@
           ]
         },
         {
-          "id": "累積購買傳說階級裂縫效果",
+          "id": "TacticsLegendBuyAccum",
           "name": "累積購買傳說階級裂縫效果",
           "stages": [
             {
@@ -5789,7 +5789,7 @@
           ]
         },
         {
-          "id": "累積持有超越骰子",
+          "id": "MythicDiceCount",
           "name": "累積持有超越骰子",
           "stages": [
             {
@@ -5807,7 +5807,7 @@
           ]
         },
         {
-          "id": "超越骰子特性節點排位總和",
+          "id": "MythicNodeRankSum",
           "name": "超越骰子特性節點排位總和",
           "stages": [
             {
@@ -5837,7 +5837,7 @@
           ]
         },
         {
-          "id": "擊殺皇家騎士",
+          "id": "KillMonsterRoyal_Hard",
           "name": "擊殺皇家騎士",
           "stages": [
             {
@@ -5903,7 +5903,7 @@
           ]
         },
         {
-          "id": "擊殺國王史萊姆",
+          "id": "KillMonsterSlime_Hard",
           "name": "擊殺國王史萊姆",
           "stages": [
             {
@@ -5969,7 +5969,7 @@
           ]
         },
         {
-          "id": "擊殺深層軟泥怪",
+          "id": "KillMonsterBubble_Hard",
           "name": "擊殺深層軟泥怪",
           "stages": [
             {
@@ -6035,7 +6035,7 @@
           ]
         },
         {
-          "id": "擊殺女王蛇",
+          "id": "KillMonsterSnake_Hard",
           "name": "擊殺女王蛇",
           "stages": [
             {
@@ -6101,7 +6101,7 @@
           ]
         },
         {
-          "id": "擊殺幻影掠奪者",
+          "id": "KillMonsterThief_Hard",
           "name": "擊殺幻影掠奪者",
           "stages": [
             {
@@ -6167,7 +6167,7 @@
           ]
         },
         {
-          "id": "擊殺瘋狂小丑",
+          "id": "KillMonsterJoker_Hard",
           "name": "擊殺瘋狂小丑",
           "stages": [
             {
@@ -6233,7 +6233,7 @@
           ]
         },
         {
-          "id": "擊殺炙熱熔岩巨獸",
+          "id": "KillMonsterAssassin_Hard",
           "name": "擊殺炙熱熔岩巨獸",
           "stages": [
             {
@@ -6299,7 +6299,7 @@
           ]
         },
         {
-          "id": "擊殺疾風仙子",
+          "id": "KillMonsterQuick_Hard",
           "name": "擊殺疾風仙子",
           "stages": [
             {
@@ -6365,7 +6365,7 @@
           ]
         },
         {
-          "id": "擊殺雷昂",
+          "id": "KillMonsterLeon_Hard",
           "name": "擊殺雷昂",
           "stages": [
             {

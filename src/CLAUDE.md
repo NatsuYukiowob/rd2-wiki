@@ -245,6 +245,11 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
   改版面兩條都要留。
 - 單件收藏品不印「1」（`rewardAmountVisible()`），貨幣一律印數量。每日任務等 `<details>` 預設收起。
 - 成就群組的表頭要用同寬 `margin-inline` 對齊清單多出的 `--space-2` 內距。RW8 守。
+- **英文版 `/en/rewards/` 是同一支頁面檔**（`src/pages/[...lang]/rewards.astro`）。遊戲文字用 `localizeRewards()`（`src/lib/rewards-i18n.ts`）把譯文套進整份資料，
+  貨幣名稱由 `rewardDisplay(reward, lang)` 換；頁面字也在那一檔。合計以 `type:itemId` 分組、不看名稱，兩個語言算出同一份。
+  可翻的欄位只有 `rewardTextSlots()` 一份（頁面、規則 35(h)、`build:data` 的缺譯清單共用）。
+  ⚠️ 任務譯文以主表列號 id 為鍵：重匯時插一列會整段錯位，`tests/lib/rewards-i18n.test.ts` 用「同模式同名同譯」守。
+  切換分類時讀屏那句由 `data-switched` 帶（只在譯文頁輸出）。RW1、RW8 兩個語言各跑一次，`i18n.spec.ts` EN22–EN24。
 
 ## /rift-shop
 
