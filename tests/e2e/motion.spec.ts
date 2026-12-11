@@ -168,15 +168,23 @@ test('MO7. 連結列會橫捲的窄手機不讓標記滑；會滑的寬度，目
         below: link.bottom - parseFloat(marker.bottom) - box.bottom,
       };
     }));
-  for (const width of [320, 360, 390]) {
-    for (const path of ['/tree/', '/dice/', '/board/', '/sim/']) {
-      const { name, inside, below } = await probe(path, width);
-      expect(name, `${width}px ${path} 的標記名字`).toBe(width < 360 ? 'none' : 'nav-marker');
-      // 上下也一樣：伸出盒外的部分平常被裁掉、過場中卻畫得出來，線的粗細會在換頁前後跳一下。
-      expect(below, `${width}px ${path}：標記線有 ${below}px 在捲動盒下面`).toBeLessThanOrEqual(0.5);
-      // 快照不受捲動盒裁切：連結有一部分在盒外的話，過場中標記會畫到框外。導覽列日後變長，
-      // 360 也可能塞不下，那時這條會紅，門檻（chrome.css 的 22.5em）要跟著調。
-      if (name !== 'none') expect(inside, `${width}px ${path}：目前分頁的連結超出捲動盒`).toBe(true);
+  // 門檻（chrome.css）：繁中 25em＝400px，英文的連結比較寬，32em＝512px。導覽列右端多了語言切換之後
+  // 繁中 360 也塞不下了（實測 387px 起塞得下）。導覽列日後變長，門檻以上的寬度也可能塞不下，
+  // 那時這條會紅，門檻要跟著調。每一組都要有門檻兩邊的寬度，否則「會滑時連結完整在盒裡」那一半量不到。
+  const CASES = [
+    { paths: ['/tree/', '/dice/', '/board/', '/sim/'], widths: [320, 360, 390, 412], threshold: 400 },
+    { paths: ['/en/tree/', '/en/dice/', '/en/board/', '/en/sim/'], widths: [412, 480, 512, 600], threshold: 512 },
+  ];
+  for (const { paths, widths, threshold } of CASES) {
+    for (const width of widths) {
+      for (const path of paths) {
+        const { name, inside, below } = await probe(path, width);
+        expect(name, `${width}px ${path} 的標記名字`).toBe(width < threshold ? 'none' : 'nav-marker');
+        // 上下也一樣：伸出盒外的部分平常被裁掉、過場中卻畫得出來，線的粗細會在換頁前後跳一下。
+        expect(below, `${width}px ${path}：標記線有 ${below}px 在捲動盒下面`).toBeLessThanOrEqual(0.5);
+        // 快照不受捲動盒裁切：連結有一部分在盒外的話，過場中標記會畫到框外。
+        if (name !== 'none') expect(inside, `${width}px ${path}：目前分頁的連結超出捲動盒`).toBe(true);
+      }
     }
   }
   // 正向控制：320 寬的 /sim，「模擬器」真的有一部分在捲動盒外（這就是那個寬度不滑的原因）。
