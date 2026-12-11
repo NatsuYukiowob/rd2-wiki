@@ -43,7 +43,33 @@ const PAGES = [
   { request: '/guide', canonical: `${SITE}/guide/`, name: '總覽' },
   { request: '/guide/keywords', canonical: `${SITE}/guide/keywords/`, name: '遊戲名詞' },
   { request: '/about', canonical: `${SITE}/about/`, name: '貢獻' },
+  // 英文版（`src/lib/i18n.ts` 的 `LOCALIZED_PAGES`；`LAUNCHED_LANGS` 有 'en' 才進 sitemap）。活動頁沒有英文版。
+  { request: '/en/', canonical: `${SITE}/en/`, name: 'Home' },
+  { request: '/en/tree', canonical: `${SITE}/en/tree/`, name: 'Dice Tree' },
+  { request: '/en/dice', canonical: `${SITE}/en/dice/`, name: 'Dice Codex' },
+  { request: '/en/board', canonical: `${SITE}/en/board/`, name: 'Board' },
+  { request: '/en/tactic', canonical: `${SITE}/en/tactic/`, name: 'Tactics' },
+  { request: '/en/boss', canonical: `${SITE}/en/boss/`, name: 'Monster Codex' },
+  { request: '/en/rift-shop', canonical: `${SITE}/en/rift-shop/`, name: 'Rift Shop' },
+  { request: '/en/relic', canonical: `${SITE}/en/relic/`, name: 'Artifacts' },
+  { request: '/en/season', canonical: `${SITE}/en/season/`, name: 'Seasons' },
+  { request: '/en/rewards', canonical: `${SITE}/en/rewards/`, name: 'Rewards' },
+  { request: '/en/sim', canonical: `${SITE}/en/sim/`, name: 'Dice Tree Simulator' },
+  { request: '/en/guide', canonical: `${SITE}/en/guide/`, name: 'Overview' },
+  { request: '/en/guide/keywords', canonical: `${SITE}/en/guide/keywords/`, name: 'Glossary' },
+  { request: '/en/about', canonical: `${SITE}/en/about/`, name: 'Contribute' },
 ] as const;
+
+/** 一份 HTML 裡的 `<link rel="alternate" hreflang>`：hreflang → href（屬性順序不拘）。 */
+function alternatesOf(html: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [tag] of html.matchAll(/<link\b[^>]*>/g)) {
+    const attr = (name: string) => new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1];
+    if (attr('rel') !== 'alternate' || attr('hreflang') === undefined) continue;
+    out[attr('hreflang')!] = attr('href')!;
+  }
+  return out;
+}
 
 test('SEO-1. robots.txt 是真的純文字檔，不是首頁的回退', async ({ request }) => {
   const res = await request.get('/robots.txt');
@@ -105,6 +131,51 @@ test('SEO-7. 每一頁的搜尋摘要（meta description）都不一樣，而且
     expect(seen.get(desc), `${p.request} 與 ${seen.get(desc)} 用同一句 description`).toBeUndefined();
     seen.set(desc, p.request);
   }
+});
+
+test('SEO-11. hreflang：有英文版的頁兩個版本互相指向、各自指向自己，x-default 是英文版；canonical 是自己', async ({ request }) => {
+  // Google 只認「雙向」的 hreflang：A 列了 B、B 沒列回 A，整組作廢。自我指涉也是必要的。
+  // 決策：x-default 指英文版（Base.astro 的註解）。網址要跟每個版本自己的 canonical 一字不差。
+  const byUrl = new Map<string, { canonical: string | undefined; alt: Record<string, string> }>();
+  for (const p of PAGES) {
+    const html = await (await request.get(p.request)).text();
+    byUrl.set(p.canonical, {
+      canonical: /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1],
+      alt: alternatesOf(html),
+    });
+  }
+  let withAlt = 0;
+  for (const [url, { canonical, alt }] of byUrl) {
+    expect(canonical, `${url} 的 canonical`).toBe(url);
+    const isEn = url.startsWith(`${SITE}/en/`);
+    // 有英文版的頁：活動頁以外全部（英文頁本身當然也是）。
+    const hasEn = isEn || !url.startsWith(`${SITE}/events/`);
+    if (!hasEn) {
+      expect(alt, `${url} 沒有英文版，不該有 hreflang`).toEqual({});
+      continue;
+    }
+    withAlt++;
+    const zh = isEn ? url.replace(`${SITE}/en/`, `${SITE}/`) : url;
+    const en = isEn ? url : url.replace(`${SITE}/`, `${SITE}/en/`);
+    expect(alt, `${url} 的 hreflang`).toEqual({ 'zh-Hant': zh, en, 'x-default': en });
+    // 對方也要一字不差地列回來（雙向）。
+    for (const other of [zh, en]) {
+      expect(byUrl.get(other)?.alt, `${url} 指向 ${other}，對方沒有列回來`).toEqual(alt);
+    }
+  }
+  // 正向控制：上面的分支真的走到了（繁中、英文各 14 頁）。
+  expect(withAlt).toBe(28);
+});
+
+test('SEO-12. 沒有英文版的頁（/events/ 與活動頁）不輸出任何 alternate 連結', async ({ page }) => {
+  for (const path of ['/events/', '/events/rick-lab-2026/']) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="alternate"]'), path).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute('href', `${SITE}${path}`);
+  }
+  // 反面：有英文版的頁確實有（否則上面那條永遠是綠的）。
+  await page.goto('/tree/');
+  await expect(page.locator('link[rel="alternate"]')).toHaveCount(3);
 });
 
 test('SEO-10. 首頁帶著舊網域資源的 Search Console 驗證標記', async ({ request }) => {

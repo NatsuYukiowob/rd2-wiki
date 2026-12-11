@@ -34,7 +34,8 @@ export default defineConfig({
   // 最新語法：`@media (max-width: 720px)` 變 `(width<=720px)`（Safari 16.4 以前不認，手機版規則整批失效）、
   // 丟掉 `-webkit-` 前綴。給它目標才會保留舊寫法並自動補前綴。tests/e2e/static.spec.ts 的 ST9 守這件事。
   vite: { build: { cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16'] } },
-  // sitemap 的 filter 只排除還沒上線的語言頁（`src/lib/i18n.ts` 的 `LAUNCHED_LANGS`；那些頁同時是 noindex）。
+  // sitemap 的 filter 排除兩種：不在 `src/lib/i18n.ts` 的 `LAUNCHED_LANGS` 的語言頁（還沒上線，那些頁同時是 noindex；
+  // 已上線的語言頁照收），以及下面講的譯文版 404（根目錄的 404 不在這裡排除，見下一段）。
   // ⚠️ 不要在這裡加排除 404：一開始寫了 `filter: page => !page.includes('/404')`，怕 404 頁被收進去——實測
   // （2026-08-22，@astrojs/sitemap 3.7.3）**拿掉 filter 產出的 <loc> 一樣只有三個**，
   // 404 是這個套件預設就排除的。那個 filter 是一行永遠為真的死碼，留著會讓下一個人
@@ -42,6 +43,6 @@ export default defineConfig({
   // 不含 404——那條守的是上游哪天改掉這個預設。
   // devEditor 只在 `astro dev` 生效（本機文字編輯器，見 CLAUDE.md），build 時是空操作。
   // 譯文版 404（`/en/404/`）不在套件的預設排除裡（它只認根目錄的 404 與 Astro i18n 設定的語言），而且建置後
-  // 被 `lang404` 搬走、那個網址不存在：語言上線後會被收進 sitemap（SEO-2 會紅），這一條排除它。
+  // 被 `lang404` 搬走、那個網址不存在：已上線語言的 `/<語言>/404/` 不排除的話會被收進 sitemap（SEO-2 會紅）。
   integrations: [sitemap({ filter: page => { const p = new URL(page).pathname; return !isUnlaunchedPath(p) && !/^\/[^/]+\/404\/$/.test(p); } }), devEditor(), lang404],
 });

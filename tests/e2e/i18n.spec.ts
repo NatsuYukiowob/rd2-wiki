@@ -3,7 +3,8 @@ import { test, expect, type Page } from './fixtures';
 import { readTree } from '../helpers/read-tree';
 
 // 英文版 /en/tree/（src/lib/i18n.ts、src/lib/localize-tree.ts）。同一支頁面依網址前綴輸出，
-// 這裡守：英文頁畫面上沒有退回繁中的字、名稱層第一幀就生效、繁中頁沒被波及、還沒上線前不被收錄。
+// 這裡守：英文頁畫面上沒有退回繁中的字、名稱層第一幀就生效、繁中頁沒被波及、上線後可被收錄（canonical、沒有 noindex）、
+// 導覽列的語言切換（EN33、EN34）。
 
 const tree = readTree();
 const EN = JSON.parse(readFileSync('data/locales/en/nodes.json', 'utf8')) as Record<string, { name: string }>;
@@ -12,22 +13,33 @@ const DICE = '1002';   // 描述與覺醒都有關鍵字
 
 const ready = (page: Page) => page.waitForFunction(() => Boolean(window.__tree));
 
-/** 頁面上所有文字（含收合的節點一覽與 aria-label），不含 script／style 與 `exclude` 選到的元素。 */
+/**
+ * 導覽列的語言切換：英文頁上它寫「中文」（語言的自稱，Base.astro），是唯一合法的漢字。掃漢字時排除這一個元素，
+ * 它自己的字由 EN33 另外驗。
+ */
+const LANG_SWITCH = '#site-nav .nav-lang';
+
+/** 頁面上所有文字（含收合的節點一覽與 aria-label），不含 script／style、語言切換與 `exclude` 選到的元素。 */
 function allText(page: Page, exclude = ''): Promise<string> {
-  return page.evaluate(exclude => {
+  return page.evaluate(([exclude, langSwitch]) => {
     const body = document.body.cloneNode(true) as HTMLElement;
-    body.querySelectorAll(`script, style${exclude ? `, ${exclude}` : ''}`).forEach(e => e.remove());
+    body.querySelectorAll(`script, style, ${langSwitch}${exclude ? `, ${exclude}` : ''}`).forEach(e => e.remove());
     const labels = [...body.querySelectorAll('[aria-label], [placeholder], [aria-description]')]
       .map(e => `${e.getAttribute('aria-label') ?? ''} ${e.getAttribute('placeholder') ?? ''} ${e.getAttribute('aria-description') ?? ''}`);
     return `${document.title} ${body.textContent ?? ''} ${labels.join(' ')}`;
-  }, exclude);
+  }, [exclude, LANG_SWITCH] as const);
 }
 
-test('EN1. /en/tree/：lang、noindex、沒有 canonical；繁中頁不帶名稱層', async ({ page }) => {
+/** 已上線的英文頁：可被收錄（沒有 noindex），canonical 是自己的絕對網址（跟 sitemap 同一種寫法）。 */
+async function expectIndexable(page: Page, path: string): Promise<void> {
+  await expect(page.locator('meta[name="robots"]'), path).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute('href', `https://rd2wiki.org${path}`);
+}
+
+test('EN1. /en/tree/：lang、可收錄、canonical 是自己；繁中頁不帶名稱層', async ({ page }) => {
   await page.goto('/en/tree/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expectIndexable(page, '/en/tree/');
   await expect(page.locator('#tree-names')).toHaveCount(1);
 
   await page.goto('/tree/');
@@ -82,14 +94,16 @@ test('EN4. 英文搜尋不分大小寫', async ({ page }) => {
   expect(filtered.length).toBeGreaterThan(0);
 });
 
-test('EN5. 連結：有英文版的頁連 /en/，沒有的連繁中版；sitemap 不收 /en/', async ({ page, request }) => {
+test('EN5. 連結：有英文版的頁連 /en/，沒有的連繁中版；sitemap 收英文頁', async ({ page, request }) => {
   await page.goto('/en/tree/');
   await expect(page.locator('#site-nav a', { hasText: 'Dice Tree' })).toHaveAttribute('href', '/en/tree/');
   await expect(page.locator('#site-nav a', { hasText: 'Simulator' })).toHaveAttribute('href', '/en/sim/');
   await expect(page.locator('#site-nav a', { hasText: 'Board' })).toHaveAttribute('href', '/en/board/');
   await expect(page.locator('.mode-switch a[data-mode-switch]')).toHaveAttribute('href', '/en/sim/');
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
-  expect(sitemap).not.toContain('/en/');
+  // 完整清單由 seo.spec.ts 的 SEO-2 比對；這裡只確認英文頁進去了、譯文版 404 沒有。
+  expect(sitemap).toContain('<loc>https://rd2wiki.org/en/tree/</loc>');
+  expect(sitemap).not.toContain('/en/404');
 });
 
 // --- /en/sim/ ---------------------------------------------------------------
@@ -105,12 +119,11 @@ async function pick(page: Page, id: string): Promise<void> {
   await expect(page.locator('#sim-detail h3')).toHaveText(EN[id]!.name);
 }
 
-test('EN6. /en/sim/：lang、noindex、名稱層；模式切換連回 /en/tree/；繁中 /sim/ 不帶名稱層', async ({ page }) => {
+test('EN6. /en/sim/：lang、可收錄、名稱層；模式切換連回 /en/tree/；繁中 /sim/ 不帶名稱層', async ({ page }) => {
   await page.goto('/en/sim/');
   await ready(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expectIndexable(page, '/en/sim/');
   await expect(page.locator('#tree-names')).toHaveCount(1);
   await expect(page.locator('.mode-switch a[data-mode-switch]')).toHaveAttribute('href', /^\/en\/tree\//);
   await page.goto('/sim/');
@@ -181,11 +194,10 @@ test('EN9. 英文字比較寬：320／390／1280 都不橫捲；1280 的 /sim �
 
 // --- /en/dice/ ---------------------------------------------------------------
 
-test('EN10. /en/dice/：lang、noindex；整頁（含四個檔位藏起來的值、aria-label）沒有漢字；導覽列的 Dice 連 /en/dice/', async ({ page }) => {
+test('EN10. /en/dice/：lang、可收錄；整頁（含四個檔位藏起來的值、aria-label）沒有漢字；導覽列的 Dice 連 /en/dice/', async ({ page }) => {
   await page.goto('/en/dice/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expectIndexable(page, '/en/dice/');
   // textContent：四個檔位的值全部都在 DOM 裡（只是看不見），一起掃。
   const text = await allText(page);
   expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0]).toBeUndefined();
@@ -224,12 +236,11 @@ test('EN12. /en/dice/ 英文卡片在 320／280 寬不橫捲', async ({ page }) 
 
 const BATTLE = [['/en/tactic/', 'Tactics'], ['/en/boss/', 'Monster Codex'], ['/en/rift-shop/', 'Rift Shop']] as const;
 
-test('EN13. /en/tactic／boss／rift-shop：lang、noindex；整頁（含另一模式的文本、69 的子選項、aria-label）沒有漢字；導覽列連到英文版', async ({ page }) => {
+test('EN13. /en/tactic／boss／rift-shop：lang、可收錄；整頁（含另一模式的文本、69 的子選項、aria-label）沒有漢字；導覽列連到英文版', async ({ page }) => {
   for (const [path, nav] of BATTLE) {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    await expectIndexable(page, path);
     const text = await allText(page);
     expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0], path).toBeUndefined();
     await expect(page.locator('#site-nav a', { hasText: nav })).toHaveAttribute('href', path);
@@ -273,12 +284,11 @@ test('EN15. 英文戰術／怪物／裂縫商店在 320／280 寬不橫捲', asy
 
 const RELIC_PAGES = [['/en/relic/', 'Artifacts'], ['/en/season/', 'Seasons']] as const;
 
-test('EN16. /en/relic／season：lang、noindex；整頁（含收合的逐級表、aria-label）沒有漢字；下拉裡的入口連到英文版並標成目前分頁', async ({ page }) => {
+test('EN16. /en/relic／season：lang、可收錄；整頁（含收合的逐級表、aria-label）沒有漢字；下拉裡的入口連到英文版並標成目前分頁', async ({ page }) => {
   for (const [path, nav] of RELIC_PAGES) {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    await expectIndexable(page, path);
     const text = await allText(page);
     expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0], path).toBeUndefined();
     expect(text, path).not.toMatch(/\{\d+\}|undefined|NaN/);
@@ -317,12 +327,11 @@ test('EN18. 英文神器／賽季在 320／280 寬不橫捲', async ({ page }) =
 
 const KW_EN = '/en/guide/keywords/';
 
-test('EN19. /en/guide/keywords/：lang、noindex；頁面自己的字（含隱藏的分類、aria-label）沒有漢字、不列繁中別名；下拉裡的入口標成目前分頁；搜尋連到英文骰子樹', async ({ page }) => {
+test('EN19. /en/guide/keywords/：lang、可收錄；頁面自己的字（含隱藏的分類、aria-label）沒有漢字、不列繁中別名；下拉裡的入口標成目前分頁；搜尋連到英文骰子樹', async ({ page }) => {
   await page.goto(KW_EN);
   await expect(page).toHaveTitle('Random Dice 2 wiki | Glossary');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expectIndexable(page, KW_EN);
   // 詞條本身（名稱、解釋、帶著詞名的搜尋連結）是遊戲文字，缺譯時照設計退回繁中、不擋 CI；這裡只掃頁面自己的字。
   const text = await allText(page, '.kw-term, .kw-desc, .kw-used');
   expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0]).toBeUndefined();
@@ -371,12 +380,11 @@ test('EN21. 英文詞彙頁在 320／280 寬不橫捲', async ({ page }) => {
 
 const RW_EN = '/en/rewards/';
 
-test('EN22. /en/rewards/：lang、noindex；整頁（含收起的分類、aria-label、圖的 alt）沒有漢字；下拉裡的入口標成目前分頁', async ({ page }) => {
+test('EN22. /en/rewards/：lang、可收錄；整頁（含收起的分類、aria-label、圖的 alt）沒有漢字；下拉裡的入口標成目前分頁', async ({ page }) => {
   await page.goto(RW_EN);
   await expect(page).toHaveTitle('Random Dice 2 wiki | Rewards');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expectIndexable(page, RW_EN);
   const text = await allText(page);
   expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0]).toBeUndefined();
   // allText 不讀 alt：這頁有資料來的 alt（連勝撲滿的圖）。
@@ -412,13 +420,12 @@ test('EN24. 英文獎勵頁在 320／280 寬不橫捲（每個分類都看）', 
 
 const PROSE_EN = [['/en/', 'Home'], ['/en/guide/', 'Overview'], ['/en/about/', 'Contribute']] as const;
 
-test('EN25. /en/、/en/guide/、/en/about/：lang、noindex；整頁（含 aria-label）沒有漢字；首頁不嵌入繁中更新日誌', async ({ page }) => {
+test('EN25. /en/、/en/guide/、/en/about/：lang、可收錄；整頁（含 aria-label）沒有漢字；首頁不嵌入繁中更新日誌', async ({ page }) => {
   for (const [path, title] of PROSE_EN) {
     await page.goto(path);
     await expect(page, path).toHaveTitle(`Random Dice 2 wiki | ${title}`);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    await expectIndexable(page, path);
     const text = await allText(page);
     expect(text.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0], path).toBeUndefined();
   }
@@ -446,13 +453,19 @@ test('EN26. 英文首頁與總覽的入口：有英文版的連英文版，沒�
   }
 });
 
-test('EN27. 英文 404 落在 dist/en/404.html（Cloudflare Pages 找最近一層目錄的 404.html），連結指向英文版', async () => {
+test('EN27. 英文 404 落在 dist/en/404.html（Cloudflare Pages 找最近一層目錄的 404.html），連結指向英文版；上線後仍是 noindex', async () => {
   // `serve dist` 對未知路徑只回根目錄的 404，這裡驗產物本身；正式站的行為要部署後 curl 驗。
   const html = readFileSync('dist/en/404.html', 'utf8');
   expect(html).toContain('<html lang="en"');
+  // 英文上線後 404 仍不被收錄、不宣稱任何網址（同 seo.spec.ts 的 SEO-6）。
   expect(html).toContain('<meta name="robots" content="noindex">');
+  expect(html).not.toContain('rel="canonical"');
+  expect(html).not.toContain('rel="alternate"');
   expect(html).toContain('href="/en/tree/"');
-  const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+  // 語言切換連繁中首頁（404 不是「一頁」，沒有對應的繁中版），它的「中文」是唯一合法的漢字，先拿掉再掃。
+  const sw = /<a class="nav-lang"[^>]*>[^<]*<\/a>/.exec(html)?.[0];
+  expect(sw).toContain('href="/"');
+  const body = html.replace(sw!, '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
   expect(body.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0]).toBeUndefined();
 });
 
@@ -483,12 +496,11 @@ async function boardHan(page: Page): Promise<string | undefined> {
   return `${text} ${attrs}`.match(new RegExp(`.{0,20}${HAN.source}.{0,20}`))?.[0];
 }
 
-test('EN29. /en/board/：lang、noindex；整頁（含 aria-label、title、alt、收起的選擇網格）沒有漢字；導覽與入口連英文版', async ({ page }) => {
+test('EN29. /en/board/：lang、可收錄；整頁（含 aria-label、title、alt、收起的選擇網格）沒有漢字；導覽與入口連英文版', async ({ page }) => {
   await page.goto(BOARD_EN);
   await expect(page).toHaveTitle('Random Dice 2 wiki | Board');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expectIndexable(page, BOARD_EN);
   expect(await boardHan(page)).toBeUndefined();
   // 掃描真的讀到了東西：選擇網格 46 顆、名稱是英文。
   await expect(page.locator('#dice-picker .picker-dice')).toHaveCount(46);
@@ -555,6 +567,100 @@ test('EN31. 英文骰盤頁在 320／280 寬不橫捲（對戰與合作模式）
       if (coop) await page.locator('#board-coop-mode button[data-coop="on"]').click();
       const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
       expect(sw, `${coop ? 'coop' : 'pvp'} @${width}`).toBeLessThanOrEqual(iw!);
+    }
+  }
+});
+
+// --- 工具列同高、語言切換 ---------------------------------------------------
+
+test('EN32. 1280 寬：英文 /tree 與 /sim 的工具列同高（兩頁都折成兩行），模式切換在同一個位置', async ({ page }) => {
+  // 契約見 src/CLAUDE.md〈/tree ⇄ /sim 模式切換〉「桌機兩頁工具列同高」。英文字比較寬，兩頁在 1280 都折成兩行，
+  // /sim 的列距原本比 /tree 小一階（--space-2 對 --space-3），兩頁差 4px，換頁時整條工具列跳一下。
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const measure = async (path: string, toolbar: string) => {
+    await page.goto(path);
+    await ready(page);
+    const tb = (await page.locator(toolbar).boundingBox())!;
+    const ms = (await page.locator('.mode-switch').boundingBox())!;
+    return { h: tb.height, x: ms.x, y: ms.y };
+  };
+  const tree = await measure('/en/tree/', '#toolbar');
+  const sim = await measure('/en/sim/', '#sim-toolbar');
+  // 前提：兩頁都真的折行了（一行約 61px），否則量的是另一種情況。
+  expect(tree.h, '/en/tree/ 的工具列沒有折行，這條量不到它要量的').toBeGreaterThan(90);
+  expect(Math.abs(tree.h - sim.h), `工具列 /en/tree/ ${tree.h}px、/en/sim/ ${sim.h}px`).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(tree.x - sim.x), '模式切換的 x 不同').toBeLessThanOrEqual(0.5);
+  expect(Math.abs(tree.y - sim.y), '模式切換的 y 不同').toBeLessThanOrEqual(0.5);
+});
+
+/** [所在頁, 切換鈕的目標, 字, lang／hreflang, aria-label] */
+const SWITCH = [
+  ['/tree/', '/en/tree/', 'EN', 'en', 'English'],
+  ['/en/dice/', '/dice/', '中文', 'zh-Hant', '繁體中文'],
+  // 沒有英文版的頁連英文首頁。
+  ['/events/', '/en/', 'EN', 'en', 'English'],
+  ['/events/rick-lab-2026/', '/en/', 'EN', 'en', 'English'],
+  ['/en/', '/', '中文', 'zh-Hant', '繁體中文'],
+  ['/', '/en/', 'EN', 'en', 'English'],
+] as const;
+
+test('EN33. 導覽列的語言切換：連同一頁的另一個語言（沒有就連那個語言的首頁），按下去就換過去', async ({ page }) => {
+  for (const [from, to, text, lang, label] of SWITCH) {
+    await page.goto(from);
+    const sw = page.locator(LANG_SWITCH);
+    await expect(sw, from).toHaveCount(1);
+    await expect(sw, from).toHaveAttribute('href', to);
+    await expect(sw, from).toHaveText(text);
+    await expect(sw, from).toHaveAttribute('lang', lang);
+    await expect(sw, from).toHaveAttribute('hreflang', lang);
+    await expect(sw, from).toHaveAccessibleName(label);
+    // 在導覽列最右端、捲動盒外面（窄螢幕上不會被捲走）。
+    expect(await sw.evaluate(el => el.parentElement!.id === 'site-nav' && !el.nextElementSibling), from).toBe(true);
+  }
+  // 真的按下去：繁中 → 英文 → 繁中，回到同一頁。
+  await page.goto('/tree/');
+  await page.locator(LANG_SWITCH).click();
+  await page.waitForURL(/\/en\/tree\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.locator(LANG_SWITCH).click();
+  await page.waitForURL(/\/tree\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hant');
+  expect(new URL(page.url()).pathname).toBe('/tree/');
+});
+
+test('EN34. 語言切換在 320／390／720／721／1280 都完整看得見、點得到；導覽列一行、高度跟 1280 一樣（英文頁 721 寬也是）', { tag: '@mobile' }, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/dice/');
+  const navH = (await page.locator('#site-nav').boundingBox())!.height;
+  for (const width of [320, 390, 720, 721, 800, 801, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ['/dice/', '/en/dice/']) {
+      await page.goto(path);
+      const r = await page.evaluate(sel => {
+        const nav = document.getElementById('site-nav')!;
+        const sw = document.querySelector(sel)!;
+        const b = sw.getBoundingClientRect();
+        const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+        return {
+          navH: nav.getBoundingClientRect().height,
+          rows: new Set([...nav.querySelectorAll('.nav-links > a, :scope > a, :scope > .nav-menu > summary')]
+            .map(n => Math.round(n.getBoundingClientRect().top))).size,
+          inView: b.left >= 0 && b.right <= document.documentElement.clientWidth && b.width > 0,
+          hit: hit === sw || sw.contains(hit),
+          updated: getComputedStyle(nav.querySelector('.nav-updated')!).display !== 'none',
+          // 切換鈕的右緣離導覽列內容區右緣多遠（它要貼在最右端）。
+          rightGap: nav.getBoundingClientRect().right - parseFloat(getComputedStyle(nav).paddingRight) - b.right,
+        };
+      }, LANG_SWITCH);
+      const at = `${path} @${width}`;
+      expect(r.inView, `${at}：語言切換不在畫面內`).toBe(true);
+      expect(r.hit, `${at}：語言切換被別的東西蓋住`).toBe(true);
+      expect(r.rows, `${at}：導覽列折成 ${r.rows} 列`).toBe(1);
+      expect(Math.abs(r.navH - navH), `${at}：導覽列高 ${r.navH}px（1280 是 ${navH}px）`).toBeLessThan(0.5);
+      // 「上次更新」：繁中 721 起顯示；英文的字比較寬，50em（800px）以下藏起來才放得下（chrome.css）。
+      const shown = width > 720 && (path === '/dice/' || width > 800);
+      expect(r.updated, `${at}：「上次更新」${r.updated ? '顯示' : '隱藏'}`).toBe(shown);
+      expect(Math.abs(r.rightGap), `${at}：語言切換沒有貼在導覽列最右端（差 ${r.rightGap}px）`).toBeLessThan(1);
     }
   }
 });

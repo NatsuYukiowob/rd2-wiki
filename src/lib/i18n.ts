@@ -38,10 +38,11 @@ export function translatedLangPaths(): { params: { lang: string } }[] {
 }
 
 /**
- * 已上線的譯文語言：會進 sitemap、可被收錄。還沒上線的語言頁面照樣建置（可以直接開網址驗收），
- * 但 `noindex`、不進 sitemap、繁中頁不放語言切換。上線＝把語言加進來（另外要補 hreflang 與切換鈕）。
+ * 已上線的語言：會進 sitemap、可被收錄（canonical、不帶 `noindex`）、出現在 hreflang 與導覽列的語言切換裡。
+ * 新語言先不加進來＝還沒上線：頁面照樣建置（可以直接開網址驗收），但 `noindex`、不進 sitemap、
+ * 不出現在 hreflang，別的語言頁也不放切換過去的鈕。上線＝把語言加進來，其餘全部跟著這份清單走。
  */
-export const LAUNCHED_LANGS: readonly Lang[] = [DEFAULT_LANG];
+export const LAUNCHED_LANGS: readonly Lang[] = [DEFAULT_LANG, 'en'];
 
 const PREFIX: Record<Lang, string> = { 'zh-Hant': '', en: '/en' };
 
@@ -62,9 +63,33 @@ export function localizedPath(lang: Lang, path: string): string {
   return LOCALIZED_PAGES[lang].includes(page) ? PREFIX[lang] + path : path;
 }
 
+/**
+ * 這一頁在各個已上線語言的版本（依 `LAUNCHED_LANGS` 的順序，含目前這個語言），`path` 是站內路徑（帶尾斜線）。
+ * `pathname` 是目前頁面的網址路徑，可帶語言前綴。繁中一定有；其他語言看 `LOCALIZED_PAGES`。
+ * 給 hreflang（Base.astro 的 `<head>`）與語言切換用。⚠️ 404 不是「一頁」，呼叫端自己排除（`/404/` 在繁中「一定有」）。
+ */
+export function pageVersions(pathname: string, launched: readonly Lang[] = LAUNCHED_LANGS): { lang: Lang; path: string }[] {
+  const bare = pathWithoutLang(pathname);
+  const page = bare.endsWith('/') ? bare : `${bare}/`;
+  return launched
+    .filter(l => l === 'zh-Hant' || LOCALIZED_PAGES[l].includes(page))
+    .map(l => ({ lang: l, path: l === DEFAULT_LANG ? page : PREFIX[l] + page }));
+}
+
+/**
+ * 導覽列的語言切換：目前語言以外的每個已上線語言各一條，連到同一頁的那個語言版本，沒有的話連那個語言的首頁
+ * （`/events/` → `/en/`）。不帶查詢字串（正規網址）。`isPage = false`（404）一律連首頁。
+ */
+export function langSwitchLinks(pathname: string, isPage = true, launched: readonly Lang[] = LAUNCHED_LANGS): { lang: Lang; path: string }[] {
+  const current = langOfPath(pathname);
+  const versions = isPage ? pageVersions(pathname, launched) : [];
+  return launched.filter(l => l !== current)
+    .map(l => ({ lang: l, path: versions.find(v => v.lang === l)?.path ?? PREFIX[l] + '/' }));
+}
+
 /** 這個網址是不是還沒上線的語言頁（sitemap 排除、`noindex`）。 */
-export function isUnlaunchedPath(pathname: string): boolean {
-  return !LAUNCHED_LANGS.includes(langOfPath(pathname));
+export function isUnlaunchedPath(pathname: string, launched: readonly Lang[] = LAUNCHED_LANGS): boolean {
+  return !launched.includes(langOfPath(pathname));
 }
 
 /** 瀏覽器端：目前頁面的語言。 */

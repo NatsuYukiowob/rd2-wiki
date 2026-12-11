@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DICT, isUnlaunchedPath, langOfPath, langPaths, localizedPath, pathWithoutLang, t, translatedLangPaths, type UiKey } from '../../src/lib/i18n';
+import { DICT, LAUNCHED_LANGS, isUnlaunchedPath, langOfPath, langPaths, langSwitchLinks, localizedPath, pageVersions, pathWithoutLang, t, translatedLangPaths, type UiKey } from '../../src/lib/i18n';
 
 const vars = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
 
@@ -35,9 +35,45 @@ describe('i18n', () => {
     expect(langPaths('/events/')).toEqual([{ params: { lang: undefined } }]);
   });
 
-  it('還沒上線的語言頁排除（sitemap、noindex）', () => {
-    expect(isUnlaunchedPath('/en/tree/')).toBe(true);
+  it('英文已上線：英文頁不再被排除（sitemap、noindex）', () => {
+    expect(LAUNCHED_LANGS).toEqual(['zh-Hant', 'en']);
+    expect(isUnlaunchedPath('/en/tree/')).toBe(false);
+    expect(isUnlaunchedPath('/en/')).toBe(false);
     expect(isUnlaunchedPath('/tree/')).toBe(false);
+  });
+
+  it('還沒上線的語言（`launched` 傳入只有繁中，模擬下一個語言備好但還沒上線）：noindex／不進 sitemap、沒有 hreflang、沒有切換', () => {
+    const zhOnly = ['zh-Hant'] as const;
+    expect(isUnlaunchedPath('/en/tree/', zhOnly)).toBe(true);
+    expect(isUnlaunchedPath('/en/', zhOnly)).toBe(true);
+    expect(isUnlaunchedPath('/tree/', zhOnly)).toBe(false);
+    // 版本只剩一個 → Base.astro 不輸出 alternate（它要 ≥2）。
+    expect(pageVersions('/tree/', zhOnly)).toEqual([{ lang: 'zh-Hant', path: '/tree/' }]);
+    expect(langSwitchLinks('/tree/', true, zhOnly)).toEqual([]);
+    expect(langSwitchLinks('/events/', true, zhOnly)).toEqual([]);
+  });
+
+  it('pageVersions：各已上線語言的版本（hreflang 用），沒有英文版的頁只有繁中', () => {
+    const both = [{ lang: 'zh-Hant', path: '/tree/' }, { lang: 'en', path: '/en/tree/' }];
+    expect(pageVersions('/tree/')).toEqual(both);
+    expect(pageVersions('/en/tree/')).toEqual(both);
+    expect(pageVersions('/en/tree')).toEqual(both);
+    expect(pageVersions('/')).toEqual([{ lang: 'zh-Hant', path: '/' }, { lang: 'en', path: '/en/' }]);
+    expect(pageVersions('/en/')).toEqual([{ lang: 'zh-Hant', path: '/' }, { lang: 'en', path: '/en/' }]);
+    expect(pageVersions('/guide/keywords/')).toEqual([{ lang: 'zh-Hant', path: '/guide/keywords/' }, { lang: 'en', path: '/en/guide/keywords/' }]);
+    expect(pageVersions('/events/')).toEqual([{ lang: 'zh-Hant', path: '/events/' }]);
+    expect(pageVersions('/events/rick-lab-2026/')).toEqual([{ lang: 'zh-Hant', path: '/events/rick-lab-2026/' }]);
+  });
+
+  it('langSwitchLinks：連同一頁的另一個語言，沒有就連那個語言的首頁；404 一律連首頁', () => {
+    expect(langSwitchLinks('/tree/')).toEqual([{ lang: 'en', path: '/en/tree/' }]);
+    expect(langSwitchLinks('/en/dice/')).toEqual([{ lang: 'zh-Hant', path: '/dice/' }]);
+    expect(langSwitchLinks('/events/')).toEqual([{ lang: 'en', path: '/en/' }]);
+    expect(langSwitchLinks('/events/rick-lab-2026/')).toEqual([{ lang: 'en', path: '/en/' }]);
+    expect(langSwitchLinks('/en/')).toEqual([{ lang: 'zh-Hant', path: '/' }]);
+    expect(langSwitchLinks('/')).toEqual([{ lang: 'en', path: '/en/' }]);
+    expect(langSwitchLinks('/404', false)).toEqual([{ lang: 'en', path: '/en/' }]);
+    expect(langSwitchLinks('/en/404/', false)).toEqual([{ lang: 'zh-Hant', path: '/' }]);
   });
 
   it('代入變數；缺譯的鍵退回繁中', () => {

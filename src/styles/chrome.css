@@ -82,6 +82,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* 語言切換（Base.astro 的 `.nav-lang`）：長相就是一般的導覽列連結（`#site-nav a` 那幾條），這裡不另外畫。
+   它在導覽列最右端、捲動盒外面；日期顯示時接在「上次更新」後面（日期的 margin-left: auto 把兩個一起推到右端），
+   日期隱藏時：≤720px 由撐滿的捲動盒推到右端，英文頁 721–800px 由下面那條自己的 margin-left: auto 推（EN34 量右緣）。 */
+
+/* 英文的連結比較寬：721px 起不再隱藏「上次更新」的話，英文頁的導覽列在 763px 以下會把日期擠成兩行
+   （實測，含語言切換）。英文頁把隱藏日期的門檻拉到 50em，繁中不受影響。
+   ⚠️ `:lang(en)` 掛在 #site-nav 上，理由同下面標記線那一段。 */
+@media (max-width: 50em) {
+  #site-nav:lang(en) .nav-updated {
+    display: none;
+  }
+
+  #site-nav:lang(en) .nav-lang {
+    margin-left: auto;
+  }
+}
+
 @media (max-width: 720px) {
   #site-nav {
     gap: var(--space-3);
@@ -127,6 +144,12 @@
   }
   #site-nav .nav-links::-webkit-scrollbar {
     display: none;
+  }
+  /* 右邊還有東西（Base.astro 的腳本掛 data-more）：右緣淡出，「還能往右滑」的線索。
+     淡出寬度要明顯大於項目間距，否則右緣切在兩項之間的空隙時淡出只蓋到空白（D21b 掃寬度量重疊）。
+     沒有 JS 時不淡出。 */
+  #site-nav .nav-links[data-more] {
+    mask-image: linear-gradient(to right, black calc(100% - var(--space-6)), transparent);
   }
   #site-nav > * {
     flex: none;
@@ -208,9 +231,17 @@
 }
 /* 連結列塞不下、開始橫捲的寬度：目前分頁的連結可能有一部分在捲動盒外面，而過場的快照不受
    捲動盒裁切，標記會畫到框外（實測 320 寬的 /sim）。這個寬度以下不滑，直接換。
-   用 em 是因為連結的寬度跟著字級走。門檻有沒有過期由 MO7 守。 */
-@media (width < 22.5em) {
+   用 em 是因為連結的寬度跟著字級走。門檻跟著字走：英文的連結比較寬，另一個門檻。
+   實測（Chromium、本機字型）繁中從 387px、英文從 492px 起塞得下（右端多了語言切換之後），
+   兩個門檻各留一截餘裕。門檻有沒有過期由 MO7 守。
+   ⚠️ `:lang(en)` 要掛在 #site-nav 上：語言切換的連結自己帶 `lang`，繁中頁上它也是 `:lang(en)`。 */
+@media (width < 25em) {
   #site-nav [aria-current='page']::before {
+    view-transition-name: none;
+  }
+}
+@media (width < 32em) {
+  #site-nav:lang(en) [aria-current='page']::before {
     view-transition-name: none;
   }
 }

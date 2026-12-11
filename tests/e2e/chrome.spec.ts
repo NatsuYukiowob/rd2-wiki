@@ -791,8 +791,8 @@ test('D20. 品牌標不改連結名稱、看得見、高對比模式下不消失
 
 /**
  * D21. 窄螢幕上導覽列最後一項（「遊戲介紹」下拉）至少露出一截（2026-09-23 骰桌 PR ① review）。
- * 導覽列的捲軸是藏起來的（`scrollbar-width: none`），畫面邊緣「被切掉一半的那一項」是唯一
- * 告訴使用者「這裡還能往右滑」的線索。品牌標多了 20px 之後，Pixel 7（412px）上它被整個
+ * 導覽列的捲軸是藏起來的（`scrollbar-width: none`），畫面邊緣「被切掉一半的那一項」是
+ * 告訴使用者「這裡還能往右滑」的線索之一（另一個是右緣淡出，D21b）。品牌標多了 20px 之後，Pixel 7（412px）上它被整個
  * 推出畫面，下拉裡那幾頁在手機上等於沒有入口。
  */
 test('D21. 手機導覽列最後一項至少露出一截，看得出還能往右滑', { tag: '@mobile' }, async ({ page, isMobile }) => {
@@ -804,6 +804,72 @@ test('D21. 手機導覽列最後一項至少露出一截，看得出還能往右
   });
   expect(r.left, `「遊戲介紹」從 ${r.left}px 開始，視窗只有 ${r.vw}px——整個被推出畫面了`)
     .toBeLessThan(r.vw - 12);
+});
+
+/**
+ * D21b. 窄螢幕上連結列還能往右滑時，右緣淡出，而且淡出區真的蓋到某一項的字。
+ * 露出半截的項目要看寬度碰運氣（右緣可能剛好切在兩項之間的空隙），淡出是不靠運氣的那一個線索。
+ * 只驗「有掛遮罩」不夠：淡出比項目間距窄的話，切在空隙時只蓋到空白。所以逐步掃寬度、量淡出區跟文字的重疊。
+ * 捲到底與不溢出時不淡出（否則最後一項永遠半透明）。
+ */
+test('D21b. 手機連結列還能往右滑時，右緣淡出且淡出區蓋到字；捲到底或放得下時不淡出', { tag: '@mobile' }, async ({ page, isMobile }) => {
+  test.skip(!isMobile, '桌機導覽列放得下全部項目，沒有捲動');
+  const FADE_MIN_OVERLAP = 8;
+  for (const [path, from, to] of [['/tree/', 320, 400], ['/en/tree/', 320, 520]] as const) {
+    await page.goto(path);
+    let overflowed = 0;
+    for (let width = from; width <= to; width += 3) {
+      await page.setViewportSize({ width, height: 700 });
+      const r = await page.evaluate(() => new Promise<{ over: boolean; more: boolean; mask: string; overlap: number }>(resolve => {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const box = document.querySelector<HTMLElement>('#site-nav .nav-links')!;
+          box.scrollLeft = 0;
+          box.dispatchEvent(new Event('scroll'));
+          const b = box.getBoundingClientRect();
+          // 淡出寬度從算好的遮罩讀（`calc(100% - 32px)` 的那個 px），不在測試裡抄一份 token。
+          const mask = getComputedStyle(box).maskImage;
+          const fade = Number(/calc\(100% - ([\d.]+)px\)/.exec(mask)?.[1] ?? 0);
+          const fadeL = b.right - fade;
+          // 每一項文字的矩形（Range 量字，不量含 gap 的盒子），跟淡出區 [fadeL, b.right] 的最大重疊。
+          let overlap = 0;
+          for (const a of box.querySelectorAll('a')) {
+            const range = document.createRange();
+            range.selectNodeContents(a);
+            for (const t of range.getClientRects()) {
+              overlap = Math.max(overlap, Math.min(t.right, b.right) - Math.max(t.left, fadeL));
+            }
+          }
+          resolve({
+            over: box.scrollWidth - box.clientWidth > 1,
+            more: box.hasAttribute('data-more'),
+            mask,
+            overlap,
+          });
+        }));
+      }));
+      const at = `${path} @${width}`;
+      expect(r.more, `${at}：data-more 跟有沒有溢出不一致`).toBe(r.over);
+      if (r.over) {
+        overflowed++;
+        expect(r.mask, `${at}：還能往右滑卻沒有淡出`).not.toBe('none');
+        expect(r.overlap, `${at}：淡出區只蓋到空白（跟文字重疊 ${r.overlap}px）`).toBeGreaterThanOrEqual(FADE_MIN_OVERLAP);
+      } else {
+        expect(r.mask, `${at}：放得下卻淡出`).toBe('none');
+      }
+    }
+    expect(overflowed, `${path}：掃描範圍內沒有一個寬度會溢出，這條測試沒測到東西`).toBeGreaterThan(0);
+  }
+  // 捲到底：淡出消失。
+  await page.setViewportSize({ width: 360, height: 700 });
+  await page.goto('/en/tree/');
+  const end = await page.evaluate(() => new Promise<{ more: boolean; mask: string }>(resolve => {
+    const box = document.querySelector<HTMLElement>('#site-nav .nav-links')!;
+    box.scrollLeft = box.scrollWidth;
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      resolve({ more: box.hasAttribute('data-more'), mask: getComputedStyle(box).maskImage })));
+  }));
+  expect(end.more, '捲到底了還掛著 data-more').toBe(false);
+  expect(end.mask).toBe('none');
 });
 
 // 框線要在它所在的面上看得見：--border 疊在 --surface-2 上只有 1.08，等於沒畫（疊 --surface-1 是 1.21）。

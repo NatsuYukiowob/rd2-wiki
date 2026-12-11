@@ -20,7 +20,7 @@ import { treeData as data } from '../lib/tree-data';
 import { FEATURES } from '../lib/flags';
 import { KEYWORDS_PATH } from '../lib/glossary-groups';
 import { ICONS } from '../lib/icons';
-import { isUnlaunchedPath, langOfPath, localizedPath, pathWithoutLang, t } from '../lib/i18n';
+import { isUnlaunchedPath, langOfPath, langSwitchLinks, localizedPath, pageVersions, pathWithoutLang, t, type Lang } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -40,8 +40,8 @@ interface Props {
 const { title, noIndex: noIndexProp = false, description: pageDescription } = Astro.props;
 
 /**
- * 頁面語言由網址決定（`src/lib/i18n.ts`）。還沒上線的語言頁一律 `noIndex`（同時不進 sitemap，
- * 見 astro.config.mjs），上線＝把語言加進 `LAUNCHED_LANGS`。
+ * 頁面語言由網址決定（`src/lib/i18n.ts`）。不在 `LAUNCHED_LANGS` 的語言（還沒上線）一律 `noIndex`
+ * （同時不進 sitemap，見 astro.config.mjs）；已上線的語言頁跟繁中一樣有 canonical。
  */
 const lang = langOfPath(Astro.url.pathname);
 const noIndex = noIndexProp || isUnlaunchedPath(Astro.url.pathname);
@@ -82,6 +82,33 @@ const OG_TITLE = 'Random Dice 2 wiki - Fan made';
 /** 站台描述：連結預覽的那一句，也是沒有傳 `description` 的頁面的搜尋摘要。字在 i18n.ts 的 `site.description`，README／banner 沿用繁中那一句。 */
 const DESCRIPTION = t(lang, 'site.description');
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+/**
+ * hreflang：這一頁的每個已上線語言版本各一條（含自己，Google 要求自我指涉），網址跟各版本的 canonical
+ * 同一種組法。只在可收錄、而且至少有兩個語言版本的頁面輸出（`/events/` 只有繁中，不輸出）。
+ * hreflang 值跟 `<html lang>` 同一個代碼（`zh-Hant`、`en`）。
+ * 決策：x-default 指英文版——非繁中的讀者已是多數，語言兩邊都不合的人給英文（不要改回繁中）。
+ */
+const X_DEFAULT_LANG: Lang = 'en';
+const versions = noIndex ? [] : pageVersions(Astro.url.pathname);
+const alternates = versions.length > 1
+  ? versions.map(v => ({ hreflang: v.lang as string, href: new URL(v.path, Astro.site).href }))
+  : [];
+const xDefault = alternates.find(a => a.hreflang === X_DEFAULT_LANG);
+/** 連結預覽的語系（og:locale 用底線、地區碼）。 */
+const OG_LOCALE: Record<Lang, string> = { 'zh-Hant': 'zh_TW', en: 'en_US' };
+
+/**
+ * 導覽列右端的語言切換：連到同一頁的另一個語言版本，沒有的話連那個語言的首頁（`langSwitchLinks()`）。
+ * 404 不是「一頁」，一律連首頁。只是一般連結：不依瀏覽器語言自動轉址，也不記住選擇。
+ * 字是語言的自稱（endonym）、用那個語言寫，不是介面文案，所以不進 i18n.ts 的字典（英文字典也掃漢字）。
+ * `lang` 標在連結上，讀屏才會用對的發音念它。
+ */
+const LANG_NAMES: Record<Lang, { short: string; label: string }> = {
+  'zh-Hant': { short: '中文', label: '繁體中文' },
+  en: { short: 'EN', label: 'English' },
+};
+const langLinks = langSwitchLinks(Astro.url.pathname, !noIndexProp);
 const imageUrl = new URL('/favicon.png', Astro.site).href;
 ---
 
@@ -107,6 +134,8 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
       反而是在說「這個網址值得索引」。
     */}
     {!noIndex && <link rel="canonical" href={pageUrl} />}
+    {alternates.map(a => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.href} />}
     {noIndex && <meta name="robots" content="noindex" />}
     {/* 分頁圖示用陰陽骰子（節點 4008）的骰子本體，不含節點底板：底板在 32px 下會吃掉四周
          約四分之一的面積，把中間的陰陽符號擠到看不清。圖是方形畫布置中的透明 PNG——favicon
@@ -132,6 +161,7 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
       靠 astro.config.mjs 的 `site` 組出來，不在這裡再寫死一次網域。
     */}
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
     <meta property="og:site_name" content={OG_TITLE} />
     <meta property="og:title" content={OG_TITLE} />
     <meta property="og:description" content={DESCRIPTION} />
@@ -190,6 +220,10 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
            （tools/build-data.ts 解析進 meta.updated），會隨資料更新自動變動，
            不是寫死在頁面上的字串。 */}
       <span class="nav-updated">{t(lang, 'nav.updated', { date: data.meta.updated })}</span>
+      {/* 語言切換放在最右端、捲動盒（.nav-links）外面：窄螢幕上它跟「遊戲介紹」一樣一直看得到。 */}
+      {langLinks.map(l => (
+        <a class="nav-lang" href={l.path} lang={l.lang} hreflang={l.lang} aria-label={LANG_NAMES[l.lang].label}>{LANG_NAMES[l.lang].short}</a>
+      ))}
     </nav>
     <main>
       <slot />
@@ -204,6 +238,21 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
       // /tree 有。/tree 會由 tree-canvas.ts 再裝一次，兩者寫同一個值、互不干擾。
       import { installNavHeight } from '../lib/nav-height.js';
       installNavHeight();
+
+      // 窄螢幕上連結列（.nav-links）橫向捲動、捲軸藏起來：右邊還有東西時掛 data-more，chrome.css 把右緣淡出，
+      // 告訴使用者還能往右滑（露出半截的項目要看寬度碰運氣，右緣可能剛好切在兩項之間的空隙）。
+      // 捲到底留 1px 容差（scrollLeft 有小數）。字型晚到會改變內容寬度，所以 fonts.ready 也重算一次。
+      const navLinks = document.querySelector<HTMLElement>('#site-nav .nav-links');
+      if (navLinks) {
+        const syncMore = () => {
+          const more = navLinks.scrollWidth - navLinks.clientWidth - navLinks.scrollLeft > 1;
+          navLinks.toggleAttribute('data-more', more);
+        };
+        syncMore();
+        navLinks.addEventListener('scroll', syncMore, { passive: true });
+        new ResizeObserver(syncMore).observe(navLinks);
+        void document.fonts?.ready.then(syncMore);
+      }
 
       // <details> 唯一缺的兩件事：點到選單外面、以及按 Esc，都要收起來。
       // 沒有這兩條的話，選單一開就只能再點一次 summary 才關得掉——在手機上等於擋住半頁。
