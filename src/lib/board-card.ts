@@ -12,11 +12,11 @@ export function cardTitle(name: string, pips: number, level: number, lang: Lang 
   return tb(lang, 'card.title', { name, pips, level });
 }
 
-/** 卡片內容。標題見 cardTitle()；列的順序照 dice-stats.json。 */
-export function cardModel(name: string, pips: number, level: number, params: readonly StatParams[]): CardModel {
+/** 卡片內容。標題見 cardTitle()；列的順序照 dice-stats.json；列名用譯文頁的 `shown`（繁中頁沒有，就是 `label`），同 bonusCardModel()。 */
+export function cardModel(name: string, pips: number, level: number, params: readonly StatParams[], lang: Lang = 'zh-Hant'): CardModel {
   return {
-    title: cardTitle(name, pips, level),
-    rows: params.map(p => ({ label: p.label, value: valueAt(p, pips, level) })),
+    title: cardTitle(name, pips, level, lang),
+    rows: params.map(p => ({ label: p.shown ?? p.label, value: valueAt(p, pips, level) })),
   };
 }
 

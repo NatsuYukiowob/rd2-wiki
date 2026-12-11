@@ -4,6 +4,7 @@ import { BOARD_DICT, tb } from '../../src/lib/board-i18n';
 import { deriveTable, type StatParams } from '../../src/lib/dice-calc';
 import { localizeStatParams } from '../../src/lib/dice-i18n';
 import { namedEffects, type NamedEffect, type OffgameFile } from '../../src/lib/offgame';
+import { cardModel } from '../../src/lib/board-card';
 import { appliedEffects, bonusCardModel, detailLines, levelSource, type AppliedEffect } from '../../src/lib/offgame-calc';
 import { treeDataFor } from '../../src/lib/tree-data';
 import { branchOfId } from '../../src/lib/taxonomy';
@@ -88,6 +89,15 @@ describe('/board 數值卡片與明細（英文）', () => {
       const ed = detailLines(ep, 7, SP_MAX, ea, 'en');
       // 明細以「target＋名稱＋列名」分組：英文名稱必須切出跟繁中同一組（不同節點譯成同名會併成一行）。
       expect([ed.offgame.length, ed.mechanic.length], id).toEqual([zd.offgame.length, zd.mechanic.length]);
+    }
+  });
+
+  it('「不含」且沒有盤面加成：英文的 bonusCardModel 跟 cardModel 逐字相同（同繁中頁的不變量）', () => {
+    for (const id of diceIds) {
+      const p = paramsFor(id, 'en');
+      const old = cardModel(enNodes[id]!.name, 3, 5, p, 'en');
+      const now = bonusCardModel(enNodes[id]!.name, 3, 5, p, [], undefined, 'en');
+      expect({ title: now.title, rows: now.rows.map(r => ({ label: r.label, value: r.value })) }, id).toEqual(old);
     }
   });
 

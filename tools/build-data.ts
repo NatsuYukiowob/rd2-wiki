@@ -359,9 +359,15 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     for (const kind of new Set(allRewardGrants(rewards).flatMap(g => (g.type === 'currency' ? [g.kind] : [])))) {
       if (rloc[REWARD_CURRENCY_KEY]?.[kind] === undefined) battleMissing.push(`rewards/${REWARD_CURRENCY_KEY}.${kind}`);
     }
+    // /board 局外加成的手寫說明樣板（規則 35(i)）：繁中有 template 的節點都要有譯文。
+    const offgame = JSON.parse(readFileSync('data/offgame-effects.json', 'utf8')) as { effects: Record<string, { template?: string }> };
+    const oloc = (files['offgame-effects'] ?? {}) as Record<string, { template?: string } | undefined>;
+    for (const [id, e] of Object.entries(offgame.effects)) {
+      if (e.template !== undefined && oloc[id]?.template === undefined) battleMissing.push(`offgame-effects/${id}.template`);
+    }
     console.log(battleMissing.length === 0
-      ? `譯文 ${lang}：戰術／怪物／裂縫商店／神器／賽季／獎勵沒有缺譯`
-      : `⚠️ 譯文 ${lang}：戰術／怪物／裂縫商店／神器／賽季／獎勵 ${battleMissing.length} 處沒有譯文、顯示繁中：${battleMissing.slice(0, 20).join('、')}${battleMissing.length > 20 ? '…' : ''}`);
+      ? `譯文 ${lang}：戰術／怪物／裂縫商店／神器／賽季／獎勵／骰盤沒有缺譯`
+      : `⚠️ 譯文 ${lang}：戰術／怪物／裂縫商店／神器／賽季／獎勵／骰盤 ${battleMissing.length} 處沒有譯文、顯示繁中：${battleMissing.slice(0, 20).join('、')}${battleMissing.length > 20 ? '…' : ''}`);
   }
 
   console.log(`tree.json ${(Buffer.byteLength(json) / 1024).toFixed(1)} KB, sprite ${(sprite.length / 1024).toFixed(0)} KB`);

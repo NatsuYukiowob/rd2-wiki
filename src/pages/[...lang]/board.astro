@@ -29,7 +29,7 @@ import nodeTextRaw from '../../../data/nodes.json';
 import diceStatsRaw from '../../../data/dice-stats.json';
 import { CELLS, DECK_SIZE } from '../../lib/board';
 import { branchLabel } from '../../lib/labels';
-import { langOfPath, langPaths, localizedPath } from '../../lib/i18n';
+import { langOfPath, langPaths, localizedPath, type Lang } from '../../lib/i18n';
 import { tp } from '../../lib/pages-i18n';
 import { tb } from '../../lib/board-i18n';
 import { localizeStatParams } from '../../lib/dice-i18n';
@@ -86,11 +86,15 @@ const statPayload: Record<string, StatParams[]> = Object.fromEntries(
 // 譯文頁的節點名稱與描述（含 `#詞` 標記）取自 treeDataFor(lang)，形狀同 data/nodes.json 的這兩欄。
 const nodeTextOf = (t: TreeData): Record<string, { name: string; description: string }> =>
   Object.fromEntries(t.nodes.map(n => [n.id, { name: n.name, description: n.description }]));
+// 局外加成手寫說明樣板的譯文（規則 35(i)），依語言查表；沒有這個語言的檔＝undefined＝退回繁中樣板。
+const OFFGAME_TEMPLATES: Partial<Record<Lang, Record<string, { template?: string }>>> = {
+  en: offgameTemplatesEn as Record<string, { template?: string }>,
+};
 const offgamePayload = {
   effects: namedEffects(
     offgameRaw as unknown as OffgameFile,
     lang === 'zh-Hant' ? (nodeTextRaw as Record<string, { name: string; description: string }>) : nodeTextOf(tree),
-    lang === 'zh-Hant' ? undefined : (offgameTemplatesEn as Record<string, { template?: string }>),
+    OFFGAME_TEMPLATES[lang],
   ),
   branches: Object.fromEntries(dice.map(d => [d.id, d.branch])),
   save: encodeSaveContext(buildSimContext(treeData as unknown as TreeData, passiveTablesRaw as unknown as PassiveUpgradeCost)),

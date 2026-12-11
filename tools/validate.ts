@@ -2900,9 +2900,11 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
     // (i) `/board` 局外加成的說明樣板：`offgame-effects.json` 裡有 `template` 的那幾筆是本站手寫的句子（不是遊戲文字），
     // 譯文以節點 id 為鍵、欄位只有 `template`；`{V}`／`{V2}` 由頁面代入數值，集合要跟繁中一樣。
     // 沒有 `template` 的 mechanic 用的是節點描述（規則 35(b) 的 `description`），不在這裡。
-    if (files['offgame-effects'] != null) {
+    // 繁中那份缺席或形狀不對時讓路給規則 28（同 (f)／(g) 遇到沒有資料檔時跳過），不然每一筆譯文都會被報成「不是有 template 的節點」。
+    const zhOffgame = isPlainObject(opts.offgameEffects) && isPlainObject(opts.offgameEffects.effects) ? opts.offgameEffects.effects : null;
+    if (files['offgame-effects'] != null && zhOffgame !== null) {
       const file = files['offgame-effects'];
-      const zhEffects = isPlainObject(opts.offgameEffects) && isPlainObject(opts.offgameEffects.effects) ? opts.offgameEffects.effects : {};
+      const zhEffects = zhOffgame;
       const holes = (t: string) => [...new Set([...t.matchAll(/\{(V2?)\}/g)].map(m => m[1]))].sort().join(',');
       if (!isPlainObject(file)) push(`規則 35(a): ${dir}/offgame-effects.json 必須是 { 節點 id: { template } }`);
       else {
@@ -2917,8 +2919,8 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
             if (typeof v !== 'string' || v.trim() === '') { checkLocaleText(`規則 35(i): ${at} 的 template`, v); continue; }
             if (holes(v) !== holes(zt)) { push(`規則 35(i): ${at} 的佔位 ${holes(v) || '（無）'} 跟繁中的 ${holes(zt) || '（無）'} 不一樣`); continue; }
             const plain = v.replace(/\{V2?\}/g, 'N');
-            // 明細面板把它當純文字印（只代入 {V}／{V2}），`#{CODE}` 與其他佔位會原樣出現在畫面上。
-            if (/#\{|\{\w*\}/.test(plain)) { push(`規則 35(i): ${at} 的 template 是純文字，只能有 {V}／{V2}：${JSON.stringify(v)}`); continue; }
+            // 明細面板把它當純文字印（只代入 {V}／{V2}，不跑 plainDescription()），`#`、`#{CODE}` 與其他佔位會原樣出現在畫面上。
+            if (/#|\{\w*\}/.test(plain)) { push(`規則 35(i): ${at} 的 template 是純文字，只能有 {V}／{V2}，不能有 # 標記：${JSON.stringify(v)}`); continue; }
             checkLocaleText(`規則 35(i): ${at} 的 template`, plain);
           }
         }
