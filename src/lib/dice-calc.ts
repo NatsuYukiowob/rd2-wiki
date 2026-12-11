@@ -16,11 +16,17 @@ const INTERVAL_DECIMALS = 3;
 /** 攻擊間隔 ÷7 檢查的容差：官方值已四捨五入到 3 位，誤差上限 0.0005。 */
 const INTERVAL_TOLERANCE = 0.0005;
 
-export type StatParams =
+/**
+ * `label` 是繁中列名，也是比對用的鍵（局外加成的 `label`、`BUFF_ROWS`），不論頁面語言都不換。
+ * `shown` 是譯文頁印在畫面上的名稱（建置期 `localizeStatParams()` 填，繁中頁沒有這個欄位）；
+ * 譯文頁的 `unit`／`text`／`base` 也已換成該語言的寫法（只拿來印，不拿來比對）。
+ */
+export type StatParams = (
   | { kind: 'const'; label: string; text: string }
   | { kind: 'pending'; label: string; base: string }
   | { kind: 'linear'; label: string; base: number; perPip: number; perLevel: number; unit: string; decimals: number }
-  | { kind: 'interval'; label: string; base: number; perLevel: number; unit: string; decimals: number };
+  | { kind: 'interval'; label: string; base: number; perLevel: number; unit: string; decimals: number }
+) & { shown?: string };
 
 const NUM = /^(-?\d+(?:\.\d+)?)(.*)$/;
 

@@ -197,15 +197,16 @@ export function bonusCardModel(
   const rows: BonusRow[] = [];
   for (const p of params) {
     const value = valueAt(p, pips, level);
+    const shown = p.shown ?? p.label;
     const n = numericAt(p, pips, level);
     if (!n) {
-      rows.push({ label: p.label, value, bonus: null });
+      rows.push({ label: shown, value, bonus: null });
       continue;
     }
     if (p.label === ATTACK && p.kind === 'linear') {
       const pool = round9(sumOf(applied, 'attackPct') + board.attackPct);
       const panel = n.value + ceilClean((n.value * pool) / 100) + ceilClean((n.value * board.statusPct) / 100);
-      rows.push({ label: p.label, value, bonus: formatDelta(panel - n.value, 0) });
+      rows.push({ label: shown, value, bonus: formatDelta(panel - n.value, 0) });
       if (applied.some(a => BULLET_TARGETS.includes(a.effect.target))) {
         rows.push({ label: tb(lang, 'detail.bulletActual'), value: String(bulletAttack(panel, applied)), bonus: null, sub: true });
       }
@@ -213,16 +214,16 @@ export function bonusCardModel(
     }
     if (p.label === SPEED && p.kind === 'interval') {
       const final = intervalAfter(n.value, applied, board);
-      rows.push({ label: p.label, value, bonus: formatDelta(round9(roundTo(final, n.decimals) - roundTo(n.value, n.decimals)), n.decimals) });
+      rows.push({ label: shown, value, bonus: formatDelta(round9(roundTo(final, n.decimals) - roundTo(n.value, n.decimals)), n.decimals) });
       continue;
     }
     const fx = rowEffects(applied, p.label);
     if (fx.length === 0) {
-      rows.push({ label: p.label, value, bonus: null });
+      rows.push({ label: shown, value, bonus: null });
       continue;
     }
     const d = rowDecimals(n.decimals, fx);
-    rows.push({ label: p.label, value, bonus: formatDelta(round9(roundTo(rowAfter(n.value, fx), d) - roundTo(n.value, d)), d) });
+    rows.push({ label: shown, value, bonus: formatDelta(round9(roundTo(rowAfter(n.value, fx), d) - roundTo(n.value, d)), d) });
   }
   return { title: cardTitle(name, pips, level, lang), rows };
 }
@@ -240,6 +241,7 @@ function numericText(group: readonly AppliedEffect[], params: readonly StatParam
   const v = round9(group.reduce((s, a) => s + effectValue(a.effect, a.level), 0));
   const p = params.find(x => x.label === e.label);
   const unit = (p && numericAt(p, pips, level)?.unit) ?? '';
+  const label = p?.shown ?? e.label;
   switch (e.target) {
     case 'attackPct': return tb(lang, 'fx.attackPct', { v: fmt(v) });
     case 'intervalPct': return tb(lang, 'fx.intervalPct', { v: fmt(v) });
@@ -248,11 +250,11 @@ function numericText(group: readonly AppliedEffect[], params: readonly StatParam
     case 'bulletPct':
     case 'hitAttackMul': return tb(lang, 'fx.bulletMul', { v: fmt(1 + v / 100) });
     case 'hitAttackFlat': return tb(lang, 'fx.bulletFlat', { v: fmt(Math.ceil(v)) });
-    case 'statMul': return `${e.label} ×${fmt(1 + v / 100)}`;
-    case 'statSet': return `${e.label} ${fmt((e.setBase ?? 0) + Math.trunc(v))}${unit}`;
+    case 'statMul': return `${label} ×${fmt(1 + v / 100)}`;
+    case 'statSet': return `${label} ${fmt((e.setBase ?? 0) + Math.trunc(v))}${unit}`;
     case 'statAdd': {
       const d = (e.sign ?? 1) * (e.int ? Math.trunc(v) : v);
-      return `${e.label} ${d < 0 ? MINUS : '+'}${fmt(Math.abs(d))}${unit}`;
+      return `${label} ${d < 0 ? MINUS : '+'}${fmt(Math.abs(d))}${unit}`;
     }
     default:
       return '';
@@ -276,16 +278,17 @@ export function detailLines(
   applied: readonly AppliedEffect[],
   lang: Lang = 'zh-Hant',
 ): DetailLines {
+  const sep = tb(lang, 'detail.sep');
   const mechanic: string[] = [];
   const groups = new Map<string, AppliedEffect[]>();
   for (const a of applied) {
     if (a.effect.target === 'mechanic') {
-      mechanic.push(`${head([a])}：${mechanicText(a)}`);
+      mechanic.push(`${head([a])}${sep}${mechanicText(a)}`);
       continue;
     }
     const key = `${a.effect.target} ${a.effect.name} ${a.effect.label ?? ''}`;
     groups.set(key, [...(groups.get(key) ?? []), a]);
   }
-  const offgame = [...groups.values()].map(g => `${head(g)}：${numericText(g, params, pips, level, lang)}`);
+  const offgame = [...groups.values()].map(g => `${head(g)}${sep}${numericText(g, params, pips, level, lang)}`);
   return { offgame, mechanic };
 }

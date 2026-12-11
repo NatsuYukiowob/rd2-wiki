@@ -91,13 +91,17 @@ export function plainDescription(desc: string): string {
 export function namedEffects(
   file: OffgameFile,
   nodeText: Record<string, { name: string; description: string }>,
+  /** 譯文頁：本站手寫說明樣板的譯文（`data/locales/<語言>/offgame-effects.json`，規則 35(i)），以節點 id 為鍵；缺的退回繁中。 */
+  templates: Record<string, { template?: string }> = {},
 ): Record<string, NamedEffect> {
   const out: Record<string, NamedEffect> = {};
   for (const [id, full] of Object.entries(file.effects)) {
     if (HIDDEN_TARGETS.includes(full.target)) continue;
     const n = nodeText[id];
     if (!n) continue;
-    const { kind: _kind, reason: _reason, ...e } = full;
+    const { kind: _kind, reason: _reason, ...raw } = full;
+    const template = templates[id]?.template;
+    const e = raw.template !== undefined && template !== undefined ? { ...raw, template } : raw;
     const text = e.target === 'mechanic' && !e.template ? plainDescription(n.description) : undefined;
     out[id] = text === undefined ? { ...e, name: n.name } : { ...e, name: n.name, text };
   }
