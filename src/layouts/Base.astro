@@ -239,6 +239,21 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
       import { installNavHeight } from '../lib/nav-height.js';
       installNavHeight();
 
+      // 窄螢幕上連結列（.nav-links）橫向捲動、捲軸藏起來：右邊還有東西時掛 data-more，chrome.css 把右緣淡出，
+      // 告訴使用者還能往右滑（露出半截的項目要看寬度碰運氣，右緣可能剛好切在兩項之間的空隙）。
+      // 捲到底留 1px 容差（scrollLeft 有小數）。字型晚到會改變內容寬度，所以 fonts.ready 也重算一次。
+      const navLinks = document.querySelector<HTMLElement>('#site-nav .nav-links');
+      if (navLinks) {
+        const syncMore = () => {
+          const more = navLinks.scrollWidth - navLinks.clientWidth - navLinks.scrollLeft > 1;
+          navLinks.toggleAttribute('data-more', more);
+        };
+        syncMore();
+        navLinks.addEventListener('scroll', syncMore, { passive: true });
+        new ResizeObserver(syncMore).observe(navLinks);
+        void document.fonts?.ready.then(syncMore);
+      }
+
       // <details> 唯一缺的兩件事：點到選單外面、以及按 Esc，都要收起來。
       // 沒有這兩條的話，選單一開就只能再點一次 summary 才關得掉——在手機上等於擋住半頁。
       const menus = [...document.querySelectorAll<HTMLDetailsElement>('#site-nav .nav-menu')];

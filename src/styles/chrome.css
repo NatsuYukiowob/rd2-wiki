@@ -145,6 +145,12 @@
   #site-nav .nav-links::-webkit-scrollbar {
     display: none;
   }
+  /* 右邊還有東西（Base.astro 的腳本掛 data-more）：右緣淡出，「還能往右滑」的線索。
+     淡出寬度要明顯大於項目間距，否則右緣切在兩項之間的空隙時淡出只蓋到空白（D21b 掃寬度量重疊）。
+     沒有 JS 時不淡出。 */
+  #site-nav .nav-links[data-more] {
+    mask-image: linear-gradient(to right, black calc(100% - var(--space-6)), transparent);
+  }
   #site-nav > * {
     flex: none;
   }

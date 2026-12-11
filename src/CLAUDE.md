@@ -35,6 +35,7 @@
   （窄螢幕上一直看得到）。目標是同一頁的另一個語言版本，沒有的話連那個語言的首頁（`/events/` → `/en/`；404 一律連首頁）；
   不帶查詢字串。字是語言自稱（`EN`／`中文`，帶 `lang`、`hreflang`、`aria-label`），不進 i18n 字典。英文頁上的「中文」
   是唯一合法的漢字，`i18n.spec.ts` 掃漢字時排除它。英文導覽列比較寬：`.nav-updated` 在英文頁 `50em` 以下就藏起來（`chrome.css`）。
+  ≤720px 連結列還能往右捲時右緣淡出（`.nav-links[data-more]`，D21b）。
   EN33（目標與點擊）、EN34（320–1280 看得見、點得到、導覽列一行）、D9／D13／D19／D21 守。
 - **E2E 在關掉 JS 的 context 換頁後，點下一下之前先 `settleViewTransition(page)`**（`tests/e2e/probe.ts`，原因在該處）。
 - **新增或移除一個頁面（含每場活動）要改 `tests/e2e/seo.spec.ts` 的 `PAGES`**：它跟 sitemap `<loc>` 完全相等比對。
