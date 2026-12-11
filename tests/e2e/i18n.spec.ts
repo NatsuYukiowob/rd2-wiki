@@ -648,6 +648,8 @@ test('EN34. 語言切換在 320／390／720／721／1280 都完整看得見、�
           inView: b.left >= 0 && b.right <= document.documentElement.clientWidth && b.width > 0,
           hit: hit === sw || sw.contains(hit),
           updated: getComputedStyle(nav.querySelector('.nav-updated')!).display !== 'none',
+          // 切換鈕的右緣離導覽列內容區右緣多遠（它要貼在最右端）。
+          rightGap: nav.getBoundingClientRect().right - parseFloat(getComputedStyle(nav).paddingRight) - b.right,
         };
       }, LANG_SWITCH);
       const at = `${path} @${width}`;
@@ -658,6 +660,7 @@ test('EN34. 語言切換在 320／390／720／721／1280 都完整看得見、�
       // 「上次更新」：繁中 721 起顯示；英文的字比較寬，50em（800px）以下藏起來才放得下（chrome.css）。
       const shown = width > 720 && (path === '/dice/' || width > 800);
       expect(r.updated, `${at}：「上次更新」${r.updated ? '顯示' : '隱藏'}`).toBe(shown);
+      expect(Math.abs(r.rightGap), `${at}：語言切換沒有貼在導覽列最右端（差 ${r.rightGap}px）`).toBeLessThan(1);
     }
   }
 });

@@ -68,10 +68,10 @@ export function localizedPath(lang: Lang, path: string): string {
  * `pathname` 是目前頁面的網址路徑，可帶語言前綴。繁中一定有；其他語言看 `LOCALIZED_PAGES`。
  * 給 hreflang（Base.astro 的 `<head>`）與語言切換用。⚠️ 404 不是「一頁」，呼叫端自己排除（`/404/` 在繁中「一定有」）。
  */
-export function pageVersions(pathname: string): { lang: Lang; path: string }[] {
+export function pageVersions(pathname: string, launched: readonly Lang[] = LAUNCHED_LANGS): { lang: Lang; path: string }[] {
   const bare = pathWithoutLang(pathname);
   const page = bare.endsWith('/') ? bare : `${bare}/`;
-  return LAUNCHED_LANGS
+  return launched
     .filter(l => l === 'zh-Hant' || LOCALIZED_PAGES[l].includes(page))
     .map(l => ({ lang: l, path: l === DEFAULT_LANG ? page : PREFIX[l] + page }));
 }
@@ -80,16 +80,16 @@ export function pageVersions(pathname: string): { lang: Lang; path: string }[] {
  * 導覽列的語言切換：目前語言以外的每個已上線語言各一條，連到同一頁的那個語言版本，沒有的話連那個語言的首頁
  * （`/events/` → `/en/`）。不帶查詢字串（正規網址）。`isPage = false`（404）一律連首頁。
  */
-export function langSwitchLinks(pathname: string, isPage = true): { lang: Lang; path: string }[] {
+export function langSwitchLinks(pathname: string, isPage = true, launched: readonly Lang[] = LAUNCHED_LANGS): { lang: Lang; path: string }[] {
   const current = langOfPath(pathname);
-  const versions = isPage ? pageVersions(pathname) : [];
-  return LAUNCHED_LANGS.filter(l => l !== current)
+  const versions = isPage ? pageVersions(pathname, launched) : [];
+  return launched.filter(l => l !== current)
     .map(l => ({ lang: l, path: versions.find(v => v.lang === l)?.path ?? PREFIX[l] + '/' }));
 }
 
 /** 這個網址是不是還沒上線的語言頁（sitemap 排除、`noindex`）。 */
-export function isUnlaunchedPath(pathname: string): boolean {
-  return !LAUNCHED_LANGS.includes(langOfPath(pathname));
+export function isUnlaunchedPath(pathname: string, launched: readonly Lang[] = LAUNCHED_LANGS): boolean {
+  return !launched.includes(langOfPath(pathname));
 }
 
 /** 瀏覽器端：目前頁面的語言。 */

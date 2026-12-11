@@ -42,6 +42,17 @@ describe('i18n', () => {
     expect(isUnlaunchedPath('/tree/')).toBe(false);
   });
 
+  it('還沒上線的語言（`launched` 傳入只有繁中，模擬下一個語言備好但還沒上線）：noindex／不進 sitemap、沒有 hreflang、沒有切換', () => {
+    const zhOnly = ['zh-Hant'] as const;
+    expect(isUnlaunchedPath('/en/tree/', zhOnly)).toBe(true);
+    expect(isUnlaunchedPath('/en/', zhOnly)).toBe(true);
+    expect(isUnlaunchedPath('/tree/', zhOnly)).toBe(false);
+    // 版本只剩一個 → Base.astro 不輸出 alternate（它要 ≥2）。
+    expect(pageVersions('/tree/', zhOnly)).toEqual([{ lang: 'zh-Hant', path: '/tree/' }]);
+    expect(langSwitchLinks('/tree/', true, zhOnly)).toEqual([]);
+    expect(langSwitchLinks('/events/', true, zhOnly)).toEqual([]);
+  });
+
   it('pageVersions：各已上線語言的版本（hreflang 用），沒有英文版的頁只有繁中', () => {
     const both = [{ lang: 'zh-Hant', path: '/tree/' }, { lang: 'en', path: '/en/tree/' }];
     expect(pageVersions('/tree/')).toEqual(both);
