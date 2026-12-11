@@ -32,13 +32,13 @@ export type CurrencyKind = 'core' | 'gold';
  * 運算都多背一個永遠是 0 的欄位。它只需要一張圖，所以只擴圖示這一層。
  */
 /**
- * 活動貨幣（`/events` 的中秋賞月活動、探索賓果活動、裂縫大掃除、神祕挖掘、幸運盒馬戲團）。跟討伐硬幣同一個理由留在圖示這一層：它們不是
+ * 活動貨幣（`/events` 的中秋賞月活動、探索賓果活動、裂縫大掃除、神祕挖掘、幸運盒馬戲團、里克的研究所）。跟討伐硬幣同一個理由留在圖示這一層：它們不是
  * 骰子樹的花費，只在活動裡用（中秋的還明寫活動結束作廢，`event_chuseok_alert`）。
  *
  * ⚠️ `luckyticket`（幸運盒馬戲團的「幸運票券」，GOODS 1023）跟 `RewardIconKind` 那邊的 `luckyDiceTicket`
  * （「幸運骰子票券」）是兩種不一樣的東西：名字差一個字，圖和用途都不同，別拿錯那張。
  */
-export type EventCoinKind = 'chuseoktoken' | 'chuseokcoin' | 'explorationticket' | 'explorationcoin' | 'riftsweepticket' | 'riftsweepcoin' | 'mysterypickaxe' | 'luckyticket';
+export type EventCoinKind = 'chuseoktoken' | 'chuseokcoin' | 'explorationticket' | 'explorationcoin' | 'riftsweepticket' | 'riftsweepcoin' | 'mysterypickaxe' | 'luckyticket' | 'rickbattery';
 
 /** Rewards 與其他資料頁共用、但不屬於骰子樹 Cost 的固定資源圖。 */
 export type RewardIconKind =
@@ -63,6 +63,7 @@ const CURRENCY: Record<CurrencyIconKind, { label: string; file: string }> = {
   riftsweepcoin: { label: '屠戮印記', file: 'riftsweepcoin.png' },
   mysterypickaxe: { label: '神祕十字鎬', file: 'mysterypickaxe.png' },
   luckyticket: { label: '幸運票券', file: 'luckyticket.png' },
+  rickbattery: { label: '里克的電池', file: 'rickbattery.png' },
   treeSeed: { label: '骰子樹種子', file: 'treeSeed.png' },
   coopTicket: { label: '合作戰入場券', file: 'coopTicket.png' },
   arenaTicket: { label: '競技場入場券', file: 'arenaTicket.png' },

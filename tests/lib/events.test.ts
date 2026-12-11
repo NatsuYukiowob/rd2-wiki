@@ -130,6 +130,66 @@ describe('活動資料的貨幣圖', () => {
     expect(new Set(icons)).toEqual(new Set(['luckyticket', 'gold', 'transmute', 'relicCrystal']));
   });
 
+  it('里克的研究所的通行證整表、九條任務全是里克的電池 3；檔期照表', () => {
+    const event = events.find(e => e.id === 'rick-lab-2026')!;
+    const section = (title: string) => event.sections.find(s => s.title === title)!.rows;
+    const gold = (n: string) => ({ icon: 'gold', text: `金幣 ${n}` });
+    const tm = (n: string) => ({ icon: 'transmute', text: `無限冶煉核心 ${n}` });
+    const rc = (n: string) => ({ icon: 'relicCrystal', text: `裂縫結晶 ${n}` });
+    const battery = (n: string) => ({ icon: 'rickbattery', text: `里克的電池 ${n}` });
+
+    // 表 Begin 2026-12-11 00:00+09:00 只印日期；Finish 12-18 00:00 是不含的那一刻，印前一分鐘。
+    expect(event.period).toEqual({ begin: '2026-12-11', finish: '2026-12-17 23:59', tz: 'UTC+9' });
+    // Lv.8 的高級獎勵是 PROFILE_ICON 114（profile_icon_RICK_EVENT_name）；
+    // Lv.6 是 EMOJI 18（emoji_RICK_EVENT_name 沒有 zh-tw）→ 只剩類型詞。Lv.0 時遊戲顯示 0/200＝逐級。
+    expect(section('活動通行證')).toEqual([
+      ['Lv.1', '200', gold('5,000'), gold('10,000')],
+      ['Lv.2', '400', gold('5,000'), tm('50')],
+      ['Lv.3', '700', rc('1'), rc('2')],
+      ['Lv.4', '900', tm('10'), tm('50')],
+      ['Lv.5', '1,000', rc('1'), rc('3')],
+      ['Lv.6', '1,100', gold('10,000'), '表情符號'],
+      ['Lv.7', '1,200', tm('20'), tm('100')],
+      ['Lv.8', '1,300', gold('10,000'), '圖示「里克的研究所」'],
+      ['Lv.9', '1,500', tm('20'), rc('5')],
+      ['Lv.10', '1,700', rc('3'), rc('10')],
+      ['10+', '1,000', '—', gold('5,000')],
+    ]);
+    expect(section('活動任務').map(r => r[0])).toEqual([
+      '登入1次', '遊玩合作戰1次', '遊玩合作戰3次', '狩獵SP魔像30次', '使用1000金幣',
+      '製作神器1次', '升級覺醒之甕3次', '遊玩活動5次', '連接5個以上超越齒輪硬幣1次',
+    ]);
+    for (const r of section('活動任務')) expect(r[1]).toEqual(battery('3'));
+    expect(section('免費領取')).toEqual([['觀看廣告', battery('1'), '1 次']]);
+    expect(event.currencies.map(c => c.kind)).toEqual(['rickbattery']);
+  });
+
+  it('里克的研究所的硬幣機率照權重、連接計分兩軌不對調', () => {
+    const event = events.find(e => e.id === 'rick-lab-2026')!;
+    const section = (title: string) => event.sections.find(s => s.title === title)!;
+    // CoinTable 權重 2100／950／800／150／100（合計 4100）。
+    expect(section('硬幣').rows.map(r => r.slice(0, 2))).toEqual([
+      ['空白硬幣', '51.2%'], ['齒輪硬幣', '23.2%'], ['超越齒輪硬幣', '19.5%'], ['小丑硬幣', '3.7%'], ['成長硬幣', '2.4%'],
+    ]);
+    expect(section('硬幣').note).toBe('每次遊玩掉落 41 枚硬幣。');
+    // 成長硬幣的算法沒確認（結算圖 13×3＝39 但兩顆都沒連到）：只寫倍率並明說未確認。
+    expect(section('硬幣').rows[4]![2]).toBe('倍率有 ×2／×3／×5，會讓 XP 加倍；實際怎麼套用還沒確認。');
+    // LinkScoreArr 索引＋1＝連接數；單顆 0 不列。齒輪 13 格、超越齒輪 11 格，超過的印「—」。
+    expect(section('連接計分').rows).toEqual([
+      ['2 個', '1', '5'], ['3 個', '2', '10'], ['4 個', '3', '15'], ['5 個', '5', '20'],
+      ['6 個', '10', '30'], ['7 個', '15', '40'], ['8 個', '20', '50'], ['9 個', '30', '100'],
+      ['10 個', '40', '300'], ['11 個', '50', '500'], ['12 個', '75', '—'], ['13 個', '100', '—'],
+    ]);
+    expect(event.sections.map(s => s.title)).toEqual(['硬幣', '連接計分', '活動通行證', '活動任務', '免費領取']);
+    // 結算圖 13（5＋5＋3）× 3 ＝ 39：計分 note 要交代倍率，不然跟截圖的 39 對不起來。
+    expect(section('連接計分').note).toContain('乘上成長硬幣帶來的倍率');
+    // 摘要照 ⓘ 畫面 guide_01～04 的順序（{0}/{1} 換成 3 小時、3 張；晃動 2 次）。
+    expect(event.summary).toBe(
+      '獲得票券來幫助里克進行研究！票券每3小時補充，最多可持有3張。連接的齒輪越多，獲得的XP就越多。盡可能多多連接吧！'
+      + '進行晃動來連接更多齒輪吧！每次掉落時，將增加2次晃動次數。每次完成里克的研究時，可獲得獎勵。',
+    );
+  });
+
   it('固定登記的貨幣與每一種超越核心都在合法清單裡', () => {
     // 清單只有一份（`CURRENCY_ICON_KINDS` ＋ `MYTHIC_CORES`）——這條守的是「有人又複製了
     // 第二份」：新登記一種超越核心卻沒進這裡的話，資料檔用它就會驗證失敗而畫面沒問題。
