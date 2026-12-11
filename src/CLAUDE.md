@@ -55,6 +55,8 @@
   SVG 圖形的 fill／stroke，所以 ST4h 在它上面真正守的是圖的底色與焦點框是不是系統色。
 - **動首頁上半部先看 `navigation.spec.ts` 點的是誰**：NAV 測「點外面關閉下拉」點的是更新日誌的標題；版本那一行在主視覺裡，
   下拉展開時被面板蓋住，不能拿來點。
+- **英文版 `/en/` 是同一支頁面檔**（`src/pages/[...lang]/index.astro`，字在 `src/lib/pages-i18n.ts`）。**決策：更新日誌不翻**：英文首頁不嵌入日誌內容，只放一條連到繁中首頁的連結；
+  入口卡連到還沒有英文版的頁面時（`localizedPath()` 回的是繁中網址）名稱後面標 `(in Chinese)`，`/guide` 的卡片同一判準。`/en/about/` 的內文是手寫短版 `src/components/about-en.md`（不翻 CONTRIBUTING.md）。`i18n.spec.ts` EN25–EN28。
 - E2E：**ST4**（按鈕、入口卡、320／280 不橫捲）、**ST4e**（縮圖節點數對 `/tree`、亮著的鏈、桌機並排／手機上下）、
   **ST4f**（721–1000px 不擠壞；兩個 project 的視口都不在這一段）、**ST4g**（縮圖各部位的顏色）、**ST4h**（高對比）。
 
