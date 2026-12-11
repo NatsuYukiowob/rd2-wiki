@@ -33,6 +33,7 @@ const PAGES = [
   { request: '/rewards', canonical: `${SITE}/rewards/`, name: '獎勵系統' },
   // ⚠️ 每一場活動各是一頁（`/events/[id]`），所以新增或移除活動時這份清單要跟著改
   // ——`<loc>` 是完全相等比對。
+  { request: '/events/rick-lab-2026', canonical: `${SITE}/events/rick-lab-2026/`, name: '里克的研究所' },
   { request: '/events/lucky-box-2026', canonical: `${SITE}/events/lucky-box-2026/`, name: '幸運盒馬戲團' },
   { request: '/events/mystery-dig-2026', canonical: `${SITE}/events/mystery-dig-2026/`, name: '神祕挖掘' },
   { request: '/events/rift-sweep-2026', canonical: `${SITE}/events/rift-sweep-2026/`, name: '裂縫大掃除' },
