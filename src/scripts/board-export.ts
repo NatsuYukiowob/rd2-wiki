@@ -4,6 +4,8 @@
 // 固定尺寸才在別人的裝置上長得一樣。兩份渲染各自很短，共用反而要引進一層抽象去吸收
 // 「有沒有視窗」的差別。
 import { CELLS, COLS, DECK_SIZE, badgeText, emptyBoard, emptyDeck, type Board, type Deck } from '../lib/board.js';
+import { tb } from '../lib/board-i18n.js';
+import { docLang } from '../lib/i18n.js';
 import {
   badgeRect, cellRect, deckLabelBaseline, deckRect, iconRect, imageSize,
   type BoardSide, type Rect,
@@ -101,13 +103,14 @@ export async function renderShareImage(input: ExportInput): Promise<HTMLCanvasEl
    * 要畫的盤，由上而下。合作模式多一盤隊友的——隊伍列貼在自己那一盤的外側，
    * 就是畫面上的順序（`applyCoopLayout()`），也是遊戲裡兩人對坐的樣子。
    */
+  const lang = docLang();
   const partner = input.partner ?? { board: emptyBoard(), deck: emptyDeck() };
   const sides: { side: BoardSide; board: Board; deck: Deck; deckLabel: string }[] = coop
     ? [
-      { side: 'partner', board: partner.board, deck: partner.deck, deckLabel: '隊友的隊伍' },
-      { side: 'me', board: input.board, deck: input.deck, deckLabel: '我的隊伍' },
+      { side: 'partner', board: partner.board, deck: partner.deck, deckLabel: tb(lang, 'export.deckPartner') },
+      { side: 'me', board: input.board, deck: input.deck, deckLabel: tb(lang, 'export.deckMe') },
     ]
-    : [{ side: 'me', board: input.board, deck: input.deck, deckLabel: '我的隊伍' }];
+    : [{ side: 'me', board: input.board, deck: input.deck, deckLabel: tb(lang, 'export.deckMe') }];
 
   // ⚠️ 等字型載完再畫，否則中文會退回系統預設字面，跟站上看到的不一樣。
   await document.fonts.ready;
@@ -135,7 +138,7 @@ export async function renderShareImage(input: ExportInput): Promise<HTMLCanvasEl
   ctx.fillStyle = COLORS.fg;
   ctx.font = `600 40px ${FONT_STACK}`;
   ctx.textBaseline = 'middle';
-  ctx.fillText(coop ? '我們的骰盤' : '我的骰盤', 48, 52);
+  ctx.fillText(tb(lang, coop ? 'export.titleCoop' : 'export.titleMe'), 48, 52);
 
   ctx.fillStyle = COLORS.muted;
   ctx.font = `24px ${FONT_STACK}`;
@@ -169,7 +172,7 @@ export async function renderShareImage(input: ExportInput): Promise<HTMLCanvasEl
         ctx.textAlign = 'left';
       }
       // 角標：只畫設定過的（「?」不畫——沒指定就是沒有資訊）。不看 hidePips：方向是擺位資訊，不是星數。
-      const badge = badgeText(p);
+      const badge = badgeText(p, lang);
       if (badge && badge.glyph !== '?') {
         const r = badgeRect(i, coop, side);
         ctx.fillStyle = COLORS.chip;
