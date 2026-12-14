@@ -23,6 +23,7 @@ if (names) applyTreeNames(treeData, JSON.parse(names) as TreeNamesWire);
 const TEXT: Record<Lang, () => Promise<{ default: Parameters<typeof applyTreeText>[1] }>> = {
   'zh-Hant': () => import('../generated/tree-text.json'),
   en: () => import('../generated/en/tree-text.json'),
+  fr: () => import('../generated/fr/tree-text.json'),
 };
 
 export const treeTextReady: Promise<void> = TEXT[lang]()

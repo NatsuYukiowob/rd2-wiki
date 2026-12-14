@@ -1,0 +1,98 @@
+{
+  "1": {
+    "name": "Serpent",
+    "effect": "Invoque un #{NORMAL_MONSTER} à l'utilisation de la compétence"
+  },
+  "2": {
+    "name": "Chevalier",
+    "effect": "À l'utilisation de la compétence, change le type de 3 dés du terrain"
+  },
+  "3": {
+    "name": "Boue",
+    "effect": "Subit moins de dégâts des dés de 3 points ou moins"
+  },
+  "4": {
+    "name": "Fée de vitesse",
+    "effect": "Se déplace à grande vitesse"
+  },
+  "5": {
+    "name": "Entropie",
+    "effect": "À l'utilisation de la compétence, s'arrête et récupère instantanément les PV perdus"
+  },
+  "6": {
+    "name": "Voleur",
+    "effect": "Tire une plante sur un dé aléatoire. À la prochaine utilisation de la compétence, réduit le nombre de points de ce dé"
+  },
+  "7": {
+    "name": "Volcan",
+    "effect": "Lance une météorite qui réduit le nombre de points d'un dé aléatoire"
+  },
+  "8": {
+    "name": "Paradoxe",
+    "effect": "Les attaques de projectiles des dés touchés par la compétence de Paradoxe soignent les monstres à la place"
+  },
+  "9": {
+    "name": "Slime",
+    "effect": "Se divise en 2 petits slimes à sa mort"
+  },
+  "10": {
+    "name": "Joker",
+    "effect": "À l'utilisation de la compétence, transforme un dé aléatoire en dé Joker"
+  },
+  "11": {
+    "name": "Reine serpent",
+    "effect": "À l'utilisation de la compétence, invoque plus de #{NORMAL_MONSTER}"
+  },
+  "12": {
+    "name": "Chevalier royal",
+    "effect": "À l'utilisation de la compétence, change le type de 5 dés du terrain"
+  },
+  "13": {
+    "name": "Boue profonde",
+    "effect": "Subit beaucoup moins de dégâts des dés de 3 points ou moins"
+  },
+  "14": {
+    "name": "Fée vive",
+    "effect": "Se déplace bien plus vite"
+  },
+  "15": {
+    "name": "Double entropie",
+    "effect": "À l'utilisation de la compétence, cesse de bouger et restaure instantanément tous les PV perdus"
+  },
+  "16": {
+    "name": "Voleur fantôme",
+    "effect": "Tire davantage de plantes sur les dés. À la prochaine utilisation de la compétence, réduit les points des dés touchés"
+  },
+  "17": {
+    "name": "Volcan brûlant",
+    "effect": "Lance davantage de météorites, réduisant le nombre de points de dés aléatoires"
+  },
+  "18": {
+    "name": "Paradoxe sauvage",
+    "effect": "Les attaques de projectile des dés touchés par la compétence de Paradoxe soignent les monstres"
+  },
+  "19": {
+    "name": "Roi slime",
+    "effect": "Plus de PV. Se divise en 2 petits slimes à sa mort"
+  },
+  "20": {
+    "name": "Joker fou",
+    "effect": "À l'utilisation de la compétence, transforme davantage de dés aléatoires en dés Joker"
+  },
+  "21": {
+    "name": "Léon",
+    "effect": "À l'utilisation de la compétence, réduit de 1 le nombre de points des dés de 3 points ou moins, puis charge sur une distance définie"
+  },
+  "22": {
+    "name": "Rapide",
+    "effect": "Se déplace plus vite que les monstres normaux"
+  },
+  "23": {
+    "name": "Gros",
+    "effect": "A plus de PV que les monstres normaux. Fracasse les objets avec son corps"
+  },
+  "24": {
+    "name": "Golem SP",
+    "effect": "Un golem qui contient une grande quantité de SP. Il cherche constamment une occasion de s'échapper"
+  }
+}

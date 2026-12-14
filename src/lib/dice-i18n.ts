@@ -7,6 +7,7 @@
 // 數值本身（`150`、`1 秒/次`、`每強化1級：+150`）是本站排出來的格式，由 `statText()` 在顯示時換字。
 // 計算（`deriveParams()`、`SP_STEP`、`levelStep()`）一律吃繁中原文，換字只發生在最後印出來的那一步。
 import enStatNames from '../../data/locales/en/dice-stats.json';
+import frStatNames from '../../data/locales/fr/dice-stats.json';
 import type { Lang } from './i18n.js';
 import type { DiceStat, DiceStatEntry } from './types.js';
 import type { StatMode } from './dice-stats.js';
@@ -58,7 +59,7 @@ const en: Partial<Record<DiceKey, string>> = {
 };
 
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const DICE_DICT: Record<Lang, Partial<Record<DiceKey, string>>> = { 'zh-Hant': zh, en };
+export const DICE_DICT: Record<Lang, Partial<Record<DiceKey, string>>> = { 'zh-Hant': zh, en, fr: {} };
 
 /** 查字串並代入 `{名字}`。這個語言沒有這個鍵時退回繁中（同 `i18n.ts` 的 `t()`）。 */
 export function td(lang: Lang, key: DiceKey, vars?: Record<string, string | number>): string {
@@ -67,7 +68,7 @@ export function td(lang: Lang, key: DiceKey, vars?: Record<string, string | numb
 }
 
 interface StatLocale { stats: Record<string, string>; notes?: Record<string, string> }
-const STAT_LOCALES: Partial<Record<Lang, StatLocale>> = { en: enStatNames as StatLocale };
+const STAT_LOCALES: Partial<Record<Lang, StatLocale>> = { en: enStatNames as StatLocale, fr: frStatNames as StatLocale };
 
 /** 數值名稱。沒有 key 或缺譯時退回繁中。 */
 export function statLabel(stat: DiceStat, lang: Lang): string {
@@ -90,8 +91,11 @@ export const modeLabel = (mode: StatMode, lang: Lang): string => td(lang, `mode.
 
 const NUM = String.raw`[-+]?\d[\d,]*(?:\.\d+)?%?`;
 
-/** 數字後面接的單位。繁中 → 英文；空字串與英文單位兩邊相同。 */
-const UNITS: Record<string, Record<Exclude<Lang, 'zh-Hant'>, string>> = {
+/** 每個寫法：英文必填（英文頁已上線，漏寫要在編譯期擋下）；其他語言選填，缺的印繁中原文（同字典的退回原則）。 */
+type PerLang<T> = { en: T } & Partial<Record<Exclude<Lang, 'zh-Hant' | 'en'>, T>>;
+
+/** 數字後面接的單位。繁中 → 譯文；空字串與英文單位兩邊相同。 */
+const UNITS: Record<string, PerLang<string>> = {
   '': { en: '' },
   's': { en: 's' },
   '%': { en: '%' },
@@ -103,7 +107,7 @@ const UNITS: Record<string, Record<Exclude<Lang, 'zh-Hant'>, string>> = {
 const UNIT_RE = new RegExp(`^(${NUM})(${Object.keys(UNITS).map(u => u.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|')})$`);
 
 /** 整句換字的固定詞（目標、成長規則的特例）。英文目標詞照抄客戶端 `target_*`；「範圍內」客戶端沒有。英文不用破折號，「無此值」寫 N/A。 */
-const WORDS: Record<string, Record<Exclude<Lang, 'zh-Hant'>, string>> = {
+const WORDS: Record<string, PerLang<string>> = {
   '—': { en: 'N/A' },
   '前方': { en: 'Front' },
   '隨機': { en: 'Random' },
@@ -114,9 +118,10 @@ const WORDS: Record<string, Record<Exclude<Lang, 'zh-Hant'>, string>> = {
   '基礎值 ÷ 骰點': { en: 'Base value ÷ dots' },
 };
 
-const GROWTH: { re: RegExp; en: (n: string, v: string) => string }[] = [
-  { re: new RegExp(`^每提升(\\d+)骰點：(.+)$`), en: (n, v) => `Per +${n} dot: ${v}` },
-  { re: new RegExp(`^每強化(\\d+)級：(.+)$`), en: (n, v) => `Per +${n} Power-Up level: ${v}` },
+type Growth = (n: string, v: string) => string;
+const GROWTH: { re: RegExp; tr: PerLang<Growth> }[] = [
+  { re: new RegExp(`^每提升(\\d+)骰點：(.+)$`), tr: { en: (n, v) => `Per +${n} dot: ${v}` } },
+  { re: new RegExp(`^每強化(\\d+)級：(.+)$`), tr: { en: (n, v) => `Per +${n} Power-Up level: ${v}` } },
 ];
 
 /**
@@ -126,12 +131,12 @@ const GROWTH: { re: RegExp; en: (n: string, v: string) => string }[] = [
 export function statText(v: string, lang: Lang): string {
   if (lang === 'zh-Hant') return v;
   const word = WORDS[v];
-  if (word) return word[lang];
+  if (word) return word[lang] ?? v;
   const u = UNIT_RE.exec(v);
-  if (u) return `${u[1]}${UNITS[u[2]!]![lang]}`;
+  if (u) return `${u[1]}${UNITS[u[2]!]![lang] ?? u[2]}`;
   for (const g of GROWTH) {
     const m = g.re.exec(v);
-    if (m) return g.en(m[1]!, statText(m[2]!, lang));
+    if (m) return g.tr[lang]?.(m[1]!, statText(m[2]!, lang)) ?? v;
   }
   throw new Error(`dice-i18n: 不認得的數值格式 ${JSON.stringify(v)}（在 src/lib/dice-i18n.ts 的 UNITS／WORDS／GROWTH 補上它）`);
 }
@@ -161,7 +166,7 @@ export function localizeStatParams(params: readonly StatParams[], stats: readonl
 function unitText(u: string, lang: Exclude<Lang, 'zh-Hant'>): string {
   const t = UNITS[u];
   if (!t) throw new Error(`dice-i18n: 不認得的單位 ${JSON.stringify(u)}（在 src/lib/dice-i18n.ts 的 UNITS 補上它）`);
-  return t[lang];
+  return t[lang] ?? u;
 }
 
 /** 數值格的 title：骰點成長規則（同 `growthNote()`，換字版）。 */

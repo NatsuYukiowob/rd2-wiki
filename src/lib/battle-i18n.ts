@@ -9,6 +9,12 @@ import enRiftShop from '../../data/locales/en/rift-shop.json';
 import enRelics from '../../data/locales/en/relics.json';
 import enRelicCrystal from '../../data/locales/en/relic-crystal.json';
 import enSeasons from '../../data/locales/en/seasons.json';
+import frTactics from '../../data/locales/fr/tactics.json';
+import frBoss from '../../data/locales/fr/boss.json';
+import frRiftShop from '../../data/locales/fr/rift-shop.json';
+import frRelics from '../../data/locales/fr/relics.json';
+import frRelicCrystal from '../../data/locales/fr/relic-crystal.json';
+import frSeasons from '../../data/locales/fr/seasons.json';
 import type { Lang } from './i18n.js';
 import type { BossDifficulty, GlossaryRecord, MonsterKind, RiftShopGrade, TacticMode, TacticStage } from './types.js';
 import { isGlossaryAlias } from './types.js';
@@ -113,7 +119,7 @@ const en: Partial<Record<BattleKey, string>> = {
 };
 
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const BATTLE_DICT: Record<Lang, Partial<Record<BattleKey, string>>> = { 'zh-Hant': zh, en };
+export const BATTLE_DICT: Record<Lang, Partial<Record<BattleKey, string>>> = { 'zh-Hant': zh, en, fr: {} };
 
 export function tb(lang: Lang, key: BattleKey, vars?: Record<string, string | number>): string {
   const s = BATTLE_DICT[lang][key] ?? zh[key];
@@ -133,12 +139,12 @@ export const BOSS_GROUPS: { key: BossGroupKey; kind: MonsterKind; difficulty: Bo
 type RecordLocale = Record<string, Record<string, string | string[]>>;
 // `/relic`、`/season` 的三份（規則 35(g)）也走這裡：`relic-crystal` 的鍵是通行證任務的 id、`seasons` 的鍵是賽季 id。
 const LOCALES: Record<'tactics' | 'boss' | 'rift-shop' | 'relics' | 'relic-crystal' | 'seasons', Partial<Record<Lang, RecordLocale>>> = {
-  'tactics': { en: enTactics as RecordLocale },
-  'boss': { en: enBoss as RecordLocale },
-  'rift-shop': { en: enRiftShop as RecordLocale },
-  'relics': { en: enRelics as RecordLocale },
-  'relic-crystal': { en: enRelicCrystal as RecordLocale },
-  'seasons': { en: enSeasons as RecordLocale },
+  'tactics': { en: enTactics as RecordLocale, fr: frTactics as RecordLocale },
+  'boss': { en: enBoss as RecordLocale, fr: frBoss as RecordLocale },
+  'rift-shop': { en: enRiftShop as RecordLocale, fr: frRiftShop as RecordLocale },
+  'relics': { en: enRelics as RecordLocale, fr: frRelics as RecordLocale },
+  'relic-crystal': { en: enRelicCrystal as RecordLocale, fr: frRelicCrystal as RecordLocale },
+  'seasons': { en: enSeasons as RecordLocale, fr: frSeasons as RecordLocale },
 };
 
 /**

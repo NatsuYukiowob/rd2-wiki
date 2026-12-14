@@ -1,0 +1,294 @@
+{
+  "1": {
+    "name": "Un départ en fanfare",
+    "coop": "Commencez la partie avec 500 SP"
+  },
+  "6": {
+    "name": "Invocation d'élite",
+    "versus": "Au début de la partie, invoquez un dé à 2 points",
+    "coop": "Au début de la partie, invoquez un dé à 2 points"
+  },
+  "7": {
+    "name": "Joker",
+    "versus": "Pendant 60 s, la fusion a 50 % de chances d'invoquer un Joker",
+    "coop": "Pendant 100 s, la fusion a 50 % de chances d'invoquer un Joker"
+  },
+  "9": {
+    "name": "Maître de la fusion",
+    "versus": "Lors de la fusion, 25 % de chances d'invoquer un dé à 1 point supplémentaire",
+    "coop": "Lors de la fusion, 25 % de chances d'invoquer un dé à 1 point supplémentaire"
+  },
+  "10": {
+    "name": "Fusion chanceuse",
+    "versus": "Lors de la fusion, 10 % de chances d'ajouter +1 point",
+    "coop": "Lors de la fusion, 10 % de chances d'ajouter +1 point"
+  },
+  "11": {
+    "name": "Berserker",
+    "versus": "Placé à l'extrême gauche, augmente fortement les dégâts",
+    "coop": "Placé à l'extrême gauche, augmente fortement les dégâts"
+  },
+  "12": {
+    "name": "Le Trône",
+    "versus": "Placé au centre, augmente fortement la vitesse d'attaque et les dégâts",
+    "coop": "Placé au centre, augmente fortement la vitesse d'attaque et les dégâts"
+  },
+  "14": {
+    "name": "Loi de la majorité",
+    "versus": "Améliore aléatoirement de +1 point 1 dé du type le plus représenté",
+    "coop": "Améliore aléatoirement de +1 point 1 dé du type le plus représenté"
+  },
+  "16": {
+    "name": "Secrets ninja",
+    "versus": "Pendant 55 s, 50 % de chances de déclencher Assassinat"
+  },
+  "17": {
+    "name": "Inspection des dés",
+    "versus": "Après 40 s, réduit de 1 le nombre de points d'un des dés ayant le plus de points",
+    "coop": "Après 60 s, réduit de 1 le nombre de points d'un des dés ayant le plus de points"
+  },
+  "18": {
+    "name": "Cataclysme",
+    "versus": "Mélange immédiatement les positions de tous les dés sur le terrain",
+    "coop": "Mélange immédiatement les positions de tous les dés sur le terrain"
+  },
+  "19": {
+    "name": "Sabotage",
+    "versus": "À la défaite d'un boss, détruit 3 dés",
+    "coop": "À la défaite d'un boss, détruit 3 dés"
+  },
+  "20": {
+    "name": "Redistribution",
+    "versus": "Échange immédiatement le nombre de points du dé ayant le plus de points et de celui en ayant le moins",
+    "coop": "Échange immédiatement le nombre de points du dé ayant le plus de points et de celui en ayant le moins"
+  },
+  "21": {
+    "name": "Guerre des factions",
+    "versus": "Transforme immédiatement tous les dés du terrain en 2 types de dés",
+    "coop": "Transforme immédiatement tous les dés du terrain en 2 types de dés"
+  },
+  "22": {
+    "name": "Toit",
+    "versus": "Transforme immédiatement la rangée du haut en un seul et même type de dé",
+    "coop": "Transforme immédiatement la rangée du haut en un seul et même type de dé"
+  },
+  "23": {
+    "name": "Basilic",
+    "versus": "Quand un boss apparaît, 1 boss supplémentaire apparaît"
+  },
+  "24": {
+    "name": "Pacifiste",
+    "versus": "Après 30 s, les dés sur 3 cases aléatoires ne peuvent plus attaquer",
+    "coop": "Après 60 s, les dés sur 3 cases aléatoires ne peuvent plus attaquer"
+  },
+  "25": {
+    "name": "Transfert d'âme",
+    "versus": "Après 30 s, détruit 1 dé aléatoire et transfère son nombre de points à un autre dé",
+    "coop": "Après 70 s, détruit 1 dé aléatoire et transfère son nombre de points à un autre dé"
+  },
+  "26": {
+    "name": "Parrain",
+    "versus": "Quand un boss apparaît, 7 gros monstres apparaissent",
+    "coop": "Quand un boss apparaît, 7 gros monstres apparaissent"
+  },
+  "27": {
+    "name": "Hâte",
+    "versus": "Vitesse de déplacement des monstres x2",
+    "coop": "Vitesse de déplacement des monstres x2"
+  },
+  "28": {
+    "name": "Magie de soin",
+    "versus": "Fusionner ou invoquer des dés avec le bouton restaure les PV du boss",
+    "coop": "Fusionner ou invoquer des dés avec le bouton restaure les PV du boss"
+  },
+  "29": {
+    "name": "Cryptomonnaie",
+    "versus": "Gagnez 10000 SP, puis les SP sont remis à 0 après 30 s",
+    "coop": "Gagnez 10000 SP, puis les SP sont remis à 0 après 100 s"
+  },
+  "30": {
+    "name": "Accélérateur",
+    "versus": "À la fusion, vitesse d'attaque +50 % pendant 3 s",
+    "coop": "À la fusion, vitesse d'attaque +50 % pendant 3 s"
+  },
+  "31": {
+    "name": "Fonds de réserve",
+    "versus": "Après 40 s, gagnez des SP égaux à vos SP actuels",
+    "coop": "Après 60 s, gagnez des SP égaux à vos SP actuels"
+  },
+  "32": {
+    "name": "Dépassement de limites",
+    "versus": "Après 50 s, le dé ayant le plus de points gagne +1 point",
+    "coop": "Après 70 s, le dé ayant le plus de points gagne +1 point"
+  },
+  "33": {
+    "name": "Renfort d'urgence",
+    "versus": "Après 30 s, remplit toutes les cases vides de dés à 1 point",
+    "coop": "Après 60 s, remplit toutes les cases vides de dés à 1 point"
+  },
+  "34": {
+    "name": "Bingo",
+    "versus": "Après 55 s, si une ligne ou une colonne est composée du même type de dé, tous les dés de cette ligne gagnent +1 point",
+    "coop": "Après 90 s, si une ligne ou une colonne est composée du même type de dé, tous les dés de cette ligne gagnent +1 point"
+  },
+  "35": {
+    "name": "Austérité",
+    "versus": "SP gagnés en tuant des monstres +75 % lorsqu'il y a 4 dés ou moins sur le terrain",
+    "coop": "SP gagnés en tuant des monstres +75 % lorsqu'il y a 4 dés ou moins sur le terrain"
+  },
+  "36": {
+    "name": "Alimentation équilibrée",
+    "versus": "Lorsque 5 dés à 1 point différents sont sur le terrain, tous les dés gagnent +1 amélioration",
+    "coop": "Lorsque 5 dés à 1 point différents sont sur le terrain, tous les dés gagnent +1 amélioration"
+  },
+  "37": {
+    "name": "Carré",
+    "versus": "Lorsque 4 dés à 2 points identiques sont sur le terrain, ces dés gagnent +1 point",
+    "coop": "Lorsque 4 dés à 2 points identiques sont sur le terrain, ces dés gagnent +1 point"
+  },
+  "38": {
+    "name": "Résurrection !",
+    "versus": "Lorsque les PV sont à 20 ou moins, invoque une Pierre miracle. Pierre miracle : tue instantanément tous les monstres, transforme tous les dés et ajoute +1 point à tous les dés",
+    "coop": "Lorsque les PV sont à 20 ou moins, invoque une Pierre miracle. Pierre miracle : tue instantanément tous les monstres, transforme tous les dés et ajoute +1 point à tous les dés"
+  },
+  "39": {
+    "name": "Extraction de mana",
+    "versus": "Invoque 3 minerais de SP sur des cases aléatoires. Gagnez des SP lorsque des dés fusionnent à portée d'un minerai",
+    "coop": "Invoque 3 minerais de SP sur des cases aléatoires. Gagnez des SP lorsque des dés fusionnent à portée d'un minerai"
+  },
+  "40": {
+    "name": "Échange équivalent",
+    "versus": "Lorsqu'un dé est fusionné dans le broyeur, réduit le nombre de points des dés de l'adversaire"
+  },
+  "41": {
+    "name": "Fête des mines",
+    "versus": "Pendant 40 s, l'invocation via le bouton place une mine au fond du terrain",
+    "coop": "Pendant 40 s, l'invocation via le bouton place une mine au fond du terrain"
+  },
+  "42": {
+    "name": "Gros monstres",
+    "versus": "Pendant 55 s, 50 % de chances d'envoyer un gros monstre lors d'une fusion"
+  },
+  "43": {
+    "name": "Soldes folles",
+    "versus": "Pendant 50 s, chaque invocation via le bouton réduit le coût d'invocation de 10",
+    "coop": "Pendant 50 s, chaque invocation via le bouton réduit le coût d'invocation de 10"
+  },
+  "44": {
+    "name": "Interdit aux enfants",
+    "versus": "Après 30 s, s'il n'y a aucun dé à 1 point sur le terrain, un dé aléatoire gagne +2 points",
+    "coop": "Après 90 s, s'il n'y a aucun dé à 1 point sur le terrain, un dé aléatoire gagne +2 points"
+  },
+  "45": {
+    "name": "Timing parfait",
+    "versus": "Pendant 40 s, invoquer au bon moment invoque un dé à 2 points",
+    "coop": "Pendant 70 s, invoquer au bon moment invoque un dé à 2 points"
+  },
+  "46": {
+    "name": "Fusion terrifiante",
+    "versus": "Lors de la fusion, étourdit tous les monstres"
+  },
+  "47": {
+    "name": "Remboursement",
+    "versus": "Après 50 s, rembourse tous les SP dépensés en invocations",
+    "coop": "Après 60 s, rembourse tous les SP dépensés en invocations"
+  },
+  "48": {
+    "name": "Don du sang",
+    "versus": "Pendant 40 s, consomme 20 PV pour gagner beaucoup de SP",
+    "coop": "Pendant 90 s, consomme 20 PV pour gagner beaucoup de SP"
+  },
+  "49": {
+    "name": "Sacrifice",
+    "versus": "Après 40 s, détruit les 3 dés ayant le moins de points et copie 1 dé ayant le plus de points",
+    "coop": "Après 40 s, détruit les 3 dés ayant le moins de points et copie 1 dé ayant le plus de points"
+  },
+  "50": {
+    "name": "Minimalisme",
+    "versus": "Quand il y a moins de dés sur votre terrain que chez l'adversaire, le gain de SP augmente",
+    "coop": "Quand il y a moins de dés sur votre terrain que chez l'adversaire, le gain de SP augmente"
+  },
+  "51": {
+    "name": "Jeu de clics",
+    "versus": "Appuyer sur le bouton d'invocation avec trop peu de SP confère +1 SP",
+    "coop": "Appuyer sur le bouton d'invocation avec trop peu de SP confère +1 SP"
+  },
+  "52": {
+    "name": "Pleine charge",
+    "versus": "Lorsque la dernière case vide est remplie, les dés adjacents gagnent +1 point"
+  },
+  "53": {
+    "name": "Bombardier",
+    "versus": "Un dé bombe apparaît ! Lors de la fusion, tue instantanément tous les monstres sauf les boss et les golems SP",
+    "coop": "Un dé bombe apparaît ! Lors de la fusion, tue instantanément tous les monstres sauf les boss et les golems SP"
+  },
+  "54": {
+    "name": "Gardien des coins",
+    "versus": "Si des dés du même type sont placés sur les 4 coins, leurs dégâts de projectile augmentent",
+    "coop": "Si des dés du même type sont placés sur les 4 coins, leurs dégâts de projectile augmentent"
+  },
+  "55": {
+    "name": "Maître mineur",
+    "versus": "Gagnez des SP chaque seconde selon le nombre de points des dés sur les cases d'extraction",
+    "coop": "Gagnez des SP chaque seconde selon le nombre de points des dés sur les cases d'extraction"
+  },
+  "56": {
+    "name": "Frénésie de monstres",
+    "versus": "VIT des monstres x2 et PV -50 %"
+  },
+  "57": {
+    "name": "Pari de SP !",
+    "versus": "Pendant 50 s, misez des SP sur un dé. x2 à 5 ou 6 points, x3 à 7 points ! (Perdu à 1, 2 ou 3 points !)",
+    "coop": "Pendant 100 s, misez des SP sur un dé. x2 à 5 ou 6 points, x3 à 7 points ! (Perdu à 1, 2 ou 3 points !)"
+  },
+  "62": {
+    "name": "Démolisseur",
+    "versus": "Pendant 40 s, la fusion a 20 % de chances de faire apparaître un dé bombe",
+    "coop": "Pendant 100 s, la fusion a 20 % de chances de faire apparaître un dé bombe"
+  },
+  "64": {
+    "name": "Alerte tsunami",
+    "versus": "Lorsque les PV atteignent 50 ou moins, déclenche Tsunami (une fois par partie)",
+    "coop": "Lorsque les PV atteignent 50 ou moins, déclenche Tsunami (une fois par partie)"
+  },
+  "67": {
+    "name": "Tapis roulant",
+    "versus": "Crée une case de bonus qui augmente fortement la vitesse d'attaque et les dégâts. Chaque pression sur le bouton d'invocation déplace la case de bonus d'1 case",
+    "coop": "Crée une case de bonus qui augmente fortement la vitesse d'attaque et les dégâts. Chaque pression sur le bouton d'invocation déplace la case de bonus d'1 case"
+  },
+  "68": {
+    "name": "Heure du poker",
+    "versus": "Les dégâts augmentent selon la combinaison de points de la première rangée. S'applique uniquement aux dés de la première rangée",
+    "coop": "Les dégâts augmentent selon la combinaison de points de la première rangée. S'applique uniquement aux dés de la première rangée"
+  },
+  "69": {
+    "name": "Faites votre choix",
+    "versus": "Choisissez 1 des 3 effets tactiques",
+    "coop": "Choisissez 1 des 3 effets tactiques"
+  },
+  "69-1": {
+    "name": "Un départ en fanfare",
+    "text": "Gagnez instantanément 1 000 SP"
+  },
+  "69-2": {
+    "name": "Soutien de bombes",
+    "text": "Octroie 2 dés bombes au début de la partie"
+  },
+  "69-3": {
+    "name": "Obtenir un dé",
+    "text": "Obtenez un dé aléatoire de 1 à 4 points lors de la sélection"
+  },
+  "71": {
+    "name": "Avantages de dé",
+    "versus": "Accorde immédiatement +2 points au dé ayant le moins de points",
+    "coop": "Accorde immédiatement +2 points au dé ayant le moins de points"
+  },
+  "127": {
+    "name": "Adrénaline",
+    "versus": "Les boss apparaissent en état de frénésie"
+  },
+  "128": {
+    "name": "Lamentation des tourments",
+    "versus": "Certains boss utilisent une compétence à leur mort"
+  }
+}

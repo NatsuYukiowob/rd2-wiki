@@ -38,6 +38,13 @@ describe('statText：數值文字換字', () => {
     expect(statText('前方', 'en')).toBe('Front');
   });
 
+  it('還沒有寫法的語言（法文）退回繁中，不會借用英文的句子', () => {
+    expect(statText('每提升1骰點：+60%', 'fr')).toBe('每提升1骰點：+60%');
+    expect(statText('0.143 秒/次', 'fr')).toBe('0.143 秒/次');
+    expect(statText('前方', 'fr')).toBe('前方');
+    expect(statText('1,200%', 'fr')).toBe('1,200%');
+    expect(() => statText('每秒回復 3', 'fr')).toThrow(/不認得的數值格式/);
+  });
   it('沒見過的形狀丟例外（不會安靜地印出中文）', () => {
     expect(() => statText('每秒回復 3', 'en')).toThrow(/不認得的數值格式/);
     expect(() => statText('3 個', 'en')).toThrow(/不認得的數值格式/);

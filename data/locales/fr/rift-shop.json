@@ -1,0 +1,246 @@
+{
+  "72": {
+    "name": "Projectiles renforcés",
+    "effect": "Dégâts de projectile +10 %"
+  },
+  "73": {
+    "name": "Projectiles renforcés",
+    "effect": "Dégâts de projectile +20 %"
+  },
+  "74": {
+    "name": "Projectiles renforcés",
+    "effect": "Dégâts de projectile +30 %"
+  },
+  "75": {
+    "name": "Raffinement",
+    "effect": "Dégâts CRIT +30 %"
+  },
+  "76": {
+    "name": "Raffinement",
+    "effect": "Dégâts CRIT +50 %"
+  },
+  "77": {
+    "name": "Raffinement",
+    "effect": "Dégâts CRIT +100 %"
+  },
+  "78": {
+    "name": "Pas lourds",
+    "effect": "Vitesse de déplacement des monstres -10 %"
+  },
+  "79": {
+    "name": "Pas lourds",
+    "effect": "Vitesse de déplacement des monstres -15 %"
+  },
+  "80": {
+    "name": "Pas lourds",
+    "effect": "Vitesse de déplacement des monstres -20 %"
+  },
+  "81": {
+    "name": "Astuce",
+    "effect": "SP par monstre vaincu +1"
+  },
+  "82": {
+    "name": "Astuce",
+    "effect": "SP par monstre vaincu +2"
+  },
+  "83": {
+    "name": "Astuce",
+    "effect": "SP par monstre vaincu +5"
+  },
+  "84": {
+    "name": "Pourfendeur",
+    "effect": "Dégâts de projectile contre les boss +10 %"
+  },
+  "85": {
+    "name": "Pourfendeur",
+    "effect": "Dégâts de projectile contre les boss +20 %"
+  },
+  "86": {
+    "name": "Pourfendeur",
+    "effect": "Dégâts de projectile contre les boss +30 %"
+  },
+  "87": {
+    "name": "Redistribution",
+    "effect": "Échange immédiatement le nombre de points du dé ayant le plus de points et de celui en ayant le moins"
+  },
+  "88": {
+    "name": "Unique en son genre",
+    "effect": "Transforme instantanément tous les dés en 1 type de dé aléatoire parmi ceux que vous possédez"
+  },
+  "89": {
+    "name": "Deux factions",
+    "effect": "Transforme instantanément tous les dés en 2 types de dés aléatoires parmi ceux que vous possédez"
+  },
+  "90": {
+    "name": "Bingo de la rangée du haut",
+    "effect": "Transforme immédiatement tous les dés de la rangée du haut en un même type"
+  },
+  "91": {
+    "name": "Bingo de la rangée du milieu",
+    "effect": "Transforme immédiatement tous les dés de la rangée du milieu en un même type"
+  },
+  "92": {
+    "name": "Bingo de la rangée du bas",
+    "effect": "Transforme immédiatement tous les dés de la rangée du bas en un même type"
+  },
+  "93": {
+    "name": "Jeune pousse",
+    "effect": "Augmente immédiatement de 1 le nombre de points des 3 dés ayant le moins de points"
+  },
+  "94": {
+    "name": "Forteresse jumelle",
+    "effect": "Augmente immédiatement de 2 le nombre de points des 2 dés ayant le moins de points"
+  },
+  "95": {
+    "name": "Aide aux dés",
+    "effect": "Augmente immédiatement de 3 le nombre de points des 1 dés ayant le moins de points"
+  },
+  "96": {
+    "name": "Jeton Joker",
+    "effect": "Après l'achat, les 3 prochaines invocations seront obligatoirement des dés Joker"
+  },
+  "97": {
+    "name": "Dernier rempart",
+    "effect": "À 10 PV, amplifie de 2x tous les dégâts infligés"
+  },
+  "98": {
+    "name": "Sablier mystique",
+    "effect": "Réinitialise instantanément la recharge du soutien"
+  },
+  "99": {
+    "name": "Pierre miracle",
+    "effect": "Invoque instantanément une pierre miracle"
+  },
+  "100": {
+    "name": "Brise-armure",
+    "effect": "Dégâts de projectile contre les golems SP +10 %"
+  },
+  "101": {
+    "name": "Brise-armure",
+    "effect": "Dégâts de projectile contre les golems SP +20 %"
+  },
+  "102": {
+    "name": "Brise-armure",
+    "effect": "Dégâts de projectile contre les golems SP +30 %"
+  },
+  "103": {
+    "name": "Grosse prime",
+    "effect": "SP gagnés auprès des golems SP +25 %"
+  },
+  "104": {
+    "name": "Grosse prime",
+    "effect": "SP gagnés auprès des golems SP +50 %"
+  },
+  "105": {
+    "name": "Grosse prime",
+    "effect": "SP gagnés auprès des golems SP +100 %"
+  },
+  "106": {
+    "name": "Ruée vers l'or",
+    "effect": "1 % de chances de gagner instantanément 10 SP en touchant un golem SP"
+  },
+  "107": {
+    "name": "Troc de matériaux",
+    "effect": "Gagnez 20 % de SP lorsqu'un golem SP s'échappe"
+  },
+  "108": {
+    "name": "Amélioration d'urgence",
+    "effect": "Améliore instantanément un dé aléatoire de 2"
+  },
+  "109": {
+    "name": "Chapeau de Joker magique",
+    "effect": "Transforme 3 dés du terrain en dés Joker"
+  },
+  "110": {
+    "name": "Chapeau de Joker magique",
+    "effect": "Transforme 5 dés du terrain en dés Joker"
+  },
+  "111": {
+    "name": "Chapeau de Joker magique",
+    "effect": "Transforme 7 dés du terrain en dés Joker"
+  },
+  "112": {
+    "name": "Champ de mines",
+    "effect": "Invoque instantanément 5 mines sur le terrain"
+  },
+  "113": {
+    "name": "Champ de mines",
+    "effect": "Invoque instantanément 10 mines sur le terrain"
+  },
+  "114": {
+    "name": "Champ de mines",
+    "effect": "Invoque instantanément 15 mines sur le terrain"
+  },
+  "115": {
+    "name": "Trône de la reine",
+    "effect": "Trône de la reine : crée une case qui accorde la moitié des effets du Trône du roi"
+  },
+  "116": {
+    "name": "Anéantissement",
+    "effect": "Tue instantanément tous les monstres sauf les boss et les golems SP"
+  },
+  "117": {
+    "name": "Loi de la majorité",
+    "effect": "Transforme tous les dés en le type le plus courant sur le terrain"
+  },
+  "118": {
+    "name": "Loi de la minorité",
+    "effect": "Transforme tous les dés en le type le plus rare sur le terrain"
+  },
+  "119": {
+    "name": "Constellation",
+    "effect": "Lorsqu'il y a au moins 3 dés à 7 points, dégâts finaux des dés +10 %"
+  },
+  "120": {
+    "name": "Touche finale",
+    "effect": "Ajoute instantanément +1 point aux dés à 6 points (cibles : 2)"
+  },
+  "121": {
+    "name": "Étoile montante",
+    "effect": "Dégâts finaux des dés à 7 points +20 %"
+  },
+  "122": {
+    "name": "Élite",
+    "effect": "Amplifie de 5 % les dégâts de base de tous les dés restants pour chaque case vide"
+  },
+  "123": {
+    "name": "Financement",
+    "effect": "Gagnez instantanément 3000 SP"
+  },
+  "124": {
+    "name": "Financement",
+    "effect": "Gagnez instantanément 10000 SP"
+  },
+  "125": {
+    "name": "Financement",
+    "effect": "Gagnez instantanément 30000 SP"
+  },
+  "126": {
+    "name": "Roi de l'extraction",
+    "effect": "Crée 2 cases d'extraction sur le terrain"
+  },
+  "130": {
+    "name": "Booster d'invocation",
+    "effect": "Lors de l'invocation de dés via le bouton d'invocation, vitesse d'attaque +10 % pendant 3 s"
+  },
+  "131": {
+    "name": "Sept chanceux",
+    "effect": "Augmente immédiatement de 1 le nombre de points de 7 dés aléatoires"
+  },
+  "132": {
+    "name": "Partie parfaite",
+    "effect": "Lorsque les PV de l'équipe sont à 100 %, dégâts finaux +10 %"
+  },
+  "133": {
+    "name": "Exploitation des faiblesses I",
+    "effect": "Lors de la rencontre d'un boss, réduit les PV du boss de 1 %"
+  },
+  "134": {
+    "name": "Exploitation des faiblesses II",
+    "effect": "Lors de la rencontre d'un boss, réduit les PV du boss de 3 %"
+  },
+  "135": {
+    "name": "Exploitation des faiblesses III",
+    "effect": "Lors de la rencontre d'un boss, réduit les PV du boss de 5 %"
+  }
+}

@@ -525,7 +525,7 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 
 ## 10. 翻譯（其他語言版本）
 
-英文版已上線（`/en/` 開頭的網址，導覽列右端可切換語言），討論在 [issue #146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146)。
+英文版已上線（`/en/` 開頭的網址，導覽列右端可切換語言），法文版製作中（`/fr/`，尚未上線），討論在 [issue #146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146)。
 更新日誌與活動頁不翻，英文頁連到繁中版。新的語言上線前一樣可以直接打開 `/<語言>/` 開頭的網址預覽，
 但不會被搜尋引擎收錄，網站上也不放連結。
 
@@ -551,12 +551,15 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
   也**不要拿中文原文當鍵**：中文文案一改，用中文當鍵的譯文就對不上了。
 - 少翻幾筆不會讓 CI 失敗（規則 35，見第 5 節），缺了哪些跑 `npm run build:data` 會列出來。
 - 英文同樣不用破折號與箭頭（`tests/lib/i18n.test.ts` 會檢查）。
+- `/relic` 逐級表的單位（`src/lib/relic-i18n.ts` 的 `unit.*`）要跟效果句的寫法一致，例如法文效果句寫 `{0} %`，單位就是 ` %`（規則 35(g) 會檢查）。
 
 > **For translators (English summary).** Game text (node names, descriptions, keywords) is generated from the
 > official language columns of the game client, so please do not edit `data/locales/` by hand: open an issue with
-> an in-game screenshot instead. PRs are welcome for UI strings in `src/lib/i18n.ts`, `src/lib/dice-i18n.ts`, `src/lib/battle-i18n.ts`, `src/lib/relic-i18n.ts`, `src/lib/rewards-i18n.ts`, `src/lib/guide-i18n.ts`, `src/lib/board-i18n.ts` and `src/lib/pages-i18n.ts`, plus the hand-written `/board` effect templates in `data/locales/en/offgame-effects.json` (missing keys fall back to
+> an in-game screenshot instead. PRs are welcome for UI strings in `src/lib/i18n.ts`, `src/lib/dice-i18n.ts`, `src/lib/battle-i18n.ts`, `src/lib/relic-i18n.ts`, `src/lib/rewards-i18n.ts`, `src/lib/guide-i18n.ts`, `src/lib/board-i18n.ts` and `src/lib/pages-i18n.ts`, plus the hand-written `/board` effect templates in `data/locales/<lang>/offgame-effects.json` (missing keys fall back to
 > Traditional Chinese, so partial translations are fine), for `unlockNote`, the dice stat `notes` and `site_` labels, and the artifact `valueLabels`. Write keywords as `#{CODE}` (except in dice stat names and notes, which are plain text) and
 > never key anything by the Chinese source text. Missing translations do not fail CI. To start a new language,
-> please open an issue first. Progress: [#146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146).
+> please open an issue first. French is in progress: its pages build at `/fr/` (not indexed, no language switch to it
+> until launch), and the `/relic` units (`unit.*` in `src/lib/relic-i18n.ts`) must match the client's effect text,
+> e.g. ` %` for `{0} %` (rule 35(g)). Progress: [#146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146).
 
 再次感謝你願意花時間幫忙維護這份資料，讓其他玩家能更清楚地規劃自己的骰子樹！

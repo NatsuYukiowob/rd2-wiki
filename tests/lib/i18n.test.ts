@@ -14,7 +14,7 @@ describe('i18n', () => {
   });
 
   it('translatedLangPaths：每個譯文語言一條，不含繁中', () => {
-    expect(translatedLangPaths()).toEqual([{ params: { lang: 'en' } }]);
+    expect(translatedLangPaths()).toEqual([{ params: { lang: 'en' } }, { params: { lang: 'fr' } }]);
   });
   it('有譯文版的頁才加前綴，沒有的連繁中版', () => {
     expect(localizedPath('en', '/tree/')).toBe('/en/tree/');
@@ -27,11 +27,27 @@ describe('i18n', () => {
     // 譯文版 404 建置後被搬成 /en/404.html，/en/404/ 不存在，不准連過去。
     expect(localizedPath('en', '/404/')).toBe('/404/');
     expect(localizedPath('zh-Hant', '/tree/')).toBe('/tree/');
+    expect(localizedPath('fr', '/tree/')).toBe('/fr/tree/');
+    expect(localizedPath('fr', '/events/')).toBe('/events/');
+  });
+
+  it('langOfPath：前綴要是完整的一段（/fr/、/fr），/frx/ 不是法文', () => {
+    expect(langOfPath('/fr/tree/')).toBe('fr');
+    expect(langOfPath('/fr')).toBe('fr');
+    expect(langOfPath('/en/')).toBe('en');
+    expect(langOfPath('/frx/')).toBe('zh-Hant');
+    expect(langOfPath('/tree/')).toBe('zh-Hant');
+  });
+
+  it('法文還沒上線：/fr/ 排除在 sitemap 外、不出現在 hreflang 與語言切換', () => {
+    expect(isUnlaunchedPath('/fr/tree/')).toBe(true);
+    expect(pageVersions('/tree/').map(v => v.lang)).toEqual(['zh-Hant', 'en']);
+    expect(langSwitchLinks('/tree/').map(v => v.lang)).toEqual(['en']);
   });
 
   it('langPaths：繁中一定有，其他語言只在 LOCALIZED_PAGES 有這頁時才有', () => {
-    expect(langPaths('/sim/')).toEqual([{ params: { lang: undefined } }, { params: { lang: 'en' } }]);
-    expect(langPaths('/board/')).toEqual([{ params: { lang: undefined } }, { params: { lang: 'en' } }]);
+    expect(langPaths('/sim/')).toEqual([{ params: { lang: undefined } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } }]);
+    expect(langPaths('/board/')).toEqual([{ params: { lang: undefined } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } }]);
     expect(langPaths('/events/')).toEqual([{ params: { lang: undefined } }]);
   });
 

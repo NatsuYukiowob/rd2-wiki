@@ -212,7 +212,7 @@ const en: Partial<Record<BoardKey, string>> = {
   'fx.bulletFlat': 'Bullet +{v}',
 };
 
-export const BOARD_DICT: Record<Lang, Partial<Record<BoardKey, string>>> = { 'zh-Hant': zh, en };
+export const BOARD_DICT: Record<Lang, Partial<Record<BoardKey, string>>> = { 'zh-Hant': zh, en, fr: {} };
 
 /** 取字串：該語言沒有的鍵退回繁中，`{x}` 換成 vars.x。 */
 export function tb(lang: Lang, key: BoardKey, vars?: Record<string, string | number>): string {

@@ -1,0 +1,1122 @@
+{
+  "1001": {
+    "name": "Dé de feu",
+    "label": "Feu",
+    "description": "Les attaques de base infligent des dégâts de zone supplémentaires aux monstres environnants",
+    "awakening": "Inflige #{BURN} aux monstres touchés par des attaques de projectile"
+  },
+  "1002": {
+    "name": "Dé d'épine",
+    "label": "Épine",
+    "description": "Place des #{THORN} sur le chemin des monstres selon le nombre de points",
+    "awakening": "Place un #{BIGTHORN} qui inflige 10 % des PV actuels au contact"
+  },
+  "1003": {
+    "name": "Dé de fleur",
+    "label": "Fleur",
+    "description": "Aucun effet à 1~3 points\nActive #{BLOOM} à partir de 4 points",
+    "awakening": "Explose à 7 points\nTire 7 #{SOW} sur des cases aléatoires du terrain"
+  },
+  "1004": {
+    "name": "Dé pilier",
+    "label": "Pilier",
+    "description": "Invoque un #{PILLAR} à un endroit aléatoire",
+    "awakening": "À l'invocation, 30 % de chances d'invoquer un rocher indestructible"
+  },
+  "1005": {
+    "name": "Dé de vent",
+    "label": "Vent",
+    "description": "Frappe rapidement les cibles grâce à une vitesse d'attaque élevée",
+    "awakening": "Dégâts +111 toutes les 111 attaques"
+  },
+  "1006": {
+    "name": "Dé de lumière",
+    "label": "Lumière",
+    "description": "Augmente la vitesse d'attaque des dés adjacents dans une portée en croix de 1 case",
+    "awakening": "Confère +10 % de taux de CRIT aux dés adjacents"
+  },
+  "1007": {
+    "name": "Dé de glace",
+    "label": "Glace",
+    "description": "Les attaques de base infligent #{FROZEN} au toucher",
+    "awakening": "Toutes les 10 s, tire des stalactites sur jusqu'à 7 monstres #{FROZEN}, infligeant 300 % des dégâts du dé"
+  },
+  "1008": {
+    "name": "Dé de poison",
+    "label": "Poison",
+    "description": "Les attaques de base infligent #{POISON} au toucher",
+    "awakening": "Les attaques de base infligent 1 cumul de #{POISON} supplémentaire au toucher"
+  },
+  "1101": {
+    "name": "Dégâts des dés de Nature",
+    "description": "Dégâts de projectile des dés de Nature +20 % (+5 %)"
+  },
+  "1102": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +10 % (+1.2 %)"
+  },
+  "1103": {
+    "name": "Vitesse d'attaque des dés de Nature",
+    "description": "Vitesse d'attaque des dés de Nature +10 % (+1 %)"
+  },
+  "1104": {
+    "name": "Vitesse d'attaque des dés de Nature",
+    "description": "Vitesse d'attaque des dés de Nature +5 % (+0.5 %)"
+  },
+  "1105": {
+    "name": "Taux de CRIT des dés de Nature",
+    "description": "Taux de CRIT des dés de Nature +0.5 % (+0.45 %)"
+  },
+  "1106": {
+    "name": "Points de Nature fusionnés +1",
+    "description": "Lors de la fusion d'un dé de Nature, 2 % de chances d'augmenter son nombre de points de 1"
+  },
+  "1107": {
+    "name": "Points de Nature fusionnés +1",
+    "description": "Lors de la fusion d'un dé de Nature, 3 % de chances d'augmenter son nombre de points de 1"
+  },
+  "1108": {
+    "name": "Points de Nature fusionnés +1",
+    "description": "Lors de la fusion d'un dé de Nature, 5 % de chances d'augmenter son nombre de points de 1"
+  },
+  "1109": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +5 % (+0.6 %)"
+  },
+  "1110": {
+    "name": "Dégâts des dés de Nature",
+    "description": "Dégâts de projectile des dés de Nature +10 % (+1 %)"
+  },
+  "1111": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +15 % (+3 %)"
+  },
+  "1112": {
+    "name": "SP de départ accrus",
+    "description": "SP de départ +40"
+  },
+  "1113": {
+    "name": "PV de base accrus",
+    "description": "PV max. +10"
+  },
+  "1114": {
+    "name": "Cheong",
+    "description": "Recyclez un dé du terrain pour gagner des SP\n(Recharge : 120 s)"
+  },
+  "1115": {
+    "name": "Amélioration de recyclage",
+    "description": "Recharge de recyclage -30 s"
+  },
+  "1116": {
+    "name": "Puissance de compétence des dés",
+    "description": "Puissance de compétence +6 % pour les dés qui en possèdent (+0.8 %)"
+  },
+  "1201": {
+    "name": "Dégâts de projectile % accrus",
+    "description": "Dégâts d'attaque de base +20 % (+4 %)"
+  },
+  "1202": {
+    "name": "Épine +3",
+    "description": "Lorsqu'une #{THORN} est créée, 5 % (+0.2 %) de chances de créer 3 épines supplémentaires"
+  },
+  "1203": {
+    "name": "Pleine floraison",
+    "description": "Dégâts de #{BLOOM} +50 %"
+  },
+  "1204": {
+    "name": "Recharge de rocher réduite",
+    "description": "Recharge de compétence --0.5 s (+-0.2 s)"
+  },
+  "1205": {
+    "name": "Dégâts de projectile % accrus",
+    "description": "Dégâts d'attaque de base +30 % (+6 %)"
+  },
+  "1206": {
+    "name": "Bonus de vitesse d'attaque de lumière % accru",
+    "description": "Bonus de vitesse d'attaque +5 % (+0.2 %)",
+    "label": "Bonus vit. d'attaque lumière %"
+  },
+  "1207": {
+    "name": "Amplification du gel",
+    "description": "Dégâts aux monstres #{FROZEN} +20 % (+1 %)"
+  },
+  "1208": {
+    "name": "Cumul de poison max. accru",
+    "description": "Cumul max. de #{POISON} +2 (+1)"
+  },
+  "1301": {
+    "name": "Portée du feu accrue",
+    "description": "Étend considérablement la portée des dégâts de zone"
+  },
+  "1302": {
+    "name": "Épine géante",
+    "description": "Lors de la création d'une épine, 20 % de chances de créer un #{BIGTHORN}"
+  },
+  "1303": {
+    "name": "Régénération",
+    "description": "Lorsqu'un nouveau dé de fleur active #{BLOOM}, active tous les dés de fleur inactifs du terrain"
+  },
+  "1304": {
+    "name": "Dégâts de zone des rochers",
+    "description": "Lorsqu'un #{PILLAR} est créé, inflige 10 % des PV actuels aux monstres proches"
+  },
+  "1305": {
+    "name": "CRIT au 7e tir du Vent",
+    "description": "Chaque 7e attaque a 100 % de taux de CRIT"
+  },
+  "1306": {
+    "name": "Portée du bonus de lumière",
+    "description": "Étend la portée du bonus aux 8 cases environnantes"
+  },
+  "1307": {
+    "name": "Blizzard périodique",
+    "description": "Toutes les 5 s, crée un blizzard selon le total de points, infligeant les dégâts de base aux monstres #{FROZEN}"
+  },
+  "1308": {
+    "name": "Cumul de projectile empoisonné +3",
+    "description": "Les attaques de base infligent 3 cumuls de #{POISON}"
+  },
+  "1401": {
+    "name": "Brûlure",
+    "description": "Les attaques de base infligent #{BURN}\nLes dés à 7 points infligent 2x les dégâts de #{BURN}"
+  },
+  "1402": {
+    "name": "Épine de retour",
+    "description": "Les monstres touchés par #{THORN} ont 30 % de chances de retourner à l'entrée (max. 1 fois)"
+  },
+  "1403": {
+    "name": "Floraison précoce",
+    "description": "Active #{BLOOM} des dés de fleur à partir de 3 points"
+  },
+  "1404": {
+    "name": "Invocation de rocher supplémentaire",
+    "description": "10 % de chances d'invoquer 1 rocher supplémentaire lors de l'invocation d'un dé pilier"
+  },
+  "1405": {
+    "name": "Tir multiple du vent",
+    "description": "Lors d'une attaque de base, 50 % de chances de toucher autant de cibles aléatoires supplémentaires que le nombre de points"
+  },
+  "1406": {
+    "name": "SP par élimination (Lumière)",
+    "description": "Les dés affectés par le bonus gagnent 10 SP bonus en vainquant un monstre"
+  },
+  "1407": {
+    "name": "Gel à l'apparition",
+    "description": "Lorsqu'un monstre apparaît sur le terrain du joueur, inflige 1 cumul de #{FROZEN}"
+  },
+  "1408": {
+    "name": "Poison x2 lors d'une fusion",
+    "description": "Lors de la fusion, applique 2x cumuls de #{POISON} à tous les monstres du terrain"
+  },
+  "1501": {
+    "name": "Dé solaire",
+    "label": "Solaire",
+    "description": "#{SOLAR_POWER} augmente à chaque attaque sur le même monstre.\nLorsqu'il y a 3, 5, 7 ou 9 dés solaires sur le terrain, ils deviennent [Actifs] et infligent des dégâts de zone",
+    "awakening": "L'effet est toujours actif, quel que soit le nombre de dés sur le terrain"
+  },
+  "1601": {
+    "name": "Solaire renforcé",
+    "description": "Niveau de #{SOLAR_POWER} +6(+6)"
+  },
+  "2001": {
+    "name": "Dé de métal",
+    "label": "Métal",
+    "description": "Augmente les dégâts infligés aux #{BOSS_MONSTER}",
+    "awakening": "Lors d'une attaque sur un #{BOSS_MONSTER}, inflige 100 % de dégâts de zone aux monstres proches"
+  },
+  "2002": {
+    "name": "Dé de permutation",
+    "label": "Permutation",
+    "description": "Lors d'une tentative de fusion avec un autre dé du même nombre de points, échange leurs positions",
+    "awakening": "Peut échanger sa position avec n'importe quel dé, quel que soit le nombre de points"
+  },
+  "2003": {
+    "name": "Dé d'engrenage",
+    "label": "Engrenage",
+    "description": "Les dégâts d'attaque de base augmentent selon le nombre de dés d'engrenage adjacents",
+    "awakening": "Au passage à 7 points, obtient #{BUBBLE}"
+  },
+  "2004": {
+    "name": "Dé atomique",
+    "label": "Atomique",
+    "description": "Invoque 1x #{ELEMENT} par point",
+    "awakening": "Vitesse de rotation de #{ELEMENT} +50 % / rayon x1,5"
+  },
+  "2005": {
+    "name": "Dé néon",
+    "label": "Néon",
+    "description": "Augmente fortement les dégâts lorsqu'il y a 3, 5 ou 7 dés néon sur le terrain",
+    "awakening": "L'effet néon est toujours actif, quel que soit le nombre de dés sur le terrain"
+  },
+  "2006": {
+    "name": "Dé de scie",
+    "label": "Scie",
+    "description": "Lorsque ce dé est invoqué, invoque 1x #{SAW}",
+    "awakening": "Coups par collision de #{SAW} +4"
+  },
+  "2007": {
+    "name": "Dé de mine",
+    "label": "Mine",
+    "description": "Gagnez des SP à intervalles réguliers",
+    "awakening": "Gain de SP de ce dé +50 %"
+  },
+  "2008": {
+    "name": "Dé de tireur d'élite",
+    "label": "Tireur d'élite",
+    "description": "Après un certain nombre d'attaques de projectile, tire sur un monstre en tir de précision. Les dégâts augmentent avec la distance à la cible. Vaincre un ennemi avec ce tir déclenche autant de tirs supplémentaires que le nombre de points",
+    "awakening": "Tirs de précision en chaîne illimités"
+  },
+  "2009": {
+    "name": "Dé laser",
+    "label": "Laser",
+    "description": "Tire un #{LASER} sur un monstre aléatoire à la place des attaques de base",
+    "awakening": "Lors d'une attaque #{LASER}, 30 % de chances de commencer à pleine charge"
+  },
+  "2101": {
+    "name": "Dégâts des dés d'Ingénieur",
+    "description": "Dégâts de projectile des dés d'Ingénieur +10 % (+1 %)"
+  },
+  "2102": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +10 % (+1.2 %)"
+  },
+  "2103": {
+    "name": "Vitesse d'attaque des dés d'Ingénieur",
+    "description": "Vitesse d'attaque des dés d'Ingénieur +10 % (+1 %)"
+  },
+  "2104": {
+    "name": "Vitesse d'attaque des dés d'Ingénieur",
+    "description": "Vitesse d'attaque des dés d'Ingénieur +5 % (+0.5 %)"
+  },
+  "2105": {
+    "name": "Taux de CRIT des dés d'Ingénieur",
+    "description": "Taux de CRIT des dés d'Ingénieur +0.5 % (+0.45 %)"
+  },
+  "2106": {
+    "name": "Réduction d'amélioration Ingénieur",
+    "description": "Coût en SP de l'amélioration des dés d'Ingénieur -5 %"
+  },
+  "2107": {
+    "name": "Réduction d'amélioration Ingénieur",
+    "description": "Coût en SP de l'amélioration des dés d'Ingénieur -4 %"
+  },
+  "2108": {
+    "name": "Réduction d'amélioration Ingénieur",
+    "description": "Coût en SP de l'amélioration des dés d'Ingénieur -7 %"
+  },
+  "2109": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +5 % (+0.6 %)"
+  },
+  "2110": {
+    "name": "Dégâts des dés d'Ingénieur",
+    "description": "Dégâts de projectile des dés d'Ingénieur +20 % (+5 %)"
+  },
+  "2111": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +15 % (+3 %)"
+  },
+  "2112": {
+    "name": "SP de départ accrus",
+    "description": "SP de départ +40"
+  },
+  "2113": {
+    "name": "PV de base accrus",
+    "description": "PV max. +10"
+  },
+  "2114": {
+    "name": "Rick",
+    "description": "Faites glisser un dé sur le soutien pour le transformer en dé aléatoire avec 1 point de moins\n(Recharge : 150 s)\nLes dés à 1 point sont détruits"
+  },
+  "2115": {
+    "name": "Amélioration de relance",
+    "description": "Recharge de relance -20 s"
+  },
+  "2116": {
+    "name": "Puissance de compétence des dés",
+    "description": "Puissance de compétence +6 % pour les dés qui en possèdent (+0.8 %)"
+  },
+  "2201": {
+    "name": "Projectile de métal sur boss % accru",
+    "description": "Augmente de 20 % (+5 %) les dégâts infligés aux #{BOSS_MONSTER}"
+  },
+  "2202": {
+    "name": "Recharge du dé de permutation réduite",
+    "description": "Recharge de la compétence d'échange de position -0.5 s (+0.2 s)"
+  },
+  "2203": {
+    "name": "Dégâts de projectile d'engrenage accrus",
+    "description": "Dégâts de base +50 (+20)"
+  },
+  "2204": {
+    "name": "Dégâts de base atomiques accrus",
+    "description": "Dégâts minimaux de #{ELEMENT} +1000 (+100)"
+  },
+  "2205": {
+    "name": "Vitesse d'attaque néon actif %",
+    "description": "Tant que le néon est actif, vitesse d'attaque +20 % (+2 %)"
+  },
+  "2206": {
+    "name": "Vitesse de déplacement de la scie % accrue",
+    "description": "Vitesse de déplacement de #{SAW} +1.5 % (+0.6 %)",
+    "label": "Vit. de déplacement scie %"
+  },
+  "2207": {
+    "name": "Gain de SP % accru",
+    "description": "Gain de SP d'extraction +10 (+1)"
+  },
+  "2208": {
+    "name": "Tirs à longue portée",
+    "description": "Multiplicateur de dégâts selon la distance +50x (+10)"
+  },
+  "2209": {
+    "name": "Vitesse d'attaque accrue %",
+    "description": "Vitesse d'attaque des projectiles des dés +10 % (+0.4 %)"
+  },
+  "2301": {
+    "name": "Cumul de dégâts de métal sur boss",
+    "description": "Chaque coup porté à un #{BOSS_MONSTER} augmente les dégâts de 5 % (réinitialisé quand le boss disparaît)"
+  },
+  "2302": {
+    "name": "Vitesse d'attaque après permutation accrue",
+    "description": "Après un échange de position, ce dé gagne +80 % de vitesse d'attaque pendant 5 s",
+    "label": "Vit. d'attaque après permutation"
+  },
+  "2303": {
+    "name": "Coup supplémentaire en croix d'engrenage",
+    "description": "En lien en croix, l'engrenage central a 50 % de chances de toucher autant de cibles supplémentaires que son nombre de points"
+  },
+  "2304": {
+    "name": "Vitesse de rotation atomique",
+    "description": "Toutes les 3 s, augmente la vitesse de rotation de #{ELEMENT} pendant -0.5 s (max. 5 s)"
+  },
+  "2305": {
+    "name": "Activation néon sur 1 case",
+    "description": "Le néon peut aussi s'activer avec un seul dé néon"
+  },
+  "2306": {
+    "name": "Touches multiples de la scie +2",
+    "description": "Nombre de touches multiples de #{SAW} +2"
+  },
+  "2307": {
+    "name": "Cumul d'extraction",
+    "description": "Quantité extraite +2 à chaque extraction (max. 100)"
+  },
+  "2308": {
+    "name": "Visée de précision",
+    "description": "Taux de CRIT +100 % selon la distance à la cible"
+  },
+  "2309": {
+    "name": "CRIT du laser à pleine charge",
+    "description": "Si une attaque #{LASER} est maintenue sur la même cible pendant au moins 5 s, le taux de CRIT passe à 100 %"
+  },
+  "2401": {
+    "name": "Dégâts de métal sur cible spéciale",
+    "description": "Augmente de 50 % les dégâts infligés aux #{BIG_MONSTER} et #{GOLEM_MONSTER}"
+  },
+  "2402": {
+    "name": "Chance de réinitialisation de recharge",
+    "description": "Lors d'un échange de position, 50 % de chances d'ignorer la recharge"
+  },
+  "2403": {
+    "name": "Accélération de lien d'engrenage",
+    "description": "Lorsque des dés d'engrenage sont liés, vitesse d'attaque +5 % (+ %)"
+  },
+  "2404": {
+    "name": "Atome géant supplémentaire",
+    "description": "Ajoute 1 grand #{ELEMENT} à orbite plus large / Inflige 2x les dégâts d'un atome normal"
+  },
+  "2405": {
+    "name": "Dégâts néon selon le nombre % accrus",
+    "description": "Dégâts +50 % par dé néon actif"
+  },
+  "2406": {
+    "name": "Invocation de scie supplémentaire",
+    "description": "30 % de chances d'invoquer +1 scie lors de l'invocation d'un dé de scie"
+  },
+  "2407": {
+    "name": "Case de mine supplémentaire",
+    "description": "À l'invocation ou à la fusion, crée une case de mine à un emplacement aléatoire. Fusionner des dés sur cette case accorde 50 SP"
+  },
+  "2408": {
+    "name": "Tir de précision mortel",
+    "description": "Dégâts CRIT du dé de tireur d'élite x10"
+  },
+  "2409": {
+    "name": "Dégâts de zone du laser à pleine charge",
+    "description": "Si une attaque #{LASER} est maintenue sur la même cible pendant au moins 3 s, elle inflige des dégâts de zone"
+  },
+  "2503": {
+    "name": "Dé Gear Second",
+    "label": "Gear Second",
+    "description": "Les attaques de base touchent les 3 monstres les plus avancés. Invoqué en tant qu'engrenage [Renforcé / Permutation / Puissance]. Confère un bonus de dégâts ou de vitesse d'attaque selon le type d'engrenage lié. Change de type d'engrenage lorsqu'il est déplacé par Permutation.",
+    "awakening": "Active à la fois les effets de l'engrenage de puissance et de permutation"
+  },
+  "2603": {
+    "name": "Gear Second renforcé",
+    "description": "Hausse de dégâts de Gear Second par lien :\n+20 % (+10 %)"
+  },
+  "3001": {
+    "name": "Dé électrique",
+    "label": "Électrique",
+    "description": "Les attaques de base infligent des dégâts en chaîne supplémentaires aux autres monstres",
+    "awakening": "Les attaques en chaîne ont 10 % de chances d'infliger brièvement #{STUN} à la cible"
+  },
+  "3002": {
+    "name": "Dé de résonance",
+    "label": "Résonance",
+    "description": "Applique #{RESONANCE} à tous les dés du terrain ayant le même nombre de points",
+    "awakening": "Applique #{RESONANCE} à tous les dés du terrain, quel que soit leur nombre de points"
+  },
+  "3003": {
+    "name": "Dé de projectile maudit",
+    "label": "Projectile maudit",
+    "description": "Tire un #{SHURIKEN} sur un monstre aléatoire après un certain nombre d'attaques #{BULLET}",
+    "awakening": "#{SHURIKEN} ne cible que le monstre le plus avancé"
+  },
+  "3004": {
+    "name": "Dé d'invocation",
+    "label": "Invocation",
+    "description": "Lors de la fusion, invoque un dé à 1 point aléatoire",
+    "awakening": "Toutes les 60 s, invoque un dé à 1 point aléatoire"
+  },
+  "3005": {
+    "name": "Dé de combo",
+    "label": "Combo",
+    "description": "Lors de la fusion, augmente le nombre de #{COMBO}",
+    "awakening": "Au passage à 7 points, nombre de #{COMBO} +20"
+  },
+  "3006": {
+    "name": "Dé mimétique",
+    "label": "Mimétique",
+    "description": "Une fois la recharge terminée, peut fusionner avec n'importe quel dé du même nombre de points",
+    "awakening": "Peut fusionner avec d'autres dés quel que soit le nombre de points / Lors de la fusion, le dé ayant le moins de points gagne +1 point"
+  },
+  "3007": {
+    "name": "Dé d'alchimie",
+    "label": "Alchimie",
+    "description": "Lors de la fusion, lance des #{POTION} selon le nombre de points",
+    "awakening": "Au passage à 7 points, confère #{POTION} à tous les dés du terrain"
+  },
+  "3101": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +10 % (+1.2 %)"
+  },
+  "3102": {
+    "name": "Dégâts des dés de Magie",
+    "description": "Dégâts de projectile des dés de Magie +10 % (+1 %)"
+  },
+  "3103": {
+    "name": "Vitesse d'attaque des dés de Magie",
+    "description": "Vitesse d'attaque des dés de Magie +5 % (+0.5 %)"
+  },
+  "3104": {
+    "name": "Vitesse d'attaque des dés de Magie",
+    "description": "Vitesse d'attaque des dés de Magie +10 % (+1 %)"
+  },
+  "3105": {
+    "name": "Taux de CRIT des dés de Magie",
+    "description": "Taux de CRIT des dés de Magie +0.5 % (+0.45 %)"
+  },
+  "3106": {
+    "name": "Invocation par fusion",
+    "description": "Lors de la fusion d'un dé de Magie, 2 % de chances d'invoquer un dé à 1 point sur une case vide"
+  },
+  "3107": {
+    "name": "Invocation par fusion",
+    "description": "Lors de la fusion d'un dé de Magie, 3 % de chances d'invoquer un dé à 1 point sur une case vide"
+  },
+  "3108": {
+    "name": "Invocation par fusion",
+    "description": "Lors de la fusion d'un dé de Magie, 5 % de chances d'invoquer un dé à 1 point sur une case vide"
+  },
+  "3109": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +5 % (+0.6 %)"
+  },
+  "3110": {
+    "name": "Dégâts des dés de Magie",
+    "description": "Dégâts de projectile des dés de Magie +20 % (+5 %)"
+  },
+  "3111": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +15 % (+3 %)"
+  },
+  "3112": {
+    "name": "SP de départ accrus",
+    "description": "SP de départ +40"
+  },
+  "3113": {
+    "name": "PV de base accrus",
+    "description": "PV max. +10"
+  },
+  "3114": {
+    "name": "Echo",
+    "description": "Touchez le soutien pour déchaîner un tsunami qui vainc instantanément les monstres normaux et repousse les ennemis jusqu'à l'entrée\n(Recharge : 110 s)"
+  },
+  "3115": {
+    "name": "Amélioration du tsunami",
+    "description": "Recharge du tsunami -20 s"
+  },
+  "3116": {
+    "name": "Puissance de compétence des dés",
+    "description": "Puissance de compétence +6 % pour les dés qui en possèdent (+0.8 %)"
+  },
+  "3201": {
+    "name": "Dégâts de projectile % accrus",
+    "description": "Dégâts d'attaque de base +20 % (+4 %)"
+  },
+  "3202": {
+    "name": "Résonance amplifiée",
+    "description": "Effet de bonus de base de #{RESONANCE} +2.5 % (+0.1 %)"
+  },
+  "3203": {
+    "name": "Projectile maudit supplémentaire",
+    "description": "Lorsque #{SHURIKEN} s'active, 10 % (+0.8 %) de chances de tirer 3 #{SHURIKEN} supplémentaires"
+  },
+  "3204": {
+    "name": "Dégâts d'invocation accrus",
+    "description": "Dégâts d'attaque de base +5 % (+2.5 %)"
+  },
+  "3205": {
+    "name": "Dégâts de cumul de combo accrus",
+    "description": "Dégâts par #{COMBO} +250 (+22)"
+  },
+  "3206": {
+    "name": "Dégâts de mimétisme accrus",
+    "description": "Dégâts d'attaque de base +5 % (+2.5 %)"
+  },
+  "3207": {
+    "name": "Amélioration d'alchimie",
+    "description": "Bonus de dégâts de #{POTION} +2 % (+0.2 %)"
+  },
+  "3301": {
+    "name": "Chaîne électrique renforcée",
+    "description": "Le nombre de transferts en chaîne augmente du nombre de points actuel +1"
+  },
+  "3302": {
+    "name": "Écho du golem",
+    "description": "Lorsqu'un golem est invoqué, les dés #{RESONANCE} gagnent +10 % de vitesse d'attaque pendant 5 s"
+  },
+  "3303": {
+    "name": "Rune du projectile maudit",
+    "description": "À l'invocation ou à la fusion, 30 % de chances d'invoquer un #{OVERSHURIKEN}"
+  },
+  "3304": {
+    "name": "Bonus de fusion d'invocation",
+    "description": "Lors de la fusion, 30 % de chances d'invoquer 1 dé aléatoire supplémentaire dont le nombre de points est inférieur ou égal à celui du résultat de la fusion"
+  },
+  "3305": {
+    "name": "Ajustement de combo à la fusion",
+    "description": "Lors de la fusion de dés hors combo, 30 % de chances de gagner 1 #{COMBO}"
+  },
+  "3306": {
+    "name": "Points de mimétisme accrus",
+    "description": "Lors de la fusion, 30 % de chances de conserver le type de dé et d'augmenter son nombre de points de 1"
+  },
+  "3307": {
+    "name": "Lancer automatique d'alchimie",
+    "description": "Lance 1 #{POTION} toutes les 60 s"
+  },
+  "3401": {
+    "name": "CRIT de chaîne électrique",
+    "description": "À chaque 20e attaque, le taux de CRIT de l'attaque en chaîne devient 100 %"
+  },
+  "3402": {
+    "name": "Résonance triple",
+    "description": "Lorsque 3 dés de résonance ou plus ont le même nombre de points, dégâts de base +10 % par dé de résonance correspondant"
+  },
+  "3403": {
+    "name": "Fusion de clone de projectile maudit",
+    "description": "Lors de la fusion, invoque un dé de projectile maudit à 1 point sur une case vide"
+  },
+  "3404": {
+    "name": "Remboursement de fusion",
+    "description": "Lors de la fusion de dés d'invocation, 50 % de chances de gagner des SP égaux au coût d'invocation actuel"
+  },
+  "3405": {
+    "name": "Gain de combo accru",
+    "description": "Lors de la fusion de dés de combo, gagne aléatoirement +0~3 #{COMBO} supplémentaires"
+  },
+  "3406": {
+    "name": "Réinitialisation de recharge du mimétisme",
+    "description": "Réinitialise la recharge de compétence du dé mimétique",
+    "label": "Réinit. recharge du mimétisme"
+  },
+  "3407": {
+    "name": "Rebond d'alchimie",
+    "description": "Lors du lancer, #{POTION} rebondit 1 fois et applique aussi son effet aux dés proches"
+  },
+  "3505": {
+    "name": "Dé extrême",
+    "label": "Extrême",
+    "description": "À la transcendance, obtient un bonus de dégâts égal à 1,5x la quantité de #{COMBO} détenue. Obtient la capacité spéciale #{EXTREME_POWER} selon le #{COMBO} accumulé. Fusionner deux dés extrêmes augmente Extrême de 1. Les dégâts augmentent selon le nombre de cumuls.",
+    "awakening": "Un dé extrême à 7 points reçoit un bonus Extrême égal au #{COMBO} utilisé lors de la transcendance"
+  },
+  "3507": {
+    "name": "Dé de transmutation",
+    "label": "Transmutation",
+    "description": "À la fusion, grave un #{TRANSMUTE_CIRCLE} sur une case aléatoire pour chaque point\nSi la case en possède déjà un, augmente le niveau du #{TRANSMUTE_CIRCLE}\nLes dés sur un #{TRANSMUTE_CIRCLE} gagnent un bonus de dégâts selon le niveau\nApplique #{TRANSMUTE_TIER} selon le niveau",
+    "awakening": "Lors de la fusion de dés de transmutation, le dé de transmutation à 7 points grave un nombre de #{TRANSMUTE_CIRCLE} supplémentaires égal au nombre de points du dé fusionné"
+  },
+  "3605": {
+    "name": "Amélioration Extrême",
+    "description": "Efficacité de cumul de combo supplémentaire : 0.1x(+0.1x)"
+  },
+  "3607": {
+    "name": "Amélioration de transmutation",
+    "description": "Hausse de dégâts par niveau de #{TRANSMUTE_CIRCLE} +2 %(+2 %)"
+  },
+  "4001": {
+    "name": "Dé de bulle",
+    "label": "Bulle",
+    "description": "Lors de la fusion, confère #{BUBBLE} à un nombre de dés égal au nombre de points",
+    "awakening": "Au passage à 7 points, confère #{BUBBLE} à tous les dés du terrain"
+  },
+  "4002": {
+    "name": "Dé de sceau",
+    "label": "Sceau",
+    "description": "Lors de la fusion, a une chance d'appliquer #{LOCK} aux monstres",
+    "awakening": "Toutes les 20 s, inflige #{LOCK} à tous les monstres du terrain"
+  },
+  "4003": {
+    "name": "Dé de jugement",
+    "label": "Jugement",
+    "description": "Après un certain nombre d'attaques de projectile, inflige des dégâts massifs à un monstre à portée",
+    "awakening": "Chaque attaque chargée inflige 5 % des PV manquants de chaque monstre"
+  },
+  "4004": {
+    "name": "Dé de croissance",
+    "label": "Croissance",
+    "description": "Tente #{GROWTH} à intervalles réguliers (succès : +1 point / échec : -1 point)",
+    "awakening": "Multiplie les dégâts du dé par 10"
+  },
+  "4005": {
+    "name": "Dé d'exécution",
+    "label": "Exécution",
+    "description": "Chaque attaque des dés dans la portée en croix adjacente réduit le compteur. Déclenche #{EXECUTIONER} lorsque le compteur atteint 0",
+    "awakening": "Compteur requis pour activer #{EXECUTIONER} -30"
+  },
+  "4006": {
+    "name": "Dé de bénédiction",
+    "label": "Bénédiction",
+    "description": "Gagne de l'énergie de bénédiction à la fusion. À énergie de bénédiction maximale, obtient un #{BLESS} aléatoire",
+    "awakening": "Gagne de l'énergie de bénédiction à intervalles réguliers"
+  },
+  "4007": {
+    "name": "Dé d'alignement",
+    "label": "Alignement",
+    "description": "Obtient une direction #{ALIGNMENT} à l'invocation\nAugmente les dégâts de tous les dés dans cette direction",
+    "awakening": "Obtient #{ALIGNMENT} dans les 4 directions (haut, bas, gauche et droite) à l'invocation"
+  },
+  "4008": {
+    "name": "Dé Yin-Yang",
+    "label": "Yin-Yang",
+    "description": "Placer des dés Yin-Yang sur toute une rangée ou colonne active #{TAEGEUK} sur cette ligne. Les dés affectés par #{TAEGEUK} dans les deux directions déclenchent #{HARMONY}",
+    "awakening": "Lors de l'invocation d'un dé #{TAEGEUK} à 7 points, transforme tous les dés de la même rangée et colonne en dés Yin-Yang"
+  },
+  "4101": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +10 % (+1.2 %)"
+  },
+  "4102": {
+    "name": "Dégâts des dés de l'Ordre",
+    "description": "Dégâts de projectile des dés de l'Ordre +10 % (+1 %)"
+  },
+  "4103": {
+    "name": "Vitesse d'attaque des dés de l'Ordre",
+    "description": "Vitesse d'attaque des dés de l'Ordre +5 % (+0.5 %)"
+  },
+  "4104": {
+    "name": "Vitesse d'attaque des dés de l'Ordre",
+    "description": "Vitesse d'attaque des dés de l'Ordre +10 % (+1 %)"
+  },
+  "4105": {
+    "name": "Taux de CRIT des dés de l'Ordre",
+    "description": "Taux de CRIT des dés de l'Ordre +0.5 % (+0.45 %)"
+  },
+  "4106": {
+    "name": "Amélioration en chaîne",
+    "description": "Lors de l'amélioration d'un dé de l'Ordre, 1 % de chances d'améliorer un autre dé"
+  },
+  "4107": {
+    "name": "Amélioration en chaîne",
+    "description": "Lors de l'amélioration d'un dé de l'Ordre, 2 % de chances d'améliorer un autre dé"
+  },
+  "4108": {
+    "name": "Amélioration en chaîne",
+    "description": "Lors de l'amélioration d'un dé de l'Ordre, 5 % de chances d'améliorer un autre dé"
+  },
+  "4109": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +5 % (+0.6 %)"
+  },
+  "4110": {
+    "name": "Dégâts des dés de l'Ordre",
+    "description": "Dégâts de projectile des dés de l'Ordre +20 % (+5 %)"
+  },
+  "4111": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +15 % (+3 %)"
+  },
+  "4112": {
+    "name": "SP de départ accrus",
+    "description": "SP de départ +40"
+  },
+  "4113": {
+    "name": "PV de base accrus",
+    "description": "PV max. +10"
+  },
+  "4114": {
+    "name": "Dickie",
+    "description": "Faites glisser un dé sur le soutien pour tirer autant de missiles que son nombre de points\n(Recharge : 100 s)"
+  },
+  "4115": {
+    "name": "Amélioration de missiles",
+    "description": "Recharge de missiles -20 s"
+  },
+  "4116": {
+    "name": "Puissance de compétence des dés",
+    "description": "Puissance de compétence +6 % pour les dés qui en possèdent (+0.8 %)"
+  },
+  "4201": {
+    "name": "Tir de recharge de bulle",
+    "description": "Applique #{BUBBLE} à un dé aléatoire à chaque fin de recharge"
+  },
+  "4202": {
+    "name": "Durée de verrouillage accrue",
+    "description": "Durée de #{LOCK} +1 s (+0.08 s)"
+  },
+  "4203": {
+    "name": "Jugement : coup de zone supplémentaire",
+    "description": "Lors d'une attaque, touche 2 (+1) monstres supplémentaires à portée"
+  },
+  "4204": {
+    "name": "Taux de réussite de croissance accru",
+    "description": "Taux de réussite de croissance +5 % (+0.4 %)"
+  },
+  "4205": {
+    "name": "Dégâts d'exécution accrus",
+    "description": "Dégâts de la compétence #{EXECUTIONER} +80 % (+12 %)"
+  },
+  "4206": {
+    "name": "Bénédiction légendaire !",
+    "description": "Chance de bénédiction légendaire +1 % (+0.1 %)"
+  },
+  "4207": {
+    "name": "Alignement amplifié",
+    "description": "Effet de bonus de base de #{ALIGNMENT} +5 % (+0.5 %)"
+  },
+  "4208": {
+    "name": "Harmonie du Yin",
+    "description": "Effet du bonus de vitesse d'attaque du Yin-Yang horizontal +3 % (+0.5 %)"
+  },
+  "4301": {
+    "name": "Recharge de bulle réduite",
+    "description": "Recharge de #{BUBBLE} -10 s (+1 s)"
+  },
+  "4302": {
+    "name": "Récolte de SP",
+    "description": "Gagnez 2x SP en vainquant un monstre affecté par #{LOCK}"
+  },
+  "4303": {
+    "name": "Jugement : temps de charge+",
+    "description": "Charge max. +5 (+3) (Châtiment)"
+  },
+  "4304": {
+    "name": "Protection contre l'échec de croissance",
+    "description": "Un dé de croissance à 1 point conserve son nombre de points en cas d'échec de croissance"
+  },
+  "4305": {
+    "name": "Influence puissante",
+    "description": "Étend la zone de réduction du compteur #{EXECUTIONER} aux 8 cases environnantes"
+  },
+  "4306": {
+    "name": "Bénédiction des mines",
+    "description": "Ajoute la bénédiction légendaire ! : à l'activation, place de nombreuses mines sur le terrain"
+  },
+  "4307": {
+    "name": "Cumuls d'alignement renforcés",
+    "description": "Augmente le bonus de 10 % supplémentaires selon le nombre de cumuls de #{ALIGNMENT}"
+  },
+  "4308": {
+    "name": "Harmonie du Yang",
+    "description": "Effet du bonus de dégâts du Yin-Yang vertical +7 % (+1 %)"
+  },
+  "4401": {
+    "name": "CRIT de bulle accru",
+    "description": "Taux de CRIT +30 % pour les dés affectés par #{BUBBLE}"
+  },
+  "4402": {
+    "name": "Sceau permanent",
+    "description": "Lors de l'application de #{LOCK} à un #{NORMAL_MONSTER}, 20 % de chances de le sceller définitivement"
+  },
+  "4403": {
+    "name": "Jugement : chance de coup supplémentaire",
+    "description": "Lors d'une attaque, 50 % de chances d'attaquer immédiatement 1 fois de plus"
+  },
+  "4404": {
+    "name": "Conversion de croissance à 7 points",
+    "description": "Lorsque la recharge d'un dé de croissance à 7 points se termine, il se transforme en un dé aléatoire à 7 points"
+  },
+  "4405": {
+    "name": "Lame de rétribution",
+    "description": "Lors d'#{EXECUTIONER}, 50 % de chances de déclencher la Lame de rétribution. Dégâts : dégâts de la Lame du bourreau + 2 % des PV manquants"
+  },
+  "4406": {
+    "name": "Double charge de bénédiction",
+    "description": "Lors de la fusion, 50 % de chances de gagner 2x essence de bénédiction"
+  },
+  "4407": {
+    "name": "Bonus d'alignement contre les élites",
+    "description": "Les dés affectés par #{ALIGNMENT} infligent 200 % de dégâts supplémentaires aux monstres d'élite"
+  },
+  "4408": {
+    "name": "Harmonie ultime",
+    "description": "Dégâts de #{HARMONY} +10 % (+2 %)"
+  },
+  "5001": {
+    "name": "Dé de solitude",
+    "label": "Solitude",
+    "description": "Active #{ALONE} lorsqu'aucun autre dé n'est adjacent",
+    "awakening": "Dégâts de #{ALONE} x2"
+  },
+  "5002": {
+    "name": "Dé de terreur",
+    "label": "Terreur",
+    "description": "Inflige brièvement #{STUN} aux monstres proches après un certain nombre d'attaques",
+    "awakening": "Portée de #{STUN} x2"
+  },
+  "5003": {
+    "name": "Dé de tyran",
+    "label": "Tyran",
+    "description": "Fusionner des dés de tyran invoque un autre dé de tyran. Active #{TYRANT} lorsqu'il y a exactement 1 dé de tyran sur le terrain",
+    "awakening": "À 7 points, retire tous les autres dés de tyran du terrain\nDéclenche #{TYRANT} pour chaque dé retiré"
+  },
+  "5004": {
+    "name": "Dé de fatalité",
+    "label": "Fatalité",
+    "description": "Active périodiquement #{DOOM}, réduisant son nombre de points de 1 et transformant le dé",
+    "awakening": "À l'invocation d'un #{DOOM} à 7 points, tue instantanément tous les monstres du terrain\nAprès la recharge, déclenche la compétence une fois de plus et perd 1 point"
+  },
+  "5005": {
+    "name": "Dé de mutation",
+    "label": "Mutation",
+    "description": "Apparaît sous forme de dé #{MUTATION} ou de dé #{FAILURE}",
+    "awakening": "Lorsqu'un mutant à 7 points apparaît, transforme tous les dés #{FAILURE} du terrain en dés #{MUTATION}"
+  },
+  "5006": {
+    "name": "Dé de cupidité",
+    "label": "Cupidité",
+    "description": "Lors de la fusion, invoque des #{TRANSFER} sur le chemin du joueur à hauteur du nombre de points de ce dé",
+    "awakening": "Invoque #{TRANSFER} à intervalles réguliers"
+  },
+  "5007": {
+    "name": "Dé de prédateur",
+    "label": "Prédateur",
+    "description": "Obtient #{PREDATOR} lorsqu'un monstre à portée est vaincu",
+    "awakening": "Étend la portée d'acquisition de #{PREDATOR} à tout le terrain"
+  },
+  "5008": {
+    "name": "Dé du vide",
+    "label": "Vide",
+    "description": "Lors d'une attaque, a une chance d'exécuter un #{NORMAL_MONSTER} sous un certain seuil de PV",
+    "awakening": "Toutes les 10 s, tire 7 projectiles du Faucheur qui tuent instantanément les #{NORMAL_MONSTER}"
+  },
+  "5009": {
+    "name": "Dé de déclin",
+    "label": "Déclin",
+    "description": "Les attaques de base infligent #{DECAY} au toucher",
+    "awakening": "Lors d'une attaque de base, tire 1 #{BULLET} supplémentaire"
+  },
+  "5010": {
+    "name": "Dé de distorsion",
+    "label": "Distorsion",
+    "description": "Gagne des cumuls chaque fois que des dés fusionnent sur le terrain. Fusionner des dés de distorsion lance #{WEB} selon le nombre de cumuls",
+    "awakening": "Tire #{WEB} toutes les 15 s avec les cumuls obtenus."
+  },
+  "5101": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +10 % (+1.2 %)"
+  },
+  "5102": {
+    "name": "Dégâts des dés du Chaos",
+    "description": "Dégâts de projectile des dés du Chaos +10 % (+1 %)"
+  },
+  "5103": {
+    "name": "Vitesse d'attaque des dés du Chaos",
+    "description": "Vitesse d'attaque des dés du Chaos +5 % (+0.5 %)"
+  },
+  "5104": {
+    "name": "Vitesse d'attaque des dés du Chaos",
+    "description": "Vitesse d'attaque des dés du Chaos +10 % (+1 %)"
+  },
+  "5105": {
+    "name": "Taux de CRIT des dés du Chaos",
+    "description": "Taux de CRIT des dés du Chaos +0.5 % (+0.45 %)"
+  },
+  "5106": {
+    "name": "Invocation du Chaos à 2 points",
+    "description": "Lors de l'invocation d'un dé du Chaos, 2 % de chances de l'invoquer avec 2 points"
+  },
+  "5107": {
+    "name": "Invocation du Chaos à 2 points",
+    "description": "Lors de l'invocation d'un dé du Chaos, 3 % de chances de l'invoquer avec 2 points"
+  },
+  "5108": {
+    "name": "Invocation du Chaos à 2 points",
+    "description": "Lors de l'invocation d'un dé du Chaos, 5 % de chances de l'invoquer avec 2 points"
+  },
+  "5109": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +5 % (+0.6 %)"
+  },
+  "5110": {
+    "name": "Dégâts des dés du Chaos",
+    "description": "Dégâts de projectile des dés du Chaos +20 % (+5 %)"
+  },
+  "5111": {
+    "name": "Dégâts de tous les dés",
+    "description": "Dégâts de projectile de tous les dés +15 % (+3 %)"
+  },
+  "5112": {
+    "name": "SP de départ accrus",
+    "description": "SP de départ +40"
+  },
+  "5113": {
+    "name": "PV de base accrus",
+    "description": "PV max. +10"
+  },
+  "5114": {
+    "name": "Ian",
+    "description": "Touchez le soutien pour invoquer une zone de lave qui inflige des dégâts en continu\n(Recharge : 60 s)"
+  },
+  "5115": {
+    "name": "Amélioration de lave",
+    "description": "Recharge de lave -20 s"
+  },
+  "5116": {
+    "name": "Puissance de compétence des dés",
+    "description": "Puissance de compétence +6 % pour les dés qui en possèdent (+0.8 %)"
+  },
+  "5201": {
+    "name": "Solitude",
+    "description": "Dégâts d'attaque de base +10 % (+5 %)"
+  },
+  "5202": {
+    "name": "Vitesse d'attaque accrue %",
+    "description": "Vitesse d'attaque des projectiles des dés +10 % (+0.4 %)"
+  },
+  "5203": {
+    "name": "Rage amplifiée",
+    "description": "Dégâts de la compétence #{TYRANT} +50 % (+50 %)"
+  },
+  "5204": {
+    "name": "Déclaration de fatalité",
+    "description": "Dégâts de #{DOOM} basés sur les PV contre les monstres d'élite +3 %"
+  },
+  "5205": {
+    "name": "Taux de mutation accru",
+    "description": "Taux de #{MUTATION} +10 % (+0.5 %)"
+  },
+  "5206": {
+    "name": "Boost de récompense de cupidité",
+    "description": "SP gagnés via #{TRANSFER} +10 (+5)"
+  },
+  "5207": {
+    "name": "Prédation amplifiée",
+    "description": "Dégâts +5 (+5) par cumul de #{PREDATOR}"
+  },
+  "5208": {
+    "name": "Vitesse d'attaque accrue %",
+    "description": "Vitesse d'attaque des projectiles des dés +5 % (+0.4 %)"
+  },
+  "5209": {
+    "name": "Boost de déclin % accru",
+    "description": "Boost de dégâts de #{DECAY} +10 % (+0.4 %)"
+  },
+  "5210": {
+    "name": "Ralentissement de distorsion",
+    "description": "Effet de base de réduction de vitesse de distorsion +10 % (+0.4 %)"
+  },
+  "5301": {
+    "name": "Solitude profonde",
+    "description": "Double le bonus #{ALONE} lorsque les 8 cases environnantes sont vides"
+  },
+  "5302": {
+    "name": "Portée de terreur accrue",
+    "description": "Portée de #{STUN} +30 % (+ %)"
+  },
+  "5303": {
+    "name": "Soif de sang",
+    "description": "Recharge de la compétence #{TYRANT} --3 s"
+  },
+  "5304": {
+    "name": "Récolte",
+    "description": "Les monstres vaincus par #{DOOM} accordent 3x SP bonus"
+  },
+  "5305": {
+    "name": "Absorption d'échecs",
+    "description": "Le nombre de points de #{FAILURE} est inclus dans le total de points de #{MUTATION}"
+  },
+  "5306": {
+    "name": "Cupidité affaiblie",
+    "description": "Réduit les PV de #{TRANSFER} de 50 %"
+  },
+  "5307": {
+    "name": "Prédation en chaîne",
+    "description": "Lors de l'obtention de #{PREDATOR}, 30 % de chances de gagner 2 cumuls supplémentaires"
+  },
+  "5308": {
+    "name": "Récolte du vide",
+    "description": "Gagnez 1.2x SP en vainquant instantanément un monstre"
+  },
+  "5309": {
+    "name": "Mare de déclin",
+    "description": "Crée périodiquement sur un chemin aléatoire une mare corrosive qui inflige #{DECAY} aux monstres de passage"
+  },
+  "5310": {
+    "name": "Distorsion amplifiée",
+    "description": "Dégâts de compétence +150 % contre les monstres sur #{WEB}"
+  },
+  "5401": {
+    "name": "Pouvoir de la solitude",
+    "description": "Dégâts +30 % par case vide sur le terrain"
+  },
+  "5402": {
+    "name": "Terreur persistante",
+    "description": "Nombre d'attaques requis pour activer #{STUN} --10"
+  },
+  "5403": {
+    "name": "Mépris des faibles",
+    "description": "Chaque fois qu'un dé de tyran en retire un autre, les dégâts augmentent (max. 100 cumuls)"
+  },
+  "5404": {
+    "name": "Défier le destin",
+    "description": "Après l'activation de #{DOOM}, 30 % de chances de transformer le dé sans réduire son nombre de points"
+  },
+  "5405": {
+    "name": "Mutation envahissante",
+    "description": "Lorsque #{MUTATION} apparaît, 50 % de chances de transformer 1 dé #{FAILURE} ayant le moins de points du terrain en #{MUTATION}"
+  },
+  "5406": {
+    "name": "Marmite de la cupidité",
+    "description": "Lors de la fusion, 100 % de chances d'invoquer 2x #{TRANSFER}"
+  },
+  "5407": {
+    "name": "Dévorer les faibles",
+    "description": "Dévore instantanément les #{NORMAL_MONSTER} ayant 5 % de PV ou moins"
+  },
+  "5408": {
+    "name": "Faux de la mort",
+    "description": "Chance de mise à mort instantanée : #{SPEED_MONSTER} 10 % / #{BIG_MONSTER} 3 %"
+  },
+  "5409": {
+    "name": "Boost de déclin sur boss",
+    "description": "Le bonus de dégâts de #{DECAY} est doublé contre les #{BOSS_MONSTER}"
+  },
+  "5410": {
+    "name": "Distorsion infinie",
+    "description": "À la fusion, gagne 1~3 cumuls"
+  }
+}

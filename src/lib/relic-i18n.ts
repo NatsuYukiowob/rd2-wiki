@@ -133,7 +133,18 @@ const en: Partial<Record<RelicKey, string>> = {
 };
 
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const RELIC_DICT: Record<Lang, Partial<Record<RelicKey, string>>> = { 'zh-Hant': zh, en };
+// 法文只先放逐級表的單位：要跟客戶端的效果句同一種寫法（`{0} %`、`{0} s`，數字與單位之間空一格；倍數 `{0}x` 不空），
+// 規則 35(g) 逐筆比對。其餘介面字串待譯，缺鍵退回繁中。
+const fr: Partial<Record<RelicKey, string>> = {
+  'unit.%': ' %',
+  'unit.秒': ' s',
+  'unit.次': '',
+  'unit.個': '',
+  'unit.倍': 'x',
+  'unit.隻': '',
+};
+
+export const RELIC_DICT: Record<Lang, Partial<Record<RelicKey, string>>> = { 'zh-Hant': zh, en, fr };
 
 export function tr(lang: Lang, key: RelicKey, vars?: Record<string, string | number>): string {
   const s = RELIC_DICT[lang][key] ?? zh[key];

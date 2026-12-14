@@ -4,10 +4,10 @@
 // 字串裡的 `{名字}` 由 `t()` 代入。遊戲裡有的詞（分支、貨幣、支援）照遊戲內的譯名寫，
 // 本站自己取的名字（玩家被動的細分類等）才自己翻。
 //
-// 語言由網址決定（`/en/…` ＝英文，其餘繁中），建置期用 `langOfPath(Astro.url.pathname)`，
+// 語言由網址決定（`/en/…` ＝英文、`/fr/…` ＝法文，其餘繁中），建置期用 `langOfPath(Astro.url.pathname)`，
 // 瀏覽器用 `docLang()`（讀 `<html lang>`，由 Base.astro 依同一個判準寫上）。
 
-export const LANGS = ['zh-Hant', 'en'] as const;
+export const LANGS = ['zh-Hant', 'en', 'fr'] as const;
 export type Lang = typeof LANGS[number];
 export const DEFAULT_LANG: Lang = 'zh-Hant';
 
@@ -17,6 +17,7 @@ export const DEFAULT_LANG: Lang = 'zh-Hant';
  */
 const LOCALIZED_PAGES: Record<Exclude<Lang, 'zh-Hant'>, readonly string[]> = {
   en: ['/tree/', '/sim/', '/dice/', '/tactic/', '/boss/', '/rift-shop/', '/relic/', '/season/', '/guide/keywords/', '/rewards/', '/', '/guide/', '/about/', '/board/'],
+  fr: ['/tree/', '/sim/', '/dice/', '/tactic/', '/boss/', '/rift-shop/', '/relic/', '/season/', '/guide/keywords/', '/rewards/', '/', '/guide/', '/about/', '/board/'],
 };
 
 /**
@@ -44,10 +45,10 @@ export function translatedLangPaths(): { params: { lang: string } }[] {
  */
 export const LAUNCHED_LANGS: readonly Lang[] = [DEFAULT_LANG, 'en'];
 
-const PREFIX: Record<Lang, string> = { 'zh-Hant': '', en: '/en' };
+const PREFIX: Record<Lang, string> = { 'zh-Hant': '', en: '/en', fr: '/fr' };
 
 export function langOfPath(pathname: string): Lang {
-  return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : DEFAULT_LANG;
+  return LANGS.find(l => l !== DEFAULT_LANG && (pathname === PREFIX[l] || pathname.startsWith(`${PREFIX[l]}/`))) ?? DEFAULT_LANG;
 }
 
 /** 去掉語言前綴後的路徑（`/en/tree/` → `/tree/`）。導覽列判斷目前分頁用。 */
@@ -457,7 +458,7 @@ const en: Partial<Record<UiKey, string>> = {
 };
 
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const DICT: Record<Lang, Partial<Record<UiKey, string>>> = { 'zh-Hant': zh, en };
+export const DICT: Record<Lang, Partial<Record<UiKey, string>>> = { 'zh-Hant': zh, en, fr: {} };
 
 /** 執行期才知道的鍵（例如貨幣種類組出來的）先問有沒有。 */
 export function hasUiKey(key: string): key is UiKey {

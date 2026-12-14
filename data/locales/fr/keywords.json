@@ -1,0 +1,270 @@
+{
+  "ACTIVATION": {
+    "name": "Conditionnel",
+    "desc": "S'active lorsque certaines conditions sont remplies"
+  },
+  "ALIGNMENT": {
+    "name": "Alignement",
+    "desc": "Une ligne horizontale ou verticale déterminée à l'invocation. Confère un bonus de dégâts à tous les dés sur la ligne"
+  },
+  "ALONE": {
+    "name": "Solitude",
+    "desc": "Augmente fortement les dégâts de base lorsque les 4 cases adjacentes sont vides"
+  },
+  "AREA_DAMAGE": {
+    "name": "Dégâts de zone",
+    "desc": "Inflige des dégâts à tous les monstres de la zone"
+  },
+  "AURA": {
+    "name": "Aura",
+    "desc": "Applique un effet continu sur la zone environnante"
+  },
+  "BIGTHORN": {
+    "name": "Épine géante",
+    "desc": "Apparaît à un endroit aléatoire du chemin, inflige des dégâts basés sur les PV actuels au contact, puis disparaît"
+  },
+  "BIG_MONSTER": {
+    "name": "Gros monstre",
+    "desc": "Un gros monstre avec beaucoup de PV"
+  },
+  "BLESS": {
+    "name": "Bénédiction",
+    "desc": "Obtenez 1 bénédiction aléatoire :\n\n- Dégâts / vitesse d'attaque / dégâts CRIT / taux de CRIT des dés accrus\n- SP bonus en tuant des monstres\n- Réduction des PV du golem SP\n- Gain instantané de SP\n- Amélioration instantanée d'un type de dé aléatoire"
+  },
+  "BLOOM": {
+    "name": "Floraison",
+    "desc": "Active de puissantes attaques de projectile pendant une durée définie"
+  },
+  "BOSS_MONSTER": {
+    "name": "Monstre boss",
+    "desc": "Le chef des monstres, qui utilise de puissantes compétences"
+  },
+  "BUBBLE": {
+    "name": "Bulle",
+    "desc": "Applique au dé un bouclier qui bloque 1 malus"
+  },
+  "BUFF_ATKSPD": {
+    "name": "Vitesse d'attaque accrue",
+    "desc": "Vitesse d'attaque accrue"
+  },
+  "BULLET": {
+    "name": "Projectile",
+    "desc": "Attaque de base. Tire 1 projectile par point"
+  },
+  "BURN": {
+    "name": "Brûlure",
+    "desc": "Inflige chaque seconde des dégâts proportionnels aux PV manquants"
+  },
+  "CHAIN": {
+    "name": "Chaîne",
+    "desc": "Les attaques rebondissent sur d'autres monstres et infligent des dégâts bonus"
+  },
+  "CHARGE": {
+    "name": "Charge",
+    "desc": "Charge pendant une durée définie, puis déchaîne un puissant effet"
+  },
+  "COMBO": {
+    "name": "Combo",
+    "desc": "Fusionner ce dé augmente son nombre de cumuls, ce qui accroît les dégâts du montant accumulé"
+  },
+  "CONNECT": {
+    "name": "Lien",
+    "desc": "S'active lorsque des dés du même type sont adjacents"
+  },
+  "COPY": {
+    "name": "Copie",
+    "desc": "Copie ou transforme un autre dé"
+  },
+  "COUNTDOWN": {
+    "name": "Compte à rebours",
+    "desc": "Un compteur spécial qui diminue chaque fois que des dés proches attaquent. À 0, active une puissante compétence"
+  },
+  "DEATH": {
+    "name": "Mise à mort instantanée",
+    "desc": "Tue instantanément les monstres normaux, quels que soient leurs PV"
+  },
+  "DEBUFF_ATKSPD": {
+    "name": "Vitesse d'attaque réduite",
+    "desc": "Vitesse d'attaque réduite"
+  },
+  "DECAY": {
+    "name": "Déclin",
+    "desc": "Le monstre ciblé subit davantage de dégâts (cumul jusqu'au nombre de points)"
+  },
+  "DOOM": {
+    "name": "Fatalité",
+    "desc": "Tue instantanément les #{NORMAL_MONSTER} à portée et inflige aux #{ELITE_MONSTER} des dégâts basés sur les PV actuels"
+  },
+  "ELEMENT": {
+    "name": "Atome",
+    "desc": "Invoque des atomes qui orbitent autour du dé. Le nombre d'atomes dépend du nombre de points"
+  },
+  "ELITE_MONSTER": {
+    "name": "Monstre d'élite",
+    "desc": "Un monstre puissant aux effets spéciaux. Comprend tous les monstres sauf les monstres normaux et rapides"
+  },
+  "EXECUTIONER": {
+    "name": "Lame du bourreau",
+    "desc": "Un projectile qui inflige de lourds dégâts de zone à un monstre aléatoire selon les dégâts de base"
+  },
+  "EXTREME_POWER": {
+    "name": "Extreme Power",
+    "desc": "Obtenez les capacités suivantes selon le #{COMBO} dépensé lors de la transcendance.\n\n- 200 combos : 3 cumuls à la fusion\n- 300 combos : dégâts x3 contre les #{BOSS_MONSTER}\n- 400 combos : attaque 1 #{BOSS_MONSTER} supplémentaire à chaque attaque\n- 777 combos : double les effets ci-dessus"
+  },
+  "FAILURE": {
+    "name": "Échec",
+    "desc": "Pourrait servir quelque part"
+  },
+  "FLOW": {
+    "name": "Flux",
+    "desc": "Augmente la vitesse de déplacement des ennemis selon le total de points des dés de flux actifs"
+  },
+  "FROZEN": {
+    "name": "Gel",
+    "desc": "Réduit la vitesse de déplacement"
+  },
+  "GOLEM_MONSTER": {
+    "name": "Golem SP",
+    "desc": "Un monstre transportant beaucoup de SP. Vainquez-le pour récupérer les SP"
+  },
+  "GROWTH": {
+    "name": "Croissance",
+    "desc": "Tente de faire croître le nombre de points. En cas de succès, se transforme en un dé aléatoire avec +1 point (aucune tentative à 7 points)"
+  },
+  "HARMONY": {
+    "name": "Harmonie ultime",
+    "desc": "Augmente fortement les dégâts"
+  },
+  "LASER": {
+    "name": "Laser",
+    "desc": "Les attaques successives sur le même ennemi infligent de plus en plus de dégâts (réinitialisé au changement de cible)"
+  },
+  "LOCK": {
+    "name": "Sceau",
+    "desc": "Immobilise les monstres pendant une durée définie (une fois par monstre)"
+  },
+  "MERGE": {
+    "name": "À la fusion",
+    "desc": "Se déclenche lors de la fusion de dés"
+  },
+  "MUTATION": {
+    "name": "Mutant",
+    "desc": "Augmente les dégâts de base selon le total de points de #{MUTATION} sur le terrain"
+  },
+  "NORMAL_MONSTER": {
+    "name": "Monstre normal",
+    "desc": "Le monstre le plus courant"
+  },
+  "OVERSHURIKEN": {
+    "name": "Projectile maudit renforcé",
+    "desc": "Tire un projectile qui inflige des #{AREA_DAMAGE} basés sur les dégâts de projectile de ce dé"
+  },
+  "PILLAR": {
+    "name": "Rocher",
+    "desc": "Apparaît à un endroit aléatoire et bloque le chemin des monstres. Les #{BIG_MONSTER}, #{BOSS_MONSTER} et #{GOLEM_MONSTER} peuvent détruire le rocher"
+  },
+  "POISON": {
+    "name": "Poison",
+    "desc": "Inflige chaque seconde des dégâts basés sur les dégâts de projectile"
+  },
+  "POTION": {
+    "name": "Potion",
+    "desc": "Augmente les dégâts du dé. Fusionner deux dés avec le bonus Potion transfère le bonus à un dé aléatoire."
+  },
+  "PREDATOR": {
+    "name": "Prédateur",
+    "desc": "Augmente définitivement les dégâts de base selon le nombre de monstres dévorés"
+  },
+  "RESONANCE": {
+    "name": "Résonance",
+    "desc": "Renforce tous les dés du terrain ayant le même nombre de points. Les effets de bonus peuvent se cumuler"
+  },
+  "SAW": {
+    "name": "Scie",
+    "desc": "Fait des allers-retours entre l'entrée et la sortie, blessant les monstres au contact"
+  },
+  "SHURIKEN": {
+    "name": "Projectile maudit",
+    "desc": "Tire un projectile qui inflige des dégâts basés sur les dégâts de projectile"
+  },
+  "SLOW": {
+    "name": "Fatigue",
+    "desc": "Réduit définitivement la vitesse d'attaque des dés adverses affectés par la fatigue"
+  },
+  "SOLAR_POWER": {
+    "name": "Puissance solaire",
+    "desc": "Les dégâts augmentent tous les 2 niveaux de puissance solaire."
+  },
+  "SOW": {
+    "name": "Fruit",
+    "desc": "Toucher un dé augmente son nombre de points de 1. Toucher une case vide invoque un dé à 1 point"
+  },
+  "SPAWN": {
+    "name": "À l'invocation",
+    "desc": "Se déclenche lors de l'invocation de dés"
+  },
+  "SPEED_MONSTER": {
+    "name": "Monstre rapide",
+    "desc": "Un monstre qui se déplace vite"
+  },
+  "SP_BURN": {
+    "name": "Incinération",
+    "desc": "Réduit les SP de l'adversaire selon le nombre de points"
+  },
+  "SP_GAIN": {
+    "name": "Gain de SP",
+    "desc": "Gagnez des SP périodiquement ou lorsque certaines conditions sont remplies"
+  },
+  "SP_SCALE": {
+    "name": "Proportionnel aux SP",
+    "desc": "Les dégâts augmentent selon les SP actuels (progression plus lente au-delà d'un certain seuil)"
+  },
+  "STONE": {
+    "name": "Pierre",
+    "desc": "Se déplace lentement vers l'entrée et blesse les monstres à l'impact"
+  },
+  "STUN": {
+    "name": "Étourdissement",
+    "desc": "Étourdit brièvement les monstres (peut se déclencher plusieurs fois)"
+  },
+  "SUMMON": {
+    "name": "Invocation",
+    "desc": "Invoque un objet ou un dé"
+  },
+  "SWAP": {
+    "name": "Échange",
+    "desc": "Échange sa place avec un dé partageant les mêmes conditions"
+  },
+  "TAEGEUK": {
+    "name": "Yin-Yang",
+    "desc": "Rangée : vitesse d'attaque accrue / Colonne : dégâts de base accrus"
+  },
+  "THORN": {
+    "name": "Épine",
+    "desc": "Apparaît à un endroit aléatoire du chemin, inflige des dégâts basés sur les dégâts de projectile à la collision, puis disparaît"
+  },
+  "THUNDERHAMMER": {
+    "name": "Marteau foudroyant",
+    "desc": "Tire un projectile sur un monstre aléatoire, infligeant des dégâts de zone basés sur les dégâts de projectile et un étourdissement de 0,5 s"
+  },
+  "TRANSFER": {
+    "name": "Monstre SP",
+    "desc": "Une étrange créature débordant de SP / Accorde plus de SP une fois vaincue"
+  },
+  "TRANSMUTE_CIRCLE": {
+    "name": "Transmutation",
+    "desc": "Un bonus gravé sur une case qui augmente les dégâts des dés placés dessus. Le bonus se renforce avec son niveau"
+  },
+  "TRANSMUTE_TIER": {
+    "name": "Stade de transmutation",
+    "desc": "Aux niv. de transmutation 1 / 10 / 20 / 50, gagnez +10 % / 20 % / 20 % / 20 % de vitesse d'attaque"
+  },
+  "TYRANT": {
+    "name": "Forme de tyran",
+    "desc": "Lorsqu'il n'existe qu'un seul exemplaire de ce dé, déclenche périodiquement une compétence qui blesse tous les monstres du terrain"
+  },
+  "WEB": {
+    "name": "Distorsion",
+    "desc": "VIT de déplacement des monstres dans la zone -10 %. La réduction augmente selon les cumuls"
+  }
+}

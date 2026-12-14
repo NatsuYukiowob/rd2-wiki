@@ -34,6 +34,15 @@ describe('localizeTree', () => {
     expect(fire.name).toBe('Fire Dice');
     expect(fire.label).toBe('Fire');
   });
+  it('每個譯文語言的每顆骰子都有比全名短的畫布標籤（全名會跟圖示重疊）', () => {
+    const dice = readTree().nodes.filter(n => n.type === 'dice').map(n => n.id);
+    expect(dice.length).toBeGreaterThan(0);
+    for (const [lang, files] of Object.entries(readLocales('data/locales'))) {
+      const nodes = files.nodes as Record<string, { name?: string; label?: string }>;
+      const bad = dice.filter(id => nodes[id]?.name !== undefined && !(nodes[id]!.label && nodes[id]!.label!.length < nodes[id]!.name!.length));
+      expect(bad, lang).toEqual([]);
+    }
+  });
 
   it('#{CODE} 換成 #譯名，關鍵字與詞彙表用譯名當鍵', () => {
     const { data } = localizeTree(readTree(), keywords, locale);
