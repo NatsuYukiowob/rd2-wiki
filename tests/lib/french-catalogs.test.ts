@@ -5,6 +5,9 @@ import { DICE_DICT } from '../../src/lib/dice-i18n';
 import { GUIDE_DICT, GUIDE_GROUP_TEXT } from '../../src/lib/guide-i18n';
 import { RELIC_DICT } from '../../src/lib/relic-i18n';
 import { REWARDS_DICT } from '../../src/lib/rewards-i18n';
+import { readFileSync } from 'node:fs';
+import { namedEffects, type OffgameFile } from '../../src/lib/offgame';
+import { treeDataFor } from '../../src/lib/tree-data';
 
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
 
@@ -30,6 +33,17 @@ describe('French site-owned catalogs', () => {
     }
     for (const tab of Object.values(GUIDE_GROUP_TEXT.tabs.fr!)) {
       expect(`${tab.title} ${tab.intro}`).not.toMatch(/[㐀-鿿]/);
+    }
+  });
+
+  it('uses French templates for board effect descriptions', () => {
+    const raw = JSON.parse(readFileSync('data/offgame-effects.json', 'utf8')) as OffgameFile;
+    const templates = JSON.parse(readFileSync('data/locales/fr/offgame-effects.json', 'utf8')) as Record<string, { template: string }>;
+    const nodes = Object.fromEntries(treeDataFor('fr').nodes.map(n => [n.id, { name: n.name, description: n.description }]));
+    const effects = namedEffects(raw, nodes, templates);
+    for (const [id, { template }] of Object.entries(templates)) {
+      expect(effects[id]?.template, id).toBe(template);
+      expect(template, id).not.toMatch(/[㐀-鿿]/);
     }
   });
 });
