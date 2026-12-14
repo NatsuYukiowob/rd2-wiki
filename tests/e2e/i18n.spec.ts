@@ -2,6 +2,16 @@ import { readFileSync } from 'node:fs';
 import { test, expect, type Page } from './fixtures';
 import { readTree } from '../helpers/read-tree';
 
+test('FR1. Les interfaces de l’arbre et du simulateur sont en français sans publier la langue', async ({ page }) => {
+  for (const [path, title] of [['/fr/tree/', 'Arbre des dés'], ['/fr/sim/', 'Simulateur de l’arbre des dés']] as const) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('h1')).toContainText(title);
+    await expect(page.locator('#site-nav')).toContainText('Arbre des dés');
+  }
+});
+
 // 英文版 /en/tree/（src/lib/i18n.ts、src/lib/localize-tree.ts）。同一支頁面依網址前綴輸出，
 // 這裡守：英文頁畫面上沒有退回繁中的字、名稱層第一幀就生效、繁中頁沒被波及、上線後可被收錄（canonical、沒有 noindex）、
 // 導覽列的語言切換（EN33、EN34）。
