@@ -482,7 +482,7 @@ const fr: Partial<Record<UiKey, string>> = {
   'footer.line1': 'Guide non officiel créé par des joueurs, sans affiliation avec 111%.',
   'footer.line2': 'Les icônes et textes du jeu appartiennent à 111 Percent Inc. Le code est sous licence MIT.',
 
-  'branch.nature': 'Nature', 'branch.engineering': 'Ingénieur', 'branch.magic': 'Magie', 'branch.order': 'Ordre', 'branch.chaos': 'Chaos',
+  'branch.nature': 'Nature', 'branch.engineering': 'Ingénierie', 'branch.magic': 'Magie', 'branch.order': 'Ordre', 'branch.chaos': 'Chaos',
   'type.dice': 'Dé', 'type.rune': 'Rune de dé', 'type.passive': 'Passif de joueur', 'type.support': 'Soutien',
   'category.branch-stat': 'Statistique de classe', 'category.global-stat': 'Statistique de tous les dés', 'category.branch-skill': 'Compétence de classe',
   'category.player-passive': 'Passif de joueur', 'category.support-upgrade': 'Amélioration du soutien',
