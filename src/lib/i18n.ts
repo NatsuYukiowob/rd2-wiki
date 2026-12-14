@@ -489,7 +489,7 @@ const fr: Partial<Record<UiKey, string>> = {
   'awakening.condition': 'Actif à 7 points',
 
   'currency.core': 'Noyau de dé', 'currency.gold': 'Or',
-  'currency.solar': 'Noyau solaire', 'currency.gearSecond': 'Noyau d’engrenage II',
+  'currency.solar': 'Noyau solaire', 'currency.gearSecond': 'Noyau Gear Second',
   'currency.extreme': 'Noyau extrême', 'currency.transmute': 'Noyau de transmutation',
   'cost.free': 'Gratuit',
   'unlockVia.quest': 'Récompense de quête', 'unlockVia.default': 'Débloqué par défaut', 'unlockVia.achievement': 'Récompense de succès',
