@@ -2,6 +2,7 @@
 // 遊戲文字（模式、任務、成就、收藏品、貨幣名稱）在 `data/locales/<語言>/rewards.json`（規則 35(h)，本機產生器從客戶端產生）；
 // 頁面自己的字在這裡。值一律純文字，`{n}`／`{name}` 由 `tw()` 代入。
 import enRewards from '../../data/locales/en/rewards.json';
+import frRewards from '../../data/locales/fr/rewards.json';
 import type { Lang } from './i18n.js';
 import type { RewardCatalog, RewardGrant, RewardReferenceSection } from './types.js';
 
@@ -79,7 +80,7 @@ export function tw(lang: Lang, key: RewardsKey, vars: Record<string, string | nu
 
 /** 譯文檔的形狀：`{ <資料檔的 id>: { 欄位: 譯文 }, currencies: { 貨幣種類: 名稱 } }`。 */
 export type RewardsLocale = Record<string, Record<string, string>>;
-const LOCALES: Partial<Record<Lang, RewardsLocale>> = { en: enRewards as RewardsLocale };
+const LOCALES: Partial<Record<Lang, RewardsLocale>> = { en: enRewards as RewardsLocale, fr: frRewards as RewardsLocale };
 
 /** 跟資料檔的 id 撞不到的保留鍵：貨幣名稱。 */
 export const REWARD_CURRENCY_KEY = 'currencies';

@@ -4,8 +4,11 @@ import raw from '../generated/tree.json';
 import text from '../generated/tree-text.json';
 import enNames from '../generated/en/tree-names.json';
 import enText from '../generated/en/tree-text.json';
+import frNames from '../generated/fr/tree-names.json';
+import frText from '../generated/fr/tree-text.json';
 import keywordsRaw from '../../data/keywords.json';
 import enKeywords from '../../data/locales/en/keywords.json';
+import frKeywords from '../../data/locales/fr/keywords.json';
 import { localizeKeywords, type KeywordLocale } from './localize-tree.js';
 import { applyTreeNames, decodeTree, type TreeNamesWire } from './tree-wire.js';
 import type { Lang } from './i18n.js';
@@ -15,6 +18,7 @@ export const treeData = decodeTree(raw, text);
 
 const LOCALIZED: Record<Exclude<Lang, 'zh-Hant'>, { names: TreeNamesWire; data: TreeData }> = {
   en: { names: enNames, data: withNames(decodeTree(raw, enText), enNames) },
+  fr: { names: frNames, data: withNames(decodeTree(raw, frText), frNames) },
 };
 
 function withNames(data: TreeData, names: TreeNamesWire): TreeData {
@@ -35,6 +39,7 @@ export function treeNamesFor(lang: Lang): TreeNamesWire | null {
 const keywords = keywordsRaw as Record<string, GlossaryRecord>;
 const LOCALIZED_KEYWORDS: Record<Exclude<Lang, 'zh-Hant'>, Record<string, GlossaryRecord>> = {
   en: localizeKeywords(keywords, enKeywords as Record<string, KeywordLocale>),
+  fr: localizeKeywords(keywords, frKeywords as Record<string, KeywordLocale>),
 };
 
 /** `data/keywords.json` 形狀的詞彙表，鍵是那個語言的詞（繁中就是 `keywords.json` 本身）。 */

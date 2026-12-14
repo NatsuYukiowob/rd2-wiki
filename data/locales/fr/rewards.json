@@ -1,0 +1,530 @@
+{
+  "arena-pass": {
+    "name": "Pass d'arène"
+  },
+  "journey-7day": {
+    "name": "Voyage de 7 jours"
+  },
+  "hunt-event": {
+    "name": "Événement de chasse"
+  },
+  "achievements": {
+    "name": "Succès"
+  },
+  "journey-7day-task-5": {
+    "name": "Connexion"
+  },
+  "journey-7day-task-6": {
+    "name": "Invoquer des dés"
+  },
+  "journey-7day-task-7": {
+    "name": "Fusionner des dés"
+  },
+  "journey-7day-task-8": {
+    "name": "Amélioration de dé"
+  },
+  "journey-7day-task-9": {
+    "name": "Débloquer un nœud de dé"
+  },
+  "journey-7day-task-10": {
+    "name": "Connexion"
+  },
+  "journey-7day-task-11": {
+    "name": "Jouer en arène"
+  },
+  "journey-7day-task-12": {
+    "name": "Atteindre le niv. de nœud 20"
+  },
+  "journey-7day-task-13": {
+    "name": "Débloquer un nœud de trait de dé"
+  },
+  "journey-7day-task-14": {
+    "name": "Utiliser un noyau de dé"
+  },
+  "journey-7day-task-15": {
+    "name": "Vaincre des monstres normaux"
+  },
+  "journey-7day-task-16": {
+    "name": "Gagner en arène"
+  },
+  "journey-7day-task-17": {
+    "name": "Vaincre des boss"
+  },
+  "journey-7day-task-18": {
+    "name": "Fusionner des dés"
+  },
+  "journey-7day-task-19": {
+    "name": "Débloquer des nœuds de dé"
+  },
+  "journey-7day-task-20": {
+    "name": "Connexion"
+  },
+  "journey-7day-task-21": {
+    "name": "Jouer en mode coopératif"
+  },
+  "journey-7day-task-22": {
+    "name": "Vaincre des monstres en coop"
+  },
+  "journey-7day-task-23": {
+    "name": "Atteindre le niv. d'amélioration de dé 8"
+  },
+  "journey-7day-task-24": {
+    "name": "Débloquer des nœuds de trait/passif"
+  },
+  "journey-7day-task-25": {
+    "name": "Activer un effet tactique"
+  },
+  "journey-7day-task-26": {
+    "name": "Vaincre un boss en arène"
+  },
+  "journey-7day-task-27": {
+    "name": "Placer 10x dés à 3 points sur le terrain"
+  },
+  "journey-7day-task-28": {
+    "name": "Chasse aux golems SP"
+  },
+  "journey-7day-task-29": {
+    "name": "Débloquer des nœuds de dé"
+  },
+  "journey-7day-task-30": {
+    "name": "Créer un dé à 4 points"
+  },
+  "journey-7day-task-32": {
+    "name": "Jouer en arène"
+  },
+  "journey-7day-task-33": {
+    "name": "Jouer en JcJ/coop"
+  },
+  "journey-7day-task-34": {
+    "name": "Vaincre des boss"
+  },
+  "journey-7day-task-35": {
+    "name": "Connexion"
+  },
+  "journey-7day-task-36": {
+    "name": "Réaliser une série de victoires en arène"
+  },
+  "journey-7day-task-37": {
+    "name": "Créer un dé à 7 points"
+  },
+  "journey-7day-task-38": {
+    "name": "Atteindre le niv. d'amélioration de dé 12"
+  },
+  "journey-7day-task-39": {
+    "name": "Débloquer des nœuds de dé"
+  },
+  "hunt-event-task-50": {
+    "name": "Connexion"
+  },
+  "hunt-event-task-51": {
+    "name": "Invoquer des dés"
+  },
+  "hunt-event-task-52": {
+    "name": "Vaincre des monstres normaux"
+  },
+  "hunt-event-task-53": {
+    "name": "Débloquer des nœuds de dé"
+  },
+  "hunt-event-task-54": {
+    "name": "Fusionner des dés"
+  },
+  "hunt-event-task-55": {
+    "name": "Connexion"
+  },
+  "hunt-event-task-56": {
+    "name": "Jouer en arène"
+  },
+  "hunt-event-task-57": {
+    "name": "Améliorer des dés"
+  },
+  "hunt-event-task-58": {
+    "name": "Utiliser des noyaux de dés"
+  },
+  "hunt-event-task-59": {
+    "name": "Vaincre des monstres boss"
+  },
+  "hunt-event-task-60": {
+    "name": "Jouer en coop"
+  },
+  "hunt-event-task-61": {
+    "name": "Fusionner des dés"
+  },
+  "hunt-event-task-62": {
+    "name": "Atteindre le niv. de nœud 20"
+  },
+  "hunt-event-task-63": {
+    "name": "Débloquer des nœuds de trait de dé"
+  },
+  "hunt-event-task-64": {
+    "name": "Vaincre des monstres en coop"
+  },
+  "hunt-event-task-65": {
+    "name": "Connexion"
+  },
+  "hunt-event-task-66": {
+    "name": "Gagner en arène"
+  },
+  "hunt-event-task-67": {
+    "name": "Créer un dé à 7 points"
+  },
+  "hunt-event-task-68": {
+    "name": "Améliorer un dé au niv. 12"
+  },
+  "hunt-event-task-69": {
+    "name": "Débloquer des nœuds de dé"
+  },
+  "hunt-event-task-70": {
+    "name": "Activer un effet tactique"
+  },
+  "hunt-event-task-71": {
+    "name": "Vaincre des golems SP"
+  },
+  "hunt-event-task-72": {
+    "name": "Invoquer des dés"
+  },
+  "hunt-event-task-73": {
+    "name": "Vaincre des boss en arène"
+  },
+  "hunt-event-task-74": {
+    "name": "Fusionner des dés"
+  },
+  "hunt-event-task-75": {
+    "name": "Connexion"
+  },
+  "hunt-event-task-77": {
+    "name": "Jouer en arène"
+  },
+  "hunt-event-task-78": {
+    "name": "Jouer en JcJ/coop"
+  },
+  "hunt-event-task-79": {
+    "name": "Vaincre des monstres boss"
+  },
+  "hunt-event-task-80": {
+    "name": "Connexion"
+  },
+  "hunt-event-task-81": {
+    "name": "Réaliser une série de victoires en arène"
+  },
+  "hunt-event-task-82": {
+    "name": "Créer un dé à 7 points"
+  },
+  "hunt-event-task-83": {
+    "name": "Améliorer un dé au niv. 14"
+  },
+  "hunt-event-task-84": {
+    "name": "Gagner en arène"
+  },
+  "hunt-event-task-85": {
+    "name": "Connexion"
+  },
+  "hunt-event-task-86": {
+    "name": "[Difficile] Vaincre des monstres normaux"
+  },
+  "hunt-event-task-87": {
+    "name": "Total de pièces de raid collectées"
+  },
+  "hunt-event-task-88": {
+    "name": "Acheter des effets de faille normaux"
+  },
+  "hunt-event-task-89": {
+    "name": "Fusionner des dés"
+  },
+  "hunt-event-task-90": {
+    "name": "Jouer en arène"
+  },
+  "hunt-event-task-91": {
+    "name": "Vaincre des golems SP"
+  },
+  "hunt-event-task-92": {
+    "name": "Acheter des effets de faille rares"
+  },
+  "hunt-event-task-93": {
+    "name": "Utiliser des noyaux de dés"
+  },
+  "hunt-event-task-94": {
+    "name": "Invoquer des dés"
+  },
+  "hunt-event-task-95": {
+    "name": "Connexion"
+  },
+  "hunt-event-task-96": {
+    "name": "Débloquer un dé transcendé"
+  },
+  "hunt-event-task-97": {
+    "name": "[Difficile] Vaincre des monstres boss"
+  },
+  "hunt-event-task-98": {
+    "name": "Total de pièces de raid collectées"
+  },
+  "hunt-event-task-99": {
+    "name": "[Difficile] Établir un nouveau record d'éliminations"
+  },
+  "hunt-event-task-100": {
+    "name": "[Difficile] Vaincre des monstres normaux"
+  },
+  "hunt-event-task-101": {
+    "name": "Acheter des effets de faille normaux"
+  },
+  "hunt-event-task-102": {
+    "name": "Acheter des effets de faille"
+  },
+  "hunt-event-task-103": {
+    "name": "Invoquer des dés"
+  },
+  "hunt-event-task-104": {
+    "name": "Gagner en arène"
+  },
+  "hunt-event-task-105": {
+    "name": "Connexion"
+  },
+  "hunt-event-task-106": {
+    "name": "Fusionner des dés"
+  },
+  "hunt-event-task-107": {
+    "name": "Créer un dé à 7 points"
+  },
+  "hunt-event-task-108": {
+    "name": "Acheter des effets de faille légendaires"
+  },
+  "hunt-event-task-109": {
+    "name": "Vaincre des golems SP"
+  },
+  "hunt-event-task-110": {
+    "name": "Fusionner des dés"
+  },
+  "hunt-event-task-111": {
+    "name": "[Difficile] Vaincre des monstres boss"
+  },
+  "hunt-event-task-112": {
+    "name": "Total de pièces de raid collectées"
+  },
+  "hunt-event-task-113": {
+    "name": "Acheter des effets de faille rares"
+  },
+  "hunt-event-task-114": {
+    "name": "[Difficile] Jouer en mode coopératif"
+  },
+  "hunt-event-task-115": {
+    "name": "Connexion"
+  },
+  "hunt-event-task-116": {
+    "name": "Activer un effet tactique"
+  },
+  "hunt-event-task-117": {
+    "name": "[Difficile] Vaincre des monstres normaux"
+  },
+  "hunt-event-task-118": {
+    "name": "Acheter des effets de faille légendaires"
+  },
+  "hunt-event-task-119": {
+    "name": "[Difficile] Établir un nouveau record d'éliminations"
+  },
+  "daily-task-139": {
+    "name": "Connexion"
+  },
+  "daily-task-140": {
+    "name": "Jouer en mode coopératif"
+  },
+  "daily-task-141": {
+    "name": "Fusionner des dés"
+  },
+  "daily-task-142": {
+    "name": "Vaincre des monstres normaux"
+  },
+  "daily-task-143": {
+    "name": "Vaincre des boss"
+  },
+  "daily-task-144": {
+    "name": "Chasse aux golems SP"
+  },
+  "daily-task-145": {
+    "name": "Utiliser des émotes"
+  },
+  "daily-task-146": {
+    "name": "Jouer en arène"
+  },
+  "DiceSpawn": {
+    "name": "Invocation de dé"
+  },
+  "DiceMerge": {
+    "name": "Fusion de dés"
+  },
+  "DiceUpgrade": {
+    "name": "Amélioration de dé"
+  },
+  "KillMonsterHunt": {
+    "name": "Chasse aux golems SP"
+  },
+  "ArenaMatch": {
+    "name": "Jouer en arène"
+  },
+  "TacticsShow": {
+    "name": "Essayer un effet tactique"
+  },
+  "CoopKillCountHigh": {
+    "name": "[Normal] Éliminations de monstres en coop"
+  },
+  "ArenaWinStreak3": {
+    "name": "3 victoires d'affilée en arène"
+  },
+  "ArenaWinStreak4": {
+    "name": "4 victoires d'affilée en arène"
+  },
+  "ArenaWinStreak5": {
+    "name": "5 victoires d'affilée en arène"
+  },
+  "KillMonsterBoss": {
+    "name": "Boss vaincu"
+  },
+  "KillMonsterSnake": {
+    "name": "Vaincu : boss Serpent"
+  },
+  "KillMonsterRoyal": {
+    "name": "Vaincu : boss Chevalier"
+  },
+  "KillMonsterBubble": {
+    "name": "Vaincu : boss Boue"
+  },
+  "KillMonsterQuick": {
+    "name": "Vaincu : boss Fée de vitesse"
+  },
+  "KillMonsterRecovery": {
+    "name": "Vaincu : boss Entropie"
+  },
+  "KillMonsterThief": {
+    "name": "Vaincu : boss Voleur"
+  },
+  "KillMonsterAssassin": {
+    "name": "Vaincu : boss Volcan"
+  },
+  "KillMonsterHacking": {
+    "name": "Vaincu : boss Paradoxe"
+  },
+  "KillMonsterSlime": {
+    "name": "Vaincu : boss Slime"
+  },
+  "KillMonsterJoker": {
+    "name": "Vaincu : boss Joker"
+  },
+  "KillMonster": {
+    "name": "Monstre vaincu (tous modes)"
+  },
+  "CoopKillCountHigh_Hard": {
+    "name": "[Difficile] Éliminations de monstres en coop"
+  },
+  "TacticsCoinAccum": {
+    "name": "Total de pièces de raid collectées"
+  },
+  "TacticsBuyAccum": {
+    "name": "Total d'effets de faille achetés"
+  },
+  "TacticsNormalBuyAccum": {
+    "name": "Total d'effets de faille normaux achetés"
+  },
+  "TacticsRairBuyAccum": {
+    "name": "Total d'effets de faille rares achetés"
+  },
+  "TacticsLegendBuyAccum": {
+    "name": "Total d'effets de faille légendaires achetés"
+  },
+  "MythicDiceCount": {
+    "name": "Total de dés transcendés possédés"
+  },
+  "MythicNodeRankSum": {
+    "name": "Rang total des nœuds de trait des dés transcendés"
+  },
+  "KillMonsterRoyal_Hard": {
+    "name": "Vaincre le chevalier royal"
+  },
+  "KillMonsterSlime_Hard": {
+    "name": "Vaincre le roi slime"
+  },
+  "KillMonsterBubble_Hard": {
+    "name": "Vaincre la boue profonde"
+  },
+  "KillMonsterSnake_Hard": {
+    "name": "Vaincre la reine serpent"
+  },
+  "KillMonsterThief_Hard": {
+    "name": "Vaincre le voleur fantôme"
+  },
+  "KillMonsterJoker_Hard": {
+    "name": "Vaincre le Joker fou"
+  },
+  "KillMonsterAssassin_Hard": {
+    "name": "Vaincre le volcan brûlant"
+  },
+  "KillMonsterQuick_Hard": {
+    "name": "Vaincre la fée vive"
+  },
+  "KillMonsterLeon_Hard": {
+    "name": "Vaincre Léon"
+  },
+  "daily-points": {
+    "title": "Récompense"
+  },
+  "RAW:Profile_Banner_simple": {
+    "label": "Bannière Recrue"
+  },
+  "RAW:Dice_Slow3": {
+    "label": "Dé de cupidité"
+  },
+  "RAW:Profile_Banner_spark": {
+    "label": "Bannière Vétéran"
+  },
+  "RAW:Profile_nature": {
+    "label": "Cheong"
+  },
+  "RAW:Profile_Banner_green": {
+    "label": "Bannière verte"
+  },
+  "RAW:Profile_engineering": {
+    "label": "Rick"
+  },
+  "RAW:Profile_Invader": {
+    "label": "Ian"
+  },
+  "RAW:Profile_Magic": {
+    "label": "Echo"
+  },
+  "RAW:Profile_Banner_Hard_Clear": {
+    "label": "Bannière Maître"
+  },
+  "RAW:Dice_SPEEDGUN3": {
+    "label": "Dé du vide"
+  },
+  "RAW:rd2_ui_profile_rank_base_bronze": {
+    "label": "Icône Bronze d'arène"
+  },
+  "RAW:rd2_ui_profile_rank_border_bronze": {
+    "label": "Cadre Bronze"
+  },
+  "RAW:rd2_ui_profile_rank_base_silver": {
+    "label": "Icône Argent d'arène"
+  },
+  "RAW:rd2_ui_profile_rank_border_silver": {
+    "label": "Cadre Argent"
+  },
+  "RAW:rd2_ui_profile_rank_base_gold": {
+    "label": "Icône Or d'arène"
+  },
+  "RAW:rd2_ui_profile_rank_border_gold": {
+    "label": "Cadre Or"
+  },
+  "RAW:profile_arena": {
+    "label": "Roi de l'arène"
+  },
+  "UNIQUE:Dice_BINGO3": {
+    "label": "Dé Yin-Yang"
+  },
+  "currencies": {
+    "arenaTicket": "Ticket d'arène",
+    "coopTicket": "Ticket coop",
+    "core": "Noyau de dé",
+    "gold": "Or",
+    "luckyDiceTicket": "Ticket de dé chanceux",
+    "skinCoin": "Pièce de skin",
+    "treeSeed": "Graine d'arbre de dés"
+  }
+}

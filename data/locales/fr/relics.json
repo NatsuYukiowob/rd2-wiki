@@ -1,0 +1,122 @@
+{
+  "1": {
+    "name": "Porte-bonheur",
+    "effect": "SP de départ +{0} %"
+  },
+  "2": {
+    "name": "Pousse de dé",
+    "effect": "Dégâts de projectile des dés à 1~3 points +{0} %"
+  },
+  "3": {
+    "name": "Fleur de dé",
+    "effect": "Dégâts de projectile des dés à 4~6 points +{0} %"
+  },
+  "4": {
+    "name": "Fruit de dé",
+    "effect": "Dégâts de projectile des dés à 7 points +{0} %"
+  },
+  "5": {
+    "name": "Cape de ninja",
+    "effect": "{0} % de chances que les invocations ne coûtent aucun SP. (le coût d'invocation n'augmente pas)"
+  },
+  "6": {
+    "name": "Cube de puissance",
+    "effect": "Dégâts de projectile de tous les dés +{0} %"
+  },
+  "7": {
+    "name": "Poupée solitaire",
+    "effect": "Dégâts de projectile +{0} % par case vide sur le plateau"
+  },
+  "8": {
+    "name": "Cœur de mecha",
+    "effect": "Dégâts finaux +{0} % tant que les PV sont à 50 % ou plus"
+  },
+  "9": {
+    "name": "Sablier",
+    "effect": "VIT de déplacement de tous les monstres -{0} %"
+  },
+  "10": {
+    "name": "Biscuit de golem",
+    "effect": "Recharge d'apparition des #{GOLEM_MONSTER} -{0} %"
+  },
+  "11": {
+    "name": "Compteur d'éliminations",
+    "effect": "Amélioration d'un dé aléatoire pour chaque tranche de {0} monstres vaincus"
+  },
+  "12": {
+    "name": "Porte-bonheur 777",
+    "effect": "Vitesse d'attaque des dés à 7 points +{0} % par dé à 7 points sur le plateau"
+  },
+  "13": {
+    "name": "Compteur de points",
+    "effect": "Dégâts finaux +{0} % par point sur le plateau"
+  },
+  "14": {
+    "name": "Sifflet",
+    "effect": "Recharge du soutien -{0} s"
+  },
+  "15": {
+    "name": "Masque de catch",
+    "effect": "Récompense des #{BOSS_MONSTER} et #{GOLEM_MONSTER} +{0} %"
+  },
+  "16": {
+    "name": "Lentille critique",
+    "effect": "Taux de CRIT de tous les dés +{0} %"
+  },
+  "17": {
+    "name": "Cape d'écho",
+    "effect": "{0} % de chances d'esquiver les compétences des #{BOSS_MONSTER}"
+  },
+  "18": {
+    "name": "Bonsaï des nuages",
+    "effect": "Dégâts finaux des dés de Nature +{0} %"
+  },
+  "19": {
+    "name": "Homoncule",
+    "effect": "Dégâts finaux des dés d'Ingénieur +{0} %"
+  },
+  "20": {
+    "name": "Nécronomicon",
+    "effect": "Dégâts finaux des dés de Magie +{0} %"
+  },
+  "21": {
+    "name": "Calice de radiance",
+    "effect": "Dégâts finaux des dés du Chaos +{0} %"
+  },
+  "22": {
+    "name": "Dé omni",
+    "effect": "Dégâts finaux des dés de l'Ordre +{0} %"
+  },
+  "23": {
+    "name": "Masque de berserker",
+    "effect": "Pour chaque tranche de 10 PV perdus, gagnez {0}x le coût d'invocation actuel en SP"
+  },
+  "24": {
+    "name": "Nœud de camaraderie",
+    "effect": "Après utilisation, {0} % de chances de réduire la recharge du soutien de {1} %"
+  },
+  "25": {
+    "name": "Fouet de berserker",
+    "effect": "Récompense des monstres vaincus +{0} % tant que les PV sont sous 50 %. (monstres de cupidité inclus)"
+  },
+  "26": {
+    "name": "Cube de compétence",
+    "effect": "Puissance de compétence de tous les dés +{0} %"
+  },
+  "27": {
+    "name": "Coussin de vent",
+    "effect": "Au début de la partie, crée une [zone de vent] sur une case aléatoire, accordant +{0} % de vitesse d'attaque"
+  },
+  "28": {
+    "name": "Dé dragon",
+    "effect": "Dégâts finaux +{0} % pour un type de dé lorsque tous les nombres de points de 1 à 7 sont présents sur le plateau"
+  },
+  "29": {
+    "name": "Potion de combo",
+    "effect": "À chaque fusion, dégâts des dés +{0}"
+  },
+  "30": {
+    "name": "Amplificateur de signal",
+    "effect": "#{AREA_DAMAGE} +{0} %"
+  }
+}
