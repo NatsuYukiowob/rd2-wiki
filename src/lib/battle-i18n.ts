@@ -144,7 +144,53 @@ const en: Partial<Record<BattleKey, string>> = {
 
 
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const BATTLE_DICT: Record<Lang, Partial<Record<BattleKey, string>>> = { 'zh-Hant': zh, en, fr: {} };
+const fr: Partial<Record<BattleKey, string>> = {
+  'tactic.title': 'Tactiques',
+  'tactic.description': 'Effets tactiques de Random Dice 2 en duel et en coopération, filtrables par phase et par mode.',
+  'tactic.lede': 'Effets tactiques en duel et en coopération.',
+  'tactic.modeGroup': 'Choisir un mode',
+  'tactic.stageGroup': 'Filtrer par phase',
+  'tactic.options': 'Options : {n}',
+  'tactic.empty': 'Aucune tactique ne correspond aux filtres actuels.',
+  'mode.coopNormal': 'Coopération normale',
+  'mode.coopHard': 'Coopération difficile',
+  'mode.versus': 'Duel',
+  'stage.前期': 'Début',
+  'stage.中期': 'Milieu',
+  'stage.後期': 'Fin',
+  'stage.終盤': 'Phase finale',
+  'all': 'Tout',
+  'count': 'Affichés',
+  'boss.title': 'Encyclopédie des monstres',
+  'boss.description': 'Monstres et boss de Random Dice 2 en duel et en coopération, avec leurs caractéristiques et compétences.',
+  'boss.lede': 'Monstres et boss rencontrés en duel et en coopération, avec leurs caractéristiques et compétences.',
+  'boss.ledeCounts': 'Monstres normaux : {normal}. Boss normaux : {boss}. Boss difficiles : {hard}.',
+  'boss.group.normal': 'Monstres normaux',
+  'boss.group.normalNote': 'Présents dans tous les modes',
+  'boss.group.boss': 'Boss (normal)',
+  'boss.group.bossNote': 'Duel et coopération normale',
+  'boss.group.hard': 'Boss (difficile)',
+  'boss.group.hardNote': 'Coopération difficile',
+  'rift.title': 'Boutique de la faille',
+  'rift.description': 'Boutique de la faille en coopération difficile dans Random Dice 2 : {n} effets achetables avec des pièces de raid.',
+  'rift.ledeBefore': 'Boutique accessible pendant une partie en coopération difficile. Les boss et les golems SP donnent des ',
+  'rift.coin': 'pièces de raid',
+  'rift.ledeAfter': ', à dépenser dans la boutique de la faille pour obtenir ces {n} effets.',
+  'rift.willsIntro': 'En mode difficile, tous les monstres possèdent deux volontés :',
+  'rift.will1.name': 'Volonté de ténacité',
+  'rift.will1.effect': 'L’étourdissement prend effet après 0,15 s',
+  'rift.will2.name': 'Volonté du gardien',
+  'rift.will2.effect': 'Dégâts proportionnels aux PV reçus réduits de 50 %',
+  'rift.gradeGroup': 'Filtrer par rareté',
+  'grade.一般': 'Commun',
+  'grade.稀有': 'Rare',
+  'grade.傳說': 'Légendaire',
+  'rift.groupTitle': '{grade}',
+  'rift.groupNote': '{costs} pièces de raid · poids d’apparition : {weights}',
+  'rift.costSep': ' / ',
+  'rift.empty': 'Aucun effet de faille ne correspond aux filtres actuels.',
+};
+export const BATTLE_DICT: Record<Lang, Partial<Record<BattleKey, string>>> = { 'zh-Hant': zh, en, fr };
 
 export function tb(lang: Lang, key: BattleKey, vars?: Record<string, string | number>): string {
   const s = BATTLE_DICT[lang][key] ?? zh[key];

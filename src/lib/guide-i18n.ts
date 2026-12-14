@@ -43,7 +43,23 @@ const en: Partial<Record<GuideKey, string>> = {
 };
 
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const GUIDE_DICT: Record<Lang, Partial<Record<GuideKey, string>>> = { 'zh-Hant': zh, en, fr: {} };
+const fr: Partial<Record<GuideKey, string>> = {
+  'kw.title': 'Glossaire',
+  'kw.description': 'Glossaire de Random Dice 2 : {total} termes marqués par # dans les descriptions des dés, classés selon leur couleur officielle.',
+  'kw.ledeBefore': 'Les mots précédés de ',
+  'kw.ledeTags': ' dans les descriptions des dés sont des termes officiels du jeu ({total} au total). Ils sont regroupés selon la ',
+  'kw.ledeColor': 'couleur de fond',
+  'kw.ledeGroups': ' attribuée à chaque terme par les données du jeu. Les noms des groupes viennent de ce site. Dans l’',
+  'kw.ledeLink': 'encyclopédie des dés',
+  'kw.ledeAfter': ', sélectionnez un terme sur une carte pour voir sa définition.',
+  'kw.tabsAria': 'Catégories du glossaire',
+  'kw.intro': '{intro} ({n} termes)',
+  'kw.aliases': 'Autres noms : {list}',
+  'kw.search': 'Rechercher #{term} dans l’arbre des dés',
+  'kw.unused': 'Ce terme n’apparaît dans aucun nœud de l’arbre des dés',
+  'listSep': ', ',
+};
+export const GUIDE_DICT: Record<Lang, Partial<Record<GuideKey, string>>> = { 'zh-Hant': zh, en, fr };
 
 export function tg(lang: Lang, key: GuideKey, vars?: Record<string, string | number>): string {
   const s = GUIDE_DICT[lang][key] ?? zh[key];
@@ -59,6 +75,13 @@ const GROUP_TEXT: Partial<Record<Lang, Record<GroupSlug, { title: string; blurb:
     buffs: { title: 'Buffs and Debuffs', blurb: 'Tags that raise or lower a stat directly.' },
     monsters: { title: 'Monsters and Basic Terms', blurb: 'Monster types and basic game terms, not effects in themselves.' },
   },
+  fr: {
+    mechanics: { title: 'Mécaniques et déclenchements des dés', blurb: 'Fusion, accumulation et conditions qui déclenchent les effets des dés.' },
+    summons: { title: 'Invocations et projectiles', blurb: 'Projectiles, invocations et autres objets placés sur le terrain.' },
+    status: { title: 'Effets sur les monstres', blurb: 'Ralentissements, dégâts dans le temps et effets de contrôle.' },
+    buffs: { title: 'Bonus et malus', blurb: 'Termes qui augmentent ou réduisent directement une statistique.' },
+    monsters: { title: 'Monstres et termes généraux', blurb: 'Types de monstres et notions générales du jeu.' },
+  },
 };
 const TAB_TEXT: Partial<Record<Lang, Record<string, { title: string; intro: string }>>> = {
   en: {
@@ -66,6 +89,12 @@ const TAB_TEXT: Partial<Record<Lang, Record<string, { title: string; intro: stri
     summons: { title: 'Summons and Projectiles', intro: 'What dice put on the field. When one of these words appears in a dice description, it means an actual object on the field, not an effect applied to something.' },
     status: { title: 'Status Effects, Buffs and Debuffs', intro: 'Effects on monsters or dice. The first group is crowd control and damage over time placed on monsters; the second is tags that raise or lower a stat directly.' },
     monsters: { title: 'Monsters and Basic Terms', intro: 'Monster types and basic game terms. They are not effects themselves, but almost every effect description refers to them.' },
+  },
+  fr: {
+    mechanics: { title: 'Mécaniques et déclenchements des dés', intro: 'Fusion, accumulation et conditions qui déclenchent les effets des dés.' },
+    summons: { title: 'Invocations et projectiles', intro: 'Objets présents sur le terrain, plutôt qu’effets appliqués à une cible.' },
+    status: { title: 'Effets d’état, bonus et malus', intro: 'Contrôle des monstres, dégâts dans le temps et changements directs de statistiques.' },
+    monsters: { title: 'Monstres et termes généraux', intro: 'Types de monstres et notions générales cités dans les descriptions des effets.' },
   },
 };
 
