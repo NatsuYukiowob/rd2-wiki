@@ -9,6 +9,7 @@ import Base from '../../layouts/Base.astro';
 import { Content } from '../../../CONTRIBUTING.md';
 import { Content as ContentEn } from '../../components/about-en.md';
 import { Content as ContentKo } from '../../components/about-ko.md';
+import { Content as ContentFr } from '../../components/about-fr.md';
 import { langOfPath, langPaths } from '../../lib/i18n';
 import { tp } from '../../lib/pages-i18n';
 
@@ -21,7 +22,7 @@ const lang = langOfPath(Astro.url.pathname);
 
 <Base title={tp(lang, 'about.title')} description={tp(lang, 'about.description')}>
   <article class="contributing">
-    {lang === 'en' ? <ContentEn /> : lang === 'ko' ? <ContentKo /> : <Content />}
+    {lang === 'en' ? <ContentEn /> : lang === 'fr' ? <ContentFr /> : lang === 'ko' ? <ContentKo /> : <Content />}
   </article>
 </Base>
 
