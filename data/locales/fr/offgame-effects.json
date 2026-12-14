@@ -1,0 +1,13 @@
+{
+  "1202": { "template": "{V2} % de chances de créer {V} épines supplémentaires" },
+  "2204": { "template": "Dégâts minimaux de l'atome : {V}" },
+  "2206": { "template": "Vitesse de déplacement de la scie +{V} %" },
+  "3203": { "template": "À l'activation d'un projectile hexagonal, {V2} % de chances d'en tirer {V} de plus" },
+  "3207": { "template": "Bonus de dégâts de la potion +{V} %" },
+  "3605": { "template": "Efficacité supplémentaire des cumuls de combo lors de la transcendance : +{V}x" },
+  "3607": { "template": "Bonus de dégâts par niveau de transmutation : +{V} % supplémentaires" },
+  "4203": { "template": "À chaque attaque, touche aussi les {V} monstres les plus proches dans un rayon de 0,7 (mêmes dégâts)" },
+  "4206": { "template": "Chances de bénédiction légendaire +{V} %" },
+  "4301": { "template": "Recharge de la bulle -{V} s (minimum 1 s)" },
+  "5210": { "template": "Effet de réduction de vitesse de base de la distorsion +{V} %" }
+}

@@ -93,7 +93,8 @@
   },
   "24": {
     "name": "Nœud de camaraderie",
-    "effect": "Après utilisation, {0} % de chances de réduire la recharge du soutien de {1} %"
+    "effect": "Après utilisation, {0} % de chances de réduire la recharge du soutien de {1} %",
+    "valueLabels": ["Chance", "Réduction de recharge"]
   },
   "25": {
     "name": "Fouet de berserker",
