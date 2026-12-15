@@ -12,6 +12,32 @@ test('FR1. Les interfaces de l’arbre et du simulateur sont en français sans p
   }
 });
 
+test('FR2. La date ne fait pas grandir la navigation française', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/fr/dice/');
+  const navHeight = (await page.locator('#site-nav').boundingBox())!.height;
+  for (const width of [721, 760, 878, 896, 897, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/fr/dice/');
+    const updated = page.locator('#site-nav .nav-updated');
+    if (width <= 896) await expect(updated).toBeHidden();
+    else await expect(updated).toBeVisible();
+    expect((await page.locator('#site-nav').boundingBox())!.height, `${width}px`).toBe(navHeight);
+  }
+});
+
+test('FR3. Les barres d’outils arbre et simulateur gardent la même hauteur', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/fr/tree/');
+  await page.waitForFunction(() => Boolean(window.__tree));
+  const tree = (await page.locator('#toolbar').boundingBox())!;
+  await page.goto('/fr/sim/');
+  await page.waitForFunction(() => Boolean(window.__tree));
+  const sim = (await page.locator('#sim-toolbar').boundingBox())!;
+  expect(Math.abs(tree.height - sim.height)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(tree.y - sim.y)).toBeLessThanOrEqual(0.5);
+});
+
 // 英文版 /en/tree/（src/lib/i18n.ts、src/lib/localize-tree.ts）。同一支頁面依網址前綴輸出，
 // 這裡守：英文頁畫面上沒有退回繁中的字、名稱層第一幀就生效、繁中頁沒被波及、上線後可被收錄（canonical、沒有 noindex）、
 // 導覽列的語言切換（EN33、EN34）。

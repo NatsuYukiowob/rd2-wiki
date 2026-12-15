@@ -460,7 +460,6 @@ const en: Partial<Record<UiKey, string>> = {
   'image.empty': 'No nodes owned yet',
 };
 
-/** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
 const fr: Partial<Record<UiKey, string>> = {
   'site.description': 'Guide non officiel de Random Dice 2 : tous les nœuds de l’arbre des dés, leurs coûts et leurs prérequis.',
   'nav.tree': 'Arbre des dés',
@@ -471,7 +470,7 @@ const fr: Partial<Record<UiKey, string>> = {
   'nav.guide': 'Présentation',
   'nav.keywords': 'Glossaire',
   'nav.tactic': 'Tactiques',
-  'nav.boss': 'Monstres',
+  'nav.boss': 'Codex des monstres',
   'nav.riftShop': 'Boutique de la faille',
   'nav.relic': 'Artefacts',
   'nav.season': 'Saisons',
@@ -493,7 +492,7 @@ const fr: Partial<Record<UiKey, string>> = {
   'currency.extreme': 'Noyau extrême', 'currency.transmute': 'Noyau de transmutation',
   'cost.free': 'Gratuit',
   'unlockVia.quest': 'Récompense de quête', 'unlockVia.default': 'Débloqué par défaut', 'unlockVia.achievement': 'Récompense de succès',
-  'unit.s': 's', 'unit.count': 'fois', 'unit.x': 'fois',
+  'unit.s': 's', 'unit.count': '', 'unit.x': 'x',
   'growth.range': 'Niv. 1 : {base} / niv. {max} : {top}',
 
   'tree.title': 'Arbre des dés',
@@ -625,6 +624,7 @@ const fr: Partial<Record<UiKey, string>> = {
   'image.empty': 'Aucun nœud obtenu',
 };
 
+/** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
 export const DICT: Record<Lang, Partial<Record<UiKey, string>>> = { 'zh-Hant': zh, en, fr };
 
 /** 執行期才知道的鍵（例如貨幣種類組出來的）先問有沒有。 */

@@ -99,6 +99,17 @@
   }
 }
 
+/* Le libellé français de la date tient sur une ligne à partir de 879px. */
+@media (max-width: 56em) {
+  #site-nav:lang(fr) .nav-updated {
+    display: none;
+  }
+
+  #site-nav:lang(fr) .nav-lang {
+    margin-left: auto;
+  }
+}
+
 @media (max-width: 720px) {
   #site-nav {
     gap: var(--space-3);
@@ -231,8 +242,8 @@
 }
 /* 連結列塞不下、開始橫捲的寬度：目前分頁的連結可能有一部分在捲動盒外面，而過場的快照不受
    捲動盒裁切，標記會畫到框外（實測 320 寬的 /sim）。這個寬度以下不滑，直接換。
-   用 em 是因為連結的寬度跟著字級走。門檻跟著字走：英文的連結比較寬，另一個門檻。
-   實測（Chromium、本機字型）繁中從 387px、英文從 492px 起塞得下（右端多了語言切換之後），
+   用 em 是因為連結的寬度跟著字級走。門檻跟著字走：英文與法文的連結比較寬，各有門檻。
+   實測（Chromium、本機字型）繁中從 387px、英文從 492px、法文從 580px 起塞得下（右端多了語言切換之後），
    兩個門檻各留一截餘裕。門檻有沒有過期由 MO7 守。
    ⚠️ `:lang(en)` 要掛在 #site-nav 上：語言切換的連結自己帶 `lang`，繁中頁上它也是 `:lang(en)`。 */
 @media (width < 25em) {
@@ -242,6 +253,11 @@
 }
 @media (width < 32em) {
   #site-nav:lang(en) [aria-current='page']::before {
+    view-transition-name: none;
+  }
+}
+@media (width < 38em) {
+  #site-nav:lang(fr) [aria-current='page']::before {
     view-transition-name: none;
   }
 }
