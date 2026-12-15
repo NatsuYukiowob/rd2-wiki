@@ -626,6 +626,36 @@ test('EN33. 導覽列的語言切換：連同一頁的另一個語言（沒有�
   await page.waitForURL(/\/tree\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hant');
   expect(new URL(page.url()).pathname).toBe('/tree/');
+
+  // 選取的節點來回帶著走；搜尋字（`q`，那個語言的名稱）不帶。
+  await page.goto('/tree/?node=1001&q=火');
+  await ready(page);
+  await page.locator(LANG_SWITCH).click();
+  await page.waitForURL(u => u.pathname === '/en/tree/');
+  expect(new URL(page.url()).search).toBe('?node=1001');
+  await ready(page);
+  await expect(page.locator('#detail h2').first()).toHaveText(EN['1001']!.name);
+  await page.locator(LANG_SWITCH).click();
+  await page.waitForURL(u => u.pathname === '/tree/');
+  expect(new URL(page.url()).search).toBe('?node=1001');
+  await ready(page);
+  await expect(page.locator('#detail h2').first()).toHaveText(tree.nodes.find(n => n.id === '1001')!.name);
+
+  // 詞條錨點來回帶著走（BURN 在第三個分類，看得見＝真的跳到它）。
+  await page.goto('/en/guide/keywords/#BURN');
+  await page.locator(LANG_SWITCH).click();
+  await page.waitForURL(u => u.pathname === '/guide/keywords/');
+  expect(new URL(page.url()).hash).toBe('#BURN');
+  await expect(page.locator('#BURN')).toBeVisible();
+  await page.locator(LANG_SWITCH).click();
+  await page.waitForURL(u => u.pathname === '/en/guide/keywords/');
+  expect(new URL(page.url()).hash).toBe('#BURN');
+  await expect(page.locator('#BURN')).toBeVisible();
+
+  // 沒有對應譯頁（連那個語言的首頁）時什麼都不帶。
+  await page.goto('/events/?node=1001#x');
+  await page.locator(LANG_SWITCH).dispatchEvent('pointerdown');
+  await expect(page.locator(LANG_SWITCH)).toHaveAttribute('href', '/en/');
 });
 
 test('EN34. 語言切換在 320／390／720／721／1280 都完整看得見、點得到；導覽列一行、高度跟 1280 一樣（英文頁 721 寬也是）', { tag: '@mobile' }, async ({ page }) => {

@@ -78,14 +78,17 @@ export function pageVersions(pathname: string, launched: readonly Lang[] = LAUNC
 }
 
 /**
- * 導覽列的語言切換：目前語言以外的每個已上線語言各一條，連到同一頁的那個語言版本，沒有的話連那個語言的首頁
- * （`/events/` → `/en/`）。不帶查詢字串（正規網址）。`isPage = false`（404）一律連首頁。
+ * 導覽列的語言切換：目前語言以外的每個已上線語言各一條，連到同一頁的那個語言版本（`samePage`），沒有的話連那個語言的首頁
+ * （`/events/` → `/en/`）。`path` 不帶查詢字串（正規網址）；`samePage` 的連結按下時由 Base.astro 的腳本補上
+ * `?node=` 與錨點。`isPage = false`（404）一律連首頁。
  */
-export function langSwitchLinks(pathname: string, isPage = true, launched: readonly Lang[] = LAUNCHED_LANGS): { lang: Lang; path: string }[] {
+export function langSwitchLinks(pathname: string, isPage = true, launched: readonly Lang[] = LAUNCHED_LANGS): { lang: Lang; path: string; samePage: boolean }[] {
   const current = langOfPath(pathname);
   const versions = isPage ? pageVersions(pathname, launched) : [];
-  return launched.filter(l => l !== current)
-    .map(l => ({ lang: l, path: versions.find(v => v.lang === l)?.path ?? PREFIX[l] + '/' }));
+  return launched.filter(l => l !== current).map(l => {
+    const path = versions.find(v => v.lang === l)?.path;
+    return { lang: l, path: path ?? PREFIX[l] + '/', samePage: path !== undefined };
+  });
 }
 
 /** 這個網址是不是還沒上線的語言頁（sitemap 排除、`noindex`）。 */

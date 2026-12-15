@@ -33,7 +33,7 @@
   （寫在元件裡，「離開」那一半不會生效，MO8）。長度與曲線只走 token（`tokens.test.ts` 守）。
 - **導覽列的語言切換**（`Base.astro` 的 `.nav-lang`，`langSwitchLinks()`）：導覽列最後一個子元素，在 `.nav-links` 捲動盒外面
   （窄螢幕上一直看得到）。目標是同一頁的另一個語言版本，沒有的話連那個語言的首頁（`/events/` → `/en/`；404 一律連首頁）；
-  不帶查詢字串。字是語言自稱（`EN`／`中文`，帶 `lang`、`hreflang`、`aria-label`），不進 i18n 字典。英文頁上的「中文」
+  href 不帶查詢字串；連到同一頁時按下那一刻補上 `?node=` 與錨點（`data-same-page`，`Base.astro` 的腳本），其他參數（`q` 是那個語言的名稱）不帶。字是語言自稱（`EN`／`中文`，帶 `lang`、`hreflang`、`aria-label`），不進 i18n 字典。英文頁上的「中文」
   是唯一合法的漢字，`i18n.spec.ts` 掃漢字時排除它。英文導覽列比較寬：`.nav-updated` 在英文頁 `50em` 以下就藏起來（`chrome.css`）。
   ≤720px 連結列還能往右捲時右緣淡出（`.nav-links[data-more]`，D21b）。
   EN33（目標與點擊）、EN34（320–1280 看得見、點得到、導覽列一行）、D9／D13／D19／D21 守。

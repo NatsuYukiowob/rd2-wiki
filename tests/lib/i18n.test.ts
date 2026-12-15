@@ -82,14 +82,14 @@ describe('i18n', () => {
   });
 
   it('langSwitchLinks：連同一頁的另一個語言，沒有就連那個語言的首頁；404 一律連首頁', () => {
-    expect(langSwitchLinks('/tree/')).toEqual([{ lang: 'en', path: '/en/tree/' }]);
-    expect(langSwitchLinks('/en/dice/')).toEqual([{ lang: 'zh-Hant', path: '/dice/' }]);
-    expect(langSwitchLinks('/events/')).toEqual([{ lang: 'en', path: '/en/' }]);
-    expect(langSwitchLinks('/events/rick-lab-2026/')).toEqual([{ lang: 'en', path: '/en/' }]);
-    expect(langSwitchLinks('/en/')).toEqual([{ lang: 'zh-Hant', path: '/' }]);
-    expect(langSwitchLinks('/')).toEqual([{ lang: 'en', path: '/en/' }]);
-    expect(langSwitchLinks('/404', false)).toEqual([{ lang: 'en', path: '/en/' }]);
-    expect(langSwitchLinks('/en/404/', false)).toEqual([{ lang: 'zh-Hant', path: '/' }]);
+    expect(langSwitchLinks('/tree/')).toEqual([{ lang: 'en', path: '/en/tree/', samePage: true }]);
+    expect(langSwitchLinks('/en/dice/')).toEqual([{ lang: 'zh-Hant', path: '/dice/', samePage: true }]);
+    expect(langSwitchLinks('/events/')).toEqual([{ lang: 'en', path: '/en/', samePage: false }]);
+    expect(langSwitchLinks('/events/rick-lab-2026/')).toEqual([{ lang: 'en', path: '/en/', samePage: false }]);
+    expect(langSwitchLinks('/en/')).toEqual([{ lang: 'zh-Hant', path: '/', samePage: true }]);
+    expect(langSwitchLinks('/')).toEqual([{ lang: 'en', path: '/en/', samePage: true }]);
+    expect(langSwitchLinks('/404', false)).toEqual([{ lang: 'en', path: '/en/', samePage: false }]);
+    expect(langSwitchLinks('/en/404/', false)).toEqual([{ lang: 'zh-Hant', path: '/', samePage: false }]);
   });
 
   it('代入變數；缺譯的鍵退回繁中', () => {
