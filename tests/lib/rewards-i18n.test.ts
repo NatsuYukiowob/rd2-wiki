@@ -37,6 +37,10 @@ describe('localizeRewards（真實資料）', () => {
     for (const g of allRewardGrants(en)) expect(rewardDisplay(g, 'en').label, JSON.stringify(g)).not.toMatch(HAN);
     const alts = Object.values(en.repeatable!.sections.find(s => s.id === 'arena-streak')!.tierImages!).map(i => i.alt);
     expect(alts).toContain('3-win streak piggy bank');
+    // 「達成合作最高擊殺數」兩筆用客戶端 newbie_quest_desc_27 的官方文字（法文同一個鍵）。
+    const names = enRewards as Record<string, { name?: string }>;
+    expect(names['journey-7day-task-31']?.name).toBe('Reach a New Co-op Kill Record');
+    expect(names['hunt-event-task-76']?.name).toBe(names['journey-7day-task-31']?.name);
   });
   it('法文：獎勵資料每一欄都有譯文，重複任務使用官方文字', () => {
     const leftovers = rewardTextSlots(fr).flatMap(s => Object.entries(s.fields)

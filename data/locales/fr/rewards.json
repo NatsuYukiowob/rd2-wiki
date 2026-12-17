@@ -1,10 +1,10 @@
 {
   "raid-normal": {
-    "name": "Raid (normal)",
+    "name": "Raid (Normal)",
     "requirementLabel": "Éliminations cumulées"
   },
   "raid-hard": {
-    "name": "Raid (difficile)",
+    "name": "Raid (Difficile)",
     "requirementLabel": "Éliminations cumulées"
   },
   "arena-pass": {
