@@ -1,12 +1,23 @@
 {
+  "raid-normal": {
+    "name": "Raid (normal)",
+    "requirementLabel": "Éliminations cumulées"
+  },
+  "raid-hard": {
+    "name": "Raid (difficile)",
+    "requirementLabel": "Éliminations cumulées"
+  },
   "arena-pass": {
-    "name": "Pass d'arène"
+    "name": "Pass d'arène",
+    "requirementLabel": "Points cumulés"
   },
   "journey-7day": {
-    "name": "Voyage de 7 jours"
+    "name": "Voyage de 7 jours",
+    "requirementLabel": "Points cumulés"
   },
   "hunt-event": {
-    "name": "Événement de chasse"
+    "name": "Événement de chasse",
+    "requirementLabel": "Points cumulés"
   },
   "achievements": {
     "name": "Succès"
@@ -88,6 +99,9 @@
   },
   "journey-7day-task-30": {
     "name": "Créer un dé à 4 points"
+  },
+  "journey-7day-task-31": {
+    "name": "Établir un nouveau record d'éliminations en coop"
   },
   "journey-7day-task-32": {
     "name": "Jouer en arène"
@@ -190,6 +204,9 @@
   },
   "hunt-event-task-75": {
     "name": "Connexion"
+  },
+  "hunt-event-task-76": {
+    "name": "Établir un nouveau record d'éliminations en coop"
   },
   "hunt-event-task-77": {
     "name": "Jouer en arène"
@@ -461,8 +478,19 @@
   "KillMonsterLeon_Hard": {
     "name": "Vaincre Léon"
   },
+  "repeatable": {
+    "name": "Récompenses récurrentes"
+  },
+  "arena-streak": {
+    "title": "Série de victoires en arène",
+    "metricLabel": "Série de victoires",
+    "note": "À la fin d'une série, vous recevez la récompense correspondant au nombre de victoires atteint. Les paliers ne se cumulent pas.",
+    "tierAlt": "Tirelire pour {n} victoires d'affilée"
+  },
   "daily-points": {
-    "title": "Récompense"
+    "title": "Récompense",
+    "metricLabel": "Points cumulés",
+    "note": "Les icônes des récompenses restent à identifier. Les ressources et leurs quantités suivent le tableau source."
   },
   "RAW:Profile_Banner_simple": {
     "label": "Bannière Recrue"
@@ -479,11 +507,17 @@
   "RAW:Profile_Banner_green": {
     "label": "Bannière verte"
   },
+  "emote:STOP": {
+    "label": "Émote STOP"
+  },
   "RAW:Profile_engineering": {
     "label": "Rick"
   },
   "RAW:Profile_Invader": {
     "label": "Ian"
+  },
+  "emote:NO_SIGN": {
+    "label": "Émote NO_SIGN"
   },
   "RAW:Profile_Magic": {
     "label": "Echo"
@@ -517,6 +551,12 @@
   },
   "UNIQUE:Dice_BINGO3": {
     "label": "Dé Yin-Yang"
+  },
+  "UNIQUE:target": {
+    "label": "Émote target"
+  },
+  "UNIQUE:Dice_Predator3_skin1": {
+    "label": "Apparence du Dé de prédateur : Requin"
   },
   "currencies": {
     "arenaTicket": "Ticket d'arène",

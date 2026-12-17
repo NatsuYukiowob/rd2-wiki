@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rewardsRaw from '../../data/rewards.json';
 import enRewards from '../../data/locales/en/rewards.json';
+import frRewards from '../../data/locales/fr/rewards.json';
 import { rewardDisplay } from '../../src/lib/reward-display';
 import { modeRewardTotals } from '../../src/lib/rewards';
 import { allRewardGrants, localizeRewards, REWARDS_DICT, rewardTextSlots, tw } from '../../src/lib/rewards-i18n';
@@ -10,6 +11,7 @@ const HAN = /[㐀-鿿]/;
 const BAD = /[—–→←<>&]/;
 const catalog = rewardsRaw as RewardCatalog;
 const en = localizeRewards(catalog, 'en');
+const fr = localizeRewards(catalog, 'fr');
 
 describe('REWARDS_DICT', () => {
   it('英文每一鍵：佔位符跟繁中一樣、沒有漢字、破折號、箭頭；字典值是純文字', () => {
@@ -35,6 +37,17 @@ describe('localizeRewards（真實資料）', () => {
     for (const g of allRewardGrants(en)) expect(rewardDisplay(g, 'en').label, JSON.stringify(g)).not.toMatch(HAN);
     const alts = Object.values(en.repeatable!.sections.find(s => s.id === 'arena-streak')!.tierImages!).map(i => i.alt);
     expect(alts).toContain('3-win streak piggy bank');
+  });
+  it('法文：獎勵資料每一欄都有譯文，重複任務使用官方文字', () => {
+    const leftovers = rewardTextSlots(fr).flatMap(s => Object.entries(s.fields)
+      .filter(([, value]) => HAN.test(value)).map(([field]) => `${s.id}.${field}`));
+    expect(leftovers).toEqual([]);
+    for (const grant of allRewardGrants(fr)) expect(rewardDisplay(grant, 'fr').label).not.toMatch(HAN);
+    const names = frRewards as Record<string, { name?: string }>;
+    expect(names['journey-7day-task-31']?.name).toBe("Établir un nouveau record d'éliminations en coop");
+    expect(names['hunt-event-task-76']?.name).toBe(names['journey-7day-task-31']?.name);
+    const alts = Object.values(fr.repeatable!.sections.find(s => s.id === 'arena-streak')!.tierImages!).map(image => image.alt);
+    expect(alts).toContain("Tirelire pour 3 victoires d'affilée");
   });
   it('只換字：數量、門檻、id、圖、合計的分組都不變', () => {
     const strip = (c: RewardCatalog) => JSON.stringify(c, (k, v) => (['name', 'label', 'title', 'metricLabel', 'note', 'requirementLabel', 'alt'].includes(k) ? undefined : v));
