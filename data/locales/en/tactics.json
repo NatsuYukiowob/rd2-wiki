@@ -290,5 +290,9 @@
   "128": {
     "name": "Wail of Torment",
     "versus": "Certain bosses use a skill on death"
+  },
+  "129": {
+    "name": "The Choice Is Mine",
+    "coop": "Choose 1 Tactical Effect"
   }
 }

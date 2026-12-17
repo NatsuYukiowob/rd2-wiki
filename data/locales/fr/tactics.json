@@ -290,5 +290,9 @@
   "128": {
     "name": "Lamentation des tourments",
     "versus": "Certains boss utilisent une compétence à leur mort"
+  },
+  "129": {
+    "name": "Le choix m'appartient",
+    "coop": "Choisissez 1 effet tactique"
   }
 }

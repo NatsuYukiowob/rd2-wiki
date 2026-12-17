@@ -759,7 +759,7 @@
     "availability": {
       "versus": true,
       "coopNormal": true,
-      "coopHard": true
+      "coopHard": false
     },
     "options": [
       {
@@ -823,6 +823,19 @@
       "versus": true,
       "coopNormal": false,
       "coopHard": false
+    }
+  },
+  {
+    "id": "129",
+    "name": "由我來選擇",
+    "stage": "前期",
+    "coop": "從戰術效果中選擇1個",
+    "gameId": "AugmentHardSystem",
+    "icon": "56598269324f",
+    "availability": {
+      "versus": false,
+      "coopNormal": false,
+      "coopHard": true
     }
   }
 ]
