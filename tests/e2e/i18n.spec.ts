@@ -12,17 +12,29 @@ test('FR1. Les interfaces de l’arbre et du simulateur sont en français sans p
   }
 });
 
-test('FR2. La date ne fait pas grandir la navigation française', async ({ page }) => {
+test('FR2. La date ne fait pas grandir la navigation française et les liens de langue restent groupés à droite', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/fr/dice/');
   const navHeight = (await page.locator('#site-nav').boundingBox())!.height;
-  for (const width of [721, 760, 878, 896, 897, 1280]) {
+  for (const width of [320, 721, 760, 800, 878, 896, 897, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/fr/dice/');
     const updated = page.locator('#site-nav .nav-updated');
     if (width <= 896) await expect(updated).toBeHidden();
     else await expect(updated).toBeVisible();
     expect((await page.locator('#site-nav').boundingBox())!.height, `${width}px`).toBe(navHeight);
+    const links = page.locator('#site-nav .nav-lang');
+    await expect(links).toHaveCount(2);
+    const first = (await links.nth(0).boundingBox())!;
+    const last = (await links.nth(1).boundingBox())!;
+    const nav = page.locator('#site-nav');
+    const navBox = (await nav.boundingBox())!;
+    const spacing = await nav.evaluate(el => {
+      const style = getComputedStyle(el);
+      return { gap: parseFloat(style.gap), paddingRight: parseFloat(style.paddingRight) };
+    });
+    expect(Math.abs(last.x + last.width - (navBox.x + navBox.width - spacing.paddingRight)), `${width}px: dernier lien à droite`).toBeLessThan(1);
+    expect(Math.abs(last.x - (first.x + first.width) - spacing.gap), `${width}px: liens de langue groupés`).toBeLessThan(1);
   }
 });
 
