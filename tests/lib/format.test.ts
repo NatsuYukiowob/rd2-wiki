@@ -30,6 +30,12 @@ describe('format', () => {
     expect(formatGrowth(node({ maxLevel: 3, growth: { base: 5, perLevel: 11, unit: '' } })))
       .toBe('1 級 5 → 3 級 27');
   });
+  it('en français, le compte reste sans unité et le multiplicateur utilise x', () => {
+    expect(formatGrowth(node({ maxLevel: 50, growth: { base: 2, perLevel: 1, unit: 'count' } }), 'fr'))
+      .toBe('Niv. 1 : 2 / niv. 50 : 51');
+    expect(formatGrowth(node({ maxLevel: 50, growth: { base: 50, perLevel: 10, unit: 'x' } }), 'fr'))
+      .toBe('Niv. 1 : 50x / niv. 50 : 540x');
+  });
   it('等級上限為 1 或無成長資料時回傳 null', () => {
     expect(formatGrowth(node({ maxLevel: 1, growth: { base: 20, perLevel: 4, unit: '%' } }))).toBeNull();
     expect(formatGrowth(node({ maxLevel: 50, growth: null }))).toBeNull();
