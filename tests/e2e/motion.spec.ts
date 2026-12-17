@@ -168,12 +168,13 @@ test('MO7. 連結列會橫捲的窄手機不讓標記滑；會滑的寬度，目
         below: link.bottom - parseFloat(marker.bottom) - box.bottom,
       };
     }));
-  // 門檻（chrome.css）：繁中 25em＝400px，英文的連結比較寬，32em＝512px。導覽列右端多了語言切換之後
+  // 門檻（chrome.css）：繁中 25em＝400px，英文 32em＝512px，法文 38em＝608px。導覽列右端多了語言切換之後
   // 繁中 360 也塞不下了（實測 387px 起塞得下）。導覽列日後變長，門檻以上的寬度也可能塞不下，
   // 那時這條會紅，門檻要跟著調。每一組都要有門檻兩邊的寬度，否則「會滑時連結完整在盒裡」那一半量不到。
   const CASES = [
     { paths: ['/tree/', '/dice/', '/board/', '/sim/'], widths: [320, 360, 390, 412], threshold: 400 },
     { paths: ['/en/tree/', '/en/dice/', '/en/board/', '/en/sim/'], widths: [412, 480, 512, 600], threshold: 512 },
+    { paths: ['/fr/tree/', '/fr/dice/', '/fr/board/', '/fr/sim/'], widths: [512, 560, 608, 650], threshold: 608 },
   ];
   for (const { paths, widths, threshold } of CASES) {
     for (const width of widths) {

@@ -106,9 +106,11 @@ describe('i18n', () => {
   });
 
   it('譯文的佔位符跟繁中一致，沒有漢字、破折號與箭頭', () => {
-    for (const [key, s] of Object.entries(DICT.en) as [UiKey, string][]) {
-      expect(vars(s), key).toEqual(vars(DICT['zh-Hant'][key]!));
-      expect(s, key).not.toMatch(/[㐀-鿿＀-￯]|[—–→←]/);
+    for (const lang of ['en', 'fr'] as const) {
+      for (const [key, s] of Object.entries(DICT[lang]) as [UiKey, string][]) {
+        expect(vars(s), `${lang}: ${key}`).toEqual(vars(DICT['zh-Hant'][key]!));
+        expect(s, `${lang}: ${key}`).not.toMatch(/[㐀-鿿＀-￯]|[—–→←]/);
+      }
     }
   });
 });

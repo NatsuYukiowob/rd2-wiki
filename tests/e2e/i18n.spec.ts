@@ -2,6 +2,54 @@ import { readFileSync } from 'node:fs';
 import { test, expect, type Page } from './fixtures';
 import { readTree } from '../helpers/read-tree';
 
+test('FR1. Les interfaces de l’arbre et du simulateur sont en français sans publier la langue', async ({ page }) => {
+  for (const [path, title] of [['/fr/tree/', 'Arbre des dés'], ['/fr/sim/', 'Simulateur de l’arbre des dés']] as const) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('h1')).toContainText(title);
+    await expect(page.locator('#site-nav')).toContainText('Arbre des dés');
+  }
+});
+
+test('FR2. La date ne fait pas grandir la navigation française et les liens de langue restent groupés à droite', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/fr/dice/');
+  const navHeight = (await page.locator('#site-nav').boundingBox())!.height;
+  for (const width of [320, 721, 760, 800, 878, 896, 897, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/fr/dice/');
+    const updated = page.locator('#site-nav .nav-updated');
+    if (width <= 896) await expect(updated).toBeHidden();
+    else await expect(updated).toBeVisible();
+    expect((await page.locator('#site-nav').boundingBox())!.height, `${width}px`).toBe(navHeight);
+    const links = page.locator('#site-nav .nav-lang');
+    await expect(links).toHaveCount(2);
+    const first = (await links.nth(0).boundingBox())!;
+    const last = (await links.nth(1).boundingBox())!;
+    const nav = page.locator('#site-nav');
+    const navBox = (await nav.boundingBox())!;
+    const spacing = await nav.evaluate(el => {
+      const style = getComputedStyle(el);
+      return { gap: parseFloat(style.gap), paddingRight: parseFloat(style.paddingRight) };
+    });
+    expect(Math.abs(last.x + last.width - (navBox.x + navBox.width - spacing.paddingRight)), `${width}px: dernier lien à droite`).toBeLessThan(1);
+    expect(Math.abs(last.x - (first.x + first.width) - spacing.gap), `${width}px: liens de langue groupés`).toBeLessThan(1);
+  }
+});
+
+test('FR3. Les barres d’outils arbre et simulateur gardent la même hauteur', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/fr/tree/');
+  await page.waitForFunction(() => Boolean(window.__tree));
+  const tree = (await page.locator('#toolbar').boundingBox())!;
+  await page.goto('/fr/sim/');
+  await page.waitForFunction(() => Boolean(window.__tree));
+  const sim = (await page.locator('#sim-toolbar').boundingBox())!;
+  expect(Math.abs(tree.height - sim.height)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(tree.y - sim.y)).toBeLessThanOrEqual(0.5);
+});
+
 // 英文版 /en/tree/（src/lib/i18n.ts、src/lib/localize-tree.ts）。同一支頁面依網址前綴輸出，
 // 這裡守：英文頁畫面上沒有退回繁中的字、名稱層第一幀就生效、繁中頁沒被波及、上線後可被收錄（canonical、沒有 noindex）、
 // 導覽列的語言切換（EN33、EN34）。
