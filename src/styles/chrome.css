@@ -99,7 +99,7 @@
   }
 }
 
-/* Le libellé français de la date tient sur une ligne à partir de 879px. */
+/* 法文的「上次更新」（Mis à jour le …）更長：879px 起才排得進一行，所以法文頁到 56em（896px）都藏起來（FR2）。 */
 @media (max-width: 56em) {
   #site-nav:lang(fr) .nav-updated {
     display: none;

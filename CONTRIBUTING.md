@@ -401,7 +401,7 @@ PR 送出後，CI 會用 `npm run validate` 檢查正本與各資料檔的正確
   `offgame-effects.json`（`/board` 局外加成的手寫說明樣板）以 `data/offgame-effects.json` 裡有 `template` 的節點 id 為鍵，只能有 `template` 一個欄位，`{V}`／`{V2}` 要跟繁中那一筆一樣，內容是純文字、不寫 `#{CODE}`（規則 35(i)）。
   **少翻幾筆不會擋**：沒有譯文的地方顯示繁體中文，缺了哪些由 `npm run build:data` 列出來。
   遊戲裡有的文字（節點名稱、描述、關鍵字）由客戶端的語言欄產生，跟遊戲內顯示的譯名一致，**不要手改**；
-  客戶端沒有的（例如解鎖條件的說明、骰子數值的備註）才手寫。
+  客戶端沒有的（例如解鎖條件的說明、骰子數值的備註，`rewards.json` 裡網站自己取的模式名、門檻標籤、段落說明、表情與外觀名稱）才手寫。
 
 以上規則 0～10 與 13～35 都是 `npm run validate` 實際會檢查的內容，本機先跑一次就能提早抓到，不用等 CI。
 
@@ -556,7 +556,7 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 > **For translators (English summary).** Game text (node names, descriptions, keywords) is generated from the
 > official language columns of the game client, so please do not edit `data/locales/` by hand: open an issue with
 > an in-game screenshot instead. PRs are welcome for UI strings in `src/lib/i18n.ts`, `src/lib/dice-i18n.ts`, `src/lib/battle-i18n.ts`, `src/lib/relic-i18n.ts`, `src/lib/rewards-i18n.ts`, `src/lib/guide-i18n.ts`, `src/lib/board-i18n.ts` and `src/lib/pages-i18n.ts`, plus the hand-written `/board` effect templates in `data/locales/<lang>/offgame-effects.json` (missing keys fall back to
-> Traditional Chinese, so partial translations are fine), for `unlockNote`, the dice stat `notes` and `site_` labels, and the artifact `valueLabels`. Write keywords as `#{CODE}` (except in dice stat names and notes, which are plain text) and
+> Traditional Chinese, so partial translations are fine), for `unlockNote`, the dice stat `notes` and `site_` labels, the artifact `valueLabels`, and the site-authored fields in `rewards.json` (mode names and threshold labels, section notes, emote and skin names). Write keywords as `#{CODE}` (except in dice stat names and notes, which are plain text) and
 > never key anything by the Chinese source text. Missing translations do not fail CI. To start a new language,
 > please open an issue first. French is in progress: its pages build at `/fr/` (not indexed, no language switch to it
 > until launch), and the `/relic` units (`unit.*` in `src/lib/relic-i18n.ts`) must match the client's effect text,
