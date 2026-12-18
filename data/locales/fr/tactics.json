@@ -1,8 +1,4 @@
 {
-  "1": {
-    "name": "Un départ en fanfare",
-    "coop": "Commencez la partie avec 500 SP"
-  },
   "6": {
     "name": "Invocation d'élite",
     "versus": "Au début de la partie, invoquez un dé à 2 points",
@@ -232,10 +228,6 @@
     "versus": "Gagnez des SP chaque seconde selon le nombre de points des dés sur les cases d'extraction",
     "coop": "Gagnez des SP chaque seconde selon le nombre de points des dés sur les cases d'extraction"
   },
-  "56": {
-    "name": "Frénésie de monstres",
-    "versus": "VIT des monstres x2 et PV -50 %"
-  },
   "57": {
     "name": "Pari de SP !",
     "versus": "Pendant 50 s, misez des SP sur un dé. x2 à 5 ou 6 points, x3 à 7 points ! (Perdu à 1, 2 ou 3 points !)",
@@ -255,11 +247,6 @@
     "name": "Tapis roulant",
     "versus": "Crée une case de bonus qui augmente fortement la vitesse d'attaque et les dégâts. Chaque pression sur le bouton d'invocation déplace la case de bonus d'1 case",
     "coop": "Crée une case de bonus qui augmente fortement la vitesse d'attaque et les dégâts. Chaque pression sur le bouton d'invocation déplace la case de bonus d'1 case"
-  },
-  "68": {
-    "name": "Heure du poker",
-    "versus": "Les dégâts augmentent selon la combinaison de points de la première rangée. S'applique uniquement aux dés de la première rangée",
-    "coop": "Les dégâts augmentent selon la combinaison de points de la première rangée. S'applique uniquement aux dés de la première rangée"
   },
   "69": {
     "name": "Faites votre choix",

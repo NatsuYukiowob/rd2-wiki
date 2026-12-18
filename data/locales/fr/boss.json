@@ -57,7 +57,7 @@
   },
   "15": {
     "name": "Double entropie",
-    "effect": "À l'utilisation de la compétence, cesse de bouger et restaure instantanément tous les PV perdus"
+    "effect": "À l'utilisation de la compétence, s'arrête et récupère instantanément les PV perdus"
   },
   "16": {
     "name": "Voleur fantôme",
@@ -69,7 +69,7 @@
   },
   "18": {
     "name": "Paradoxe sauvage",
-    "effect": "Les attaques de projectile des dés touchés par la compétence de Paradoxe soignent les monstres"
+    "effect": "Paradoxe pirate davantage de dés"
   },
   "19": {
     "name": "Roi slime",

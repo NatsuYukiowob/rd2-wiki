@@ -73,15 +73,15 @@
   },
   "90": {
     "name": "Top-Row Bingo",
-    "effect": "Immediately changes all dice in the top row into a same type"
+    "effect": "Changes the top row into the same dice type"
   },
   "91": {
     "name": "Middle-Row Bingo",
-    "effect": "Immediately changes all dice in the middle row into a same type"
+    "effect": "Changes the middle row into the same dice type"
   },
   "92": {
     "name": "Bottom-Row Bingo",
-    "effect": "Immediately changes all dice in the bottom row into a same type"
+    "effect": "Changes the bottom row into the same dice type"
   },
   "93": {
     "name": "Budding Sprout",

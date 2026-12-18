@@ -91,7 +91,7 @@ for (const base of ['/tactic', '/en/tactic/']) {
     const expected: Record<string, string[]> = {
       coopNormal: ['35', '50', '69'],
       // 困難的開局選擇是 129，不是 69（CoopHardWaveTable 第 1 波）。
-      coopHard: ['1', '6', '129'],
+      coopHard: ['6', '129'],
       versus: ['6', '17', '21', '22', '24', '35', '50', '69'],
     };
     for (const mode of ['coopNormal', 'coopHard', 'versus'] as const) {
@@ -101,7 +101,7 @@ for (const base of ['/tactic', '/en/tactic/']) {
       await expect(page.locator('#tactic-list > .battle-item:visible')).toHaveCount(pool.length);
       const ids = await page.locator('#tactic-list > .battle-item:visible').evaluateAll(els => els.map(el => el.getAttribute('data-id')));
       expect(ids).toEqual(pool.map(t => t.id));
-      for (const id of ['1', '6', '17', '21', '22', '24', '35', '50', '69', '129']) {
+      for (const id of ['6', '17', '21', '22', '24', '35', '50', '69', '129']) {
         if (expected[mode]!.includes(id)) await expect(page.locator(`#t${id}`)).toBeVisible();
         else await expect(page.locator(`#t${id}`)).toBeHidden();
       }

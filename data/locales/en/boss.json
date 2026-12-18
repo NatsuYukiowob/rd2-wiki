@@ -57,7 +57,7 @@
   },
   "15": {
     "name": "Double Entropy",
-    "effect": "On skill use, stops moving and instantly restores all lost HP"
+    "effect": "On skill use, stops and instantly recovers lost HP"
   },
   "16": {
     "name": "Phantom Snatcher",
@@ -69,7 +69,7 @@
   },
   "18": {
     "name": "Wild Paradox",
-    "effect": "Bullet attacks from dice hit by Paradox's skill heal monsters"
+    "effect": "Paradox hacks more dice"
   },
   "19": {
     "name": "King Slime",
