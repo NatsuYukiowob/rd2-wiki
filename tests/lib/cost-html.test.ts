@@ -31,13 +31,14 @@ describe('costHtml：帶貨幣圖的成本', () => {
     expect(currencyIconDetails('gearSecond').html).toContain('/currency/gearSecond.png');
     expect(() => currencyIconDetails('not-registered')).toThrow('未登記的貨幣圖種類');
   });
-  it('五種 rewards 資源沿用同一個 registry 與固定檔名', () => {
+  it('六種 rewards 資源沿用同一個 registry 與固定檔名', () => {
     const expected = {
       treeSeed: ['骰子樹種子', 'treeSeed.png'],
       coopTicket: ['合作戰入場券', 'coopTicket.png'],
       arenaTicket: ['競技場入場券', 'arenaTicket.png'],
       skinCoin: ['造型硬幣', 'skinCoin.png'],
       luckyDiceTicket: ['幸運骰子票券', 'luckyDiceTicket.png'],
+      arenaToken: ['競技場代幣', 'arenaToken.png'],
     } as const;
     for (const [kind, [label, file]] of Object.entries(expected)) {
       const details = currencyIconDetails(kind);

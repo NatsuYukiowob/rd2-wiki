@@ -345,6 +345,29 @@
   grid-template-columns: var(--space-7) minmax(0, 0.7fr) minmax(0, 1.3fr);
 }
 
+/* 商店三欄（商品｜價格｜每週限購）；選擇器兩個 class，手機斷點的 .reward-tier 欄寬蓋不掉它。 */
+.reward-list-head.reward-shop-row,
+.reward-tier.reward-shop-row {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.reward-list-head.reward-shop-row {
+  border-inline: 1px solid transparent;
+}
+
+.reward-shop-price,
+.reward-shop-limit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.reward-shop-price strong,
+.reward-shop-limit strong {
+  color: var(--fg);
+  font-family: var(--font-num);
+}
+
 .reward-reference-section + section,
 .reward-mode-content [data-reward-mode-panel='repeatable'] > section + section,
 .reward-task-panel .reward-reference-section {

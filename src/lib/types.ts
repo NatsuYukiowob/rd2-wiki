@@ -682,10 +682,29 @@ export interface RewardReferenceSection {
   tiers: RewardTier[];
 }
 
+/** 用貨幣換資源的固定商店（競技場商店）。每件的價格都是同一種貨幣（`priceKind`）。 */
+export interface RewardShopSection {
+  id: string;
+  title: string;
+  note?: string;
+  /** 計價貨幣，`currencyIconDetails()` 查得到的種類。 */
+  priceKind: string;
+  items: RewardShopItem[];
+}
+
+export interface RewardShopItem {
+  id: string;
+  reward: RewardCurrencyGrant;
+  price: number;
+  /** 每週可買幾次。 */
+  weeklyLimit: number;
+}
+
 export interface RewardRepeatable {
   id: string;
   name: string;
   sections: RewardReferenceSection[];
+  shop?: RewardShopSection;
   dailyTasks: {
     tasks: RewardTask[];
     totalPoints: number;

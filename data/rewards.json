@@ -6456,8 +6456,8 @@
             "rewards": [
               {
                 "type": "currency",
-                "kind": "gold",
-                "amount": 300
+                "kind": "arenaToken",
+                "amount": 1
               }
             ]
           },
@@ -6467,8 +6467,8 @@
             "rewards": [
               {
                 "type": "currency",
-                "kind": "gold",
-                "amount": 1000
+                "kind": "arenaToken",
+                "amount": 1
               }
             ]
           },
@@ -6478,8 +6478,8 @@
             "rewards": [
               {
                 "type": "currency",
-                "kind": "gold",
-                "amount": 2000
+                "kind": "arenaToken",
+                "amount": 1
               }
             ]
           },
@@ -6489,8 +6489,8 @@
             "rewards": [
               {
                 "type": "currency",
-                "kind": "gold",
-                "amount": 4000
+                "kind": "arenaToken",
+                "amount": 2
               }
             ]
           },
@@ -6500,8 +6500,8 @@
             "rewards": [
               {
                 "type": "currency",
-                "kind": "gold",
-                "amount": 8000
+                "kind": "arenaToken",
+                "amount": 3
               }
             ]
           },
@@ -6511,15 +6511,83 @@
             "rewards": [
               {
                 "type": "currency",
-                "kind": "gold",
-                "amount": 15000
+                "kind": "arenaToken",
+                "amount": 5
               }
             ]
           }
         ],
-        "note": "連勝中斷時依最終連勝數發放；各檔不是累加獎勵。"
+        "note": "連勝中斷時依最終連勝數發放；各檔不是累加獎勵。競技場代幣每週一 00:00（UTC+9）重置。"
       }
     ],
+    "shop": {
+      "id": "arena-shop",
+      "title": "競技場商店",
+      "note": "以競技場代幣購買，商品固定；購買次數與持有的代幣每週一 00:00（UTC+9）重置。",
+      "priceKind": "arenaToken",
+      "items": [
+        {
+          "id": "arena-shop-1",
+          "reward": {
+            "type": "currency",
+            "kind": "core",
+            "amount": 1
+          },
+          "price": 10,
+          "weeklyLimit": 5
+        },
+        {
+          "id": "arena-shop-2",
+          "reward": {
+            "type": "currency",
+            "kind": "relicCrystal",
+            "amount": 1
+          },
+          "price": 5,
+          "weeklyLimit": 5
+        },
+        {
+          "id": "arena-shop-3",
+          "reward": {
+            "type": "currency",
+            "kind": "relicCrystal",
+            "amount": 5
+          },
+          "price": 25,
+          "weeklyLimit": 1
+        },
+        {
+          "id": "arena-shop-4",
+          "reward": {
+            "type": "currency",
+            "kind": "gold",
+            "amount": 200
+          },
+          "price": 1,
+          "weeklyLimit": 40
+        },
+        {
+          "id": "arena-shop-5",
+          "reward": {
+            "type": "currency",
+            "kind": "gold",
+            "amount": 30000
+          },
+          "price": 25,
+          "weeklyLimit": 10
+        },
+        {
+          "id": "arena-shop-6",
+          "reward": {
+            "type": "currency",
+            "kind": "treeSeed",
+            "amount": 1
+          },
+          "price": 30,
+          "weeklyLimit": 1
+        }
+      ]
+    },
     "dailyTasks": {
       "tasks": [
         {

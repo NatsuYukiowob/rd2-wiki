@@ -106,7 +106,7 @@ test('RW5. 每日任務預設收起，展開後顯示正式點數', { tag: '@mob
   await expect(daily.locator('[data-reward-task]').first()).toContainText('登入 ×1');
 });
 
-test('RW6. 重複性獎勵：連勝表逐列配圖、每日累積獎勵 5 階', async ({ page }) => {
+test('RW6. 重複性獎勵：連勝表逐列配圖、每日累積獎勵 5 階、競技場商店六件', { tag: '@mobile' }, async ({ page }) => {
   await page.goto('/rewards');
   await selectMode(page, catalog.repeatable!.id);
   const panel = activePanel(page);
@@ -120,6 +120,34 @@ test('RW6. 重複性獎勵：連勝表逐列配圖、每日累積獎勵 5 階', 
   await expect(dailyRewards.locator('[data-repeatable-tier]')).toHaveCount(5);
   await expect(dailyRewards.locator('[data-repeatable-tier]').nth(2).locator('img'))
     .toHaveAttribute('src', '/currency/luckyDiceTicket.png');
+  await expect(streak.locator('[data-repeatable-tier]').first().locator('img.currency-icon'))
+    .toHaveAttribute('src', '/currency/arenaToken.png');
+  const shop = panel.locator('[data-repeatable-shop="arena-shop"]');
+  await expect(shop).toBeVisible();
+  const items = shop.locator('[data-shop-item]');
+  await expect(items).toHaveCount(catalog.repeatable!.shop!.items.length);
+  await expect(items.first().getByLabel('核心 1')).toBeVisible();
+  await expect(items.first().locator('[data-shop-price] img')).toHaveAttribute('src', '/currency/arenaToken.png');
+  await expect(items.first().locator('[data-shop-price]')).toHaveText(/價格\s*競技場代幣\s*10/);
+  await expect(items.first().locator('[data-shop-limit]')).toHaveText(/每週限購\s*5/);
+  // 三欄在同一列（價格、限購不被擠到下一行）。
+  const [a, b, c] = await Promise.all([items.first().locator('.reward-grants'), items.first().locator('[data-shop-price]'),
+    items.first().locator('[data-shop-limit]')].map(l => l.boundingBox()));
+  expect(Math.abs(a!.y + a!.height / 2 - (b!.y + b!.height / 2))).toBeLessThan(4);
+  expect(Math.abs(b!.y + b!.height / 2 - (c!.y + c!.height / 2))).toBeLessThan(4);
+  expect(a!.x + a!.width).toBeLessThanOrEqual(b!.x);
+  expect(b!.x + b!.width).toBeLessThanOrEqual(c!.x);
+  // 表頭三格與資料列同欄起點（同 RW8 的判準），整頁不橫捲。
+  const aligned = await shop.locator('.reward-list-head').evaluate(head => {
+    const row = head.nextElementSibling!.querySelector('.reward-tier')!;
+    return [...head.children].every((cell, index) =>
+      Math.abs(cell.getBoundingClientRect().left - row.children[index]!.getBoundingClientRect().left) < 0.5);
+  });
+  expect(aligned).toBe(true);
+  for (const width of [page.viewportSize()!.width, 320, 280]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `@${width}`).toBeLessThanOrEqual(0);
+  }
 });
 
 test('RW7. 鯊魚造型及三種表情使用正式完整圖片，總計也帶圖', async ({ page }) => {

@@ -484,7 +484,7 @@
   "arena-streak": {
     "title": "Série de victoires en arène",
     "metricLabel": "Série de victoires",
-    "note": "À la fin d'une série, vous recevez la récompense correspondant au nombre de victoires atteint. Les paliers ne se cumulent pas.",
+    "note": "À la fin d'une série, vous recevez la récompense correspondant au nombre de victoires atteint. Les paliers ne se cumulent pas. Les jetons d'arène sont réinitialisés chaque lundi à 0 h 00 (UTC+9).",
     "tierAlt": "Tirelire pour {n} victoires d'affilée"
   },
   "daily-points": {
@@ -565,6 +565,12 @@
     "gold": "Or",
     "luckyDiceTicket": "Ticket de dé chanceux",
     "skinCoin": "Pièce de skin",
-    "treeSeed": "Graine d'arbre de dés"
+    "treeSeed": "Graine d'arbre de dés",
+    "arenaToken": "Jeton d'arène",
+    "relicCrystal": "Cristal de faille"
+  },
+  "arena-shop": {
+    "title": "Boutique d'arène",
+    "note": "Achats en jetons d'arène. Les articles sont fixes ; les limites d'achat et les jetons d'arène détenus sont réinitialisés chaque lundi à 0 h 00 (UTC+9)."
   }
 }

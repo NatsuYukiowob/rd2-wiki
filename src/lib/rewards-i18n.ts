@@ -4,7 +4,7 @@
 import enRewards from '../../data/locales/en/rewards.json';
 import frRewards from '../../data/locales/fr/rewards.json';
 import type { Lang } from './i18n.js';
-import type { RewardCatalog, RewardGrant, RewardReferenceSection } from './types.js';
+import type { RewardCatalog, RewardGrant, RewardReferenceSection, RewardShopSection } from './types.js';
 
 const ZH = {
   'title': '獎勵系統',
@@ -32,6 +32,10 @@ const ZH = {
   'dailyTotal': '每日合計 {n} 點',
   'streakIcon': '連勝圖示',
   'sectionAria': '{title}獎勵',
+  'shopItem': '商品',
+  'shopPrice': '價格',
+  'shopLimit': '每週限購',
+  'shopAria': '{title}商品',
   'switched': '已切換至{name}。',
   'fallback.emote': '表情',
   'fallback.cosmetic': '外觀',
@@ -66,6 +70,10 @@ const EN: Partial<Record<RewardsKey, string>> = {
   'dailyTotal': 'Daily total: {n} points',
   'streakIcon': 'Streak icon',
   'sectionAria': '{title} rewards',
+  'shopItem': 'Item',
+  'shopPrice': 'Price',
+  'shopLimit': 'Weekly limit',
+  'shopAria': '{title} items',
   'switched': 'Switched to {name}.',
   'fallback.emote': 'Emote',
   'fallback.cosmetic': 'Cosmetic',
@@ -87,7 +95,7 @@ export const REWARD_CURRENCY_KEY = 'currencies';
 /** 競技場連勝那種「每檔一張圖」的段落：圖的 alt 在譯文裡寫成一個帶 `{n}`（連勝數）的樣板。 */
 export const TIER_ALT_FIELD = 'tierAlt';
 
-/** 整份資料裡的每一個 grant（門檻、成就階段、重複性獎勵的每一檔），資料順序。 */
+/** 整份資料裡的每一個 grant（門檻、成就階段、重複性獎勵的每一檔、商店的每一件），資料順序。 */
 export function allRewardGrants(catalog: RewardCatalog): RewardGrant[] {
   const out: RewardGrant[] = [];
   for (const mode of catalog.modes) {
@@ -96,7 +104,12 @@ export function allRewardGrants(catalog: RewardCatalog): RewardGrant[] {
   }
   const rep = catalog.repeatable;
   if (rep) for (const s of [...rep.sections, rep.dailyTasks.rewards]) for (const t of s.tiers) out.push(...t.rewards);
+  if (rep?.shop) for (const item of rep.shop.items) out.push(item.reward);
   return out;
+}
+
+function shopFields(shop: RewardShopSection): Record<string, string> {
+  return { title: shop.title, ...(shop.note !== undefined ? { note: shop.note } : {}) };
 }
 
 /** 一筆可以翻的東西：資料檔裡的 `id` 與它有字的欄位（值是繁中原文）。 */
@@ -104,7 +117,7 @@ export interface RewardTextSlot { id: string; fields: Record<string, string> }
 
 /**
  * 列出 `rewards.json` 裡玩家看得到、譯文檔可以寫的每一筆（規則 35(h) 與 `localizeRewards()` 共用這一份）：
- * 模式（名稱、門檻名稱）、任務、成就群組、重複性獎勵與它的段落、收藏品（以 `itemId` 為鍵，同一件出現幾次都是同一筆）。
+ * 模式（名稱、門檻名稱）、任務、成就群組、重複性獎勵與它的段落、商店（標題、說明）、收藏品（以 `itemId` 為鍵，同一件出現幾次都是同一筆）。
  * 任務的 id 是主表的列號：重匯時插一列整段會錯位，`tests/lib/rewards-i18n.test.ts` 用「同模式同名同譯」守。
  */
 export function rewardTextSlots(catalog: RewardCatalog): RewardTextSlot[] {
@@ -131,6 +144,7 @@ export function rewardTextSlots(catalog: RewardCatalog): RewardTextSlot[] {
     for (const task of rep.dailyTasks.tasks) slots.push({ id: task.id, fields: { name: task.name } });
     section(rep.dailyTasks.rewards);
     rep.sections.forEach(section);
+    if (rep.shop) slots.push({ id: rep.shop.id, fields: shopFields(rep.shop) });
   }
   const items = new Map<string, string>();
   for (const g of allRewardGrants(catalog)) if (g.type !== 'currency' && !items.has(g.itemId)) items.set(g.itemId, g.label);
@@ -190,6 +204,13 @@ export function localizeRewards(catalog: RewardCatalog, lang: Lang): RewardCatal
         name: text(rep.id, 'name', rep.name),
         sections: rep.sections.map(section),
         dailyTasks: { ...rep.dailyTasks, tasks: rep.dailyTasks.tasks.map(task), rewards: section(rep.dailyTasks.rewards) },
+        ...(rep.shop ? {
+          shop: {
+            ...rep.shop,
+            title: text(rep.shop.id, 'title', rep.shop.title),
+            ...(rep.shop.note !== undefined ? { note: text(rep.shop.id, 'note', rep.shop.note) } : {}),
+          },
+        } : {}),
       },
     } : {}),
   };

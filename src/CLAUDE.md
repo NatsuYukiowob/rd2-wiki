@@ -261,6 +261,8 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
   改版面兩條都要留。
 - 單件收藏品不印「1」（`rewardAmountVisible()`），貨幣一律印數量。每日任務等 `<details>` 預設收起。
 - 成就群組的表頭要用同寬 `margin-inline` 對齊清單多出的 `--space-2` 內距。RW8 守。
+- 重複性獎勵最後一節是競技場商店（`repeatable.shop`，`RewardShopList.astro`）：商品｜價格｜每週限購三欄，計價貨幣只有一種（`priceKind`）。
+  表頭 `aria-hidden`，價格與限購兩格各自帶 `.sr-only` 欄名。RW6 守（三欄同列、表頭對齊、不橫捲）。
 - **英文版 `/en/rewards/` 是同一支頁面檔**（`src/pages/[...lang]/rewards.astro`）。遊戲文字用 `localizeRewards()`（`src/lib/rewards-i18n.ts`）把譯文套進整份資料，
   貨幣名稱由 `rewardDisplay(reward, lang)` 換；頁面字也在那一檔。合計以 `type:itemId` 分組、不看名稱，兩個語言算出同一份。
   可翻的欄位只有 `rewardTextSlots()` 一份（頁面、規則 35(h)、`build:data` 的缺譯清單共用）。
