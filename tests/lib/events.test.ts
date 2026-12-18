@@ -190,6 +190,79 @@ describe('活動資料的貨幣圖', () => {
     );
   });
 
+  it('魯道夫快遞的通行證整表、飛行倍數機率、九條任務全是雪橇搭乘券 2；檔期從 1.2.4 上線算', () => {
+    const event = events.find(e => e.id === 'rudolph-express-2026')!;
+    const section = (title: string) => event.sections.find(s => s.title === title)!.rows;
+    const gold = (n: string) => ({ icon: 'gold', text: `金幣 ${n}` });
+    // 大恐慌核心的圖要等大恐慌骰子進骰子樹才登記（不然 /sim 會多一個花不掉的持有欄），在那之前是純文字。
+    const tm = (n: string) => `大恐慌核心 ${n}`;
+    const rc = (n: string) => ({ icon: 'relicCrystal', text: `裂縫結晶 ${n}` });
+    const ticket = (n: string) => ({ icon: 'flightticket', text: `雪橇搭乘券 ${n}` });
+
+    // 表 Begin 2026-12-18 00:00+09:00 早於 1.2.4 上線（1.2.3 客戶端沒有這場的表）→ 開始照公告的更新時間 10:30 UTC+8；
+    // Finish 12-26 00:00 是不含的那一刻，印前一分鐘。
+    expect(event.period).toEqual({ begin: '2026-12-18 11:30', finish: '2026-12-25 23:59', tz: 'UTC+9' });
+    // Lv.2 的免費獎勵是 PROFILE_BANNER 114（profile_banner_CHRISTMAS_EVENT_name，有 zh-tw 名稱 → 直接印名稱）；
+    // Lv.8 的高級獎勵是 PROFILE_ICON 115（profile_icon_CHRISTMAS_EVENT_name）；
+    // Lv.6 的高級獎勵是 EMOJI 19（emoji_CHRISTMAS_EVENT_name 沒有 zh-tw）→ 只剩類型詞「表情符號」。
+    expect(section('活動通行證')).toEqual([
+      ['Lv.1', '350', gold('5,000'), gold('10,000')],
+      ['Lv.2', '500', '魯道夫快遞橫幅', tm('50')],
+      ['Lv.3', '600', rc('1'), rc('2')],
+      ['Lv.4', '700', tm('20'), tm('50')],
+      ['Lv.5', '800', rc('1'), rc('3')],
+      ['Lv.6', '900', gold('10,000'), '表情符號'],
+      ['Lv.7', '950', tm('30'), tm('100')],
+      ['Lv.8', '1,050', gold('10,000'), '圖示「魯道夫快遞」'],
+      ['Lv.9', '1,100', tm('50'), rc('5')],
+      ['Lv.10', '1,150', rc('3'), rc('10')],
+      // 表的 Level 0＝遊戲內最底下的「10+」重複獎勵，只有高級軌。
+      ['10+', '800', '—', gold('5,000')],
+    ]);
+    // MultiplierTable 的 Rate 加總 10000；起點是上一列的 MaxMultiplier（第一列用 MinMultiplier）。
+    expect(section('飛行倍數')).toEqual([
+      ['×5～×10', '40%'],
+      ['×10～×20', '30%'],
+      ['×20～×50', '20%'],
+      ['×50～×100', '10%'],
+    ]);
+    expect(section('活動任務')).toEqual([
+      ['登入1次', ticket('2')],
+      ['遊玩合作戰1次', ticket('2')],
+      ['遊玩合作戰3次', ticket('2')],
+      ['狩獵SP魔像30次', ticket('2')],
+      ['使用1000金幣', ticket('2')],
+      ['製作神器1次', ticket('2')],
+      ['升級覺醒之甕1次', ticket('2')],
+      ['雪橇出發5次', ticket('2')],
+      ['確保×10以上1次', ticket('2')],
+    ]);
+    expect(event.currencies.map(c => c.kind)).toEqual(['flightticket']);
+  });
+
+  it('魯道夫快遞的摘要照 ⓘ 畫面 guide_01～04 接；倍數 note 明說機率套用方式還沒確認', () => {
+    const event = events.find(e => e.id === 'rudolph-express-2026')!;
+    expect(event.summary).toBe(
+      '完成任務獲得搭乘券，坐上雪橇出發。飛得越遠，倍數越高。在飛行結束前，確保禮物吧！按照確保的倍數獲得XP。累積XP，可獲得活動通行證獎勵。',
+    );
+    expect(event.sections.find(s => s.title === '飛行倍數')!.note).toBe(
+      '每次出發可使用 1 張或 3 張搭乘券，從 ×5 起飛。沒有在飛行結束前確保禮物時，每張搭乘券獲得 20 XP。倍數區間的機率怎麼套用、確保後的 XP 怎麼換算還沒確認。',
+    );
+  });
+
+  it('魯道夫快遞的雪橇搭乘券格用 flightticket 圖；大恐慌核心格還沒有圖', () => {
+    const event = events.find(e => e.id === 'rudolph-express-2026')!;
+    const cells = event.sections.flatMap(s => s.rows).flat();
+    const textOf = (c: (typeof cells)[number]) => (typeof c === 'string' ? c : c.text);
+    // 兩種貨幣的格子都存在，否則下面兩條在空轉。
+    expect(cells.filter(c => textOf(c).startsWith('大恐慌核心')).length, '應有大恐慌核心格').toBeGreaterThan(0);
+    expect(cells.filter(c => textOf(c).startsWith('雪橇搭乘券')).length, '應有雪橇搭乘券格').toBeGreaterThan(0);
+    for (const cell of cells) {
+      if (textOf(cell).startsWith('大恐慌核心')) expect(typeof cell).toBe('string');
+      if (textOf(cell).startsWith('雪橇搭乘券')) expect(cell).toMatchObject({ icon: 'flightticket' });
+    }
+  });
+
   it('固定登記的貨幣與每一種超越核心都在合法清單裡', () => {
     // 清單只有一份（`CURRENCY_ICON_KINDS` ＋ `MYTHIC_CORES`）——這條守的是「有人又複製了
     // 第二份」：新登記一種超越核心卻沒進這裡的話，資料檔用它就會驗證失敗而畫面沒問題。

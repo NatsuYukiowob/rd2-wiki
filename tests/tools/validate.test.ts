@@ -2124,7 +2124,7 @@ describe('規則 29：期間限定活動', () => {
   const rows = () => structuredClone(events) as Record<string, unknown>[];
   const withEvents = (over: unknown) => ({ ...opts, events: over });
   const only29 = (over: unknown) => validate(svg, withEvents(over)).errors.filter(e => /規則 29/.test(e));
-  /** 第一筆的第一段（雙六盤面）。 */
+  /** 第一筆的第一段。 */
   const firstSection = (data: Record<string, unknown>[]) =>
     (data[0]!['sections'] as Record<string, unknown>[])[0]!;
 
@@ -2230,7 +2230,8 @@ describe('規則 29：期間限定活動', () => {
   it('格子的 icon 沒登記過圖會被擋', () => {
     const data = rows();
     const rowsOf = firstSection(data)['rows'] as unknown[][];
-    rowsOf[1]![2] = { icon: 'mooncake', text: '月餅 1' };
+    // 換掉既有的第 1 格、不新增：多出的欄會先撞 29(h) 格數檢查，這一列的 (i) 就不跑了。
+    rowsOf[1]![0] = { icon: 'mooncake', text: '月餅 1' };
     expect(only29(data).some(e => /規則 29\(i\).*icon "mooncake" 沒有登記過圖/.test(e))).toBe(true);
   });
 
@@ -2250,7 +2251,7 @@ describe('規則 29：期間限定活動', () => {
 
   it('空字串的格子會被擋（沒有值要寫「—」）', () => {
     const data = rows();
-    (firstSection(data)['rows'] as unknown[][])[0]![2] = '';
+    (firstSection(data)['rows'] as unknown[][])[0]![0] = '';
     expect(only29(data).some(e => /規則 29\(i\).*是空字串/.test(e))).toBe(true);
   });
 
