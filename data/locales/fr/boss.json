@@ -94,5 +94,57 @@
   "24": {
     "name": "Golem SP",
     "effect": "Un golem qui contient une grande quantité de SP. Il cherche constamment une occasion de s'échapper"
+  },
+  "25": {
+    "name": "Serpent impératrice",
+    "effect": "À l'utilisation de sa compétence, invoque #{BIG_MONSTER}"
+  },
+  "26": {
+    "name": "Grand chevalier",
+    "effect": "À l'utilisation de sa compétence, change le type de 10 dés du terrain"
+  },
+  "27": {
+    "name": "Boue des abysses",
+    "effect": "Subit des dégâts fortement réduits de la part des dés à 4 points ou moins"
+  },
+  "28": {
+    "name": "Pixie enragée",
+    "effect": "Apparaît en frénésie et se déplace encore plus vite"
+  },
+  "29": {
+    "name": "Entropie infinie",
+    "effect": "À l'utilisation de sa compétence, s'arrête pour récupérer les PV perdus et subit des dégâts fortement réduits pendant la guérison"
+  },
+  "30": {
+    "name": "Voleur de cauchemars",
+    "effect": "Projette des plantes sur 11 dés. À la compétence suivante, réduit leur nombre de points"
+  },
+  "31": {
+    "name": "Volcan infernal",
+    "effect": "Lance 6 météores qui réduisent le nombre de points de dés aléatoires"
+  },
+  "32": {
+    "name": "Paradoxe du chaos",
+    "effect": "Pirate encore plus de dés. Les projectiles des dés piratés soignent les monstres."
+  },
+  "33": {
+    "name": "Slime empereur",
+    "effect": "Se divise en 3 petits slimes à sa mort"
+  },
+  "34": {
+    "name": "Joker sombre",
+    "effect": "À l'utilisation de sa compétence, transforme 5 dés aléatoires en dés Joker"
+  },
+  "35": {
+    "name": "Leon déchaîné",
+    "effect": "À l'utilisation de sa compétence, réduit de 1 le nombre de points de 6 dés aléatoires, quel que soit leur nombre de points. Charge ensuite sur une certaine distance"
+  },
+  "36": {
+    "name": "Golem forteresse",
+    "effect": "Subit des dégâts de projectile réduits. À l'utilisation de sa compétence, réduit encore les dégâts de projectile subis."
+  },
+  "37": {
+    "name": "Géant mutant",
+    "effect": "Des géants mutants déferlent sans fin pendant la vague secrète"
   }
 }

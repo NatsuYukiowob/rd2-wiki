@@ -28,12 +28,13 @@ const riftShop = JSON.parse(
 const GRADES = ['一般', '稀有', '傳說'] as const;
 const shopBy = (grade: string) => riftShop.filter(e => e.grade === grade);
 
-/** /boss（怪物圖鑑）的三組，順序＝畫面順序。⚠️ 條數一律從資料算：寫死 10／11 的話，收一批新怪物時
+/** /boss（怪物圖鑑）的四組，順序＝畫面順序。⚠️ 條數一律從資料算：寫死 10／11 的話，收一批新怪物時
     這條會自己變紅，而它該說的是「畫面漏了誰」不是「數字又要改一次」（2026-09-06 B1 就是這樣被寫死成 10）。 */
 const BOSS_GROUPS = [
   { kind: '一般怪物', difficulty: '一般', title: '一般怪物' },
   { kind: '首領', difficulty: '一般', title: '首領・一般' },
   { kind: '首領', difficulty: '困難', title: '首領・困難' },
+  { kind: '首領', difficulty: '地獄', title: '首領・地獄' }, // +13 地獄首領（1.2.4）
 ] as const;
 const bossesBy = (g: (typeof BOSS_GROUPS)[number]) => bosses.filter(b => b.kind === g.kind && b.difficulty === g.difficulty);
 
@@ -194,7 +195,7 @@ test('B1. /boss 的名稱與效果全文是伺服器輸出的 HTML', async ({ re
   expect(res.status()).toBe(200);
   const html = await res.text();
 
-  // ⚠️ 兩組**分別**驗，不是驗總數：只驗 `bosses.length` 的話，渲染端漏掉整個「困難」那一組
+  // ⚠️ 四組**分別**驗，不是驗總數：只驗 `bosses.length` 的話，渲染端漏掉整個「困難」那一組
   // （例如分組條件寫成 `gameId.endsWith('_hard')` 而上游改了命名）仍然可以綠——那批名稱還
   // 在資料檔裡，而測試比對的是資料檔自己。
   for (const g of BOSS_GROUPS) {
@@ -202,7 +203,7 @@ test('B1. /boss 的名稱與效果全文是伺服器輸出的 HTML', async ({ re
     expect(group.length, `資料裡沒有任何「${g.title}」`).toBeGreaterThan(0);
     expect(group.filter(b => !html.includes(b.name)).map(b => b.name), `${g.title} 這一組有名稱沒進 HTML`).toEqual([]);
   }
-  // 每一隻都要被分進三組其中之一，否則它在畫面上會整筆消失（CI 規則 25 守同一件事）。
+  // 每一隻都要被分進四組其中之一，否則它在畫面上會整筆消失（CI 規則 25 守同一件事）。
   expect(bosses.filter(b => !BOSS_GROUPS.some(g => g.kind === b.kind && g.difficulty === b.difficulty)).map(b => b.id)).toEqual([]);
 
   for (const b of bosses) {
@@ -212,7 +213,7 @@ test('B1. /boss 的名稱與效果全文是伺服器輸出的 HTML', async ({ re
   }
 });
 
-test('B1b. /boss 分成一般怪物、一般首領、困難首領三組，每組的條數等於資料裡該組的筆數', async ({ page }) => {
+test('B1b. /boss 分成一般怪物、一般首領、困難首領、地獄首領四組，每組的條數等於資料裡該組的筆數', async ({ page }) => {
   await page.goto('/boss');
   const heads = page.locator('.battle-group-head');
   await expect(heads).toHaveCount(BOSS_GROUPS.length);

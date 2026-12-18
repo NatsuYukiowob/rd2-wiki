@@ -394,10 +394,11 @@ export interface Tactic {
 /**
  * 怪物圖鑑的難度（客戶端 `MinionTable.CollectionDifficulty`）。
  *
- * ⚠️ **只有兩個值**。困難版首領在客戶端是同一張表的另一段，內部ID 靠 `_hard` 後綴區分——但那是
- * join key 不是難度來源，難度要自己一欄，否則「靠 gameId 結尾判斷」這種推導哪天上游改了命名就整批分錯組。
+ * ⚠️ **只有三個值**。困難／地獄版首領在客戶端是同一張表的另一段，內部ID 靠 `_hard`／`_hell` 後綴
+ * 區分——但那是 join key 不是難度來源，難度要自己一欄，否則「靠 gameId 結尾判斷」這種推導哪天
+ * 上游改了命名就整批分錯組。
  */
-export type BossDifficulty = '一般' | '困難';
+export type BossDifficulty = '一般' | '困難' | '地獄';
 
 /** 怪物圖鑑的種類（客戶端 `MinionTable.MinionType`：`Boss` → 首領，`Speed`／`Big`／`Hunt` → 一般怪物）。 */
 export type MonsterKind = '一般怪物' | '首領';
@@ -417,9 +418,9 @@ export interface Boss {
   gameId: string;
   /** `data/boss-icons/` 底下來源 PNG 的內容 sha256 前 12 碼。 */
   icon: string;
-  /** 一般怪物或首領；`/boss` 靠它與 `difficulty` 分成三組，規則 25 守它只有兩個合法值。 */
+  /** 一般怪物或首領；`/boss` 靠它與 `difficulty` 分成四組，規則 25 守它只有兩個合法值。 */
   kind: MonsterKind;
-  /** 圖鑑難度；`/boss` 靠它與 `kind` 分組，規則 25 守它只有兩個合法值。 */
+  /** 圖鑑難度；`/boss` 靠它與 `kind` 分組，規則 25 守它只有三個合法值。 */
   difficulty: BossDifficulty;
 }
 

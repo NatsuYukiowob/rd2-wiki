@@ -21,7 +21,7 @@
   },
   "6": {
     "name": "Snatcher",
-    "effect": "Fires a plant at a random dice. On the next skill use, reduces that dice's Dot Count"
+    "effect": "Fires a plant at a random dice. On the next skill use, lowers the dots of affected dice"
   },
   "7": {
     "name": "Volcano",
@@ -61,7 +61,7 @@
   },
   "16": {
     "name": "Phantom Snatcher",
-    "effect": "Fires more plants at dice. On the next skill use, reduces the dots of affected dice"
+    "effect": "Fires more plants at dice. On the next skill use, lowers the dots of affected dice"
   },
   "17": {
     "name": "Hot Volcano",
@@ -94,5 +94,57 @@
   "24": {
     "name": "SP Golem",
     "effect": "A golem that contains a large amount of SP. It is always looking for a chance to escape"
+  },
+  "25": {
+    "name": "Empress Snake",
+    "effect": "On skill use, summons #{BIG_MONSTER}"
+  },
+  "26": {
+    "name": "Grand Knight",
+    "effect": "On skill use, changes the types of 10 dice on the field"
+  },
+  "27": {
+    "name": "Abyss Sludge",
+    "effect": "Takes greatly reduced DMG from dice with 4 dots or less"
+  },
+  "28": {
+    "name": "Rage Pixie",
+    "effect": "Appears in Berserk state and moves even faster"
+  },
+  "29": {
+    "name": "Infinite Entropy",
+    "effect": "On skill use, stops to recover lost HP and takes greatly reduced DMG while healing"
+  },
+  "30": {
+    "name": "Nightmare Snatcher",
+    "effect": "Fires plants at 11 dice. On the next skill use, lowers their dot counts"
+  },
+  "31": {
+    "name": "Inferno Volcano",
+    "effect": "Launches 6 meteors that lower the dot counts of random dice"
+  },
+  "32": {
+    "name": "Chaos Paradox",
+    "effect": "Hacks more dice. Bullets from hacked dice heal monsters."
+  },
+  "33": {
+    "name": "Emperor Slime",
+    "effect": "Splits into 3 smaller Slimes upon death"
+  },
+  "34": {
+    "name": "Dark Joker",
+    "effect": "On skill use, turns 5 random dice into Joker Dice"
+  },
+  "35": {
+    "name": "Frenzy Leon",
+    "effect": "On skill use, lowers the dot count of 6 random dice by 1. Then charges forward a set distance"
+  },
+  "36": {
+    "name": "Fortress Golem",
+    "effect": "Takes reduced Bullet DMG. On skill use, further reduces the Bullet DMG taken."
+  },
+  "37": {
+    "name": "Mutant Giant",
+    "effect": "Mutant Giants swarm endlessly during the Hidden Wave"
   }
 }

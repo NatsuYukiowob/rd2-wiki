@@ -1,6 +1,6 @@
 ---
 // 怪物圖鑑。客戶端 `MinionTable` 裡 `CollectionUse === True` 的列（1.1.3 新增的遊戲內「怪物圖鑑」）：
-// 一般怪物、一般首領、困難首領三組。URL 沿用 1.1.3 以前只收首領時的 `/boss`，外部連結不斷。
+// 一般怪物、一般首領、困難首領、地獄首領四組。URL 沿用 1.1.3 以前只收首領時的 `/boss`，外部連結不斷。
 //
 // 跟 /tactic 是同一種東西（不是骰子樹的節點、自己一份資料檔 ＋ 一條平行的圖示資產路徑，
 // 規則 25 守），版面也共用 battle.css。分成兩頁而不是併成一頁：兩邊的欄位不一樣
@@ -43,7 +43,7 @@ const whitelist = Object.keys(keywords);
  * 這一頁只做「把解釋插在同一段話下面」，沒有 JS 時 `.kw-link` 就是一條指向詞條頁的正常連結。
  */
 /**
- * 依種類與難度分成三組。⚠️ **順序寫死在這個常數裡、數量一律從資料算**——各組幾隻是會隨改版
+ * 依種類與難度分成四組。⚠️ **順序寫死在這個常數裡、數量一律從資料算**——各組幾隻是會隨改版
  * 漂移的數字，寫進 lede 就等著它哪天說謊而 CI 完全擋不住（README banner 犯過一次）。
  * 分組本身用 `kind`／`difficulty` 欄而不是 `gameId.endsWith('_hard')`：後者是 join key 不是難度來源，
  * 上游哪天改命名就整批分錯組，而畫面上「這一組多幾隻」看起來完全正常。
@@ -70,10 +70,10 @@ const termsOf = (text: string) =>
   <section class="page battle-page">
     <h1 class="page-head">{tb(lang, 'boss.title')}</h1>
     <p class="lede">
-      {/* ⚠️ 三個數字都從資料算，不要寫死——收一批新怪物時忘了改這一句，畫面上跟「這次沒更新」
+      {/* ⚠️ 四個數字都從資料算，不要寫死——收一批新怪物時忘了改這一句，畫面上跟「這次沒更新」
           長得一模一樣，而 CI 一個字都不會說。 */}
       {tb(lang, 'boss.lede')}
-      {tb(lang, 'boss.ledeCounts', { normal: grouped[0]!.items.length, boss: grouped[1]!.items.length, hard: grouped[2]!.items.length })}
+      {tb(lang, 'boss.ledeCounts', { normal: grouped[0]!.items.length, boss: grouped[1]!.items.length, hard: grouped[2]!.items.length, hell: grouped[3]!.items.length })}
     </p>
 
     {grouped.map(g => (

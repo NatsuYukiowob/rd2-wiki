@@ -117,6 +117,6 @@
 5. `boss.json` 是**怪物圖鑑**（1.1.3 起）：收錄範圍＝`MinionTable.CollectionUse === True` 的列，`kind` 照 `MinionType`
    （`Boss` → 首領，`Speed`／`Big`／`Hunt` → 一般怪物）、`difficulty` 照 `CollectionDifficulty`；**不要靠 `gameId` 的
    `_hard` 後綴推導難度**。一般怪物的 id 從 22 往後接，既有 `#b1`–`#b21` 錨點不動。
-   圖一律用圖鑑立繪（256 級的 `Snake`…`Joker`、`<名>_Hard`、`Leon_Hard`、`SpeedMinion`、`BigMinion`、`SPgolem`），
+   圖一律用圖鑑立繪（256 級的 `Snake`…`Joker`、`<名>_Hard`、`Leon_Hard`、地獄的 `<名>_Hell`（`Thief` 的檔名是遊戲拼錯的 `Theif_Hell`；`MechaGolem`＝`Fortress_Hell`，英文名 Fortress Golem；`MutantGiant`＝`TitanGolem_Hell`，是剩下唯一一張地獄立繪的排除法推論）、`SpeedMinion`、`BigMinion`、`SPgolem`），
    不是舊的 128 扁平徽章。巨大用 `BigMinion`（1.1.3 新增，137×150；已對實機圖鑑確認），不是幾乎同圖的舊 `Big_minion`。`CollectionRewardStone`＝初次遇到該怪物時給的骰子核心數（Yuki 2026-10-04 確認），跟圖鑑內容無關，不上站。
 6. 「終盤」是本站命名（客戶端 `TacticPhase` 的 `Final`，localization 沒有階段名）。
