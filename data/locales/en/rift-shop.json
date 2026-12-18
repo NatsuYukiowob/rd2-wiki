@@ -410,5 +410,273 @@
   "212": {
     "name": "Mutated Ore",
     "effect": "Create 5 Mining Tiles on the field"
+  },
+  "136": {
+    "name": "Giant Deployment I",
+    "effect": "Send 5 Big Monsters to the opponent"
+  },
+  "137": {
+    "name": "Giant Deployment II",
+    "effect": "Send 10 Big Monsters to the opponent"
+  },
+  "138": {
+    "name": "Giant Deployment III",
+    "effect": "Send 15 Big Monsters to the opponent"
+  },
+  "139": {
+    "name": "Blitz I",
+    "effect": "Send 10 Speed Monsters to the opponent"
+  },
+  "140": {
+    "name": "Blitz II",
+    "effect": "Send 15 Speed Monsters to the opponent"
+  },
+  "141": {
+    "name": "Blitz III",
+    "effect": "Send 20 Speed Monsters to the opponent"
+  },
+  "142": {
+    "name": "Veil of Silence I",
+    "effect": "Disable 1 random dice on the opponent's field"
+  },
+  "143": {
+    "name": "Veil of Silence II",
+    "effect": "Disable 2 random dice on the opponent's field"
+  },
+  "144": {
+    "name": "Veil of Silence III",
+    "effect": "Disable 3 random dice on the opponent's field"
+  },
+  "145": {
+    "name": "Downgrade I",
+    "effect": "Remove 1 dot from each of the opponent's 1 highest-dot dice"
+  },
+  "146": {
+    "name": "Downgrade II",
+    "effect": "Remove 1 dot from each of the opponent's 2 highest-dot dice"
+  },
+  "147": {
+    "name": "Downgrade III",
+    "effect": "Remove 1 dot from each of the opponent's 3 highest-dot dice"
+  },
+  "148": {
+    "name": "Bedlam",
+    "effect": "Shuffle the positions of the dice on the opponent's field"
+  },
+  "149": {
+    "name": "Identity Crisis I",
+    "effect": "Change 3 random dice on the opponent's field to a different type"
+  },
+  "150": {
+    "name": "Identity Crisis II",
+    "effect": "Change 5 random dice on the opponent's field to a different type"
+  },
+  "151": {
+    "name": "Identity Crisis III",
+    "effect": "Change 7 random dice on the opponent's field to a different type"
+  },
+  "152": {
+    "name": "Hacking I",
+    "effect": "Hack 2 random dice on the opponent's field"
+  },
+  "153": {
+    "name": "Hacking II",
+    "effect": "Hack 4 random dice on the opponent's field"
+  },
+  "154": {
+    "name": "Hacking III",
+    "effect": "Hack 6 random dice on the opponent's field"
+  },
+  "155": {
+    "name": "Slow Zone I",
+    "effect": "Randomly convert 1 of the opponent’s tiles into ATK SPD Debuff tiles (-50%)"
+  },
+  "156": {
+    "name": "Slow Zone II",
+    "effect": "Randomly convert 2 of the opponent’s tiles into ATK SPD Debuff tiles (-50%)"
+  },
+  "157": {
+    "name": "Slow Zone III",
+    "effect": "Randomly convert 3 of the opponent’s tiles into ATK SPD Debuff tiles (-50%)"
+  },
+  "158": {
+    "name": "Tax Bill I",
+    "effect": "After 5s, SP -30% to the opponent"
+  },
+  "159": {
+    "name": "Tax Bill II",
+    "effect": "After 5s, SP -50% to the opponent"
+  },
+  "160": {
+    "name": "Tax Bill III",
+    "effect": "After 5s, SP -100% to the opponent"
+  },
+  "161": {
+    "name": "Bubble Shield I",
+    "effect": "Grant Bubble Shield to 3 random dice on my field"
+  },
+  "162": {
+    "name": "Bubble Shield II",
+    "effect": "Grant Bubble Shield to 6 random dice on my field"
+  },
+  "163": {
+    "name": "Bubble Shield III",
+    "effect": "Grant Bubble Shield to 9 random dice on my field"
+  },
+  "164": {
+    "name": "Grinder",
+    "effect": "Summon a Grinder that consumes dice to reduce the dot count of opponent’s dice (1 Use)"
+  },
+  "165": {
+    "name": "Grinder",
+    "effect": "Summon a Grinder that consumes dice to reduce the dot count of opponent’s dice (2 Uses)"
+  },
+  "166": {
+    "name": "Grinder",
+    "effect": "Summon a Grinder that consumes dice to reduce the dot count of opponent’s dice (3 Uses)"
+  },
+  "167": {
+    "name": "Cleanse",
+    "effect": "Instantly remove all harmful effects from my field and dice"
+  },
+  "168": {
+    "name": "Petrify",
+    "effect": "Turn 1 random dice on the opponent’s field into SP Ore with the same dot counts"
+  },
+  "169": {
+    "name": "Petrify",
+    "effect": "Turn 2 random dice on the opponent’s field into SP Ore with the same dot counts"
+  },
+  "170": {
+    "name": "Petrify",
+    "effect": "Turn 3 random dice on the opponent’s field into SP Ore with the same dot counts"
+  },
+  "213": {
+    "name": "Unified Top Row",
+    "effect": "Change all dice in the top row of both fields to the same randomly chosen dice"
+  },
+  "214": {
+    "name": "Unified Middle Row",
+    "effect": "Change all dice in the middle row of both fields to the same randomly chosen dice"
+  },
+  "215": {
+    "name": "Unified Bottom Row",
+    "effect": "Change all dice in the bottom row of both fields to the same randomly chosen dice"
+  },
+  "216": {
+    "name": "Unify Lines",
+    "effect": "Randomly choose a column and change all dice in that column on both fields to the same dice"
+  },
+  "217": {
+    "name": "Chaos",
+    "effect": "Randomize the type of every dice on both fields"
+  },
+  "218": {
+    "name": "Shatter",
+    "effect": "Destroy the highest-dot dice on each field. For each dot destroyed, add 1 dot to a random dice"
+  },
+  "219": {
+    "name": "Sealed Throne",
+    "effect": "Lock the highest-dot dice on each field"
+  },
+  "220": {
+    "name": "Last Stand",
+    "effect": "When lower life than the opponent, Final DMG +100%"
+  },
+  "221": {
+    "name": "Cleansed Top Row",
+    "effect": "Cleanse all debuffs from the top row of your field"
+  },
+  "222": {
+    "name": "Cleansed Middle Row",
+    "effect": "Cleanse all debuffs from the middle row of your field"
+  },
+  "223": {
+    "name": "Cleansed Bottom Row",
+    "effect": "Cleanse all debuffs from the lower row of your field"
+  },
+  "224": {
+    "name": "Crown Sniping",
+    "effect": "Turn 1 highest-dot dice from the opponent’s field into Random Dice"
+  },
+  "225": {
+    "name": "Mass Conversion",
+    "effect": "Turn 1 dice of the most common type on the opponent's field into Random Dice"
+  },
+  "226": {
+    "name": "Mass Conversion",
+    "effect": "Turn 2 dice of the most common type on the opponent's field into Random Dice"
+  },
+  "227": {
+    "name": "Mass Conversion",
+    "effect": "Turn 3 dice of the most common type on the opponent's field into Random Dice"
+  },
+  "228": {
+    "name": "Focused Conversion",
+    "effect": "Turn 1 dice of the least common type on the opponent's field into Random Dice"
+  },
+  "229": {
+    "name": "Focused Conversion",
+    "effect": "Turn 2 dice of the least common type on the opponent's field into Random Dice"
+  },
+  "230": {
+    "name": "Focused Conversion",
+    "effect": "Turn 3 dice of the least common type on the opponent's field into Random Dice"
+  },
+  "231": {
+    "name": "Hack Sniping",
+    "effect": "Hack 1 of the opponent's highest-dot dice"
+  },
+  "232": {
+    "name": "Mass Hack",
+    "effect": "Hack 1 dice of the most common type on the opponent's field"
+  },
+  "233": {
+    "name": "Mass Hack",
+    "effect": "Hack 2 dice of the most common type on the opponent's field"
+  },
+  "234": {
+    "name": "Mass Hack",
+    "effect": "Hack 3 dice of the most common type on the opponent's field"
+  },
+  "235": {
+    "name": "Focused Hack",
+    "effect": "Hack 1 dice of the least common type on the opponent's field"
+  },
+  "236": {
+    "name": "Focused Hack",
+    "effect": "Hack 2 dice of the least common type on the opponent's field"
+  },
+  "237": {
+    "name": "Focused Hack",
+    "effect": "Hack 3 dice of the least common type on the opponent's field"
+  },
+  "238": {
+    "name": "Ore Sniping",
+    "effect": "Turn 1 of the opponent's highest-dot dice into Ore"
+  },
+  "239": {
+    "name": "Mass Petrification",
+    "effect": "Turn 1 dice of the most common type on the opponent's field into Ore"
+  },
+  "240": {
+    "name": "Mass Petrification",
+    "effect": "Turn 2 dice of the most common type on the opponent's field into Ore"
+  },
+  "241": {
+    "name": "Mass Petrification",
+    "effect": "Turn 3 dice of the most common type on the opponent's field into Ore"
+  },
+  "242": {
+    "name": "Focused Petrification",
+    "effect": "Turn 1 dice of the least common type on the opponent's field into Ore"
+  },
+  "243": {
+    "name": "Focused Petrification",
+    "effect": "Turn 2 dice of the least common type on the opponent's field into Ore"
+  },
+  "244": {
+    "name": "Focused Petrification",
+    "effect": "Turn 3 dice of the least common type on the opponent's field into Ore"
   }
 }

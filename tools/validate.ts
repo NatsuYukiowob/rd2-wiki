@@ -1924,7 +1924,7 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
   // weight 一致也刻意**不寫死 30／70／100／200 與 30／20／10 這些數字**，改驗「同一階級內的
   // weight 必須一致」：寫死的話上游調一次價就整片紅，而真正會壞畫面的是「同階級不同權重」
   // ——那代表階級與權重的對應關係崩了，分組的前提就不成立。價格只驗它是非負整數；
-  // `modes` 必填、非空、只含 coopHard／coopHell、不重複；`cost` 為 0 時必須有非 0 的 `mutation`。
+  // `modes` 必填、非空、只含 coopHard／coopHell／arena、不重複；`cost` 為 0 時必須有非 0 的 `mutation`。
   if (opts.riftShop === null) {
     warn('規則 27: 沒有提供 data/rift-shop.json，裂縫商店未檢查');
   } else {
@@ -1953,7 +1953,7 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
       }
       // cost／weight 是數字欄位，checkIconedRecordList 的 requiredText 驗不到它們
       // （那一支只認非空字串）——寫成 `"30"` 或 `null` 都得在這裡擋下來。
-      const MODES = new Set(['coopHard', 'coopHell']);
+      const MODES = new Set(['coopHard', 'coopHell', 'arena']);
       const modes = rec.modes;
       if (!Array.isArray(modes) || modes.length === 0) {
         push(`規則 27(e): data/rift-shop.json 的 ${id} 的 modes ${JSON.stringify(modes)} 必須是非空陣列`);
@@ -1961,7 +1961,7 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
         const seenModes = new Set<string>();
         for (const m of modes) {
           if (typeof m !== 'string' || !MODES.has(m)) {
-            push(`規則 27(e): data/rift-shop.json 的 ${id} 的 modes 含不合法值 ${JSON.stringify(m)}，只能是 coopHard／coopHell`);
+            push(`規則 27(e): data/rift-shop.json 的 ${id} 的 modes 含不合法值 ${JSON.stringify(m)}，只能是 coopHard／coopHell／arena`);
           } else if (seenModes.has(m)) {
             push(`規則 27(e): data/rift-shop.json 的 ${id} 的 modes 重複出現 ${JSON.stringify(m)}`);
           }
