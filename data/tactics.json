@@ -1,18 +1,5 @@
 [
   {
-    "id": "1",
-    "name": "豐盛開局",
-    "stage": "前期",
-    "coop": "遊戲開始時，初始SP為500",
-    "gameId": "InitialSP",
-    "icon": "de7e6134d661",
-    "availability": {
-      "versus": false,
-      "coopNormal": false,
-      "coopHard": true
-    }
-  },
-  {
     "id": "6",
     "name": "召喚精英",
     "stage": "前期",
@@ -197,8 +184,8 @@
     "id": "22",
     "name": "頂樓",
     "stage": "中期",
-    "versus": "立即將上方1列變更為相同骰子",
-    "coop": "立即將上方1列變更為相同骰子",
+    "versus": "立即將最上排的骰子變更為相同骰子",
+    "coop": "立即將最上排的骰子變更為相同骰子",
     "gameId": "TopRowDiceChange",
     "icon": "3a2cf9fc205b",
     "availability": {
@@ -665,19 +652,6 @@
     }
   },
   {
-    "id": "56",
-    "name": "怪物暴走",
-    "stage": "前期",
-    "versus": "怪物速度2倍、生命值減少50%",
-    "gameId": "GameMinionSpeedDoubleHpHalf",
-    "icon": "c66306afa97b",
-    "availability": {
-      "versus": true,
-      "coopNormal": false,
-      "coopHard": false
-    }
-  },
-  {
     "id": "57",
     "name": "SP賭注！",
     "stage": "中期",
@@ -735,20 +709,6 @@
     }
   },
   {
-    "id": "68",
-    "name": "撲克時間",
-    "stage": "前期",
-    "versus": "根據骰盤第一排的骰點組合使傷害增加",
-    "coop": "根據骰盤第一排的骰點組合使傷害增加",
-    "gameId": "BoardFirstColumnBestHandAtkUp",
-    "icon": "6b225ab91d1c",
-    "availability": {
-      "versus": true,
-      "coopNormal": false,
-      "coopHard": false
-    }
-  },
-  {
     "id": "69",
     "name": "選擇由我決定",
     "stage": "前期",
@@ -759,7 +719,7 @@
     "availability": {
       "versus": true,
       "coopNormal": true,
-      "coopHard": true
+      "coopHard": false
     },
     "options": [
       {
@@ -823,6 +783,19 @@
       "versus": true,
       "coopNormal": false,
       "coopHard": false
+    }
+  },
+  {
+    "id": "129",
+    "name": "由我來選擇",
+    "stage": "前期",
+    "coop": "從戰術效果中選擇1個",
+    "gameId": "AugmentHardSystem",
+    "icon": "56598269324f",
+    "availability": {
+      "versus": false,
+      "coopNormal": false,
+      "coopHard": true
     }
   }
 ]

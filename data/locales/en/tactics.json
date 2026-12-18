@@ -1,8 +1,4 @@
 {
-  "1": {
-    "name": "A Bountiful Start",
-    "coop": "Start the game with 500 SP"
-  },
   "6": {
     "name": "Elite Summon",
     "versus": "At the game start, summon a 2-Dot Dice",
@@ -232,10 +228,6 @@
     "versus": "Gain SP every second based on the Dot Count of dice on Mining Tiles",
     "coop": "Gain SP every second based on the Dot Count of dice on Mining Tiles"
   },
-  "56": {
-    "name": "Monster Frenzy",
-    "versus": "Monster SPD x2 & HP -50%"
-  },
   "57": {
     "name": "SP Gamble!",
     "versus": "For 50 sec, bet SP on a dice. 2x at 5 or 6 dots, 3x at 7 dots! (Lose at 1, 2, or 3 dots!)",
@@ -255,11 +247,6 @@
     "name": "Conveyor Belt",
     "versus": "Creates a buff tile that greatly increases ATK SPD and DMG. Each press of the Summon button moves the buff tile by 1 tile",
     "coop": "Creates a buff tile that greatly increases ATK SPD and DMG. Each press of the Summon button moves the buff tile by 1 tile"
-  },
-  "68": {
-    "name": "Poker Time",
-    "versus": "DMG increases based on the Dot combination in the first row",
-    "coop": "DMG increases based on the Dot combination in the first row"
   },
   "69": {
     "name": "Make Your Choice",
@@ -290,5 +277,9 @@
   "128": {
     "name": "Wail of Torment",
     "versus": "Certain bosses use a skill on death"
+  },
+  "129": {
+    "name": "The Choice Is Mine",
+    "coop": "Choose 1 Tactical Effect"
   }
 }

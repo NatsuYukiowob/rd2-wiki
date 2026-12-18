@@ -74,7 +74,7 @@
 | `passive-upgrade-cost.json` | 規則 22（雙向） | `bands` 照官方寫法（`core` 只在 `from` 那級收一次），展開只走 `src/lib/upgrade-tiers.ts` 的 `expandTier()`，validate 與 `/sim` 共用 |
 | `dice-stats.json` | 規則 23 | 見下 |
 | `tactics.json`／`boss.json` | 規則 24／25 | 見下 |
-| `rift-shop.json` | 規則 27 | 換圖用 `add-icon --rift-shop`（同一組檔位一起換，分組看 `gameId` 去掉 Low／Mid／High，不看名字）；來源 `TacticsEffectTable` 的 `Store === True` 列；跟 `tactics.json`（`Use === True`）**不要合併**；每個檔位一筆、按階級分組；困難模式的「意志」寫死在頁面、不進資料檔 |
+| `rift-shop.json` | 規則 27 | 換圖用 `add-icon --rift-shop`（同一組檔位一起換，分組看 `gameId` 去掉 Low／Mid／High，不看名字）；來源 `TacticsEffectTable` 的 `Store === True` 列；跟 `tactics.json`（波次候選池，見下〈`tactics.json`〉）**不要合併**；每個檔位一筆、按階級分組；困難模式的「意志」寫死在頁面、不進資料檔 |
 | `relics.json`／`relic-levels.json` | 規則 32 | 來源 `RelicTable`／`RelicCriticalTable`／`ContentOpenTable`（`RELIC`）。`Value`／`Value2` 是「1 級值＋每級增量」，正本存**累加後的絕對值**（客戶端 `GetRelicCumulativeValue`）；描述樣板剝掉綠字增量提示、`{0}`／`{2}` 重新編成 `{0}`／`{1}`。30 種的升級花費相同所以只存一份（產生腳本會斷言；哪天不同了要改資料形狀）。收藏等級＝ `TotalLevel` ≤ 總等級的列加總。多組數值的欄名（`valueLabels`）客戶端沒有、是產生腳本裡人工補的，新的多數值神器要先補。⚠️ **圖示不是 `icon_relic_<10000+Id>`**：客戶端 `IconResources` 的對照表把 15 與 25 交叉配，以對照表為準；換圖用 `add-icon --relic` |
 | `relic-crystal.json` | 規則 33 | 來源 `Eye7PotTable`（覺醒之甕）、`RelicPassTable`（神器通行證）、`ConstantsTable` 的 `Eye7RepeatPoint`／`Eye7RepeatRewardId`（查 `RewardTable`）。`Eye7Point` 是**累計**門檻（客戶端 `IsEye7PotRewardable` 比的是累計點數）；20 檔之後每 `Eye7RepeatPoint` 點領一次重複獎勵。獎勵種類只收金幣（GOODS 1）與裂縫結晶（GOODS 111），出現別的產生腳本會中止，要先在 `RELIC_GOODS` 登記。通行證任務句的 `{0}`＝`DoneCount`、`{1}`＝`Mission` 尾巴的等級（照字面推的）。通行證售價不在表裡，不收 |
 | `seasons.json` | 規則 34 | 來源 `EraTable`＋`ContentOpenTable`（`ERA`）。⚠️ 不是 `SeasonTable`（那是每月一期的骰子通行證，繁中同樣叫「賽季N」）。表裡開始是 UTC、結束是 UTC+9，正本**一律換成 UTC+9 的牆上時間**並寫到時刻。排行榜 ID 不收 |
@@ -107,7 +107,10 @@
 
 1. 每條戰術帶 `availability: { versus, coopNormal, coopHard }`，**是否可用只看它**，不從有沒有 `coop` 文本推導；
    某模式可用就必須有對應文本（規則 24(j)）。三模式都沒開的編號**整筆不落地**。
-2. `69` 的三個子選項**巢狀在父戰術的 `options`**，階段與模式繼承父戰術。
+   對表的算法：`versus` ＝ `TacticsEffectTable.Use`；`coopNormal`／`coopHard` ＝ 出現在 `CoopWaveTable`／`CoopHardWaveTable`
+   任一列的 `CoopTacticsIndex`，**且** `Coop === True`（所以 `Use=False` 的 `1`、`129` 照樣收）。新收的戰術（`127`／`128`／`129`）圖用同名（`TacticsKind`）sprite。
+2. `69` 的三個子選項**巢狀在父戰術的 `options`**，階段與模式繼承父戰術。合作困難的開局選擇是 `129`（`AugmentHardSystem`）不是 `69`；
+   `129` 的子選項不在表裡（在程式碼），逆向確認前不掛 `options`。
 3. `62 炸彈狂` 照上游用 `UpgradeSPMinusPer.png`（上游欄位寫錯、沒有專屬圖），標 `dataIssue: 'upstream-icon'`。
 4. Boss `1 蛇王` 的 `召喚#一般怪物` 是關鍵字標記，不是佔位符。
 5. `boss.json` 是**怪物圖鑑**（1.1.3 起）：收錄範圍＝`MinionTable.CollectionUse === True` 的列，`kind` 照 `MinionType`

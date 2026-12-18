@@ -185,7 +185,7 @@
     "grade": "稀有",
     "cost": 70,
     "weight": 20,
-    "effect": "立即將上方1列變更為相同骰子",
+    "effect": "立即將最上排的骰子變更為相同骰子",
     "gameId": "ChangeTopNRowsToSameDice1",
     "icon": "9693ed31594c"
   },
@@ -195,7 +195,7 @@
     "grade": "稀有",
     "cost": 70,
     "weight": 20,
-    "effect": "立即將中間1列變更為相同骰子",
+    "effect": "立即將中間一排的骰子變更為相同骰子",
     "gameId": "ChangeTopNRowsToSameDice2",
     "icon": "40cee05123f9"
   },
@@ -205,7 +205,7 @@
     "grade": "稀有",
     "cost": 70,
     "weight": 20,
-    "effect": "立即將下方1列變更為相同骰子",
+    "effect": "立即將最下排的骰子變更為相同骰子",
     "gameId": "ChangeTopNRowsToSameDice3",
     "icon": "50da403b8901"
   },
@@ -455,7 +455,7 @@
     "grade": "稀有",
     "cost": 70,
     "weight": 20,
-    "effect": "骰盤上的骰子統一為數量最多類型",
+    "effect": "骰盤上骰子統一為數量最多類型",
     "gameId": "UnifyToMostFrequentType",
     "icon": "bc36cb1be721"
   },
@@ -465,7 +465,7 @@
     "grade": "稀有",
     "cost": 70,
     "weight": 20,
-    "effect": "骰盤上的骰子統一為數量最少類型",
+    "effect": "骰盤上骰子統一為數量最少類型",
     "gameId": "UnifyToLeastFrequentType",
     "icon": "8a0d273633a9"
   },
