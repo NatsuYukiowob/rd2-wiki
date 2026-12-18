@@ -242,5 +242,173 @@
   "135": {
     "name": "Exploitation des faiblesses III",
     "effect": "Lors de la rencontre d'un boss, réduit les PV du boss de 5 %"
+  },
+  "171": {
+    "name": "Inhibiteur",
+    "effect": "Réduit instantanément la mutation de 5."
+  },
+  "172": {
+    "name": "Inhibiteur puissant",
+    "effect": "Réduit instantanément la mutation de 10."
+  },
+  "173": {
+    "name": "Inhibiteur ultime",
+    "effect": "Réduit instantanément la mutation de 20."
+  },
+  "174": {
+    "name": "Réaction incontrôlée",
+    "effect": "Lorsque la mutation est d'au moins 90, inflige des dégâts x2"
+  },
+  "175": {
+    "name": "Évolution adaptative",
+    "effect": "Pour chaque tranche de 10 de mutation, dégâts +3 %"
+  },
+  "176": {
+    "name": "Légion de Jokers",
+    "effect": "Transforme 6 dés du terrain en dés Joker"
+  },
+  "177": {
+    "name": "Joker as",
+    "effect": "Transforme les 1 dés ayant le plus de points en dés Joker"
+  },
+  "178": {
+    "name": "Munitions mutantes",
+    "effect": "Dégâts des projectiles +100 %"
+  },
+  "179": {
+    "name": "Catalyseur amplifié",
+    "effect": "Dégâts de compétence +150 %"
+  },
+  "180": {
+    "name": "Affûtage extrême",
+    "effect": "Dégâts CRIT +400 %"
+  },
+  "181": {
+    "name": "Point faible repéré",
+    "effect": "Taux de CRIT +20 %"
+  },
+  "182": {
+    "name": "Tueur de géants",
+    "effect": "Dégâts des projectiles contre les boss +60 %"
+  },
+  "183": {
+    "name": "Renforts",
+    "effect": "Dégâts finaux des alliés +25 %"
+  },
+  "184": {
+    "name": "Tir coordonné",
+    "effect": "Dégâts des projectiles de tous les joueurs +30 %"
+  },
+  "185": {
+    "name": "Fonds d'urgence",
+    "effect": "Gagnez instantanément 30000 SP"
+  },
+  "186": {
+    "name": "Croissance rapide",
+    "effect": "Accorde instantanément +1 points à 10 dés aléatoires"
+  },
+  "187": {
+    "name": "Un dernier pas",
+    "effect": "Accorde instantanément +1 points à 1 dés à 6 points"
+  },
+  "188": {
+    "name": "Renforcement général",
+    "effect": "Améliore instantanément tous les dés 1 fois"
+  },
+  "189": {
+    "name": "Premiers secours",
+    "effect": "Restaure instantanément 50 PV"
+  },
+  "190": {
+    "name": "Gaz paralysant",
+    "effect": "Vitesse de déplacement des monstres -30 %"
+  },
+  "191": {
+    "name": "Fonds de la faille",
+    "effect": "Gagnez instantanément 100 pièces de raid"
+  },
+  "192": {
+    "name": "Paire parfaite",
+    "effect": "Transforme instantanément l'un des 2 dés à 6 points en une copie d'un autre"
+  },
+  "193": {
+    "name": "Alerte tsunami",
+    "effect": "Déclenche instantanément un tsunami"
+  },
+  "194": {
+    "name": "Éveil ultime",
+    "effect": "Lorsque les PV passent sous 20, tous les dés du terrain gagnent +1 points (une seule fois)"
+  },
+  "195": {
+    "name": "Dévolution",
+    "effect": "Retire instantanément 1 point(s) à 10 dés aléatoires"
+  },
+  "196": {
+    "name": "Sacrifice",
+    "effect": "Détruit instantanément les 1 dés ayant le plus de points"
+  },
+  "197": {
+    "name": "Mélange génétique",
+    "effect": "Transforme instantanément tous les dés du terrain en types aléatoires"
+  },
+  "198": {
+    "name": "Dose d'affaiblissement",
+    "effect": "Réduit instantanément de 3 le niveau d'amélioration de 1 types de dés aléatoires"
+  },
+  "199": {
+    "name": "Pacte de sang",
+    "effect": "Perdez instantanément 50 PV"
+  },
+  "200": {
+    "name": "Munitions émoussées",
+    "effect": "Dégâts des projectiles -50 %"
+  },
+  "201": {
+    "name": "Fuite de mana",
+    "effect": "Dégâts de compétence -60 %"
+  },
+  "202": {
+    "name": "Lame rouillée",
+    "effect": "Dégâts CRIT -200 %"
+  },
+  "203": {
+    "name": "Vision trouble",
+    "effect": "Taux de CRIT -20 %"
+  },
+  "204": {
+    "name": "Tribut",
+    "effect": "Perdez instantanément 30000 SP. Si vous n'avez pas assez de SP, ils tombent à 0"
+  },
+  "205": {
+    "name": "Pas légers",
+    "effect": "Vitesse de déplacement des monstres +30 %"
+  },
+  "206": {
+    "name": "Mauvaise récolte",
+    "effect": "SP par monstre vaincu -30"
+  },
+  "207": {
+    "name": "Carapace mutante",
+    "effect": "Dégâts des projectiles contre les boss -50 %"
+  },
+  "208": {
+    "name": "Golem durci",
+    "effect": "Dégâts des projectiles contre le golem SP -50 %"
+  },
+  "209": {
+    "name": "Golem creux",
+    "effect": "SP par golem SP vaincu -25 %"
+  },
+  "210": {
+    "name": "Mine mutante",
+    "effect": "Déploie instantanément 20 mines"
+  },
+  "211": {
+    "name": "Case infectée",
+    "effect": "Crée 1 case du Trône"
+  },
+  "212": {
+    "name": "Filon mutant",
+    "effect": "Crée instantanément 5 cases d'extraction sur le terrain"
   }
 }

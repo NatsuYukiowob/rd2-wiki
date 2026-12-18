@@ -242,5 +242,173 @@
   "135": {
     "name": "Weakness Exploit III",
     "effect": "On Boss Encounter, reduce the Boss HP by 5%"
+  },
+  "171": {
+    "name": "Suppressant",
+    "effect": "Instantly reduce Mutation by 5."
+  },
+  "172": {
+    "name": "Potent Suppressant",
+    "effect": "Instantly reduce Mutation by 10."
+  },
+  "173": {
+    "name": "Ultra Suppressant",
+    "effect": "Instantly reduce Mutation by 20."
+  },
+  "174": {
+    "name": "Runaway Reaction",
+    "effect": "When Mutation is 90 or higher, deal 2x DMG"
+  },
+  "175": {
+    "name": "Adaptive Evolution",
+    "effect": "For every 10 Mutation, increase DMG by 3%"
+  },
+  "176": {
+    "name": "Joker Legion",
+    "effect": "Turn 6 dice on the field into Joker Dice"
+  },
+  "177": {
+    "name": "Ace Joker",
+    "effect": "Turn 1 dice with the highest dot counts into Joker Dice"
+  },
+  "178": {
+    "name": "Mutation Rounds",
+    "effect": "Bullet DMG +100%"
+  },
+  "179": {
+    "name": "Catalyst Boost",
+    "effect": "Skill DMG +150%"
+  },
+  "180": {
+    "name": "Extreme Refinement",
+    "effect": "CRIT DMG +400%"
+  },
+  "181": {
+    "name": "Weakness Exploit",
+    "effect": "CRIT Rate +20%"
+  },
+  "182": {
+    "name": "Giant Slayer",
+    "effect": "Bullet DMG against Bosses +60%"
+  },
+  "183": {
+    "name": "Backup Call",
+    "effect": "Ally Final DMG +25%"
+  },
+  "184": {
+    "name": "Coordinated Fire",
+    "effect": "All Player Bullet DMG +30%"
+  },
+  "185": {
+    "name": "Emergency Funds",
+    "effect": "Instantly gain 30000 SP"
+  },
+  "186": {
+    "name": "Rapid Growth",
+    "effect": "Instantly grant +1 dots to 10 random dice"
+  },
+  "187": {
+    "name": "One Last Push",
+    "effect": "Instantly grant +1 dots to 1 6-dot dice"
+  },
+  "188": {
+    "name": "Across the Board",
+    "effect": "Instantly Power Up all dice 1 times"
+  },
+  "189": {
+    "name": "First Aid",
+    "effect": "Instantly restore 50 HP"
+  },
+  "190": {
+    "name": "Paralyzing Gas",
+    "effect": "Monster Move SPD -30%"
+  },
+  "191": {
+    "name": "Rift Fund",
+    "effect": "Instantly gain 100 Raid Coins"
+  },
+  "192": {
+    "name": "Perfect Pair",
+    "effect": "Turn one of 2 dice with 6 dots into a copy of another"
+  },
+  "193": {
+    "name": "Tsunami Warning",
+    "effect": "Instantly trigger a tsunami"
+  },
+  "194": {
+    "name": "Final Awakening",
+    "effect": "When HP drops below 20, all dice on the field gain +1 dots (Once only)"
+  },
+  "195": {
+    "name": "Devolution",
+    "effect": "Remove 1 dot from each of 10 random dice"
+  },
+  "196": {
+    "name": "Sacrifice",
+    "effect": "Destroy 1 dice with the highest dot counts"
+  },
+  "197": {
+    "name": "Gene Shuffle",
+    "effect": "Change each dice on the field to a random type"
+  },
+  "198": {
+    "name": "Withering Dose",
+    "effect": "Reduce the Power-Up level of 1 random dice types by 3"
+  },
+  "199": {
+    "name": "Blood Pact",
+    "effect": "Instantly lose 50 HP"
+  },
+  "200": {
+    "name": "Blunted Rounds",
+    "effect": "Bullet DMG -50%"
+  },
+  "201": {
+    "name": "Mana Leak",
+    "effect": "Skill DMG -60%"
+  },
+  "202": {
+    "name": "Rusted Blade",
+    "effect": "CRIT DMG -200%"
+  },
+  "203": {
+    "name": "Blurred Vision",
+    "effect": "CRIT Rate -20%"
+  },
+  "204": {
+    "name": "Tribute",
+    "effect": "Instantly lose 30000 SP. If there isn't enough SP, drops to 0"
+  },
+  "205": {
+    "name": "Light Footsteps",
+    "effect": "Monster Move SPD +30%"
+  },
+  "206": {
+    "name": "Poor Harvest",
+    "effect": "Monster Kill SP -30"
+  },
+  "207": {
+    "name": "Mutant Carapace",
+    "effect": "Bullet DMG against Bosses -50%"
+  },
+  "208": {
+    "name": "Hardened Golem",
+    "effect": "Bullet DMG against SP Golem -50%"
+  },
+  "209": {
+    "name": "Hollow Golem",
+    "effect": "SP Golem Kill SP -25%"
+  },
+  "210": {
+    "name": "Mutation Mine",
+    "effect": "Instantly deploy 20 Mines"
+  },
+  "211": {
+    "name": "Infected Tile",
+    "effect": "Create 1 Throne Tile"
+  },
+  "212": {
+    "name": "Mutated Ore",
+    "effect": "Create 5 Mining Tiles on the field"
   }
 }

@@ -22,7 +22,7 @@ const bosses = JSON.parse(
 
 const riftShop = JSON.parse(
   readFileSync(new URL('../../data/rift-shop.json', import.meta.url), 'utf8'),
-) as { id: string; name: string; grade: string; cost: number; weight: number; effect: string; gameId: string; icon: string }[];
+) as { id: string; name: string; grade: string; cost: number; weight: number; effect: string; gameId: string; icon: string; modes: string[]; mutation?: number }[];
 
 /** /rift-shop 的三組。⚠️ 條數一律從資料算，理由同上面 BOSS_DIFFICULTIES。 */
 const GRADES = ['一般', '稀有', '傳說'] as const;
@@ -325,7 +325,11 @@ test('RS1. /rift-shop 的名稱、階級、價格與效果全文是伺服器輸�
   // 這 61 條目前一個 `#關鍵字` 標記都沒有（2026-10-17 實測），所以可以整句直接比對。
   expect(riftShop.filter(e => !html.includes(e.effect)).map(e => e.id)).toEqual([]);
   // 價格也要在 HTML 裡：傳說階級有 100 與 200 兩種，只看組標題會把奇蹟之石當成 100。
-  expect(riftShop.filter(e => !html.includes(`>${e.cost}<`)).map(e => e.id)).toEqual([]);
+  // 地獄限定卡多數 cost 是 0、不印硬幣，改印突變數值（`突變 +6`）：兩種價格各自要在 HTML 裡。
+  expect(riftShop.filter(e => e.cost > 0 && !html.includes(`>${e.cost}<`)).map(e => e.id)).toEqual([]);
+  const mutation = (v: number) => `突變 ${v > 0 ? '+' : ''}${v}`;
+  expect(riftShop.filter(e => e.mutation !== undefined && !html.includes(mutation(e.mutation))).map(e => e.id)).toEqual([]);
+  expect(riftShop.filter(e => e.mutation !== undefined).length, '應有帶突變數值的條目').toBeGreaterThan(0);
 });
 
 test('RS1b. /rift-shop 與 /tactic 是兩批不重疊的資料', async () => {
@@ -362,6 +366,34 @@ for (const base of ['/rift-shop', '/en/rift-shop/']) {
     }
   });
 }
+
+test('RS7. 取消勾選地獄（Beta）後，地獄限定條目隱藏、其餘不受影響，勾回全部恢復', async ({ page }) => {
+  await page.goto('/rift-shop');
+  const hellOnly = riftShop.filter(e => e.modes.length === 1 && e.modes[0] === 'coopHell');
+  expect(hellOnly.length).toBeGreaterThan(0);
+  const hellBox = page.locator('#rift-filters input[name=mode][value="coopHell"]');
+  await expect(hellBox).toBeChecked();
+  await hellBox.uncheck();
+  await expect(page.locator('.battle-item[data-modes="coopHell"]:visible')).toHaveCount(0);
+  for (const e of hellOnly) await expect(page.locator(`#r${e.id}`)).toBeHidden();
+  await expect(page.locator('.battle-item:not([data-modes="coopHell"]):visible')).toHaveCount(riftShop.length - hellOnly.length);
+  await expect(page.locator('#rift-count')).toHaveText(String(riftShop.length - hellOnly.length));
+  await expect(page.locator('#rift-empty')).toBeHidden();
+  await hellBox.check();
+  await expect(page.locator('.battle-item:visible')).toHaveCount(riftShop.length);
+  await expect(page.locator('#rift-count')).toHaveText(String(riftShop.length));
+
+  // 兩個模式都不勾＝全部篩光，要顯示既有的空結果提示。
+  await page.locator('#rift-filters input[name=mode][value="coopHard"]').uncheck();
+  await hellBox.uncheck();
+  await expect(page.locator('.battle-item:visible')).toHaveCount(0);
+  await expect(page.locator('#rift-count')).toHaveText('0');
+  await expect(page.locator('#rift-empty')).toBeVisible();
+  await page.locator('#rift-filters input[name=mode][value="coopHard"]').check();
+  await hellBox.check();
+  await expect(page.locator('.battle-item:visible')).toHaveCount(riftShop.length);
+  await expect(page.locator('#rift-empty')).toBeHidden();
+});
 
 test('RS3. 沒有 JS 時全部裂縫效果仍然完整顯示', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });

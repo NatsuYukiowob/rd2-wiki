@@ -1,10 +1,13 @@
 ---
-// 裂縫商店。困難合作模式的局內商店，用討伐硬幣兌換的 61 條「裂縫效果」。
+// 裂縫商店。合作困難與地獄（Beta）模式的局內商店，用討伐硬幣或突變數值兌換「裂縫效果」。
 //
-// 資料來自客戶端 `TacticsEffectTable` 的 `Store === True` 那 61 列——**跟戰術同一張表、
-// 但不是同一批東西**：`Use === True` 的 55 條是每波輪替池（/tactic），`Store === True` 的
-// 61 條是商店池（這一頁），兩者互斥（`CoopHardWaveTable.CoopTacticsIndex` 引用到的 44 個
-// index 沒有一個是 Store）。⚠️ 別因為同表就想併進 /tactic：那邊的軸是階段／適用模式，
+// 資料來自客戶端 `TacticsEffectTable` 的 `Store === True` 且 `StoreModes` 含 CoopHard 或
+// CoopHell 的列——**跟戰術同一張表、但不是同一批東西**：`Use === True` 的列是每波輪替池
+// （/tactic），`Store === True` 的列是商店池（這一頁），兩者互斥
+// （`CoopHardWaveTable.CoopTacticsIndex` 引用到的 index 沒有一個是 Store）。
+// 地獄限定卡（`StoreModes` 只有 CoopHell）是 1.2.4 新增的合作地獄（Beta）效果，以突變數值計價；
+// 只出現在 Arena 的列不收：競技場商店是遊戲外商品。
+// ⚠️ 別因為同表就想併進 /tactic：那邊的軸是階段／適用模式，
 // 這邊是階級／討伐硬幣，兩套欄位沒有交集，併起來只會讓兩頁的篩選各壞一半。
 //
 // 版面共用 battle.css（圖左文右的橫列清單），分組方式抄 /boss 的難度分組。
@@ -43,16 +46,20 @@ const whitelist = Object.keys(keywords);
  * 女王寶座是 200），寫成單一數字的話那兩條在組標題上會被說成 100。
  */
 const GRADE_ORDER: RiftShopGrade[] = ['一般', '稀有', '傳說'];
+const isHellOnly = (e: RiftShopEffect) => e.modes.length === 1 && e.modes[0] === 'coopHell';
+const hellOnlyCount = effects.filter(isHellOnly).length;
 const grouped = GRADE_ORDER.map(grade => {
   const items = effects.filter(e => e.grade === grade);
   return {
     grade,
     items,
-    costs: [...new Set(items.map(e => e.cost))].sort((a, b) => a - b),
+    costs: [...new Set(items.filter(e => e.cost > 0).map(e => e.cost))].sort((a, b) => a - b),
     // 規則 27(i) 保證同階級只有一個權重，這裡仍然照資料算——版面不該重述一條規則的結論。
     weights: [...new Set(items.map(e => e.weight))],
   };
 });
+
+const fmtMutation = (m: number) => (m > 0 ? `+${m}` : `-${Math.abs(m)}`);
 
 const coin = currencyIcon('tacticcoin');
 
@@ -72,7 +79,7 @@ const WILLS = [
   <section class="page battle-page" id="rift-shop-page">
     <h1 class="page-head">{tb(lang, 'rift.title')}</h1>
     <p class="lede">
-      {tb(lang, 'rift.ledeBefore')}<strong>{tb(lang, 'rift.coin')}</strong>{tb(lang, 'rift.ledeAfter', { n: effects.length })}
+      {tb(lang, 'rift.ledeBefore')}<strong>{tb(lang, 'rift.coin')}</strong>{tb(lang, 'rift.ledeAfter', { n: effects.length })}{lang === 'en' ? ' ' : ''}{tb(lang, 'rift.hellNote', { h: hellOnlyCount })}
     </p>
 
     {/* 困難模式的共通條件。⚠️ 這一段不是商品清單的一部分，所以在篩選器上面、不受篩選影響。 */}
@@ -86,6 +93,15 @@ const WILLS = [
     </div>
 
     <div class="filter-bar" id="rift-filters">
+      <div class="filter-group" role="group" aria-label={tb(lang, 'rift.modeGroup')}>
+        {(['coopHard', 'coopHell'] as const).map(mode => (
+          <label class="chip">
+            <input type="checkbox" name="mode" value={mode} checked />
+            {tb(lang, `rift.mode.${mode}`)}
+          </label>
+        ))}
+      </div>
+
       <div class="filter-group" role="group" aria-label={tb(lang, 'rift.gradeGroup')}>
         {/* 切換鈕跟 /tactic、/dice 用同一個 .chip：外觀是按鈕、骨子裡是 <label> 包真的
             checkbox，鍵盤、螢幕閱讀器的「已勾選」、沒有 JS 時仍可操作全部免費。 */}
@@ -115,7 +131,7 @@ const WILLS = [
         </h2>
         <ul class="battle-list" data-grade={g.grade}>
           {g.items.map(e => (
-            <li class="battle-item row-card" id={`r${e.id}`} data-id={e.id} data-grade={e.grade}>
+            <li class="battle-item row-card" id={`r${e.id}`} data-id={e.id} data-grade={e.grade} data-modes={e.modes.join(' ')}>
               <img
                 class="battle-icon"
                 src={`/assets/rift-shop-icons/${e.icon}.webp`}
@@ -127,13 +143,18 @@ const WILLS = [
                 <div class="battle-head">
                   {/* 組標題已經是 h2，條目就得降成 h3——標題階層是讀屏的目錄，跟 /boss 同一條。 */}
                   <h3 class="battle-name">{e.name}</h3>
+                  {isHellOnly(e) && <span class="rift-hell-tag">{tb(lang, 'rift.hellTag')}</span>}
                   <span class="battle-meta">
                     {/* 價格逐條印而不是只印在組標題上：傳說階級有 100 與 200 兩種，
-                        只看組標題的人會把奇蹟之石當成 100。
+                        只看組標題的人會把奇蹟之石當成 100。cost 為 0 的不印硬幣，
+                        有 mutation 的另外印突變數值。
                         ⚠️ **權重刻意不逐條印**（Yuki 2026-09-06）：它在同一階級內是固定值，
-                        組標題已經說過一次，印在 61 張卡片上是同一個數字重複 61 次。
+                        組標題已經說過一次，印在每一張卡片上是同一個數字重複。
                         資料檔仍然留著 `weight`——它是規則 27(i) 的鍵，也是組標題那句的來源。 */}
-                    <span class="battle-tag"><Fragment set:html={coin} />{e.cost}</span>
+                    {e.cost > 0 && <span class="battle-tag"><Fragment set:html={coin} />{e.cost}</span>}
+                    {e.mutation !== undefined && (
+                      <span class="rift-mutation">{tb(lang, 'rift.mutation', { v: fmtMutation(e.mutation) })}</span>
+                    )}
                   </span>
                 </div>
                 <p class="battle-text" set:html={renderStaticText(e.effect, whitelist, glossary, index, lang)} />
@@ -159,35 +180,45 @@ const WILLS = [
   const all = document.getElementById('rift-all');
 
   if (filters && count && empty) {
-    const boxes = [...filters.querySelectorAll<HTMLInputElement>('input[name=grade]')];
+    const gradeBoxes = [...filters.querySelectorAll<HTMLInputElement>('input[name=grade]')];
+    const modeBoxes = [...filters.querySelectorAll<HTMLInputElement>('input[name=mode]')];
     // ⚠️ 選擇器要指名這兩個 class，不能只寫 `[data-grade]`——每一條 `.battle-item` 也帶著
-    // 自己的 `data-grade`（給測試與樣式用），全抓進來會變成逐條開關 61 個 <li>，
+    // 自己的 `data-grade`（給測試與樣式用），全抓進來會變成逐條開關 <li>，
     // 而真正該藏的組標題反而混在同一份清單裡，行為看起來一樣、意圖卻讀不出來。
     const groups = [...document.querySelectorAll<HTMLElement>('.battle-group-head[data-grade], .battle-list[data-grade]')];
+    const items = [...document.querySelectorAll<HTMLElement>('.battle-item')];
 
     const apply = () => {
-      // 一個維度全不勾＝該維度不篩（等同全勾）。全部取消勾選後畫面一片空白是最容易踩到、
-      // 又最像壞掉的狀態——跟 /tactic 的 apply()、/dice 的 picked() 同一個判準。
-      const on = boxes.filter(b => b.checked).map(b => b.value);
-      const shown = on.length === 0 ? null : new Set(on);
+      // 階級全不勾＝該維度不篩（等同全勾），跟 /tactic 的 apply()、/dice 的 picked() 同一個判準。
+      // 模式全不勾＝沒有任一模式符合，會篩到零筆並顯示 rift.empty。
+      const on = gradeBoxes.filter(b => b.checked).map(b => b.value);
+      const shownGrades = on.length === 0 ? null : new Set(on);
+      const onModes = new Set(modeBoxes.filter(b => b.checked).map(b => b.value));
 
-      let n = 0;
-      for (const el of groups) {
-        const ok = !shown || shown.has(el.dataset.grade ?? '');
-        el.hidden = !ok;
-        // 條目數只數 <ul>，標題與清單共用同一個 data-grade，兩邊都數會剛好翻倍。
-        if (ok && el.tagName === 'UL') n += el.children.length;
+      const visibleByGrade = new Map<string, number>();
+      for (const item of items) {
+        const grade = item.dataset.grade ?? '';
+        const modes = (item.dataset.modes ?? '').split(/\s+/).filter(Boolean);
+        const ok = (!shownGrades || shownGrades.has(grade)) && modes.some(m => onModes.has(m));
+        item.hidden = !ok;
+        if (ok) visibleByGrade.set(grade, (visibleByGrade.get(grade) ?? 0) + 1);
       }
+
+      for (const el of groups) {
+        const visible = visibleByGrade.get(el.dataset.grade ?? '') ?? 0;
+        el.hidden = visible === 0;
+      }
+      const n = [...visibleByGrade.values()].reduce((sum, v) => sum + v, 0);
       count.textContent = String(n);
       // 篩到零筆時要說話。畫面一片空白跟「頁面壞了」在使用者眼裡沒有差別。
       empty.hidden = n > 0;
-      all?.toggleAttribute('data-active', boxes.every(b => b.checked) || boxes.every(b => !b.checked));
+      all?.toggleAttribute('data-active', gradeBoxes.every(b => b.checked) || gradeBoxes.every(b => !b.checked));
     };
 
     filters.addEventListener('change', apply);
     // 「全部」是動作不是狀態（按下去＝全開），所以是 <button> 而不是第四個 checkbox。
     all?.addEventListener('click', () => {
-      for (const box of boxes) box.checked = true;
+      for (const box of gradeBoxes) box.checked = true;
       apply();
     });
     apply();

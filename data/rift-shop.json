@@ -7,7 +7,11 @@
     "weight": 30,
     "effect": "子彈攻擊力增加10%",
     "gameId": "FieldAttackUpLow",
-    "icon": "8a51b42bc296"
+    "icon": "8a51b42bc296",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "73",
@@ -17,7 +21,11 @@
     "weight": 20,
     "effect": "子彈攻擊力增加20%",
     "gameId": "FieldAttackUpMid",
-    "icon": "8a51b42bc296"
+    "icon": "8a51b42bc296",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "74",
@@ -27,7 +35,11 @@
     "weight": 10,
     "effect": "子彈攻擊力增加30%",
     "gameId": "FieldAttackUpHigh",
-    "icon": "8a51b42bc296"
+    "icon": "8a51b42bc296",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "75",
@@ -37,7 +49,11 @@
     "weight": 30,
     "effect": "暴擊傷害量增加30%",
     "gameId": "CritDamageUpLow",
-    "icon": "e7dca62a76f3"
+    "icon": "e7dca62a76f3",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "76",
@@ -47,7 +63,11 @@
     "weight": 20,
     "effect": "暴擊傷害量增加50%",
     "gameId": "CritDamageUpMid",
-    "icon": "e7dca62a76f3"
+    "icon": "e7dca62a76f3",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "77",
@@ -57,7 +77,11 @@
     "weight": 10,
     "effect": "暴擊傷害量增加100%",
     "gameId": "CritDamageUpHigh",
-    "icon": "e7dca62a76f3"
+    "icon": "e7dca62a76f3",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "78",
@@ -67,7 +91,11 @@
     "weight": 30,
     "effect": "怪物移動速度減少10%",
     "gameId": "MinionSpeedDownLow",
-    "icon": "8a2806fd67a6"
+    "icon": "8a2806fd67a6",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "79",
@@ -77,7 +105,11 @@
     "weight": 20,
     "effect": "怪物移動速度減少15%",
     "gameId": "MinionSpeedDownMid",
-    "icon": "8a2806fd67a6"
+    "icon": "8a2806fd67a6",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "80",
@@ -87,7 +119,11 @@
     "weight": 10,
     "effect": "怪物移動速度減少20%",
     "gameId": "MinionSpeedDownHigh",
-    "icon": "8a2806fd67a6"
+    "icon": "8a2806fd67a6",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "81",
@@ -97,7 +133,11 @@
     "weight": 30,
     "effect": "擊殺怪物時，獲得的SP提升1",
     "gameId": "KillSpUpLow",
-    "icon": "32493257c724"
+    "icon": "32493257c724",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "82",
@@ -107,7 +147,11 @@
     "weight": 20,
     "effect": "擊殺怪物時，獲得的SP提升2",
     "gameId": "KillSpUpMid",
-    "icon": "32493257c724"
+    "icon": "32493257c724",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "83",
@@ -117,7 +161,11 @@
     "weight": 10,
     "effect": "擊殺怪物時，獲得的SP提升5",
     "gameId": "KillSpUpHigh",
-    "icon": "32493257c724"
+    "icon": "32493257c724",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "84",
@@ -127,7 +175,11 @@
     "weight": 30,
     "effect": "子彈對首領造成的傷害增加10%",
     "gameId": "BossDamageUpLow",
-    "icon": "128430a164ab"
+    "icon": "128430a164ab",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "85",
@@ -137,7 +189,11 @@
     "weight": 20,
     "effect": "子彈對首領造成的傷害增加20%",
     "gameId": "BossDamageUpMid",
-    "icon": "128430a164ab"
+    "icon": "128430a164ab",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "86",
@@ -147,7 +203,11 @@
     "weight": 10,
     "effect": "子彈對首領造成的傷害增加30%",
     "gameId": "BossDamageUpHigh",
-    "icon": "128430a164ab"
+    "icon": "128430a164ab",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "87",
@@ -157,7 +217,11 @@
     "weight": 20,
     "effect": "最高與最低骰點骰子的骰點互換",
     "gameId": "SwapMaxMinDicePip",
-    "icon": "00a5aa519c5c"
+    "icon": "00a5aa519c5c",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "88",
@@ -167,7 +231,11 @@
     "weight": 10,
     "effect": "立即於目前持有骰子中統一為隨機1種",
     "gameId": "UnifyDiceTypesToN1",
-    "icon": "14812810a85f"
+    "icon": "14812810a85f",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "89",
@@ -177,7 +245,11 @@
     "weight": 20,
     "effect": "立即於目前持有骰子中統一為隨機2種",
     "gameId": "UnifyDiceTypesToN2",
-    "icon": "aeb4d03ab0f6"
+    "icon": "aeb4d03ab0f6",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "90",
@@ -187,7 +259,11 @@
     "weight": 20,
     "effect": "立即將最上排的骰子變更為相同骰子",
     "gameId": "ChangeTopNRowsToSameDice1",
-    "icon": "9693ed31594c"
+    "icon": "9693ed31594c",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "91",
@@ -197,7 +273,11 @@
     "weight": 20,
     "effect": "立即將中間一排的骰子變更為相同骰子",
     "gameId": "ChangeTopNRowsToSameDice2",
-    "icon": "40cee05123f9"
+    "icon": "40cee05123f9",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "92",
@@ -207,7 +287,11 @@
     "weight": 20,
     "effect": "立即將最下排的骰子變更為相同骰子",
     "gameId": "ChangeTopNRowsToSameDice3",
-    "icon": "50da403b8901"
+    "icon": "50da403b8901",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "93",
@@ -217,7 +301,11 @@
     "weight": 10,
     "effect": "立即使3個最低骰點的骰子骰點+1",
     "gameId": "UpgradeNLowestDicePipByM1",
-    "icon": "19e441f6650f"
+    "icon": "19e441f6650f",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "94",
@@ -227,7 +315,11 @@
     "weight": 10,
     "effect": "立即使2個最低骰點的骰子骰點+2",
     "gameId": "UpgradeNLowestDicePipByM2",
-    "icon": "c2fbce1ed5b5"
+    "icon": "c2fbce1ed5b5",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "95",
@@ -237,7 +329,11 @@
     "weight": 10,
     "effect": "立即使1個最低骰點的骰子骰點+3",
     "gameId": "UpgradeNLowestDicePipByM3",
-    "icon": "ed8ea267fe18"
+    "icon": "ed8ea267fe18",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "96",
@@ -247,7 +343,11 @@
     "weight": 30,
     "effect": "購買後的3次召喚固定為小丑骰子",
     "gameId": "FixNextNSummonsToJoker",
-    "icon": "b01952413f2b"
+    "icon": "b01952413f2b",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "97",
@@ -257,7 +357,11 @@
     "weight": 20,
     "effect": "當玩家的生命值為10時，整體傷害增加2倍",
     "gameId": "AmplifyDamageByNAtTenHP",
-    "icon": "1ac3be1b2642"
+    "icon": "1ac3be1b2642",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "98",
@@ -267,7 +371,11 @@
     "weight": 20,
     "effect": "立即重置支援冷卻時間",
     "gameId": "ResetSupporterCooldown",
-    "icon": "d61ff632171b"
+    "icon": "d61ff632171b",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "99",
@@ -277,7 +385,11 @@
     "weight": 10,
     "effect": "立即召喚奇蹟之石",
     "gameId": "SummonMiracleStone",
-    "icon": "f573dc394129"
+    "icon": "f573dc394129",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "100",
@@ -287,7 +399,11 @@
     "weight": 30,
     "effect": "子彈打擊SP魔像傷害增加10%",
     "gameId": "GolemDamageUpLow",
-    "icon": "457cd8b5864e"
+    "icon": "457cd8b5864e",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "101",
@@ -297,7 +413,11 @@
     "weight": 20,
     "effect": "子彈打擊SP魔像傷害增加20%",
     "gameId": "GolemDamageUpMid",
-    "icon": "457cd8b5864e"
+    "icon": "457cd8b5864e",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "102",
@@ -307,7 +427,11 @@
     "weight": 10,
     "effect": "子彈打擊SP魔像傷害增加30%",
     "gameId": "GolemDamageUpHigh",
-    "icon": "457cd8b5864e"
+    "icon": "457cd8b5864e",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "103",
@@ -317,7 +441,11 @@
     "weight": 30,
     "effect": "擊殺SP魔像獲得的SP增加25%",
     "gameId": "GolemKillSpUpLow",
-    "icon": "f44e35d44292"
+    "icon": "f44e35d44292",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "104",
@@ -327,7 +455,11 @@
     "weight": 20,
     "effect": "擊殺SP魔像獲得的SP增加50%",
     "gameId": "GolemKillSpUpMid",
-    "icon": "f44e35d44292"
+    "icon": "f44e35d44292",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "105",
@@ -337,7 +469,11 @@
     "weight": 10,
     "effect": "擊殺SP魔像獲得的SP增加100%",
     "gameId": "GolemKillSpUpHigh",
-    "icon": "f44e35d44292"
+    "icon": "f44e35d44292",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "106",
@@ -347,7 +483,11 @@
     "weight": 20,
     "effect": "打擊SP魔像時，1%機率立即獲得10 SP",
     "gameId": "GolemHitSpGain",
-    "icon": "073c0ef2cb13"
+    "icon": "073c0ef2cb13",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "107",
@@ -357,7 +497,11 @@
     "weight": 10,
     "effect": "即使SP魔像通過地圖消失，仍可獲得20%的SP",
     "gameId": "GolemEscapeSpGain",
-    "icon": "fed008e26c3d"
+    "icon": "fed008e26c3d",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "108",
@@ -367,7 +511,11 @@
     "weight": 20,
     "effect": "立即使隨機骰子2強化",
     "gameId": "RandomDicePowerUp",
-    "icon": "44d9b26fbb93"
+    "icon": "44d9b26fbb93",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "109",
@@ -377,7 +525,11 @@
     "weight": 30,
     "effect": "將3個骰盤骰子轉換為小丑",
     "gameId": "TransformNDiceToJokerLow",
-    "icon": "2e4a08e3c404"
+    "icon": "2e4a08e3c404",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "110",
@@ -387,7 +539,11 @@
     "weight": 20,
     "effect": "將5個骰盤骰子轉換為小丑",
     "gameId": "TransformNDiceToJokerMid",
-    "icon": "2e4a08e3c404"
+    "icon": "2e4a08e3c404",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "111",
@@ -397,7 +553,11 @@
     "weight": 10,
     "effect": "將7個骰盤骰子轉換為小丑",
     "gameId": "TransformNDiceToJokerHigh",
-    "icon": "2e4a08e3c404"
+    "icon": "2e4a08e3c404",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "112",
@@ -407,7 +567,11 @@
     "weight": 30,
     "effect": "立即召喚5個地雷",
     "gameId": "SummonNMinesLow",
-    "icon": "880d0b8309e4"
+    "icon": "880d0b8309e4",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "113",
@@ -417,7 +581,11 @@
     "weight": 20,
     "effect": "立即召喚10個地雷",
     "gameId": "SummonNMinesMid",
-    "icon": "880d0b8309e4"
+    "icon": "880d0b8309e4",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "114",
@@ -427,7 +595,11 @@
     "weight": 10,
     "effect": "立即召喚15個地雷",
     "gameId": "SummonNMinesHigh",
-    "icon": "880d0b8309e4"
+    "icon": "880d0b8309e4",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "115",
@@ -437,7 +609,11 @@
     "weight": 10,
     "effect": "女王寶座：產生賦予王位一半增益的格子",
     "gameId": "QueensSeatBuff",
-    "icon": "b35f09a5d120"
+    "icon": "b35f09a5d120",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "116",
@@ -447,7 +623,11 @@
     "weight": 30,
     "effect": "使首領與SP魔像以外的怪物暴斃",
     "gameId": "KillMinionsExceptBoss",
-    "icon": "9c5277e052b2"
+    "icon": "9c5277e052b2",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "117",
@@ -457,7 +637,11 @@
     "weight": 20,
     "effect": "骰盤上骰子統一為數量最多類型",
     "gameId": "UnifyToMostFrequentType",
-    "icon": "bc36cb1be721"
+    "icon": "bc36cb1be721",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "118",
@@ -467,7 +651,11 @@
     "weight": 20,
     "effect": "骰盤上骰子統一為數量最少類型",
     "gameId": "UnifyToLeastFrequentType",
-    "icon": "8a0d273633a9"
+    "icon": "8a0d273633a9",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "119",
@@ -477,7 +665,11 @@
     "weight": 20,
     "effect": "7骰點骰子達到3個以上時，最終傷害增加10%",
     "gameId": "AttackUpByMWhenSevenPipsNOrMore",
-    "icon": "acfe447479de"
+    "icon": "acfe447479de",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "120",
@@ -487,7 +679,11 @@
     "weight": 10,
     "effect": "2個6骰點骰子立即+1骰點",
     "gameId": "UpgradeNSixPipsByOne",
-    "icon": "785b7d8e82ec"
+    "icon": "785b7d8e82ec",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "121",
@@ -497,7 +693,11 @@
     "weight": 10,
     "effect": "7骰點骰子最終傷害增加20%",
     "gameId": "AmplifySevenPipDamageByN",
-    "icon": "b088bcc1b688"
+    "icon": "b088bcc1b688",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "122",
@@ -507,7 +707,11 @@
     "weight": 20,
     "effect": "骰盤上每有1個空格，使剩餘骰子基本傷害增加5%",
     "gameId": "AmplifyDamageByNPerEmptySpace",
-    "icon": "bd55d4620c9e"
+    "icon": "bd55d4620c9e",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "123",
@@ -517,7 +721,11 @@
     "weight": 30,
     "effect": "立即獲得3000 SP",
     "gameId": "GainNSpLow",
-    "icon": "c4211ebc7e60"
+    "icon": "c4211ebc7e60",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "124",
@@ -527,7 +735,11 @@
     "weight": 20,
     "effect": "立即獲得10000 SP",
     "gameId": "GainNSpMid",
-    "icon": "c4211ebc7e60"
+    "icon": "c4211ebc7e60",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "125",
@@ -537,7 +749,11 @@
     "weight": 10,
     "effect": "立即獲得30000 SP",
     "gameId": "GainNSpHigh",
-    "icon": "c4211ebc7e60"
+    "icon": "c4211ebc7e60",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "126",
@@ -547,7 +763,11 @@
     "weight": 30,
     "effect": "於骰盤產生2格採掘區域",
     "gameId": "SpawnNMiningTiles",
-    "icon": "66d79fd0aea4"
+    "icon": "66d79fd0aea4",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "130",
@@ -557,7 +777,11 @@
     "weight": 20,
     "effect": "使用召喚按鈕召喚骰子時，持續3秒攻擊速度+10%",
     "gameId": "SpawnAtkSpeedUp",
-    "icon": "60c7fb35fc48"
+    "icon": "60c7fb35fc48",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "131",
@@ -567,7 +791,11 @@
     "weight": 10,
     "effect": "立即使7個隨機骰子的骰點+1",
     "gameId": "UpgradeRandomDice",
-    "icon": "f34695786025"
+    "icon": "f34695786025",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "132",
@@ -577,7 +805,11 @@
     "weight": 30,
     "effect": "隊伍生命值為100%時，最終傷害+10%",
     "gameId": "FullHpDamageUp",
-    "icon": "7a8cad5f1e9e"
+    "icon": "7a8cad5f1e9e",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "133",
@@ -587,7 +819,11 @@
     "weight": 30,
     "effect": "首領怪物登場時，首領生命值減少1%",
     "gameId": "ReduceBossHpLow",
-    "icon": "e34ebab0aaa7"
+    "icon": "e34ebab0aaa7",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "134",
@@ -597,7 +833,11 @@
     "weight": 20,
     "effect": "首領怪物登場時，首領生命值減少3%",
     "gameId": "ReduceBossHpMid",
-    "icon": "e34ebab0aaa7"
+    "icon": "e34ebab0aaa7",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
   },
   {
     "id": "135",
@@ -607,6 +847,593 @@
     "weight": 10,
     "effect": "首領怪物登場時，首領生命值減少5%",
     "gameId": "ReduceBossHpHigh",
-    "icon": "e34ebab0aaa7"
+    "icon": "e34ebab0aaa7",
+    "modes": [
+      "coopHard",
+      "coopHell"
+    ]
+  },
+  {
+    "id": "171",
+    "name": "抑制劑",
+    "grade": "一般",
+    "cost": 30,
+    "weight": 30,
+    "effect": "立即使突變數值減少5",
+    "gameId": "ReduceMutationGaugeLow",
+    "icon": "9c262bd010b4",
+    "modes": [
+      "coopHell"
+    ]
+  },
+  {
+    "id": "172",
+    "name": "強效抑制劑",
+    "grade": "稀有",
+    "cost": 70,
+    "weight": 20,
+    "effect": "立即使突變數值減少10",
+    "gameId": "ReduceMutationGaugeMid",
+    "icon": "9c262bd010b4",
+    "modes": [
+      "coopHell"
+    ]
+  },
+  {
+    "id": "173",
+    "name": "特效抑制劑",
+    "grade": "傳說",
+    "cost": 100,
+    "weight": 10,
+    "effect": "立即使突變數值減少20",
+    "gameId": "ReduceMutationGaugeHigh",
+    "icon": "9c262bd010b4",
+    "modes": [
+      "coopHell"
+    ]
+  },
+  {
+    "id": "174",
+    "name": "暴走反應",
+    "grade": "傳說",
+    "cost": 200,
+    "weight": 10,
+    "effect": "突變數值達到90以上時，傷害增幅2倍",
+    "gameId": "AmplifyDamageAtMutationN",
+    "icon": "ce72ae807b79",
+    "modes": [
+      "coopHell"
+    ]
+  },
+  {
+    "id": "175",
+    "name": "適應進化",
+    "grade": "稀有",
+    "cost": 70,
+    "weight": 20,
+    "effect": "突變數值每10點，傷害增加3%",
+    "gameId": "DamageUpPerNMutation",
+    "icon": "6cf22d412b88",
+    "modes": [
+      "coopHell"
+    ]
+  },
+  {
+    "id": "176",
+    "name": "小丑軍團",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "將6個骰盤骰子轉換為小丑",
+    "gameId": "TransformNDiceToJoker_Hell",
+    "icon": "f2793eef76e9",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
+  },
+  {
+    "id": "177",
+    "name": "王牌小丑",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "將骰點最高的1個骰子轉換為小丑",
+    "gameId": "TransformNHighestDiceToJoker",
+    "icon": "bb8fa73dce95",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
+  },
+  {
+    "id": "178",
+    "name": "變異強化彈",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "子彈攻擊力增加100%",
+    "gameId": "FieldAttackUp_Hell",
+    "icon": "a4256cd6e3c7",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 9
+  },
+  {
+    "id": "179",
+    "name": "催化劑增幅",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "技能傷害增加150%",
+    "gameId": "SkillDamageUp",
+    "icon": "11df1c0fb740",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 9
+  },
+  {
+    "id": "180",
+    "name": "極限研磨",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "暴擊傷害量增加400%",
+    "gameId": "CritDamageUp_Hell",
+    "icon": "95067bd27a6d",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 12
+  },
+  {
+    "id": "181",
+    "name": "洞悉弱點",
+    "grade": "一般",
+    "cost": 0,
+    "weight": 30,
+    "effect": "暴擊率增加20%",
+    "gameId": "CritChanceUp",
+    "icon": "204f0041349f",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
+  },
+  {
+    "id": "182",
+    "name": "巨大獵人",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "子彈對首領造成的傷害增加60%",
+    "gameId": "BossDamageUp_Hell",
+    "icon": "5a0d55726598",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
+  },
+  {
+    "id": "183",
+    "name": "夥伴支援",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "夥伴的最終傷害增加25%",
+    "gameId": "PartnerFinalDamageUp",
+    "icon": "b20303ae79ba",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
+  },
+  {
+    "id": "184",
+    "name": "聯合射擊",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "自身與夥伴的子彈攻擊力增加30%",
+    "gameId": "TeamBulletAttackUp",
+    "icon": "8c216668ef09",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
+  },
+  {
+    "id": "185",
+    "name": "緊急支援金",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "立即獲得30000 SP",
+    "gameId": "GainNSp_Hell",
+    "icon": "78d7efce573a",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 9
+  },
+  {
+    "id": "186",
+    "name": "急速成長",
+    "grade": "傳說",
+    "cost": 0,
+    "weight": 10,
+    "effect": "立即使隨機10個骰子骰點+1",
+    "gameId": "UpgradeNRandomDicePip_Hell",
+    "icon": "0df3dc29cada",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 12
+  },
+  {
+    "id": "187",
+    "name": "最後一步",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "立即使1個6骰點骰子骰點+1",
+    "gameId": "UpgradeNSixPips_Hell",
+    "icon": "ca6a18ac9506",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
+  },
+  {
+    "id": "188",
+    "name": "全面強化",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "立即使所有骰子強化1級",
+    "gameId": "PowerUpAllDice",
+    "icon": "c48b4ea40b68",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
+  },
+  {
+    "id": "189",
+    "name": "緊急救護",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "立即恢復50 HP",
+    "gameId": "HealTeamLife",
+    "icon": "d055602c782e",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
+  },
+  {
+    "id": "190",
+    "name": "麻痺瓦斯",
+    "grade": "一般",
+    "cost": 0,
+    "weight": 30,
+    "effect": "怪物移動速度減少30%",
+    "gameId": "MinionSpeedDown_Hell",
+    "icon": "d9decf469350",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 8
+  },
+  {
+    "id": "191",
+    "name": "裂痕補助金",
+    "grade": "傳說",
+    "cost": 0,
+    "weight": 10,
+    "effect": "立即獲得100個討伐硬幣",
+    "gameId": "GainNTacticCoin",
+    "icon": "34d45566cc1a",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 12
+  },
+  {
+    "id": "192",
+    "name": "配對",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "立即將2個6骰點骰子的其中一個，變更為與另一個相同的骰子",
+    "gameId": "MatchTwoSixPipDice",
+    "icon": "f0bec5cf8f41",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
+  },
+  {
+    "id": "193",
+    "name": "海嘯警報",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "立即發動海嘯",
+    "gameId": "InstantTsunami_Hell",
+    "icon": "28d989c4e734",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
+  },
+  {
+    "id": "194",
+    "name": "最終覺醒",
+    "grade": "傳說",
+    "cost": 0,
+    "weight": 10,
+    "effect": "HP低於20時，骰盤上所有骰子骰點+1（限定1次）",
+    "gameId": "UpgradeAllPipsAtLowLife",
+    "icon": "b6212703c94f",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
+  },
+  {
+    "id": "195",
+    "name": "退化",
+    "grade": "傳說",
+    "cost": 0,
+    "weight": 10,
+    "effect": "立即使隨機10個骰子骰點減少1",
+    "gameId": "DowngradeNRandomDicePip",
+    "icon": "caf49cd8a3aa",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -10
+  },
+  {
+    "id": "196",
+    "name": "犧牲",
+    "grade": "傳說",
+    "cost": 0,
+    "weight": 10,
+    "effect": "立即摧毀骰點最高的1個骰子",
+    "gameId": "DestroyHighestDice",
+    "icon": "4923c45ef5eb",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -10
+  },
+  {
+    "id": "197",
+    "name": "基因洗牌",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "立即隨機變更骰盤上所有骰子的種類",
+    "gameId": "RandomizeAllDiceTypes",
+    "icon": "31ca9ff90934",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -6
+  },
+  {
+    "id": "198",
+    "name": "弱化注射",
+    "grade": "傳說",
+    "cost": 0,
+    "weight": 10,
+    "effect": "立即使隨機1種骰子的強化等級降低3階段",
+    "gameId": "PowerDownRandomDice",
+    "icon": "ab123fd85645",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -6
+  },
+  {
+    "id": "199",
+    "name": "鮮血代價",
+    "grade": "傳說",
+    "cost": 0,
+    "weight": 10,
+    "effect": "立即扣除50 HP",
+    "gameId": "ReduceTeamLife",
+    "icon": "8fe514756fd1",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -30
+  },
+  {
+    "id": "200",
+    "name": "鈍化彈藥",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "子彈攻擊力減少50%",
+    "gameId": "FieldAttackDown_Hell",
+    "icon": "2edbad839562",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -9
+  },
+  {
+    "id": "201",
+    "name": "魔力外洩",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "技能傷害減少60%",
+    "gameId": "SkillDamageDown",
+    "icon": "f333004b8f74",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -9
+  },
+  {
+    "id": "202",
+    "name": "生鏽刀刃",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "暴擊傷害減少200%",
+    "gameId": "CritDamageDown",
+    "icon": "131694946dce",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -6
+  },
+  {
+    "id": "203",
+    "name": "視線模糊",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "暴擊率減少20%",
+    "gameId": "CritChanceDown",
+    "icon": "8af159a06a8d",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -6
+  },
+  {
+    "id": "204",
+    "name": "繳納",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "立即從持有的SP扣除30000，SP不足時，降為0",
+    "gameId": "LoseNSp",
+    "icon": "a2e47cc2ce3a",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -5
+  },
+  {
+    "id": "205",
+    "name": "輕快腳步",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "怪物移動速度增加30%",
+    "gameId": "MinionSpeedUp_Hell",
+    "icon": "8417dc834900",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -6
+  },
+  {
+    "id": "206",
+    "name": "荒年",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "擊殺怪物獲得的SP減少30",
+    "gameId": "KillSpDown",
+    "icon": "c166724fbeeb",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -9
+  },
+  {
+    "id": "207",
+    "name": "變異甲殼",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "對首領造成的子彈傷害減少50%",
+    "gameId": "BossDamageDown",
+    "icon": "54f39b920d9d",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -15
+  },
+  {
+    "id": "208",
+    "name": "魔像硬化",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "對SP魔像造成的子彈傷害減少50%",
+    "gameId": "GolemDamageDown",
+    "icon": "75b6f8b029db",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -9
+  },
+  {
+    "id": "209",
+    "name": "空殼魔像",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "擊殺SP魔像獲得的SP減少25%",
+    "gameId": "GolemKillSpDown",
+    "icon": "e3c431bc7b5f",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": -9
+  },
+  {
+    "id": "210",
+    "name": "變異地雷",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "立即在骰盤上召喚20個地雷",
+    "gameId": "SummonNMines_Hell",
+    "icon": "49b2f8f17f5a",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 3
+  },
+  {
+    "id": "211",
+    "name": "受感染的位置",
+    "grade": "傳說",
+    "cost": 0,
+    "weight": 10,
+    "effect": "產生1格王位",
+    "gameId": "InfectedSeatBuff",
+    "icon": "88270268032b",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 12
+  },
+  {
+    "id": "212",
+    "name": "變異礦脈",
+    "grade": "稀有",
+    "cost": 0,
+    "weight": 20,
+    "effect": "立即在骰盤上產生5格採掘區域",
+    "gameId": "SpawnNMiningTiles_Hell",
+    "icon": "0cb8ccb4b7ca",
+    "modes": [
+      "coopHell"
+    ],
+    "mutation": 6
   }
 ]
