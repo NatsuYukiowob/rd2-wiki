@@ -1977,5 +1977,71 @@
         "spGrowth": "每強化1級：+1s"
       }
     ]
+  },
+  "D410": {
+    "name": "大恐慌骰子",
+    "stats": [
+      {
+        "label": "攻擊力",
+        "key": "attack",
+        "base": "1000",
+        "dice7": "4000",
+        "lv15": "8000",
+        "lv15dice7": "11000",
+        "diceGrowth": "每提升1骰點：+500",
+        "spGrowth": "每強化1級：+500"
+      },
+      {
+        "label": "攻擊速度",
+        "key": "attackspeed",
+        "base": "1.2 秒/次",
+        "dice7": "0.171 秒/次",
+        "lv15": "1.2 秒/次",
+        "lv15dice7": "0.171 秒/次",
+        "diceGrowth": "基礎值 ÷ 骰點",
+        "spGrowth": "無變化"
+      },
+      {
+        "label": "目標",
+        "key": "targetingtype",
+        "base": "隨機"
+      },
+      {
+        "label": "暈眩時間",
+        "key": "diceskill_Panic_name",
+        "base": "0.3s",
+        "dice7": "0.3s",
+        "lv15": "1s",
+        "lv15dice7": "1s",
+        "diceGrowth": "骰點不變",
+        "spGrowth": "每強化1級：+0.05s"
+      },
+      {
+        "label": "處刑門檻",
+        "key": "diceskill_Panic02_name",
+        "base": "20%"
+      },
+      {
+        "label": "恐慌區域範圍",
+        "key": "diceskill_Panic_range",
+        "base": "0.9",
+        "dice7": "2.1",
+        "lv15": "0.9",
+        "lv15dice7": "2.1",
+        "diceGrowth": "每提升1骰點：+0.2",
+        "spGrowth": "無變化"
+      },
+      {
+        "label": "發動區域所需攻擊次數",
+        "key": "diceskill_Panic_castcnt",
+        "base": "40",
+        "dice7": "28",
+        "lv15": "40",
+        "lv15dice7": "28",
+        "diceGrowth": "每提升1骰點：-2",
+        "spGrowth": "無變化"
+      }
+    ],
+    "note": "持有5個2骰點恐懼骰子時，可超越為大恐慌骰子"
   }
 }

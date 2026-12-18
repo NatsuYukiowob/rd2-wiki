@@ -1,6 +1,6 @@
 {
   "note": "骰子樹符文／玩家被動對 /board 數值卡片的語意（規則 28 守）。數字取自客戶端表，語意依逆向結果人工標註；維護方式見 CLAUDE.md。",
-  "source": "遊戲 1.2.1 客戶端 DiceTreeNodeTable／RuneTable／PlayerPassiveTable",
+  "source": "遊戲 1.2.4 客戶端 DiceTreeNodeTable／RuneTable／PlayerPassiveTable",
   "effects": {
     "1101": {
       "kind": "NatureAttackUpPerV2",
@@ -208,7 +208,7 @@
       "scope": "dice:1001",
       "value": 0,
       "rankAdd": 0,
-      "value2": 0.3,
+      "value2": 30,
       "rankAdd2": 0,
       "maxLevel": 1
     },
@@ -1765,6 +1765,15 @@
       "value": 3,
       "rankAdd": 0,
       "maxLevel": 1
+    },
+    "5602": {
+      "kind": "PanicExecuteLineUp",
+      "target": "mechanic",
+      "scope": "dice:5502",
+      "value": 0.25,
+      "rankAdd": 0.25,
+      "maxLevel": 20,
+      "template": "恐慌烙印的暴斃生命值門檻額外 +{V}%"
     }
   }
 }

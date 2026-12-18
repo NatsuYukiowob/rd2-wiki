@@ -1123,5 +1123,15 @@
   "5410": {
     "name": "Infinite Distortion",
     "description": "On Merge, gain 1~3 stacks"
+  },
+  "5502": {
+    "name": "Mayhem Dice",
+    "label": "Mayhem",
+    "description": "Creates a Panic Zone around itself after every set number of attacks. Inflicts #{STUN} and #{PANIC_MARK} to monsters inside the zone",
+    "awakening": "Applies #{PANIC_MARK} to monsters hit by #{BULLET}"
+  },
+  "5602": {
+    "name": "Deepening Panic",
+    "description": "#{PANIC_MARK} Execution HP +0.25% (+0.25%)"
   }
 }

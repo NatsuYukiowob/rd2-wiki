@@ -23,6 +23,10 @@
     "diceskill_MineSp_interval": "Skill Cooldown",
     "diceskill_MineSp_name": "SP Gain",
     "diceskill_Mutation_name": "Mutation Chance",
+    "diceskill_Panic02_name": "Execution HP",
+    "diceskill_Panic_castcnt": "Required Attack",
+    "diceskill_Panic_name": "Stun Duration",
+    "diceskill_Panic_range": "Panic Zone Area",
     "diceskill_Pillar_interval": "Skill Cooldown",
     "diceskill_Pillar_name": "Duration",
     "diceskill_Potion_name": "Alchemy Buff",
@@ -79,6 +83,7 @@
     "D208": "Summons 1 Atomic per dot",
     "D209": "Transcends into Gear Second Dice when 9 Gear Dice are connected. Each one is summoned as an Enhanced, Shift or Power Gear.",
     "D307": "Transcends into Extreme Dice when Combo Dice reaches 111 combos.",
-    "D308": "Transcends into Transmutation Dice when 15 or more dice on the board hold Potion stacks."
+    "D308": "Transcends into Transmutation Dice when 15 or more dice on the board hold Potion stacks.",
+    "D410": "Own 5 Terror Dice with 2-dots to Transcend into Mayhem Dice!"
   }
 }
