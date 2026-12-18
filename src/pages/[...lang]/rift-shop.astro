@@ -48,6 +48,7 @@ const whitelist = Object.keys(keywords);
 const GRADE_ORDER: RiftShopGrade[] = ['一般', '稀有', '傳說'];
 const isHellOnly = (e: RiftShopEffect) => e.modes.length === 1 && e.modes[0] === 'coopHell';
 const hellOnlyCount = effects.filter(isHellOnly).length;
+const mutationCount = effects.filter(e => e.mutation !== undefined).length;
 const grouped = GRADE_ORDER.map(grade => {
   const items = effects.filter(e => e.grade === grade);
   return {
@@ -79,7 +80,7 @@ const WILLS = [
   <section class="page battle-page" id="rift-shop-page">
     <h1 class="page-head">{tb(lang, 'rift.title')}</h1>
     <p class="lede">
-      {tb(lang, 'rift.ledeBefore')}<strong>{tb(lang, 'rift.coin')}</strong>{tb(lang, 'rift.ledeAfter', { n: effects.length })}{lang === 'en' ? ' ' : ''}{tb(lang, 'rift.hellNote', { h: hellOnlyCount })}
+      {tb(lang, 'rift.ledeBefore')}<strong>{tb(lang, 'rift.coin')}</strong>{tb(lang, 'rift.ledeAfter', { n: effects.length })}{lang === 'en' ? ' ' : ''}{tb(lang, 'rift.hellNote', { h: hellOnlyCount, m: mutationCount })}
     </p>
 
     {/* 困難模式的共通條件。⚠️ 這一段不是商品清單的一部分，所以在篩選器上面、不受篩選影響。 */}
@@ -93,13 +94,14 @@ const WILLS = [
     </div>
 
     <div class="filter-bar" id="rift-filters">
-      <div class="filter-group" role="group" aria-label={tb(lang, 'rift.modeGroup')}>
-        {(['coopHard', 'coopHell'] as const).map(mode => (
-          <label class="chip">
-            <input type="checkbox" name="mode" value={mode} checked />
-            {tb(lang, `rift.mode.${mode}`)}
-          </label>
-        ))}
+      {/* 模式是三選一的分段切換（共用元件 .seg），不是複選：共用卡同時屬於困難與地獄，
+          複選時「取消困難」畫面不變、「全取消」變空，見 src/CLAUDE.md〈/rift-shop〉。 */}
+      <div class="filter-group">
+        <span class="seg" role="group" aria-label={tb(lang, 'rift.modeGroup')}>
+          <button type="button" data-mode="all" aria-pressed="true">{tb(lang, 'rift.mode.all')}</button>
+          <button type="button" data-mode="coopHard" aria-pressed="false">{tb(lang, 'rift.mode.coopHard')}</button>
+          <button type="button" data-mode="coopHell" aria-pressed="false">{tb(lang, 'rift.mode.coopHell')}</button>
+        </span>
       </div>
 
       <div class="filter-group" role="group" aria-label={tb(lang, 'rift.gradeGroup')}>
@@ -181,7 +183,7 @@ const WILLS = [
 
   if (filters && count && empty) {
     const gradeBoxes = [...filters.querySelectorAll<HTMLInputElement>('input[name=grade]')];
-    const modeBoxes = [...filters.querySelectorAll<HTMLInputElement>('input[name=mode]')];
+    const modeButtons = [...filters.querySelectorAll<HTMLButtonElement>('.seg button[data-mode]')];
     // ⚠️ 選擇器要指名這兩個 class，不能只寫 `[data-grade]`——每一條 `.battle-item` 也帶著
     // 自己的 `data-grade`（給測試與樣式用），全抓進來會變成逐條開關 <li>，
     // 而真正該藏的組標題反而混在同一份清單裡，行為看起來一樣、意圖卻讀不出來。
@@ -190,16 +192,17 @@ const WILLS = [
 
     const apply = () => {
       // 階級全不勾＝該維度不篩（等同全勾），跟 /tactic 的 apply()、/dice 的 picked() 同一個判準。
-      // 模式全不勾＝沒有任一模式符合，會篩到零筆並顯示 rift.empty。
+      // 模式是三選一：all 不看模式，其餘只留 modes 含該 key 的條目（跟階級是 AND）。
       const on = gradeBoxes.filter(b => b.checked).map(b => b.value);
       const shownGrades = on.length === 0 ? null : new Set(on);
-      const onModes = new Set(modeBoxes.filter(b => b.checked).map(b => b.value));
+      const mode = modeButtons.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.mode ?? 'all';
 
       const visibleByGrade = new Map<string, number>();
       for (const item of items) {
         const grade = item.dataset.grade ?? '';
         const modes = (item.dataset.modes ?? '').split(/\s+/).filter(Boolean);
-        const ok = (!shownGrades || shownGrades.has(grade)) && modes.some(m => onModes.has(m));
+        const okMode = mode === 'all' || modes.includes(mode);
+        const ok = (!shownGrades || shownGrades.has(grade)) && okMode;
         item.hidden = !ok;
         if (ok) visibleByGrade.set(grade, (visibleByGrade.get(grade) ?? 0) + 1);
       }
@@ -216,7 +219,13 @@ const WILLS = [
     };
 
     filters.addEventListener('change', apply);
-    // 「全部」是動作不是狀態（按下去＝全開），所以是 <button> 而不是第四個 checkbox。
+    filters.addEventListener('click', ev => {
+      const btn = (ev.target as Element | null)?.closest<HTMLButtonElement>('.seg button[data-mode]');
+      if (!btn) return;
+      for (const b of modeButtons) b.setAttribute('aria-pressed', String(b === btn));
+      apply();
+    });
+    // 階級的「全部」是動作不是狀態（按下去＝全開），所以是 <button> 而不是 checkbox。
     all?.addEventListener('click', () => {
       for (const box of gradeBoxes) box.checked = true;
       apply();

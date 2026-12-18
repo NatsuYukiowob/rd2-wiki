@@ -330,6 +330,12 @@ test('RS1. /rift-shop 的名稱、階級、價格與效果全文是伺服器輸�
   const mutation = (v: number) => `突變 ${v > 0 ? '+' : ''}${v}`;
   expect(riftShop.filter(e => e.mutation !== undefined && !html.includes(mutation(e.mutation))).map(e => e.id)).toEqual([]);
   expect(riftShop.filter(e => e.mutation !== undefined).length, '應有帶突變數值的條目').toBeGreaterThan(0);
+
+  // rift.hellNote 的 {h}／{m} 要等於資料算出的值（地獄限定、帶 mutation 欄）。
+  const hellOnly = riftShop.filter(e => e.modes.length === 1 && e.modes[0] === 'coopHell').length;
+  const mutationCount = riftShop.filter(e => e.mutation !== undefined).length;
+  expect(hellOnly).toBeGreaterThan(0);
+  expect(html).toContain(`其中 ${hellOnly} 種只在地獄出現（標「地獄限定」），${mutationCount} 種以「突變數值」計價；突變數值的作用還沒確認。`);
 });
 
 test('RS1b. /rift-shop 與 /tactic 是兩批不重疊的資料', async () => {
@@ -367,32 +373,57 @@ for (const base of ['/rift-shop', '/en/rift-shop/']) {
   });
 }
 
-test('RS7. 取消勾選地獄（Beta）後，地獄限定條目隱藏、其餘不受影響，勾回全部恢復', async ({ page }) => {
+test('RS7. 模式是三選一分段切換：預設全部，困難／地獄只留含該模式的條目，回全部恢復', async ({ page }) => {
   await page.goto('/rift-shop');
-  const hellOnly = riftShop.filter(e => e.modes.length === 1 && e.modes[0] === 'coopHell');
-  expect(hellOnly.length).toBeGreaterThan(0);
-  const hellBox = page.locator('#rift-filters input[name=mode][value="coopHell"]');
-  await expect(hellBox).toBeChecked();
-  await hellBox.uncheck();
-  await expect(page.locator('.battle-item[data-modes="coopHell"]:visible')).toHaveCount(0);
-  for (const e of hellOnly) await expect(page.locator(`#r${e.id}`)).toBeHidden();
-  await expect(page.locator('.battle-item:not([data-modes="coopHell"]):visible')).toHaveCount(riftShop.length - hellOnly.length);
-  await expect(page.locator('#rift-count')).toHaveText(String(riftShop.length - hellOnly.length));
-  await expect(page.locator('#rift-empty')).toBeHidden();
-  await hellBox.check();
+  const hard = riftShop.filter(e => e.modes.includes('coopHard'));
+  const hell = riftShop.filter(e => e.modes.includes('coopHell'));
+  expect(hard.length).toBeGreaterThan(0);
+  expect(hell.length).toBeGreaterThan(0);
+  const modeBtn = (mode: string) => page.locator(`#rift-filters .seg button[data-mode="${mode}"]`);
+  const pressed = page.locator('#rift-filters .seg button[aria-pressed="true"]');
+  const visibleIds = () => page.locator('.battle-item:visible').evaluateAll(els => els.map(el => el.id).sort());
+  const idsOf = (xs: typeof riftShop) => xs.map(e => `r${e.id}`).sort();
+
+  // ① 預設「全部」顯示全部條目，aria-pressed 剛好一顆（全部）。
+  await expect(page.locator('#rift-filters .seg button[data-mode]')).toHaveCount(3);
+  await expect(pressed).toHaveCount(1);
+  await expect(modeBtn('all')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.battle-item:visible')).toHaveCount(riftShop.length);
   await expect(page.locator('#rift-count')).toHaveText(String(riftShop.length));
 
-  // 兩個模式都不勾＝全部篩光，要顯示既有的空結果提示。
-  await page.locator('#rift-filters input[name=mode][value="coopHard"]').uncheck();
-  await hellBox.uncheck();
-  await expect(page.locator('.battle-item:visible')).toHaveCount(0);
-  await expect(page.locator('#rift-count')).toHaveText('0');
-  await expect(page.locator('#rift-empty')).toBeVisible();
-  await page.locator('#rift-filters input[name=mode][value="coopHard"]').check();
-  await hellBox.check();
-  await expect(page.locator('.battle-item:visible')).toHaveCount(riftShop.length);
+  // ② 困難：modes 含 coopHard 的顯示，不含的隱藏。
+  await modeBtn('coopHard').click();
+  await expect(pressed).toHaveCount(1);
+  await expect(modeBtn('coopHard')).toHaveAttribute('aria-pressed', 'true');
+  expect(await visibleIds()).toEqual(idsOf(hard));
+  await expect(page.locator('.battle-item:visible')).toHaveCount(hard.length);
+  await expect(page.locator('#rift-count')).toHaveText(String(hard.length));
   await expect(page.locator('#rift-empty')).toBeHidden();
+
+  // ③ 地獄（Beta）：modes 含 coopHell 的（含跟困難共用的那些）。
+  await modeBtn('coopHell').click();
+  await expect(pressed).toHaveCount(1);
+  await expect(modeBtn('coopHell')).toHaveAttribute('aria-pressed', 'true');
+  expect(await visibleIds()).toEqual(idsOf(hell));
+  await expect(page.locator('.battle-item:visible')).toHaveCount(hell.length);
+  await expect(page.locator('#rift-count')).toHaveText(String(hell.length));
+  await expect(page.locator('#rift-empty')).toBeHidden();
+
+  // ④ 回「全部」恢復。
+  await modeBtn('all').click();
+  await expect(pressed).toHaveCount(1);
+  await expect(modeBtn('all')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.battle-item:visible')).toHaveCount(riftShop.length);
+  await expect(page.locator('#rift-count')).toHaveText(String(riftShop.length));
+  await expect(page.locator('#rift-empty')).toBeHidden();
+
+  // ⑤ 跟階級是 AND：困難＋只留傳說＝兩邊都符合的筆數。
+  await modeBtn('coopHard').click();
+  for (const grade of ['一般', '稀有']) {
+    await page.locator(`#rift-filters input[name=grade][value="${grade}"]`).uncheck();
+  }
+  await expect(page.locator('.battle-item:visible')).toHaveCount(hard.filter(e => e.grade === '傳說').length);
+  await expect(page.locator('#rift-count')).toHaveText(String(hard.filter(e => e.grade === '傳說').length));
 });
 
 test('RS3. 沒有 JS 時全部裂縫效果仍然完整顯示', async ({ browser }) => {
