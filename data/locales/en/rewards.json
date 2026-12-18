@@ -484,7 +484,7 @@
   "arena-streak": {
     "title": "Arena Win Streak",
     "metricLabel": "Win streak",
-    "note": "When a streak ends, you get the reward for the streak you reached. Tiers do not add up.",
+    "note": "When a streak ends, you get the reward for the streak you reached. Tiers do not add up. Arena Tokens reset every Monday at 00:00 (UTC+9).",
     "tierAlt": "{n}-win streak piggy bank"
   },
   "daily-points": {
@@ -565,6 +565,12 @@
     "gold": "Gold",
     "luckyDiceTicket": "Lucky Dice Ticket",
     "skinCoin": "Skin Coin",
-    "treeSeed": "Dice Tree Seed"
+    "treeSeed": "Dice Tree Seed",
+    "arenaToken": "Arena Token",
+    "relicCrystal": "Rift Crystal"
+  },
+  "arena-shop": {
+    "title": "Arena Shop",
+    "note": "Bought with Arena Tokens. The items are fixed; purchase limits and the Arena Tokens you hold reset every Monday at 00:00 (UTC+9)."
   }
 }

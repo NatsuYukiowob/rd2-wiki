@@ -1,0 +1,46 @@
+---
+// 固定商店（競技場商店）：商品｜價格｜每週限購。版面跟 RewardReferenceList 的卡片同一套 class。
+// 表頭 aria-hidden（同 RewardReferenceList），讀屏靠每一格自己的 `.sr-only` 欄名。
+import RewardGrantView from './RewardGrant.astro';
+import { currencyIconDetails } from '../lib/cost-html';
+import type { Lang } from '../lib/i18n';
+import { rewardDisplay } from '../lib/reward-display';
+import { tw } from '../lib/rewards-i18n';
+import type { RewardShopSection } from '../lib/types';
+interface Props { shop: RewardShopSection; lang?: Lang }
+const { shop, lang = 'zh-Hant' } = Astro.props;
+const price = rewardDisplay({ type: 'currency', kind: shop.priceKind, amount: 0 }, lang);
+const num = (n: number) => n.toLocaleString('en-US');
+---
+<section class="reward-reference-section" data-repeatable-shop={shop.id} aria-labelledby={`reward-reference-${shop.id}`}>
+  <div class="reward-reference-heading">
+    <h3 class="sec-title" id={`reward-reference-${shop.id}`}>{shop.title}</h3>
+  </div>
+  <div class="reward-reference-card panel">
+    {shop.note && <p class="reward-achievement-note">{shop.note}</p>}
+    <div class="reward-list-head reward-shop-row" aria-hidden="true">
+      <span>{tw(lang, 'shopItem')}</span><span>{tw(lang, 'shopPrice')}</span><span>{tw(lang, 'shopLimit')}</span>
+    </div>
+    <ol class="reward-list reward-milestone-list" aria-label={tw(lang, 'shopAria', { title: shop.title })}>
+      {shop.items.map(item => (
+        <li class="reward-tier row-card reward-shop-row" data-shop-item={item.id}>
+          <ul class="reward-grants" aria-label={tw(lang, 'shopItem')}>
+            <li aria-label={`${rewardDisplay(item.reward, lang).label} ${num(item.reward.amount)}`}>
+              <RewardGrantView reward={item.reward} amount={item.reward.amount} lang={lang} />
+            </li>
+          </ul>
+          <span class="reward-shop-price" data-shop-price>
+            <span class="sr-only">{tw(lang, 'shopPrice')}</span>
+            <Fragment set:html={currencyIconDetails(shop.priceKind).html} />
+            <span class="sr-only">{price.label}</span>
+            <strong>{num(item.price)}</strong>
+          </span>
+          <span class="reward-shop-limit" data-shop-limit>
+            <span class="sr-only">{tw(lang, 'shopLimit')}</span>
+            <strong>{num(item.weeklyLimit)}</strong>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

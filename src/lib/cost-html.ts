@@ -47,7 +47,8 @@ export type RewardIconKind =
   | 'arenaTicket'
   | 'skinCoin'
   | 'luckyDiceTicket'
-  | 'relicCrystal';
+  | 'relicCrystal'
+  | 'arenaToken';
 
 export type CurrencyIconKind = CurrencyKind | 'tacticcoin' | EventCoinKind | RewardIconKind;
 
@@ -71,6 +72,7 @@ const CURRENCY: Record<CurrencyIconKind, { label: string; file: string }> = {
   skinCoin: { label: '造型硬幣', file: 'skinCoin.png' },
   luckyDiceTicket: { label: '幸運骰子票券', file: 'luckyDiceTicket.png' },
   relicCrystal: { label: '裂縫結晶', file: 'relicCrystal.png' },
+  arenaToken: { label: '競技場代幣', file: 'arenaToken.png' },
 };
 
 /**

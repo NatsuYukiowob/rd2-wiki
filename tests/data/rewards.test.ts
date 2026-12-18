@@ -15,8 +15,9 @@ describe('data/rewards.json 正式里程碑', () => {
     const repeatable = catalog.repeatable!;
     expect(repeatable.name).toBe('重複性獎勵');
     expect(repeatable.sections[0]?.tiers.map(tier => tier.requirement)).toEqual([0, 1, 2, 3, 4, 5]);
+    // 1.2.4 起連勝改發競技場代幣（客戶端 ArenaRewardTable.Token，取代主表的金幣欄）。
     expect(repeatable.sections[0]?.tiers.map(tier => tier.rewards))
-      .toEqual([300, 1000, 2000, 4000, 8000, 15000].map(amount => [{ type: 'currency', kind: 'gold', amount }]));
+      .toEqual([1, 1, 1, 2, 3, 5].map(amount => [{ type: 'currency', kind: 'arenaToken', amount }]));
     expect(repeatable.dailyTasks.tasks.map(({ name, requirement, points }) => [name, requirement, points]))
       .toEqual([
         ['登入', 1, 100], ['進行合作', 5, 150], ['合成骰子', 30, 100], ['擊殺一般怪物', 500, 100],
@@ -38,6 +39,19 @@ describe('data/rewards.json 正式里程碑', () => {
       }
     }
   });
+  it('競技場商店：客戶端 ArenaMarketTable 六件，代幣計價、每週限購，順序＝遊戲內', () => {
+    const shop = catalog.repeatable!.shop!;
+    expect(shop.id).toBe('arena-shop');
+    expect(shop.priceKind).toBe('arenaToken');
+    expect(shop.items.map(({ reward, price, weeklyLimit }) => [reward.kind, reward.amount, price, weeklyLimit])).toEqual([
+      ['core', 1, 10, 5], ['relicCrystal', 1, 5, 5], ['relicCrystal', 5, 25, 1],
+      ['gold', 200, 1, 40], ['gold', 30000, 25, 10], ['treeSeed', 1, 30, 1],
+    ]);
+    expect(new Set(shop.items.map(item => item.id)).size).toBe(shop.items.length);
+    for (const item of shop.items) expect(() => rewardDisplay(item.reward)).not.toThrow();
+    expect(() => currencyIconDetails(shop.priceKind)).not.toThrow();
+  });
+
   it('六類完整取代測試資料，階段與 grant 數量符合已核對工作表', () => {
     expect(catalog.status).toBe('official');
     expect(catalog.modes.map(mode => mode.id)).toEqual([

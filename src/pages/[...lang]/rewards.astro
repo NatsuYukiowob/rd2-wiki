@@ -7,6 +7,7 @@ import Base from '../../layouts/Base.astro';
 import RewardGrantView from '../../components/RewardGrant.astro';
 import RewardTaskList from '../../components/RewardTaskList.astro';
 import RewardReferenceList from '../../components/RewardReferenceList.astro';
+import RewardShopList from '../../components/RewardShopList.astro';
 import '../../styles/rewards.css';
 import rewardsRaw from '../../../data/rewards.json';
 import { langOfPath, langPaths } from '../../lib/i18n';
@@ -189,6 +190,7 @@ const totalsByMode = new Map(catalog.modes.map(mode => [mode.id, modeRewardTotal
               </details>
             </section>
             {catalog.repeatable.sections.map(section => <RewardReferenceList section={section} card sectionTitle lang={lang} />)}
+            {catalog.repeatable.shop && <RewardShopList shop={catalog.repeatable.shop} lang={lang} />}
           </div>
         )}
       </div>

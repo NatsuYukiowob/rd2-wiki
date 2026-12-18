@@ -9,6 +9,7 @@ const REWARD_ICONS = [
   'arenaTicket.png',
   'skinCoin.png',
   'luckyDiceTicket.png',
+  'arenaToken.png',
 ] as const;
 
 async function alphaBounds(png: Buffer): Promise<[number, number, number, number]> {

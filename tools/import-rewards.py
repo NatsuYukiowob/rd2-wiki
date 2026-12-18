@@ -28,6 +28,39 @@ DICE_NODES = {
     "RAW:Dice_Slow3": "5006",
     "RAW:Dice_SPEEDGUN3": "5008",
 }
+# Arena (game 1.2.4): the workbook predates the arena revamp, so these come from the client.
+# ArenaRewardTable.Token (tokens per final streak, paid once when the streak ends; checked in game)
+# replaced the gold column (RewardPer_LV1) the workbook still shows. Weekly reset: Monday 00:00 UTC+9.
+ARENA_STREAK_TOKENS = {0: 1, 1: 1, 2: 1, 3: 2, 4: 3, 5: 5}
+ARENA_STREAK_NOTE = "連勝中斷時依最終連勝數發放；各檔不是累加獎勵。競技場代幣每週一 00:00（UTC+9）重置。"
+# ArenaMarketTable rows in table order (= in-game order): (Id, GoodsType, Amount, Price, BuyLimitWeek).
+ARENA_SHOP = [
+    (1, "NODE_STONE", 1, 10, 5),
+    (2, "TICKET_RELIC", 1, 5, 5),
+    (3, "TICKET_RELIC", 5, 25, 1),
+    (4, "GOLD", 200, 1, 40),
+    (5, "GOLD", 30000, 25, 10),
+    (6, "DICETREE_REFUND", 1, 30, 1),
+]
+ARENA_SHOP_NOTE = "以競技場代幣購買，商品固定；購買次數與持有的代幣每週一 00:00（UTC+9）重置。"
+
+
+def apply_arena(repeatable):
+    """Overlay the 1.2.4 arena data (token streak rewards, arena shop) on the workbook import."""
+    streak = next(s for s in repeatable["sections"] if s["id"] == "arena-streak")
+    assert [t["requirement"] for t in streak["tiers"]] == sorted(ARENA_STREAK_TOKENS)
+    for tier in streak["tiers"]:
+        tier["rewards"] = [{"type": "currency", "kind": "arenaToken", "amount": ARENA_STREAK_TOKENS[tier["requirement"]]}]
+    streak["note"] = ARENA_STREAK_NOTE
+    kinds = {**CURRENCY, "TICKET_RELIC": "relicCrystal"}
+    repeatable["shop"] = {
+        "id": "arena-shop", "title": "競技場商店", "note": ARENA_SHOP_NOTE, "priceKind": "arenaToken",
+        "items": [{"id": f"arena-shop-{row}", "reward": {"type": "currency", "kind": kinds[goods], "amount": amount},
+                   "price": price, "weeklyLimit": limit} for row, goods, amount, price, limit in ARENA_SHOP],
+    }
+    return repeatable
+
+
 # Collectible names are the game's own (client ProfileIconTable / ProfileFrameTable /
 # ProfileBannerTable `Local_Name`, zh-tw), keyed by reward ID. The workbook's labels are
 # its own shorthand ("simple 橫幅", faction avatar names) and are not used for these.
@@ -287,6 +320,7 @@ def main():
     daily_rewards["title"] = "獎勵"
     repeatable = {"id": "repeatable", "name": "重複性獎勵", "sections": [streak],
                   "dailyTasks": {"tasks": daily_tasks, "totalPoints": total_points, "rewards": daily_rewards}}
+    apply_arena(repeatable)
     result = {"status": "official", "note": "資料取自主表已確認的獎勵里程碑；缺圖收藏品以文字顯示。",
               "modes": modes, "repeatable": repeatable}
     workbook.close()
