@@ -214,5 +214,122 @@
     "kind": "一般怪物",
     "icon": "627c637e5b81",
     "difficulty": "一般"
+  },
+  {
+    "id": "25",
+    "name": "女帝蛇",
+    "effect": "使用技能時，召喚#巨大怪物",
+    "gameId": "snake_hell",
+    "kind": "首領",
+    "icon": "8d1f08201a8b",
+    "difficulty": "地獄"
+  },
+  {
+    "id": "26",
+    "name": "大騎士",
+    "effect": "使用技能時，變更骰盤上10個骰子的種類",
+    "gameId": "royal_hell",
+    "kind": "首領",
+    "icon": "58a69d062719",
+    "difficulty": "地獄"
+  },
+  {
+    "id": "27",
+    "name": "深淵軟泥怪",
+    "effect": "4骰點以下骰子造成的傷害大幅減少",
+    "gameId": "bubble_hell",
+    "kind": "首領",
+    "icon": "b767338e156c",
+    "difficulty": "地獄"
+  },
+  {
+    "id": "28",
+    "name": "狂怒狂影",
+    "effect": "總是處於狂暴化狀態，移動速度更快",
+    "gameId": "quick_hell",
+    "kind": "首領",
+    "icon": "95f9079ffda2",
+    "difficulty": "地獄"
+  },
+  {
+    "id": "29",
+    "name": "無限熵魔",
+    "effect": "使用技能時，靜止並恢復失去的生命值，恢復期間受到的傷害大幅減少",
+    "gameId": "recovery_hell",
+    "kind": "首領",
+    "icon": "abf2b60c71f5",
+    "difficulty": "地獄"
+  },
+  {
+    "id": "30",
+    "name": "夢魘掠奪者",
+    "effect": "朝11個骰子發射植物，之後再發動技能時，減少該骰子骰點",
+    "gameId": "thief_hell",
+    "kind": "首領",
+    "icon": "9dcabc5d07bd",
+    "difficulty": "地獄"
+  },
+  {
+    "id": "31",
+    "name": "煉獄熔岩巨獸",
+    "effect": "發射6個隕石，降低隨機骰子的骰點",
+    "gameId": "assassin_hell",
+    "kind": "首領",
+    "icon": "8425c6f016e0",
+    "difficulty": "地獄"
+  },
+  {
+    "id": "32",
+    "name": "混沌時空魔靈",
+    "effect": "駭入的骰子數量大幅增加，被駭入骰子的子彈攻擊會治療怪物",
+    "gameId": "hacking_hell",
+    "kind": "首領",
+    "icon": "15574950c585",
+    "difficulty": "地獄"
+  },
+  {
+    "id": "33",
+    "name": "皇帝史萊姆",
+    "effect": "死亡時，分裂成3個小史萊姆",
+    "gameId": "slime_hell",
+    "kind": "首領",
+    "icon": "97644be34a43",
+    "difficulty": "地獄"
+  },
+  {
+    "id": "34",
+    "name": "黑暗小丑",
+    "effect": "使用技能時，將隨機5個骰子變更為小丑骰子",
+    "gameId": "joker_hell",
+    "kind": "首領",
+    "icon": "4d0e1ed65af3",
+    "difficulty": "地獄"
+  },
+  {
+    "id": "35",
+    "name": "暴走雷昂",
+    "effect": "使用技能時，無論原先骰點為何，使6個骰子骰點減少1，接著向前衝刺一段距離",
+    "gameId": "leon_hell",
+    "kind": "首領",
+    "icon": "e729a0640b6a",
+    "difficulty": "地獄"
+  },
+  {
+    "id": "36",
+    "name": "攻城魔像",
+    "effect": "總是降低受到的子彈傷害，使用技能時，降低效果大幅增加",
+    "gameId": "mechagolem_hell",
+    "kind": "首領",
+    "icon": "7f3e802e5e93",
+    "difficulty": "地獄"
+  },
+  {
+    "id": "37",
+    "name": "突變巨人",
+    "effect": "在隱藏回合中不斷登場的巨人",
+    "gameId": "mutantgiant_hell",
+    "kind": "首領",
+    "icon": "0ffe2230f408",
+    "difficulty": "地獄"
   }
 ]

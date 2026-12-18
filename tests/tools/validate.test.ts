@@ -1941,29 +1941,44 @@ describe('規則 25：Boss', () => {
     expect(result.errors.some(e => /規則 25\(e\).*effect 必須是非空字串/.test(e))).toBe(true);
   });
 
-  it('difficulty 寫成兩個合法值以外的字串會被擋', () => {
+  it('difficulty 寫成合法值以外的字串會被擋', () => {
     // ⚠️ 這是規則 25 「自己寫的」兩條語意檢查之一（其餘全部走 checkIconedRecordList）。
     // 它擋的失敗是通用檢查完全看不見的那一種：`普通` 是非空字串、也不是未知欄位，
-    // 每一條通用檢查都會放行，而 /boss 分成「一般」「困難」兩組渲染——這一隻兩組都不屬於，
+    // 每一條通用檢查都會放行，而 /boss 分成「一般」「困難」「地獄」三組渲染——這一隻三組都不屬於，
     // 畫面上就是**整筆安靜消失**，跟「這隻本來就沒收進來」一模一樣。
     const data = rows();
     data[0]!.difficulty = '普通';
     const result = validate(svg, withBoss(data));
-    expect(result.errors.some(e => /規則 25\(e\).*的 1 的 difficulty "普通" 不是「一般」或「困難」/.test(e))).toBe(true);
+    expect(result.errors.some(e => /規則 25\(e\).*的 1 的 difficulty "普通" 不是「一般」、「困難」或「地獄」/.test(e))).toBe(true);
   });
 
-  it('kind 寫成兩個合法值以外的字串會被擋（同 difficulty：打錯字的那一筆三組都不屬於）', () => {
+  it('difficulty「地獄」合法（+13 地獄首領，1.2.4）', () => {
+    const data = rows();
+    data[0]!.difficulty = '地獄';
+    const result = validate(svg, withBoss(data));
+    expect(result.errors.some(e => /規則 25\(e\)/.test(e))).toBe(false);
+  });
+
+  it('kind 寫成兩個合法值以外的字串會被擋（同 difficulty：打錯字的那一筆四組都不屬於）', () => {
     const data = rows();
     data[0]!.kind = 'Boss';
     const result = validate(svg, withBoss(data));
     expect(result.errors.some(e => /規則 25\(e\).*的 1 的 kind "Boss" 不是「一般怪物」或「首領」/.test(e))).toBe(true);
   });
 
-  it('kind 與 difficulty 各自合法、組合卻不在 /boss 三組裡（一般怪物＋困難）會被擋', () => {
-    // 兩欄分開驗會四種組合全放行，而頁面只有三組：這一筆兩條枚舉都過、畫面上卻整筆消失。
+  it('kind 與 difficulty 各自合法、組合卻不在 /boss 四組裡（一般怪物＋困難）會被擋', () => {
+    // 兩欄分開驗會六種組合全放行，而頁面只有四組：這一筆兩條枚舉都過、畫面上卻整筆消失。
     const data = rows();
     data[0]!.kind = '一般怪物';
     data[0]!.difficulty = '困難';
+    const result = validate(svg, withBoss(data));
+    expect(result.errors.some(e => /規則 25\(e\).*的 1 的 kind「一般怪物」只能搭配 difficulty「一般」/.test(e))).toBe(true);
+  });
+
+  it('一般怪物＋地獄仍被擋（1.2.4 沒有「一般怪物・地獄」這一組）', () => {
+    const data = rows();
+    data[0]!.kind = '一般怪物';
+    data[0]!.difficulty = '地獄';
     const result = validate(svg, withBoss(data));
     expect(result.errors.some(e => /規則 25\(e\).*的 1 的 kind「一般怪物」只能搭配 difficulty「一般」/.test(e))).toBe(true);
   });
@@ -2070,6 +2085,78 @@ describe('規則 27：裂縫商店', () => {
     data[0]!.cost = '30';
     const result = validate(svg, withShop(data));
     expect(result.errors.some(e => /規則 27\(e\).*cost "30" 必須是正整數/.test(e))).toBe(true);
+  });
+
+  it('cost 是負數會被擋，0 有 mutation 時合法', () => {
+    const neg = rows();
+    neg[0]!.cost = -1;
+    expect(validate(svg, withShop(neg)).errors.some(e => /規則 27\(e\).*cost -1 必須是正整數或 0（非負整數）/.test(e))).toBe(true);
+
+    const legal = rows();
+    const zero = legal.find(r => r.cost === 0 && typeof r.mutation === 'number' && r.mutation !== 0)!;
+    expect(zero).toBeDefined();
+    expect(validate(svg, withShop(legal)).errors.filter(e => /規則 27/.test(e))).toEqual([]);
+  });
+
+  it('cost 為 0 卻沒有 mutation 會被擋，補上非 0 整數 mutation 合法', () => {
+    const data = rows();
+    const zero = data.find(r => r.cost === 0)!;
+    delete zero.mutation;
+    const result = validate(svg, withShop(data));
+    expect(result.errors.some(e => /規則 27\(e\).*cost 為 0，必須有非 0 整數 mutation/.test(e))).toBe(true);
+
+    const legal = rows();
+    const fixed = legal.find(r => r.cost === 0)!;
+    fixed.mutation = 6;
+    expect(validate(svg, withShop(legal)).errors.filter(e => /規則 27/.test(e))).toEqual([]);
+  });
+
+  it('modes 缺漏、空陣列、含不合法值或重複都會被擋，合法模式組合放行', () => {
+    const missing = rows();
+    delete missing[0]!.modes;
+    expect(validate(svg, withShop(missing)).errors.some(e => /規則 27\(e\).*modes undefined 必須是非空陣列/.test(e))).toBe(true);
+
+    const empty = rows();
+    empty[0]!.modes = [];
+    expect(validate(svg, withShop(empty)).errors.some(e => /規則 27\(e\).*modes \[\] 必須是非空陣列/.test(e))).toBe(true);
+
+    const bad = rows();
+    bad[0]!.modes = ['arena'];
+    expect(validate(svg, withShop(bad)).errors.some(e => /規則 27\(e\).*modes 含不合法值 "arena".*coopHard／coopHell/.test(e))).toBe(true);
+
+    const dup = rows();
+    dup[0]!.modes = ['coopHard', 'coopHard'];
+    expect(validate(svg, withShop(dup)).errors.some(e => /規則 27\(e\).*modes 重複出現 "coopHard"/.test(e))).toBe(true);
+
+    const legal = rows();
+    legal[0]!.modes = ['coopHard'];
+    legal[1]!.modes = ['coopHell', 'coopHard'];
+    expect(validate(svg, withShop(legal)).errors.filter(e => /規則 27/.test(e))).toEqual([]);
+  });
+
+  it('mutation 是 0 或非整數會被擋，非 0 整數（含負數）合法', () => {
+    const zero = rows();
+    const field = zero.find(r => r.cost === 0)!;
+    field.mutation = 0;
+    expect(validate(svg, withShop(zero)).errors.some(e => /規則 27\(e\).*mutation 0 必須是非 0 整數/.test(e))).toBe(true);
+
+    const str = rows();
+    const field2 = str.find(r => r.cost === 0)!;
+    field2.mutation = '6';
+    expect(validate(svg, withShop(str)).errors.some(e => /規則 27\(e\).*mutation "6" 必須是非 0 整數/.test(e))).toBe(true);
+
+    const legal = rows();
+    const field3 = legal.find(r => r.cost === 0)!;
+    field3.mutation = -10;
+    expect(validate(svg, withShop(legal)).errors.filter(e => /規則 27/.test(e))).toEqual([]);
+  });
+
+  it('modes／mutation 不是未知欄位，其他未知欄位仍會被擋', () => {
+    expect(validate(svg, withShop(rows())).errors.filter(e => /規則 27/.test(e))).toEqual([]);
+
+    const bad = rows();
+    bad[0]!.iconSprite = 'X';
+    expect(validate(svg, withShop(bad)).errors.some(e => /規則 27\(e\).*未知欄位 "iconSprite"/.test(e))).toBe(true);
   });
 
   it('weight 是 0 或負數會被擋', () => {

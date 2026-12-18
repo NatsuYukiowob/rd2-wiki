@@ -1788,7 +1788,7 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
   // 少了它，`difficulty: "普通"` 會通過每一條通用檢查（它是非空字串、不是未知欄位），然後
   // 那一隻 Boss 在畫面上**兩組都不屬於**、安靜地整筆消失（2026-09-06 加難度分組時的新語意）。
   // `kind`（2026-10-04 改成怪物圖鑑、收進一般怪物時加的）是同一類東西、同一個理由：
-  // 打錯字的那一筆三組都不屬於。除了這兩條之外仍然一條都不要加。
+  // 打錯字的那一筆四組都不屬於。除了這兩條之外仍然一條都不要加。
   if (opts.boss === null) {
     warn('規則 25: 沒有提供 data/boss.json，Boss 未檢查');
   } else {
@@ -1807,22 +1807,22 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
 
     // 寫法比照規則 24(e) 的 STAGES：訊息指名 id，這份檔案沒有鍵，只說「某一筆的難度不合法」
     // 等於要人自己在 21 筆裡數。
-    const DIFFICULTIES = new Set(['一般', '困難']);
+    const DIFFICULTIES = new Set(['一般', '困難', '地獄']);
     const MONSTER_KINDS = new Set(['一般怪物', '首領']);
     for (const rec of scan.records) {
       const difficulty = rec.difficulty as string;
       if (!DIFFICULTIES.has(difficulty)) {
-        push(`規則 25(e): data/boss.json 的 ${rec.id as string} 的 difficulty ${JSON.stringify(difficulty)} 不是「一般」或「困難」`);
+        push(`規則 25(e): data/boss.json 的 ${rec.id as string} 的 difficulty ${JSON.stringify(difficulty)} 不是「一般」、「困難」或「地獄」`);
       }
       const kind = rec.kind as string;
       if (!MONSTER_KINDS.has(kind)) {
         push(`規則 25(e): data/boss.json 的 ${rec.id as string} 的 kind ${JSON.stringify(kind)} 不是「一般怪物」或「首領」`);
       }
-      // 兩欄各自合法還不夠：/boss 只有三組（一般怪物／首領・一般／首領・困難），兩欄分開驗會放行
-      // 第四種組合「一般怪物＋困難」，那一筆三組都不屬於、畫面上整筆消失。新增組合時 `src/lib/battle-i18n.ts`
-      // 的 BOSS_GROUPS（與 `boss.group.*` 組名）和這裡要一起改。
+      // 兩欄各自合法還不夠：/boss 只有四組（一般怪物／首領・一般／首領・困難／首領・地獄），兩欄分開驗
+      // 會放行「一般怪物＋困難」與「一般怪物＋地獄」，那一筆四組都不屬於、畫面上整筆消失。
+      // 新增組合時 `src/lib/battle-i18n.ts` 的 BOSS_GROUPS（與 `boss.group.*` 組名）和這裡要一起改。
       if (kind === '一般怪物' && difficulty !== '一般') {
-        push(`規則 25(e): data/boss.json 的 ${rec.id as string} 的 kind「一般怪物」只能搭配 difficulty「一般」（/boss 沒有困難一般怪物這一組），目前是 ${JSON.stringify(difficulty)}`);
+        push(`規則 25(e): data/boss.json 的 ${rec.id as string} 的 kind「一般怪物」只能搭配 difficulty「一般」（/boss 沒有困難或地獄的一般怪物組），目前是 ${JSON.stringify(difficulty)}`);
       }
     }
   }
@@ -1921,9 +1921,10 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
   //    - 強化彈的三筆有兩筆寫成「稀有」→ 畫面上同一組出現兩張同名同圖的卡片，而 (g) 因為
   //      同名共用是合法的、不會說話。
   //
-  // ⚠️ (i) 刻意**不寫死 30／70／100／200 與 30／20／10 這些數字**，改驗「同一階級內的
+  // weight 一致也刻意**不寫死 30／70／100／200 與 30／20／10 這些數字**，改驗「同一階級內的
   // weight 必須一致」：寫死的話上游調一次價就整片紅，而真正會壞畫面的是「同階級不同權重」
-  // ——那代表階級與權重的對應關係崩了，分組的前提就不成立。價格只驗它是正整數。
+  // ——那代表階級與權重的對應關係崩了，分組的前提就不成立。價格只驗它是非負整數；
+  // `modes` 必填、非空、只含 coopHard／coopHell、不重複；`cost` 為 0 時必須有非 0 的 `mutation`。
   if (opts.riftShop === null) {
     warn('規則 27: 沒有提供 data/rift-shop.json，裂縫商店未檢查');
   } else {
@@ -1932,7 +1933,7 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
       file: 'data/rift-shop.json',
       iconsDir: opts.riftShopIconsDir,
       idPattern: /^[1-9]\d*$/,
-      knownKeys: ['id', 'name', 'grade', 'cost', 'weight', 'effect', 'gameId', 'icon'],
+      knownKeys: ['id', 'name', 'grade', 'cost', 'weight', 'effect', 'gameId', 'icon', 'modes', 'mutation'],
       requiredText: ['id', 'name', 'grade', 'effect', 'gameId'],
       markupKeys: ['effect'],
       whitelist,
@@ -1952,15 +1953,42 @@ export function validate(svgText: string, opts: ValidateOpts): ValidateResult {
       }
       // cost／weight 是數字欄位，checkIconedRecordList 的 requiredText 驗不到它們
       // （那一支只認非空字串）——寫成 `"30"` 或 `null` 都得在這裡擋下來。
-      let numsOk = true;
-      for (const key of ['cost', 'weight'] as const) {
-        const v = rec[key];
-        if (typeof v !== 'number' || !Number.isInteger(v) || v <= 0) {
-          push(`規則 27(e): data/rift-shop.json 的 ${id} 的 ${key} ${JSON.stringify(v)} 必須是正整數`);
-          numsOk = false;
+      const MODES = new Set(['coopHard', 'coopHell']);
+      const modes = rec.modes;
+      if (!Array.isArray(modes) || modes.length === 0) {
+        push(`規則 27(e): data/rift-shop.json 的 ${id} 的 modes ${JSON.stringify(modes)} 必須是非空陣列`);
+      } else {
+        const seenModes = new Set<string>();
+        for (const m of modes) {
+          if (typeof m !== 'string' || !MODES.has(m)) {
+            push(`規則 27(e): data/rift-shop.json 的 ${id} 的 modes 含不合法值 ${JSON.stringify(m)}，只能是 coopHard／coopHell`);
+          } else if (seenModes.has(m)) {
+            push(`規則 27(e): data/rift-shop.json 的 ${id} 的 modes 重複出現 ${JSON.stringify(m)}`);
+          }
+          if (typeof m === 'string') seenModes.add(m);
         }
       }
+      if (rec.mutation !== undefined) {
+        const m = rec.mutation;
+        if (typeof m !== 'number' || !Number.isInteger(m) || m === 0) {
+          push(`規則 27(e): data/rift-shop.json 的 ${id} 的 mutation ${JSON.stringify(m)} 必須是非 0 整數`);
+        }
+      }
+      let numsOk = true;
+      const cost = rec.cost;
+      if (typeof cost !== 'number' || !Number.isInteger(cost) || cost < 0) {
+        push(`規則 27(e): data/rift-shop.json 的 ${id} 的 cost ${JSON.stringify(cost)} 必須是正整數或 0（非負整數）`);
+        numsOk = false;
+      }
+      const weightVal = rec.weight;
+      if (typeof weightVal !== 'number' || !Number.isInteger(weightVal) || weightVal <= 0) {
+        push(`規則 27(e): data/rift-shop.json 的 ${id} 的 weight ${JSON.stringify(weightVal)} 必須是正整數`);
+        numsOk = false;
+      }
       if (!numsOk) continue;
+      if (cost === 0 && rec.mutation === undefined) {
+        push(`規則 27(e): data/rift-shop.json 的 ${id} 的 cost 為 0，必須有非 0 整數 mutation`);
+      }
 
       // (i) 同一階級內的 weight 必須一致（客戶端是一般 30／稀有 20／傳說 10）。
       const weight = rec.weight as number;

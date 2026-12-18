@@ -230,7 +230,7 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
 ## /tactic 與 /boss
 
 戰術與 Boss 都不是骰子樹節點，資料與圖示各走平行路徑（規則 24／25）。建置期直接讀 `data/`，`tree.json` 不變。
-`/boss` 頁名是「怪物圖鑑」（1.1.3 起，URL 不改），分一般怪物／首領・一般／首領・困難三組各一個 h2，條目名稱是 **h3**
+`/boss` 頁名是「怪物圖鑑」（1.1.3 起，URL 不改），分一般怪物／首領・一般／首領・困難／首領・地獄四組各一個 h2，條目名稱是 **h3**
 （`/tactic` 是 h2，共用 `.battle-name` 所以字級不變）。
 **lede 的數量從資料算**。B1／B1b 守。
 
@@ -269,8 +269,10 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
 
 ## /rift-shop
 
-合作困難模式的局內商店，依**階級**分三組，版面共用 `battle.css`、分組抄 `/boss`（規則 27）。沒有模式切換鈕。
+合作困難與地獄（Beta）模式的局內商店，依**階級**分三組，版面共用 `battle.css`、分組抄 `/boss`（規則 27）。
 
+- **決策：模式篩選是三選一（全部／困難／地獄），不是複選**：共用卡同時屬於兩種模式，複選會出現「取消困難畫面不變」與「全取消變空」（決策，不要改回 checkbox）。
+  用共用元件 `.seg`（三顆 `<button aria-pressed>`），`rift.modeGroup` 是它的 `aria-label`；跟階級篩選是 AND。
 - **價格逐條印**（同階級有不同價）；組標題印該組價格集合（`[...new Set()]`）。
 - **決策：權重只印在組標題**（同階級固定值）；`weight` 仍留在資料檔（規則 27(i) 的鍵）。
 - 篩選選擇器要指名 `.battle-group-head[data-grade], .battle-list[data-grade]`，不能只寫 `[data-grade]`
