@@ -317,6 +317,11 @@ test('EN14. /en/boss/ 點 #關鍵字 就地展開英文解釋；/en/tactic/ 69 �
   await page.goto('/en/rift-shop/');
   await expect(page.locator('h2.battle-group-head[data-grade="傳說"]')).toContainText('Legendary');
   await expect(page.locator('#rift-filters label', { hasText: 'Legendary' })).toBeVisible();
+  await expect(page.locator('#rift-filters .seg button[data-mode="arena"]')).toHaveText('Arena');
+  await page.locator('#rift-filters .seg button[data-mode="arena"]').click();
+  await expect(page.locator('#rift-count')).toHaveText('124');
+  await expect(page.locator('.rift-arena-tag').first()).toHaveText('Arena only');
+  await expect(page.locator('p.lede')).toContainText('of them appear only in Arena (tagged Arena only).');
 });
 
 test('EN15. 英文戰術／怪物／裂縫商店在 320／280 寬不橫捲', async ({ page }) => {

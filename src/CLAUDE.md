@@ -271,11 +271,11 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
 
 ## /rift-shop
 
-合作困難與地獄（Beta）模式的局內商店，依**階級**分三組，版面共用 `battle.css`、分組抄 `/boss`（規則 27）。
+合作困難、地獄（Beta）與競技場的局內商店，依**階級**分三組，版面共用 `battle.css`、分組抄 `/boss`（規則 27）。
 
-- **決策：模式篩選是三選一（全部／困難／地獄），不是複選**：共用卡同時屬於兩種模式，複選會出現「取消困難畫面不變」與「全取消變空」（決策，不要改回 checkbox）。
-  用共用元件 `.seg`（三顆 `<button aria-pressed>`），`rift.modeGroup` 是它的 `aria-label`；跟階級篩選是 AND。
-- **價格逐條印**（同階級有不同價）；組標題印該組價格集合（`[...new Set()]`）。
+- **決策：模式篩選是四選一（全部／困難／地獄／競技場），不是複選**：共用卡同時屬於多種模式，複選會出現「取消困難畫面不變」與「全取消變空」（決策，不要改回 checkbox）。
+  用共用元件 `.seg`（四顆 `<button aria-pressed>`），`rift.modeGroup` 是它的 `aria-label`；跟階級篩選是 AND。
+- **價格逐條印**（同階級有不同價）；組標題印該組價格集合（`[...new Set()]`），**按模式各輸出一份**（`data-note-mode`），腳本只切換哪份看得見：合起來算的話，「困難」的標題會列出只有競技場卡才有的價格（RS7b 守）。
 - **決策：權重只印在組標題**（同階級固定值）；`weight` 仍留在資料檔（規則 27(i) 的鍵）。
 - 篩選選擇器要指名 `.battle-group-head[data-grade], .battle-list[data-grade]`，不能只寫 `[data-grade]`
   （每條 `.battle-item` 也帶 `data-grade`）。

@@ -433,13 +433,13 @@ export interface Boss {
  */
 export type RiftShopGrade = '一般' | '稀有' | '傳說';
 
-/** 裂縫效果可出現的合作模式（客戶端 `TacticsEffectTable.StoreModes`，去掉了 Arena）。 */
-export type RiftShopMode = 'coopHard' | 'coopHell';
+/** 裂縫效果可出現的模式（客戶端 `TacticsEffectTable.StoreModes`：CoopHard／CoopHell／Arena）。 */
+export type RiftShopMode = 'coopHard' | 'coopHell' | 'arena';
 
 /**
  * 裂縫商店的一條效果（`data/rift-shop.json` 的一筆）。
  *
- * 「裂縫商店」是**合作困難與地獄（Beta）模式**的局內商店，用擊殺首領與 SP 魔像掉落的討伐硬幣兌換。
+ * 「裂縫商店」是**合作困難、地獄（Beta）與競技場**的局內商店，用擊殺首領（合作模式還有 SP 魔像）掉落的討伐硬幣兌換。
  * 這批效果在客戶端 `TacticsEffectTable` 裡跟戰術同表，靠 `Store === True` 區分：
  *
  * - `Use === True` 的是每波輪替池 ＝ `data/tactics.json`（`/tactic`）。
@@ -479,7 +479,7 @@ export interface RiftShopEffect {
    * `sharedIconKey`（`riftIconGroup`：`gameId` 去掉 Low／Mid／High）放行**同組之間**的共用，跨組共用仍然是錯（規則 27(g)）。
    */
   icon: string;
-  /** 可出現的合作模式（`StoreModes` 去掉 Arena）；規則 27 守非空、只含合法值、不重複。 */
+  /** 可出現的模式（`StoreModes`，Arena → `arena`）；規則 27 守非空、只含合法值、不重複。 */
   modes: RiftShopMode[];
   /** 突變數值（`MutationCost`），只在地獄出現的卡以它計價；規則 27 守非 0 整數。 */
   mutation?: number;

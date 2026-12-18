@@ -1,12 +1,12 @@
 ---
-// 裂縫商店。合作困難與地獄（Beta）模式的局內商店，用討伐硬幣或突變數值兌換「裂縫效果」。
+// 裂縫商店。合作困難、地獄（Beta）與競技場的局內商店，用討伐硬幣或突變數值兌換「裂縫效果」。
 //
-// 資料來自客戶端 `TacticsEffectTable` 的 `Store === True` 且 `StoreModes` 含 CoopHard 或
-// CoopHell 的列——**跟戰術同一張表、但不是同一批東西**：`Use === True` 的列是每波輪替池
+// 資料來自客戶端 `TacticsEffectTable` 的 `Store === True` 且 `StoreModes` 含 CoopHard、
+// CoopHell 或 Arena 的列——**跟戰術同一張表、但不是同一批東西**：`Use === True` 的列是每波輪替池
 // （/tactic），`Store === True` 的列是商店池（這一頁），兩者互斥
 // （`CoopHardWaveTable.CoopTacticsIndex` 引用到的 index 沒有一個是 Store）。
 // 地獄限定卡（`StoreModes` 只有 CoopHell）是 1.2.4 新增的合作地獄（Beta）效果，以突變數值計價；
-// 只出現在 Arena 的列不收：競技場商店是遊戲外商品。
+// 競技場限定卡（`StoreModes` 只有 Arena）是競技場對戰裡的商店卡，`StoreModes` Arena → `arena` 模式。
 // ⚠️ 別因為同表就想併進 /tactic：那邊的軸是階段／適用模式，
 // 這邊是階級／討伐硬幣，兩套欄位沒有交集，併起來只會讓兩頁的篩選各壞一半。
 //
@@ -47,17 +47,25 @@ const whitelist = Object.keys(keywords);
  */
 const GRADE_ORDER: RiftShopGrade[] = ['一般', '稀有', '傳說'];
 const isHellOnly = (e: RiftShopEffect) => e.modes.length === 1 && e.modes[0] === 'coopHell';
+const isArenaOnly = (e: RiftShopEffect) => e.modes.length === 1 && e.modes[0] === 'arena';
 const hellOnlyCount = effects.filter(isHellOnly).length;
+const arenaOnlyCount = effects.filter(isArenaOnly).length;
 const mutationCount = effects.filter(e => e.mutation !== undefined).length;
+// 組標題的價格集合按模式各算一份：競技場限定卡的價格（10／15／50…）不該出現在「困難」的標題上。
+// 四份都輸出進 HTML，腳本只切換哪一份看得見（跨頁共通：文字進 HTML）；沒有 JS 時顯示「全部」那份。
+const NOTE_MODES = ['all', 'coopHard', 'coopHell', 'arena'] as const;
 const grouped = GRADE_ORDER.map(grade => {
   const items = effects.filter(e => e.grade === grade);
-  return {
-    grade,
-    items,
-    costs: [...new Set(items.filter(e => e.cost > 0).map(e => e.cost))].sort((a, b) => a - b),
-    // 規則 27(i) 保證同階級只有一個權重，這裡仍然照資料算——版面不該重述一條規則的結論。
-    weights: [...new Set(items.map(e => e.weight))],
-  };
+  const notes = NOTE_MODES.map(mode => {
+    const shown = mode === 'all' ? items : items.filter(e => e.modes.includes(mode));
+    return {
+      mode,
+      costs: [...new Set(shown.filter(e => e.cost > 0).map(e => e.cost))].sort((a, b) => a - b),
+      // 規則 27(i) 保證同階級只有一個權重，這裡仍然照資料算——版面不該重述一條規則的結論。
+      weights: [...new Set(shown.map(e => e.weight))],
+    };
+  }).filter(n => n.weights.length > 0); // 該模式在這組沒有卡：整組標題會被藏，不輸出空註記
+  return { grade, items, notes };
 });
 
 const fmtMutation = (m: number) => (m > 0 ? `+${m}` : `-${Math.abs(m)}`);
@@ -80,7 +88,7 @@ const WILLS = [
   <section class="page battle-page" id="rift-shop-page">
     <h1 class="page-head">{tb(lang, 'rift.title')}</h1>
     <p class="lede">
-      {tb(lang, 'rift.ledeBefore')}<strong>{tb(lang, 'rift.coin')}</strong>{tb(lang, 'rift.ledeAfter', { n: effects.length })}{lang === 'en' ? ' ' : ''}{tb(lang, 'rift.hellNote', { h: hellOnlyCount, m: mutationCount })}
+      {tb(lang, 'rift.ledeBefore')}<strong>{tb(lang, 'rift.coin')}</strong>{tb(lang, 'rift.ledeAfter', { n: effects.length })}{lang === 'en' ? ' ' : ''}{tb(lang, 'rift.hellNote', { h: hellOnlyCount, m: mutationCount })}{lang === 'en' ? ' ' : ''}{tb(lang, 'rift.arenaNote', { a: arenaOnlyCount })}
     </p>
 
     {/* 困難模式的共通條件。⚠️ 這一段不是商品清單的一部分，所以在篩選器上面、不受篩選影響。 */}
@@ -94,13 +102,14 @@ const WILLS = [
     </div>
 
     <div class="filter-bar" id="rift-filters">
-      {/* 模式是三選一的分段切換（共用元件 .seg），不是複選：共用卡同時屬於困難與地獄，
+      {/* 模式是四選一的分段切換（共用元件 .seg），不是複選：共用卡同時屬於困難與地獄，
           複選時「取消困難」畫面不變、「全取消」變空，見 src/CLAUDE.md〈/rift-shop〉。 */}
       <div class="filter-group">
         <span class="seg" role="group" aria-label={tb(lang, 'rift.modeGroup')}>
           <button type="button" data-mode="all" aria-pressed="true">{tb(lang, 'rift.mode.all')}</button>
           <button type="button" data-mode="coopHard" aria-pressed="false">{tb(lang, 'rift.mode.coopHard')}</button>
           <button type="button" data-mode="coopHell" aria-pressed="false">{tb(lang, 'rift.mode.coopHell')}</button>
+          <button type="button" data-mode="arena" aria-pressed="false">{tb(lang, 'rift.mode.arena')}</button>
         </span>
       </div>
 
@@ -127,9 +136,11 @@ const WILLS = [
             篩掉的那一組會剩下一個標題孤零零地掛在畫面上。 */}
         <h2 class="battle-group-head sec-title" data-grade={g.grade}>
           {tb(lang, 'rift.groupTitle', { grade: riftGradeLabel(g.grade, lang) })}
-          <span class="battle-group-note">
-            <Fragment set:html={coin} />{tb(lang, 'rift.groupNote', { costs: g.costs.join(tb(lang, 'rift.costSep')), weights: g.weights.join(tb(lang, 'rift.costSep')) })}
-          </span>
+          {g.notes.map(n => (
+            <span class="battle-group-note" data-note-mode={n.mode} hidden={n.mode !== 'all'}>
+              <Fragment set:html={coin} />{tb(lang, 'rift.groupNote', { costs: n.costs.join(tb(lang, 'rift.costSep')), weights: n.weights.join(tb(lang, 'rift.costSep')) })}
+            </span>
+          ))}
         </h2>
         <ul class="battle-list" data-grade={g.grade}>
           {g.items.map(e => (
@@ -146,6 +157,7 @@ const WILLS = [
                   {/* 組標題已經是 h2，條目就得降成 h3——標題階層是讀屏的目錄，跟 /boss 同一條。 */}
                   <h3 class="battle-name">{e.name}</h3>
                   {isHellOnly(e) && <span class="rift-hell-tag">{tb(lang, 'rift.hellTag')}</span>}
+                  {isArenaOnly(e) && <span class="rift-hell-tag rift-arena-tag">{tb(lang, 'rift.arenaTag')}</span>}
                   <span class="battle-meta">
                     {/* 價格逐條印而不是只印在組標題上：傳說階級有 100 與 200 兩種，
                         只看組標題的人會把奇蹟之石當成 100。cost 為 0 的不印硬幣，
@@ -189,10 +201,11 @@ const WILLS = [
     // 而真正該藏的組標題反而混在同一份清單裡，行為看起來一樣、意圖卻讀不出來。
     const groups = [...document.querySelectorAll<HTMLElement>('.battle-group-head[data-grade], .battle-list[data-grade]')];
     const items = [...document.querySelectorAll<HTMLElement>('.battle-item')];
+    const notes = [...document.querySelectorAll<HTMLElement>('.battle-group-note[data-note-mode]')];
 
     const apply = () => {
       // 階級全不勾＝該維度不篩（等同全勾），跟 /tactic 的 apply()、/dice 的 picked() 同一個判準。
-      // 模式是三選一：all 不看模式，其餘只留 modes 含該 key 的條目（跟階級是 AND）。
+      // 模式是四選一：all 不看模式，其餘只留 modes 含該 key 的條目（跟階級是 AND）。
       const on = gradeBoxes.filter(b => b.checked).map(b => b.value);
       const shownGrades = on.length === 0 ? null : new Set(on);
       const mode = modeButtons.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.mode ?? 'all';
@@ -207,6 +220,7 @@ const WILLS = [
         if (ok) visibleByGrade.set(grade, (visibleByGrade.get(grade) ?? 0) + 1);
       }
 
+      for (const n of notes) n.hidden = n.dataset.noteMode !== mode;
       for (const el of groups) {
         const visible = visibleByGrade.get(el.dataset.grade ?? '') ?? 0;
         el.hidden = visible === 0;

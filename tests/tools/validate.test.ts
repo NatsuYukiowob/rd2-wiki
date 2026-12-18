@@ -2121,8 +2121,8 @@ describe('規則 27：裂縫商店', () => {
     expect(validate(svg, withShop(empty)).errors.some(e => /規則 27\(e\).*modes \[\] 必須是非空陣列/.test(e))).toBe(true);
 
     const bad = rows();
-    bad[0]!.modes = ['arena'];
-    expect(validate(svg, withShop(bad)).errors.some(e => /規則 27\(e\).*modes 含不合法值 "arena".*coopHard／coopHell/.test(e))).toBe(true);
+    bad[0]!.modes = ['versus'];
+    expect(validate(svg, withShop(bad)).errors.some(e => /規則 27\(e\).*modes 含不合法值 "versus".*coopHard／coopHell／arena/.test(e))).toBe(true);
 
     const dup = rows();
     dup[0]!.modes = ['coopHard', 'coopHard'];
@@ -2131,6 +2131,8 @@ describe('規則 27：裂縫商店', () => {
     const legal = rows();
     legal[0]!.modes = ['coopHard'];
     legal[1]!.modes = ['coopHell', 'coopHard'];
+    legal[2]!.modes = ['arena'];
+    legal[3]!.modes = ['coopHard', 'coopHell', 'arena'];
     expect(validate(svg, withShop(legal)).errors.filter(e => /規則 27/.test(e))).toEqual([]);
   });
 

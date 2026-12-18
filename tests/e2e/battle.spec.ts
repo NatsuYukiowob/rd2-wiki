@@ -322,7 +322,7 @@ test('RS1. /rift-shop 的名稱、階級、價格與效果全文是伺服器輸�
   expect(riftShop.length).toBeGreaterThan(0);
   expect(riftShop.filter(e => !html.includes(e.name)).map(e => e.name)).toEqual([]);
   // 名字有了不代表內容有了——效果全文才是玩家搜尋時會命中的東西。
-  // 這 61 條目前一個 `#關鍵字` 標記都沒有（2026-10-17 實測），所以可以整句直接比對。
+  // 這 170 條目前一個 `#關鍵字` 標記都沒有（2026-10-17 實測），所以可以整句直接比對。
   expect(riftShop.filter(e => !html.includes(e.effect)).map(e => e.id)).toEqual([]);
   // 價格也要在 HTML 裡：傳說階級有 100 與 200 兩種，只看組標題會把奇蹟之石當成 100。
   // 地獄限定卡多數 cost 是 0、不印硬幣，改印突變數值（`突變 +6`）：兩種價格各自要在 HTML 裡。
@@ -336,6 +336,10 @@ test('RS1. /rift-shop 的名稱、階級、價格與效果全文是伺服器輸�
   const mutationCount = riftShop.filter(e => e.mutation !== undefined).length;
   expect(hellOnly).toBeGreaterThan(0);
   expect(html).toContain(`其中 ${hellOnly} 種只在地獄出現（標「地獄限定」），${mutationCount} 種以「突變數值」計價；突變數值的作用還沒確認。`);
+  // rift.arenaNote 的 {a} 同樣從資料算，緊接在 hellNote 之後。
+  const arenaOnly = riftShop.filter(e => e.modes.length === 1 && e.modes[0] === 'arena').length;
+  expect(arenaOnly).toBeGreaterThan(0);
+  expect(html).toContain(`突變數值的作用還沒確認。${arenaOnly} 種只在競技場出現（標「競技場限定」）。`);
 });
 
 test('RS1b. /rift-shop 與 /tactic 是兩批不重疊的資料', async () => {
@@ -373,19 +377,46 @@ for (const base of ['/rift-shop', '/en/rift-shop/']) {
   });
 }
 
-test('RS7. 模式是三選一分段切換：預設全部，困難／地獄只留含該模式的條目，回全部恢復', async ({ page }) => {
+test('RS7b. 組標題的價格跟著模式：只列目前模式下該組看得到的卡片價格', async ({ page }) => {
+  await page.goto('/rift-shop');
+  const grades = ['一般', '稀有', '傳說'] as const;
+  for (const mode of ['all', 'coopHard', 'coopHell', 'arena'] as const) {
+    await page.locator(`#rift-filters .seg button[data-mode="${mode}"]`).click();
+    for (const grade of grades) {
+      const items = riftShop.filter(e => e.grade === grade && (mode === 'all' || e.modes.includes(mode)));
+      const head = page.locator(`.battle-group-head[data-grade="${grade}"]`);
+      if (items.length === 0) {
+        await expect(head).toBeHidden();
+        continue;
+      }
+      const costs = [...new Set(items.filter(e => e.cost > 0).map(e => e.cost))].sort((a, b) => a - b);
+      // 註記只看得見一段（其他模式的那幾段 hidden），innerText 只讀得到它。
+      const note = await head.locator('.battle-group-note:visible').innerText();
+      expect(note.replace(/\s+/g, ''), `${mode}／${grade}`).toMatch(new RegExp(`^${costs.join('／')}討伐硬幣`));
+      await expect(head.locator('.battle-group-note:visible'), `${mode}／${grade}`).toHaveCount(1);
+    }
+  }
+});
+
+test('RS7. 模式是四選一分段切換：預設全部，困難／地獄／競技場只留含該模式的條目，回全部恢復', async ({ page }) => {
   await page.goto('/rift-shop');
   const hard = riftShop.filter(e => e.modes.includes('coopHard'));
   const hell = riftShop.filter(e => e.modes.includes('coopHell'));
   expect(hard.length).toBeGreaterThan(0);
   expect(hell.length).toBeGreaterThan(0);
+  const arena = riftShop.filter(e => e.modes.includes('arena'));
+  const arenaOnly = riftShop.filter(e => e.modes.length === 1 && e.modes[0] === 'arena');
+  // 資料筆數的錨點：1.2.4 的商店卡 170 張，其中 124 張競技場有、67 張競技場限定。
+  expect(riftShop.length).toBe(170);
+  expect(arena.length).toBe(124);
+  expect(arenaOnly.length).toBe(67);
   const modeBtn = (mode: string) => page.locator(`#rift-filters .seg button[data-mode="${mode}"]`);
   const pressed = page.locator('#rift-filters .seg button[aria-pressed="true"]');
   const visibleIds = () => page.locator('.battle-item:visible').evaluateAll(els => els.map(el => el.id).sort());
   const idsOf = (xs: typeof riftShop) => xs.map(e => `r${e.id}`).sort();
 
   // ① 預設「全部」顯示全部條目，aria-pressed 剛好一顆（全部）。
-  await expect(page.locator('#rift-filters .seg button[data-mode]')).toHaveCount(3);
+  await expect(page.locator('#rift-filters .seg button[data-mode]')).toHaveCount(4);
   await expect(pressed).toHaveCount(1);
   await expect(modeBtn('all')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.battle-item:visible')).toHaveCount(riftShop.length);
@@ -409,7 +440,30 @@ test('RS7. 模式是三選一分段切換：預設全部，困難／地獄只留
   await expect(page.locator('#rift-count')).toHaveText(String(hell.length));
   await expect(page.locator('#rift-empty')).toBeHidden();
 
-  // ④ 回「全部」恢復。
+  // ④ 競技場：modes 含 arena 的（含跟合作共用的那些）；競技場限定的卡帶標籤，共用卡不帶。
+  await modeBtn('arena').click();
+  await expect(pressed).toHaveCount(1);
+  await expect(modeBtn('arena')).toHaveAttribute('aria-pressed', 'true');
+  expect(await visibleIds()).toEqual(idsOf(arena));
+  await expect(page.locator('.battle-item:visible')).toHaveCount(124);
+  await expect(page.locator('#rift-count')).toHaveText('124');
+  await expect(page.locator('#rift-empty')).toBeHidden();
+  await expect(page.locator('.rift-arena-tag')).toHaveCount(arenaOnly.length);
+  await expect(page.locator('.rift-arena-tag:visible')).toHaveCount(arenaOnly.length);
+  const tagged = await page.locator('.battle-item:has(.rift-arena-tag)').evaluateAll(els => els.map(el => el.id).sort());
+  expect(tagged).toEqual(idsOf(arenaOnly));
+  await expect(page.locator('.rift-arena-tag').first()).toHaveText('競技場限定');
+  // 競技場 AND 只留傳說。
+  for (const grade of ['一般', '稀有']) {
+    await page.locator(`#rift-filters input[name=grade][value="${grade}"]`).uncheck();
+  }
+  const arenaLegend = arena.filter(e => e.grade === '傳說').length;
+  expect(arenaLegend).toBeGreaterThan(0);
+  await expect(page.locator('.battle-item:visible')).toHaveCount(arenaLegend);
+  await expect(page.locator('#rift-count')).toHaveText(String(arenaLegend));
+  await page.locator('#rift-all').click();
+
+  // ⑤ 回「全部」恢復。
   await modeBtn('all').click();
   await expect(pressed).toHaveCount(1);
   await expect(modeBtn('all')).toHaveAttribute('aria-pressed', 'true');
@@ -417,7 +471,7 @@ test('RS7. 模式是三選一分段切換：預設全部，困難／地獄只留
   await expect(page.locator('#rift-count')).toHaveText(String(riftShop.length));
   await expect(page.locator('#rift-empty')).toBeHidden();
 
-  // ⑤ 跟階級是 AND：困難＋只留傳說＝兩邊都符合的筆數。
+  // ⑥ 跟階級是 AND：困難＋只留傳說＝兩邊都符合的筆數。
   await modeBtn('coopHard').click();
   for (const grade of ['一般', '稀有']) {
     await page.locator(`#rift-filters input[name=grade][value="${grade}"]`).uncheck();
@@ -438,7 +492,7 @@ test('RS3. 沒有 JS 時全部裂縫效果仍然完整顯示', async ({ browser 
   await context.close();
 });
 
-test('RS4. 圖示等比縮放不裁切；39 張圖對 61 筆是刻意的，每一張都載得到', async ({ page, request }) => {
+test('RS4. 圖示等比縮放不裁切；112 張圖對 170 筆是刻意的，每一張都載得到', async ({ page, request }) => {
   await page.goto('/rift-shop');
   const imgs = page.locator('.battle-icon');
   await expect(imgs).toHaveCount(riftShop.length);

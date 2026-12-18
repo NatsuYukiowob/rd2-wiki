@@ -410,5 +410,273 @@
   "212": {
     "name": "Filon mutant",
     "effect": "Crée instantanément 5 cases d'extraction sur le terrain"
+  },
+  "136": {
+    "name": "Déploiement de géants I",
+    "effect": "Envoie instantanément 5 gros monstres à l'adversaire"
+  },
+  "137": {
+    "name": "Déploiement de géants II",
+    "effect": "Envoie instantanément 10 gros monstres à l'adversaire"
+  },
+  "138": {
+    "name": "Déploiement de géants III",
+    "effect": "Envoie instantanément 15 gros monstres à l'adversaire"
+  },
+  "139": {
+    "name": "Blitz I",
+    "effect": "Envoie instantanément 10 monstres rapides à l'adversaire"
+  },
+  "140": {
+    "name": "Blitz II",
+    "effect": "Envoie instantanément 15 monstres rapides à l'adversaire"
+  },
+  "141": {
+    "name": "Blitz III",
+    "effect": "Envoie instantanément 20 monstres rapides à l'adversaire"
+  },
+  "142": {
+    "name": "Voile du silence I",
+    "effect": "Empêche 1 dés aléatoires du terrain adverse d'attaquer"
+  },
+  "143": {
+    "name": "Voile du silence II",
+    "effect": "Empêche 2 dés aléatoires du terrain adverse d'attaquer"
+  },
+  "144": {
+    "name": "Voile du silence III",
+    "effect": "Empêche 3 dés aléatoires du terrain adverse d'attaquer"
+  },
+  "145": {
+    "name": "Rétrogradation I",
+    "effect": "Retire instantanément 1 point à chacun des 1 dés de l'adversaire ayant le plus de points"
+  },
+  "146": {
+    "name": "Rétrogradation II",
+    "effect": "Retire instantanément 1 point à chacun des 2 dés de l'adversaire ayant le plus de points"
+  },
+  "147": {
+    "name": "Rétrogradation III",
+    "effect": "Retire instantanément 1 point à chacun des 3 dés de l'adversaire ayant le plus de points"
+  },
+  "148": {
+    "name": "Pagaille",
+    "effect": "Mélange instantanément les positions des dés du terrain adverse"
+  },
+  "149": {
+    "name": "Crise d'identité I",
+    "effect": "Transforme instantanément 3 dés aléatoires du terrain adverse en un autre type"
+  },
+  "150": {
+    "name": "Crise d'identité II",
+    "effect": "Transforme instantanément 5 dés aléatoires du terrain adverse en un autre type"
+  },
+  "151": {
+    "name": "Crise d'identité III",
+    "effect": "Transforme instantanément 7 dés aléatoires du terrain adverse en un autre type"
+  },
+  "152": {
+    "name": "Piratage I",
+    "effect": "Pirate instantanément 2 dés aléatoires du terrain adverse"
+  },
+  "153": {
+    "name": "Piratage II",
+    "effect": "Pirate instantanément 4 dés aléatoires du terrain adverse"
+  },
+  "154": {
+    "name": "Piratage III",
+    "effect": "Pirate instantanément 6 dés aléatoires du terrain adverse"
+  },
+  "155": {
+    "name": "Zone de ralentissement I",
+    "effect": "Transforme 1 cases aléatoires de l'adversaire en cases de malus de vitesse d'attaque (-50 %)"
+  },
+  "156": {
+    "name": "Zone de ralentissement II",
+    "effect": "Transforme 2 cases aléatoires de l'adversaire en cases de malus de vitesse d'attaque (-50 %)"
+  },
+  "157": {
+    "name": "Zone de ralentissement III",
+    "effect": "Transforme 3 cases aléatoires de l'adversaire en cases de malus de vitesse d'attaque (-50 %)"
+  },
+  "158": {
+    "name": "Avis d'imposition I",
+    "effect": "Après 5 s, SP de l'adversaire -30 %"
+  },
+  "159": {
+    "name": "Avis d'imposition II",
+    "effect": "Après 5 s, SP de l'adversaire -50 %"
+  },
+  "160": {
+    "name": "Avis d'imposition III",
+    "effect": "Après 5 s, SP de l'adversaire -100 %"
+  },
+  "161": {
+    "name": "Bouclier bulle I",
+    "effect": "Applique instantanément un bouclier bulle à 3 dés aléatoires de votre terrain"
+  },
+  "162": {
+    "name": "Bouclier bulle II",
+    "effect": "Applique instantanément un bouclier bulle à 6 dés aléatoires de votre terrain"
+  },
+  "163": {
+    "name": "Bouclier bulle III",
+    "effect": "Applique instantanément un bouclier bulle à 9 dés aléatoires de votre terrain"
+  },
+  "164": {
+    "name": "Broyeur",
+    "effect": "Invoque un broyeur qui consomme des dés pour réduire le nombre de points des dés adverses (1 utilisation)"
+  },
+  "165": {
+    "name": "Broyeur",
+    "effect": "Invoque un broyeur qui consomme des dés pour réduire le nombre de points des dés adverses (2 utilisations)"
+  },
+  "166": {
+    "name": "Broyeur",
+    "effect": "Invoque un broyeur qui consomme des dés pour réduire le nombre de points des dés adverses (3 utilisations)"
+  },
+  "167": {
+    "name": "Purification",
+    "effect": "Retire instantanément tous les effets néfastes de votre terrain et de vos dés"
+  },
+  "168": {
+    "name": "Pétrification",
+    "effect": "Transforme 1 dés aléatoires du terrain adverse en minerai de SP ayant le même nombre de points"
+  },
+  "169": {
+    "name": "Pétrification",
+    "effect": "Transforme 2 dés aléatoires du terrain adverse en minerai de SP ayant le même nombre de points"
+  },
+  "170": {
+    "name": "Pétrification",
+    "effect": "Transforme 3 dés aléatoires du terrain adverse en minerai de SP ayant le même nombre de points"
+  },
+  "213": {
+    "name": "Rangée du haut unifiée",
+    "effect": "Transforme tous les dés de la rangée du haut des deux terrains en un même dé choisi au hasard"
+  },
+  "214": {
+    "name": "Rangée du milieu unifiée",
+    "effect": "Transforme tous les dés de la rangée du milieu des deux terrains en un même dé choisi au hasard"
+  },
+  "215": {
+    "name": "Rangée du bas unifiée",
+    "effect": "Transforme tous les dés de la rangée du bas des deux terrains en un même dé choisi au hasard"
+  },
+  "216": {
+    "name": "Colonne unifiée",
+    "effect": "Choisit une colonne au hasard et transforme tous les dés de cette colonne sur les deux terrains en un même dé"
+  },
+  "217": {
+    "name": "Grand chaos",
+    "effect": "Change aléatoirement le type de tous les dés des deux terrains"
+  },
+  "218": {
+    "name": "Fracas",
+    "effect": "Détruit le dé ayant le plus de points sur chaque terrain. Pour chaque point détruit, un dé aléatoire gagne 1 point"
+  },
+  "219": {
+    "name": "Trône scellé",
+    "effect": "Verrouille le dé ayant le plus de points sur chaque terrain"
+  },
+  "220": {
+    "name": "Dernier rempart",
+    "effect": "Si vous avez moins de vies que l'adversaire, dégâts finaux +100 %"
+  },
+  "221": {
+    "name": "Rangée du haut purifiée",
+    "effect": "Retire instantanément tous les malus de la rangée du haut de votre terrain"
+  },
+  "222": {
+    "name": "Rangée du milieu purifiée",
+    "effect": "Retire instantanément tous les malus de la rangée du milieu de votre terrain"
+  },
+  "223": {
+    "name": "Rangée du bas purifiée",
+    "effect": "Retire instantanément tous les malus de la rangée du bas de votre terrain"
+  },
+  "224": {
+    "name": "Tir sur la couronne",
+    "effect": "Transforme les 1 dés adverses ayant le plus de points en dés aléatoires"
+  },
+  "225": {
+    "name": "Conversion de masse",
+    "effect": "Transforme 1 dés du type le plus répandu sur le terrain adverse en dés aléatoires"
+  },
+  "226": {
+    "name": "Conversion de masse",
+    "effect": "Transforme 2 dés du type le plus répandu sur le terrain adverse en dés aléatoires"
+  },
+  "227": {
+    "name": "Conversion de masse",
+    "effect": "Transforme 3 dés du type le plus répandu sur le terrain adverse en dés aléatoires"
+  },
+  "228": {
+    "name": "Conversion ciblée",
+    "effect": "Transforme 1 dés du type le moins répandu sur le terrain adverse en dés aléatoires"
+  },
+  "229": {
+    "name": "Conversion ciblée",
+    "effect": "Transforme 2 dés du type le moins répandu sur le terrain adverse en dés aléatoires"
+  },
+  "230": {
+    "name": "Conversion ciblée",
+    "effect": "Transforme 3 dés du type le moins répandu sur le terrain adverse en dés aléatoires"
+  },
+  "231": {
+    "name": "Piratage de précision",
+    "effect": "Pirate les 1 dés adverses ayant le plus de points"
+  },
+  "232": {
+    "name": "Piratage de masse",
+    "effect": "Pirate 1 dés du type le plus répandu sur le terrain adverse"
+  },
+  "233": {
+    "name": "Piratage de masse",
+    "effect": "Pirate 2 dés du type le plus répandu sur le terrain adverse"
+  },
+  "234": {
+    "name": "Piratage de masse",
+    "effect": "Pirate 3 dés du type le plus répandu sur le terrain adverse"
+  },
+  "235": {
+    "name": "Piratage ciblé",
+    "effect": "Pirate 1 dés du type le moins répandu sur le terrain adverse"
+  },
+  "236": {
+    "name": "Piratage ciblé",
+    "effect": "Pirate 2 dés du type le moins répandu sur le terrain adverse"
+  },
+  "237": {
+    "name": "Piratage ciblé",
+    "effect": "Pirate 3 dés du type le moins répandu sur le terrain adverse"
+  },
+  "238": {
+    "name": "Minerai de précision",
+    "effect": "Transforme les 1 dés adverses ayant le plus de points en minerai"
+  },
+  "239": {
+    "name": "Pétrification de masse",
+    "effect": "Transforme 1 dés du type le plus répandu sur le terrain adverse en minerai"
+  },
+  "240": {
+    "name": "Pétrification de masse",
+    "effect": "Transforme 2 dés du type le plus répandu sur le terrain adverse en minerai"
+  },
+  "241": {
+    "name": "Pétrification de masse",
+    "effect": "Transforme 3 dés du type le plus répandu sur le terrain adverse en minerai"
+  },
+  "242": {
+    "name": "Pétrification ciblée",
+    "effect": "Transforme 1 dés du type le moins répandu sur le terrain adverse en minerai"
+  },
+  "243": {
+    "name": "Pétrification ciblée",
+    "effect": "Transforme 2 dés du type le moins répandu sur le terrain adverse en minerai"
+  },
+  "244": {
+    "name": "Pétrification ciblée",
+    "effect": "Transforme 3 dés du type le moins répandu sur le terrain adverse en minerai"
   }
 }
