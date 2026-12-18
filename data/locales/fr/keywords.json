@@ -159,6 +159,10 @@
     "name": "Projectile maudit renforcé",
     "desc": "Tire un projectile qui inflige des #{AREA_DAMAGE} basés sur les dégâts de projectile de ce dé"
   },
+  "PANIC_MARK": {
+    "name": "Marque de panique",
+    "desc": "Exécute la cible lorsque ses PV atteignent un certain seuil ou passent en dessous. Dure jusqu'à la mort de la cible (sauf #{BOSS_MONSTER})"
+  },
   "PILLAR": {
     "name": "Rocher",
     "desc": "Apparaît à un endroit aléatoire et bloque le chemin des monstres. Les #{BIG_MONSTER}, #{BOSS_MONSTER} et #{GOLEM_MONSTER} peuvent détruire le rocher"

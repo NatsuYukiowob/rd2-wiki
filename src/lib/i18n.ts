@@ -133,7 +133,7 @@ const zh = {
 
   // 貨幣與成本
   'currency.core': '核心', 'currency.gold': '金幣',
-  'currency.solar': '太陽核心', 'currency.gearSecond': '齒輪二階核心', 'currency.extreme': '極限核心', 'currency.transmute': '無限冶煉核心',
+  'currency.solar': '太陽核心', 'currency.gearSecond': '齒輪二階核心', 'currency.extreme': '極限核心', 'currency.transmute': '無限冶煉核心', 'currency.panic': '大恐慌核心',
   'cost.free': '免費',
   'unlockVia.quest': '任務解鎖', 'unlockVia.default': '預設解鎖', 'unlockVia.achievement': '成就解鎖',
   'unit.s': '秒', 'unit.count': '次', 'unit.x': '倍',
@@ -315,7 +315,7 @@ const en: Partial<Record<UiKey, string>> = {
   'awakening.condition': 'Active at 7 dots',
 
   'currency.core': 'Dice Core', 'currency.gold': 'Gold',
-  'currency.solar': 'Solar Core', 'currency.gearSecond': 'Gear Second Core', 'currency.extreme': 'Extreme Core', 'currency.transmute': 'Transmutation Core',
+  'currency.solar': 'Solar Core', 'currency.gearSecond': 'Gear Second Core', 'currency.extreme': 'Extreme Core', 'currency.transmute': 'Transmutation Core', 'currency.panic': 'Mayhem Core',
   'cost.free': 'Free',
   'unlockVia.quest': 'Quest reward', 'unlockVia.default': 'Unlocked by default', 'unlockVia.achievement': 'Achievement reward',
   'unit.s': 's', 'unit.count': '', 'unit.x': 'x',
@@ -489,7 +489,7 @@ const fr: Partial<Record<UiKey, string>> = {
 
   'currency.core': 'Noyau de dé', 'currency.gold': 'Or',
   'currency.solar': 'Noyau solaire', 'currency.gearSecond': 'Noyau Gear Second',
-  'currency.extreme': 'Noyau extrême', 'currency.transmute': 'Noyau de transmutation',
+  'currency.extreme': 'Noyau extrême', 'currency.transmute': 'Noyau de transmutation', 'currency.panic': 'Noyau de pandémonium',
   'cost.free': 'Gratuit',
   'unlockVia.quest': 'Récompense de quête', 'unlockVia.default': 'Débloqué par défaut', 'unlockVia.achievement': 'Récompense de succès',
   'unit.s': 's', 'unit.count': '', 'unit.x': 'x',

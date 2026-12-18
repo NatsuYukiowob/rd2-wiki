@@ -9,5 +9,6 @@
   "4203": { "template": "On attack, also hits the {V} nearest monsters within 0.7 range (same DMG as that attack)" },
   "4206": { "template": "Legendary Blessing Chance +{V}%" },
   "4301": { "template": "Bubble Cooldown -{V} sec (minimum 1 sec)" },
-  "5210": { "template": "Distortion Base SPD Down Effect +{V}%" }
+  "5210": { "template": "Distortion Base SPD Down Effect +{V}%" },
+  "5602": { "template": "Panic Mark Execution HP threshold additional +{V}%" }
 }

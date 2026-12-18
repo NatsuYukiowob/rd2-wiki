@@ -159,6 +159,10 @@
     "name": "Enhanced Hex Bullet",
     "desc": "Fires a projectile that deals #{AREA_DAMAGE} based on this dice's Bullet DMG"
   },
+  "PANIC_MARK": {
+    "name": "Panic Mark",
+    "desc": "Executes the target when its HP reaches or falls below a set point. Lasts until the target dies (Excludes #{BOSS_MONSTER})"
+  },
   "PILLAR": {
     "name": "Rock",
     "desc": "Spawns at a random location and blocks monsters' path. #{BIG_MONSTER}, #{BOSS_MONSTER}, and #{GOLEM_MONSTER} can destroy the Rock"

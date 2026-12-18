@@ -1118,5 +1118,15 @@
   "5410": {
     "name": "Distorsion infinie",
     "description": "À la fusion, gagne 1~3 cumuls"
+  },
+  "5502": {
+    "name": "Dé de pandémonium",
+    "label": "Pandémonium",
+    "description": "Crée une zone de panique autour de lui après un certain nombre d'attaques. Inflige #{STUN} et #{PANIC_MARK} aux monstres dans la zone",
+    "awakening": "Applique #{PANIC_MARK} aux monstres touchés par #{BULLET}"
+  },
+  "5602": {
+    "name": "Panique croissante",
+    "description": "#{PANIC_MARK} PV d'exécution +0.25 % (+0.25 %)"
   }
 }

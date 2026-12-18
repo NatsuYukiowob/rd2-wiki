@@ -194,8 +194,7 @@ describe('活動資料的貨幣圖', () => {
     const event = events.find(e => e.id === 'rudolph-express-2026')!;
     const section = (title: string) => event.sections.find(s => s.title === title)!.rows;
     const gold = (n: string) => ({ icon: 'gold', text: `金幣 ${n}` });
-    // 大恐慌核心的圖要等大恐慌骰子進骰子樹才登記（不然 /sim 會多一個花不掉的持有欄），在那之前是純文字。
-    const tm = (n: string) => `大恐慌核心 ${n}`;
+    const tm = (n: string) => ({ icon: 'panic', text: `大恐慌核心 ${n}` });
     const rc = (n: string) => ({ icon: 'relicCrystal', text: `裂縫結晶 ${n}` });
     const ticket = (n: string) => ({ icon: 'flightticket', text: `雪橇搭乘券 ${n}` });
 
@@ -250,7 +249,7 @@ describe('活動資料的貨幣圖', () => {
     );
   });
 
-  it('魯道夫快遞的雪橇搭乘券格用 flightticket 圖；大恐慌核心格還沒有圖', () => {
+  it('魯道夫快遞的雪橇搭乘券格用 flightticket 圖、大恐慌核心格用 panic 圖', () => {
     const event = events.find(e => e.id === 'rudolph-express-2026')!;
     const cells = event.sections.flatMap(s => s.rows).flat();
     const textOf = (c: (typeof cells)[number]) => (typeof c === 'string' ? c : c.text);
@@ -258,7 +257,7 @@ describe('活動資料的貨幣圖', () => {
     expect(cells.filter(c => textOf(c).startsWith('大恐慌核心')).length, '應有大恐慌核心格').toBeGreaterThan(0);
     expect(cells.filter(c => textOf(c).startsWith('雪橇搭乘券')).length, '應有雪橇搭乘券格').toBeGreaterThan(0);
     for (const cell of cells) {
-      if (textOf(cell).startsWith('大恐慌核心')) expect(typeof cell).toBe('string');
+      if (textOf(cell).startsWith('大恐慌核心')) expect(cell).toMatchObject({ icon: 'panic' });
       if (textOf(cell).startsWith('雪橇搭乘券')) expect(cell).toMatchObject({ icon: 'flightticket' });
     }
   });

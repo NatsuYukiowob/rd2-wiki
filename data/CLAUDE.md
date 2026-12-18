@@ -11,7 +11,7 @@
   CSV 源檔＋編譯二進位兩份，取 CSV；表頭三列＝註解／欄名／型別，資料從第 4 列起。文字在 `localization_text`
   （1.2.1 起 `ko,en,ja,zh-tw,de,fr,ru,pt,es` 九欄；`data/locales/<語言>/` 的譯文從對應欄產生，見規則 35）。解包工具、解出的 CSV、各產生腳本**不進版控**（維護者本機）。
 - **對照鍵**：節點 id ＝ `DiceTreeNodeTable.Id`；成本 ＝ `RankUpGoldArr[0]`／`RankUpGoodsArr[0]`（`RankUpGoodsType`：
-  `NODE_STONE` 核心、`CORE_SOLAR` 太陽核心、`CORE_GEAR_SECOND` 齒輪二階核心、`CORE_EXTREME` 極限核心、`CORE_TRANSMUTE` 無限冶煉核心）；骰子 ＝ `DefenderTable` 第 KindId 列；
+  `NODE_STONE` 核心、`CORE_SOLAR` 太陽核心、`CORE_GEAR_SECOND` 齒輪二階核心、`CORE_EXTREME` 極限核心、`CORE_TRANSMUTE` 無限冶煉核心、`CORE_PANIC` 大恐慌核心）；骰子 ＝ `DefenderTable` 第 KindId 列；
   符文 ＝ `RuneTable.Id`；被動 ＝ `PlayerPassiveTable` 第 KindId 列。
   ⚠️ **等級上限不是 `RankUpGoldArr` 的長度**（上游一律補滿 50 格），骰子符文的上限在 `RuneTable.MaxRank`。
 - **SVG 座標 ＝ `(1000 + 0.2·x, 850 − 0.2·y)`**（`Position` 欄）。刻意不吻合表格的節點：`1407`（版面調整）、
@@ -21,7 +21,8 @@
   `1206`（往左 30，否則跟 `1006` 的骰子標籤互壓）、`1306`（往左 30、往下 10，讓出 `1103` 的標籤，且不壓到 `1206` 的圖示）、
   `5114`（往下 5，讓出 `5109` 的標籤）、`5306`（往上 10，否則它的標籤壓到 `5006`）、
   `4204`（往下 20，否則 `4004` 的骰子標籤壓到它的圖示；這一塊擠不出零重疊，剩下的是符文自己的 hover 標籤）、
-  `3106`（往下 15，否則 `3007` 的骰子標籤壓到它的圖示）、`3607`（往右 20，讓出 `3507` 的骰子標籤；煉金那一塊剩下的是符文自己的 hover 標籤）。
+  `3106`（往下 15，否則 `3007` 的骰子標籤壓到它的圖示）、`3607`（往右 20，讓出 `3507` 的骰子標籤；煉金那一塊剩下的是符文自己的 hover 標籤）、
+  `5502`（往右 10、往下 20）與 `5115`（往下 25）：`5502` 的骰子標籤在表格座標會壓到 `3001` 與 `5115` 的圖示；剩下的是 `5402` 自己的 hover 標籤。
   量的時候三種都要算：標籤壓圖示、標籤互壓（標籤外框加上描邊 `lineWidth 3`）、圖示互壓。
   量重疊要用畫布的字（`700 12px` world 單位，`theme.labelPx`），預覽 SVG 的字比較小、會低估。
   已知且接受：`3305` 的標籤左緣擦進 `3505` 圖框右下約 2.5（落在圖檔的透明邊，畫面看不出來；要避開得把 `3505` 移 40 以上）。其餘一律照表格。
@@ -54,7 +55,7 @@
 - 階段清單有三份要一起改：`src/lib/types.ts` 的 `TacticStage`、`src/lib/tactics.ts` 的 `TACTIC_STAGES`（＝篩選鈕順序）、
   規則 24(e) 的 `stages`；E2E 是 `tests/e2e/battle.spec.ts` 的 T6。
 
-## 超越骰子（`1501` 太陽／`2503` 齒輪二階／`3505` 極限／`3507` 無限冶煉，含符文 `1601`／`2603`／`3605`／`3607`）
+## 超越骰子（`1501` 太陽／`2503` 齒輪二階／`3505` 極限／`3507` 無限冶煉／`5502` 大恐慌，含符文 `1601`／`2603`／`3605`／`3607`／`5602`）
 
 - 名稱：遊戲 1.1.6 起把「神話骰子」改稱「超越骰子」（`archievement_desc_MythicDiceCount` 等 localization），站上跟著改；程式識別字 `mythic`／`MYTHIC_*` 照舊不改，`changelog.json` 舊條目保留當時的名稱。`rewards.json` 是 `tools/import-rewards.py` 從工作簿匯入的，重匯前工作簿也要改名，否則會改回「神話」。
 - 解鎖除了入邊還要前置節點練到 Lv.50（`1201`／`2203`／`3205`／`3207`）→ `data/prereq-ranks.json`（上游 `NeedNode`／`NeedNodeRank`，

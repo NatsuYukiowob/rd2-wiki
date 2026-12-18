@@ -550,8 +550,8 @@ test('EN29. /en/board/：lang、可收錄；整頁（含 aria-label、title、al
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expectIndexable(page, BOARD_EN);
   expect(await boardHan(page)).toBeUndefined();
-  // 掃描真的讀到了東西：選擇網格 46 顆、名稱是英文。
-  await expect(page.locator('#dice-picker .picker-dice')).toHaveCount(46);
+  // 掃描真的讀到了東西：選擇網格 47 顆、名稱是英文。
+  await expect(page.locator('#dice-picker .picker-dice')).toHaveCount(47);
   await expect(page.locator(`.picker-dice[data-dice-id="${BOARD_DIE}"] span`)).toHaveText(/^[A-Za-z]/);
   await expect(page.locator('#site-nav a', { hasText: 'Board' })).toHaveAttribute('href', BOARD_EN);
   await expect(page.locator('#offgame-nosave a')).toHaveAttribute('href', '/en/sim/');
