@@ -9,5 +9,6 @@
   "4203": { "template": "À chaque attaque, touche aussi les {V} monstres les plus proches dans un rayon de 0,7 (mêmes dégâts)" },
   "4206": { "template": "Chances de bénédiction légendaire +{V} %" },
   "4301": { "template": "Recharge de la bulle -{V} s (minimum 1 s)" },
-  "5210": { "template": "Effet de réduction de vitesse de base de la distorsion +{V} %" }
+  "5210": { "template": "Effet de réduction de vitesse de base de la distorsion +{V} %" },
+  "5602": { "template": "Seuil de PV d'exécution de la marque de panique : +{V} % supplémentaires" }
 }
