@@ -113,8 +113,9 @@ test('KO5. 韓文頁在 320／280 寬不橫捲', async ({ page }) => {
     await page.setViewportSize({ width, height: 700 });
     for (const path of KO_PAGES) {
       await page.goto(path);
-      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(over, `${path} @${width}`).toBeLessThanOrEqual(0);
+      // 判準同 EN31：文件寬不超過視窗寬。
+      const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      expect(sw, `${path} @${width}`).toBeLessThanOrEqual(iw!);
     }
   }
 });

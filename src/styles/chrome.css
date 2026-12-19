@@ -242,22 +242,39 @@
 }
 /* 連結列塞不下、開始橫捲的寬度：目前分頁的連結可能有一部分在捲動盒外面，而過場的快照不受
    捲動盒裁切，標記會畫到框外（實測 320 寬的 /sim）。這個寬度以下不滑，直接換。
-   用 em 是因為連結的寬度跟著字級走。門檻跟著字走：譯文的連結比較寬，各有門檻。
-   實測（Chromium、本機字型、右端的語言切換算進去）繁中從 424px、英文從 528px、韓文從 502px、法文從 616px 起塞得下，
-   門檻各留一截餘裕（英文與韓文共用一個）。門檻有沒有過期由 MO7 守。
-   ⚠️ `:lang(en)` 要掛在 #site-nav 上：語言切換的連結自己帶 `lang`，繁中頁上它也是 `:lang(en)`。 */
-@media (width < 28em) {
+   用 em 是因為連結的寬度跟著字級走。門檻跟著字走：譯文的連結比較寬，各有門檻；連結列最後一條（/sim）
+   離右端的語言切換最近，另外一組較高的門檻，其他連結在常見的手機寬度照樣會滑。
+   實測（Chromium、本機字型、右端的語言切換算進去）前三條最晚：繁中 364px、英文 442px、韓文 414px、法文 522px；
+   最後一條：繁中 424px、英文 528px、韓文 502px、法文 616px。門檻各留一截餘裕（英文與韓文共用）。
+   門檻有沒有過期由 MO7 守。
+   ⚠️ `:lang(…)` 要掛在 #site-nav 上：語言切換的連結自己帶 `lang`，繁中頁上它也是 `:lang(en)`。 */
+@media (width < 25em) {
   #site-nav [aria-current='page']::before {
     view-transition-name: none;
   }
 }
-@media (width < 35em) {
+@media (width < 28em) {
+  #site-nav .nav-links > a:last-child[aria-current='page']::before {
+    view-transition-name: none;
+  }
+}
+@media (width < 29em) {
   #site-nav:is(:lang(en), :lang(ko)) [aria-current='page']::before {
     view-transition-name: none;
   }
 }
-@media (width < 41em) {
+@media (width < 35em) {
+  #site-nav:is(:lang(en), :lang(ko)) .nav-links > a:last-child[aria-current='page']::before {
+    view-transition-name: none;
+  }
+}
+@media (width < 34em) {
   #site-nav:lang(fr) [aria-current='page']::before {
+    view-transition-name: none;
+  }
+}
+@media (width < 41em) {
+  #site-nav:lang(fr) .nav-links > a:last-child[aria-current='page']::before {
     view-transition-name: none;
   }
 }
