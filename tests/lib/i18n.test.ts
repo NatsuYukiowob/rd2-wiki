@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { DICT, LAUNCHED_LANGS, isUnlaunchedPath, langOfPath, langPaths, langSwitchLinks, localizedPath, pageVersions, pathWithoutLang, t, translatedLangPaths, type UiKey } from '../../src/lib/i18n';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DICT, LAUNCHED_LANGS, isUnlaunchedPath, langOfPath, langPaths, langSwitchLinks, localizedPath, pageVersions, pathWithoutLang, resetInlinedDict, t, translatedLangPaths, uiDictJson, type UiKey } from '../../src/lib/i18n';
 
 const vars = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
 
@@ -112,5 +112,40 @@ describe('i18n', () => {
         expect(s, `${lang}: ${key}`).not.toMatch(/[㐀-鿿＀-￯]|[—–→←]/);
       }
     }
+  });
+});
+
+describe('瀏覽器端的 t()：讀頁面內嵌的 #ui-dict，不帶譯文字典', () => {
+  const page = (json?: string) => ({ getElementById: (id: string) => (id === 'ui-dict' && json !== undefined ? { textContent: json } : null) });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    resetInlinedDict();
+  });
+  const asBrowser = (json?: string) => {
+    vi.stubEnv('SSR', false);
+    vi.stubGlobal('document', page(json));
+  };
+
+  it('譯文從 #ui-dict 讀，缺的鍵退回繁中；繁中不需要 #ui-dict', () => {
+    asBrowser(JSON.stringify({ lang: 'en', dict: { 'nav.tree': 'Inlined Tree' } }));
+    expect(t('en', 'nav.tree')).toBe('Inlined Tree');
+    expect(t('en', 'nav.dice')).toBe(t('zh-Hant', 'nav.dice'));
+    expect(t('zh-Hant', 'nav.tree')).toBe(DICT['zh-Hant']['nav.tree']);
+  });
+
+  it('uiDictJson 是 t() 讀得懂的形狀，只帶那個語言', () => {
+    const json = uiDictJson('en');
+    expect(Object.keys(JSON.parse(json))).toEqual(['lang', 'dict']);
+    asBrowser(json);
+    expect(t('en', 'nav.tree')).toBe(DICT.en['nav.tree']);
+  });
+
+  it('譯文頁沒有 #ui-dict、或內嵌的是別的語言：丟例外，不安靜退回繁中', () => {
+    asBrowser();
+    expect(() => t('en', 'nav.tree')).toThrow(/#ui-dict/);
+    resetInlinedDict();
+    asBrowser(uiDictJson('fr'));
+    expect(() => t('en', 'nav.tree')).toThrow(/fr/);
   });
 });

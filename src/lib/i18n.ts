@@ -1,11 +1,15 @@
+/// <reference types="vite/client" />
 // 介面字串（不是遊戲資料：遊戲文字的譯文在 `data/locales/<語言>/`，見 src/lib/localize-tree.ts）。
 //
-// 每個語言一份同鍵的字典；繁中是正本，其他語言是 `Partial`，缺的鍵退回繁中（型別擋得住多出來的鍵）。
+// 每個語言一份同鍵的字典；繁中是正本（寫在這裡），其他語言是 `Partial`（寫在 `i18n-dicts.ts`，不進瀏覽器的 JS），
+// 缺的鍵退回繁中（型別擋得住多出來的鍵）。
 // 字串裡的 `{名字}` 由 `t()` 代入。遊戲裡有的詞（分支、貨幣、支援）照遊戲內的譯名寫，
 // 本站自己取的名字（玩家被動的細分類等）才自己翻。
 //
 // 語言由網址決定（`/en/…` ＝英文、`/fr/…` ＝法文，其餘繁中），建置期用 `langOfPath(Astro.url.pathname)`，
 // 瀏覽器用 `docLang()`（讀 `<html lang>`，由 Base.astro 依同一個判準寫上）。
+
+import { en, fr } from './i18n-dicts.js';
 
 export const LANGS = ['zh-Hant', 'en', 'fr'] as const;
 export type Lang = typeof LANGS[number];
@@ -287,345 +291,46 @@ const zh = {
 
 export type UiKey = keyof typeof zh;
 
-const en: Partial<Record<UiKey, string>> = {
-  'site.description': 'Unofficial Random Dice 2 fan guide: every Dice Tree node with unlock costs and prerequisites.',
-  'nav.tree': 'Dice Tree',
-  'nav.dice': 'Dice',
-  'nav.board': 'Board',
-  'nav.sim': 'Simulator',
-  'nav.guideMenu': 'Game Guide',
-  'nav.guide': 'Overview',
-  'nav.keywords': 'Glossary',
-  'nav.tactic': 'Tactics',
-  'nav.boss': 'Monster Codex',
-  'nav.riftShop': 'Rift Shop',
-  'nav.relic': 'Artifacts',
-  'nav.season': 'Seasons',
-  'nav.events': 'Events',
-  'nav.rewards': 'Rewards',
-  'nav.about': 'Contribute',
-  'nav.updated': 'Updated {date}',
-  'footer.line1': 'Unofficial fan-made guide, not affiliated with 111%.',
-  'footer.line2': 'Game icons and text are copyright 111 Percent Inc. Code is MIT licensed.',
-
-  'branch.nature': 'Nature', 'branch.engineering': 'Engineer', 'branch.magic': 'Magic', 'branch.order': 'Order', 'branch.chaos': 'Chaos',
-  'type.dice': 'Dice', 'type.rune': 'Dice Rune', 'type.passive': 'Player Passive', 'type.support': 'Supporter',
-  'category.branch-stat': 'Class Stat', 'category.global-stat': 'All Dice Stat', 'category.branch-skill': 'Class Skill',
-  'category.player-passive': 'Player Passive', 'category.support-upgrade': 'Supporter Upgrade',
-  'awakening.condition': 'Active at 7 dots',
-
-  'currency.core': 'Dice Core', 'currency.gold': 'Gold',
-  'currency.solar': 'Solar Core', 'currency.gearSecond': 'Gear Second Core', 'currency.extreme': 'Extreme Core', 'currency.transmute': 'Transmutation Core', 'currency.panic': 'Mayhem Core',
-  'cost.free': 'Free',
-  'unlockVia.quest': 'Quest reward', 'unlockVia.default': 'Unlocked by default', 'unlockVia.achievement': 'Achievement reward',
-  'unit.s': 's', 'unit.count': '', 'unit.x': 'x',
-  'growth.range': 'Lv.1 {base} / Lv.{max} {top}',
-
-  'tree.title': 'Dice Tree',
-  'tree.filtersToggle': 'Filters',
-  'tree.filtersOpen': 'Show filters',
-  'tree.filtersClose': 'Hide filters',
-  'tree.searchPlaceholder': 'Search nodes…',
-  'tree.searchLabel': 'Search nodes',
-  'tree.filterBranch': 'Class',
-  'tree.filterType': 'Type',
-  'tree.filterClear': 'Clear filters',
-  'tree.branchNav': 'Jump to class',
-  'tree.detail': 'Node details',
-  'tree.filterAll': 'Showing all {n} nodes',
-  'tree.filterNone': 'No matching nodes',
-  'tree.filterCount': 'Matching nodes: {n}',
-  'tree.filteredOut': 'Hidden by the current filters',
-  'tree.nodesLabel': 'Dice Tree nodes',
-  'mode.label': 'Dice Tree mode',
-  'mode.tree': 'Browse',
-  'mode.sim': 'Simulate',
-
-  'detail.back': 'Back',
-  'detail.close': 'Close details',
-  'detail.maxLevel': 'Max level {n}',
-  'detail.maxUpgrade': 'Total to reach Lv.{n}: {cost}',
-  'detail.maxUpgradeNote': 'including the unlock',
-  'detail.placeholder': 'Values pending (the game data has an unfilled placeholder)',
-  'detail.awakening': 'Dice Awakening',
-  'detail.chain': 'Prerequisite chain ({n})',
-  'detail.total': 'Total {cost}',
-  'detail.chainCost': 'Prerequisites {cost}',
-  'detail.prereqRank': 'Required level: {name} Lv.{rank}: {cost}',
-  'detail.costUnknown': 'cost unconfirmed',
-  'detail.andCapWithRanks': 'Upper bound assuming every prerequisite is required. Upgrades other than the required levels above are not included.',
-  'detail.andCap': 'Upper bound assuming every prerequisite is required. Upgrades are not included.',
-  'detail.skipped': 'Nodes unlocked without cost, left out: {n}',
-  'detail.bypassNodes': 'Dice on this chain that can be claimed directly: {n}. The edges leading to them are dashed',
-  'detail.bypassed': 'Prerequisites skipped as a result: {n}',
-  'detail.hiddenByFilter': 'Prerequisites hidden by filters: {n}',
-  'detail.searchTerm': 'Search #{term}',
-  'detail.termMissing': 'This term is not in the glossary',
-
-  'index.summary': 'All Dice Tree nodes ({n})',
-  'index.region': 'All Dice Tree nodes',
-  'index.branch': '{branch} ({n})',
-  'index.type': ' ({type})',
-  'index.typeMax': ' ({type}, up to Lv.{n})',
-  'index.awakening': 'Awakening ({cond}): ',
-  'index.prereqs': 'Prerequisites: {list}',
-  'list.sep': ', ',
-  'cost.plus': ' + ',
-  'cost.sep': ' / ',
-
-  'sim.title': 'Dice Tree Simulator',
-  'sim.description': 'Random Dice 2 Dice Tree simulator: plan your unlock order and see how much Gold and how many Dice Cores you still need.',
-  'sim.sheetClose': 'Hide tools',
-  'sim.searchPlaceholder': 'Search dice or runes',
-  'sim.initial': 'Initial dice',
-  'sim.initialNote': 'These cost no resources but are earned outside the tree. Check the ones you already have. Unchecking one also removes the nodes unlocked through it.',
-  'sim.holdings': 'Your resources',
-  'sim.holdingsNote': 'Enter what you have now and the panel shows how much more you need. Leave a field blank to skip it.',
-  'sim.undo': 'Undo',
-  'sim.redo': 'Redo',
-  'sim.abilities': 'Ability summary',
-  'sim.export': 'Export text',
-  'sim.exportImage': 'Export image',
-  'sim.exportCompact': 'Compact',
-  'sim.exportFull': 'Full',
-  'sim.reset': 'Reset',
-  'sim.fabMore': 'Tools and settings',
-  'sim.panelOpen': 'Show resource totals',
-  'sim.panelClose': 'Hide resource totals',
-  'sim.totals': 'Resource totals',
-  'sim.total': 'Total',
-  'sim.unlock': 'Unlocks',
-  'sim.upgrade': 'Upgrades',
-  'sim.owned': 'Owned',
-  'sim.gap': 'Compared with your resources',
-  'sim.detailEmpty': 'Tap a node on the canvas to see its details. Tapping a node whose prerequisites are all unlocked takes it.',
-  'sim.imageTitle': 'Plan image',
-  'sim.imageNote': 'The download has started. If nothing downloaded, long-press the image to save it.',
-  'sim.imageAlt': 'Dice Tree plan image',
-  'sim.download': 'Download',
-  'sim.close': 'Close',
-
-  'sim.synced': 'Synced changes from another tab (you can undo)',
-  'sim.st.owned': 'Owned',
-  'sim.st.ownedLv': 'Owned, Lv.{lv} / {max}',
-  'sim.st.optional': 'Initial die, not checked',
-  'sim.st.available': 'Available',
-  'sim.st.availableTap': 'Available, press to take it',
-  'sim.st.locked': 'Locked',
-  'sim.st.dimmed': '{text}, not matching the search',
-  'sim.maxed': 'Max level',
-  'sim.nextLevel': 'Next level: {cost}',
-  'sim.extra': 'Extra cost from Lv.1 to Lv.{lv}: {cost}',
-  'sim.levelDown': 'Lower level',
-  'sim.level': 'Level',
-  'sim.levelUp': 'Raise level',
-  'sim.floor': 'Owned nodes ({names}) require Lv.{n}, so it cannot go lower',
-  'sim.cta.free': 'Starting die (owned from the start)',
-  'sim.cta.uncheck': 'Uncheck (also removes later nodes)',
-  'sim.cta.check': 'I already have this',
-  'sim.cta.remove': 'Remove this node (also removes later nodes)',
-  'sim.cta.take': 'Take · {cost}',
-  'sim.cta.path': 'Unlock everything up to here',
-  'sim.missing': 'Missing prerequisites: {list}',
-  'sim.needRank': '{name} needs Lv.{rank} (now {now})',
-  'sim.notOwned': 'not owned',
-  'sim.unlockNote': 'How to get it: {note}',
-  'sim.taken': 'Took {name}',
-  'sim.cascade': 'Also removed later nodes: {n} (you can undo)',
-  'sim.blocked': 'Check these under Initial dice first: {list}',
-  'sim.levelTo': '{name} to Lv.{n}',
-  'sim.lit': 'Unlocked nodes: {n}',
-  'sim.litLevels': '; raised {levels}',
-  'sim.alreadyEmpty': 'The plan is already empty',
-  'sim.resetDone': 'Reset done',
-  'sim.copied': 'Copied to the clipboard',
-  'sim.copyFailed': 'The clipboard is unavailable. Copy the selected text manually.',
-  'sim.imageFailed': 'Could not create the image',
-  'sim.imageDone': 'Image created',
-  'sim.noAbilities': 'No player passives owned yet.',
-  'sim.groupGlobal': 'All dice',
-  'sim.short': 'Short {n}',
-  'sim.left': 'Left {n}',
-
-  'report.title': 'Random Dice 2 Dice Tree plan',
-  'report.initial': 'Initial dice: {list}',
-  'report.initialNone': 'None (only the 5 starting dice)',
-  'report.owned': 'Owned nodes: {n} / {total}',
-  'report.total': 'Total: {cost}',
-  'report.unlock': 'Unlocks: {cost}',
-  'report.upgrade': 'Upgrades: {cost}',
-  'report.nodes': 'Nodes:',
-  'image.title': 'Random Dice 2 Dice Tree plan',
-  'image.total': 'Total  {cost}',
-  'image.empty': 'No nodes owned yet',
-};
-
-const fr: Partial<Record<UiKey, string>> = {
-  'site.description': 'Guide non officiel de Random Dice 2 : tous les nœuds de l’arbre des dés, leurs coûts et leurs prérequis.',
-  'nav.tree': 'Arbre des dés',
-  'nav.dice': 'Dés',
-  'nav.board': 'Plateau',
-  'nav.sim': 'Simulateur',
-  'nav.guideMenu': 'Guide du jeu',
-  'nav.guide': 'Présentation',
-  'nav.keywords': 'Glossaire',
-  'nav.tactic': 'Tactiques',
-  'nav.boss': 'Codex des monstres',
-  'nav.riftShop': 'Boutique de la faille',
-  'nav.relic': 'Artefacts',
-  'nav.season': 'Saisons',
-  'nav.events': 'Événements',
-  'nav.rewards': 'Récompenses',
-  'nav.about': 'Contribuer',
-  'nav.updated': 'Mis à jour le {date}',
-  'footer.line1': 'Guide non officiel créé par des joueurs, sans affiliation avec 111%.',
-  'footer.line2': 'Les icônes et textes du jeu appartiennent à 111 Percent Inc. Le code est sous licence MIT.',
-
-  'branch.nature': 'Nature', 'branch.engineering': 'Ingénierie', 'branch.magic': 'Magie', 'branch.order': 'Ordre', 'branch.chaos': 'Chaos',
-  'type.dice': 'Dé', 'type.rune': 'Rune de dé', 'type.passive': 'Passif de joueur', 'type.support': 'Soutien',
-  'category.branch-stat': 'Statistique de classe', 'category.global-stat': 'Statistique de tous les dés', 'category.branch-skill': 'Compétence de classe',
-  'category.player-passive': 'Passif de joueur', 'category.support-upgrade': 'Amélioration du soutien',
-  'awakening.condition': 'Actif à 7 points',
-
-  'currency.core': 'Noyau de dé', 'currency.gold': 'Or',
-  'currency.solar': 'Noyau solaire', 'currency.gearSecond': 'Noyau Gear Second',
-  'currency.extreme': 'Noyau extrême', 'currency.transmute': 'Noyau de transmutation', 'currency.panic': 'Noyau de pandémonium',
-  'cost.free': 'Gratuit',
-  'unlockVia.quest': 'Récompense de quête', 'unlockVia.default': 'Débloqué par défaut', 'unlockVia.achievement': 'Récompense de succès',
-  'unit.s': 's', 'unit.count': '', 'unit.x': 'x',
-  'growth.range': 'Niv. 1 : {base} / niv. {max} : {top}',
-
-  'tree.title': 'Arbre des dés',
-  'tree.filtersToggle': 'Filtres',
-  'tree.filtersOpen': 'Afficher les filtres',
-  'tree.filtersClose': 'Masquer les filtres',
-  'tree.searchPlaceholder': 'Rechercher un nœud…',
-  'tree.searchLabel': 'Rechercher un nœud',
-  'tree.filterBranch': 'Classe',
-  'tree.filterType': 'Type',
-  'tree.filterClear': 'Effacer les filtres',
-  'tree.branchNav': 'Accès rapide aux classes',
-  'tree.detail': 'Détails du nœud',
-  'tree.filterAll': 'Tous les nœuds : {n}',
-  'tree.filterNone': 'Aucun nœud correspondant',
-  'tree.filterCount': 'Nœuds correspondants : {n}',
-  'tree.filteredOut': 'Masqué par les filtres actuels',
-  'tree.nodesLabel': 'Nœuds de l’arbre des dés',
-  'mode.label': 'Mode de l’arbre des dés',
-  'mode.tree': 'Parcourir',
-  'mode.sim': 'Simuler',
-
-  'detail.back': 'Retour',
-  'detail.close': 'Fermer les détails',
-  'detail.maxLevel': 'Niveau maximal : {n}',
-  'detail.maxUpgrade': 'Coût total jusqu’au niv. {n} : {cost}',
-  'detail.maxUpgradeNote': 'déblocage compris',
-  'detail.placeholder': 'Valeurs en attente (donnée du jeu non renseignée)',
-  'detail.awakening': 'Éveil du dé',
-  'detail.chain': 'Chaîne de prérequis ({n} nœuds)',
-  'detail.total': 'Total : {cost}',
-  'detail.chainCost': 'Prérequis : {cost}',
-  'detail.prereqRank': 'Niveau requis : {name} niv. {rank} : {cost}',
-  'detail.costUnknown': 'coût non confirmé',
-  'detail.andCapWithRanks': 'Estimation maximale si tous les prérequis sont nécessaires. Les améliorations autres que les niveaux requis ci-dessus sont exclues.',
-  'detail.andCap': 'Estimation maximale si tous les prérequis sont nécessaires. Les améliorations sont exclues.',
-  'detail.skipped': 'Nœuds débloqués sans coût exclus : {n}',
-  'detail.bypassNodes': 'Dés récupérables directement dans cette chaîne : {n}. Leurs liens de prérequis sont en pointillés.',
-  'detail.bypassed': 'Prérequis ainsi ignorés : {n}',
-  'detail.hiddenByFilter': 'Prérequis masqués par les filtres : {n}',
-  'detail.searchTerm': 'Rechercher #{term}',
-  'detail.termMissing': 'Ce terme ne figure pas dans le glossaire',
-
-  'index.summary': 'Tous les nœuds de l’arbre des dés ({n})',
-  'index.region': 'Nœuds de l’arbre des dés',
-  'index.branch': '{branch} ({n})',
-  'index.type': ' ({type})',
-  'index.typeMax': ' ({type}, jusqu’au niv. {n})',
-  'index.awakening': 'Éveil ({cond}) : ',
-  'index.prereqs': 'Prérequis : {list}',
-  'list.sep': ', ',
-  'cost.plus': ' + ',
-  'cost.sep': ' / ',
-
-  'sim.title': 'Simulateur de l’arbre des dés',
-  'sim.description': 'Planifiez vos déblocages dans l’arbre des dés de Random Dice 2 et calculez les ressources manquantes.',
-  'sim.sheetClose': 'Masquer les outils',
-  'sim.searchPlaceholder': 'Rechercher un dé ou une rune',
-  'sim.initial': 'Dés initiaux',
-  'sim.initialNote': 'Ces dés ne coûtent aucune ressource, mais s’obtiennent en dehors de l’arbre. Cochez ceux que vous possédez déjà. En décocher un retire aussi les nœuds débloqués grâce à lui.',
-  'sim.holdings': 'Vos ressources',
-  'sim.holdingsNote': 'Indiquez vos ressources pour voir ce qu’il vous manque. Laissez un champ vide pour ne pas le calculer.',
-  'sim.undo': 'Annuler', 'sim.redo': 'Rétablir',
-  'sim.abilities': 'Résumé des capacités',
-  'sim.export': 'Exporter le texte', 'sim.exportImage': 'Exporter une image',
-  'sim.exportCompact': 'Version courte', 'sim.exportFull': 'Version complète',
-  'sim.reset': 'Réinitialiser',
-  'sim.fabMore': 'Outils et paramètres',
-  'sim.panelOpen': 'Afficher le total des ressources',
-  'sim.panelClose': 'Masquer le total des ressources',
-  'sim.totals': 'Total des ressources',
-  'sim.total': 'Total', 'sim.unlock': 'Déblocages', 'sim.upgrade': 'Améliorations',
-  'sim.owned': 'Possédés', 'sim.gap': 'Ressources manquantes',
-  'sim.detailEmpty': 'Sélectionnez un nœud pour voir ses détails. Si tous ses prérequis sont débloqués, sélectionnez-le pour l’obtenir.',
-  'sim.imageTitle': 'Image du plan',
-  'sim.imageNote': 'Le téléchargement a commencé. Sinon, appuyez longuement sur l’image pour l’enregistrer.',
-  'sim.imageAlt': 'Plan de l’arbre des dés',
-  'sim.download': 'Télécharger', 'sim.close': 'Fermer',
-
-  'sim.synced': 'Modifications d’un autre onglet synchronisées (annulation possible)',
-  'sim.st.owned': 'Possédé',
-  'sim.st.ownedLv': 'Possédé, niv. {lv} / {max}',
-  'sim.st.optional': 'Dé initial non coché',
-  'sim.st.available': 'Disponible',
-  'sim.st.availableTap': 'Disponible : appuyez pour l’obtenir',
-  'sim.st.locked': 'Verrouillé',
-  'sim.st.dimmed': '{text}, hors de la recherche',
-  'sim.maxed': 'Niveau maximal',
-  'sim.nextLevel': 'Niveau suivant : {cost}',
-  'sim.extra': 'Coût supplémentaire du niv. 1 au niv. {lv} : {cost}',
-  'sim.levelDown': 'Baisser le niveau', 'sim.level': 'Niveau', 'sim.levelUp': 'Augmenter le niveau',
-  'sim.floor': 'Les nœuds possédés ({names}) exigent le niv. {n}. Impossible de descendre davantage.',
-  'sim.cta.free': 'Dé de départ (déjà possédé)',
-  'sim.cta.uncheck': 'Décocher (retire aussi les nœuds suivants)',
-  'sim.cta.check': 'Je possède déjà ce dé',
-  'sim.cta.remove': 'Retirer ce nœud (retire aussi les suivants)',
-  'sim.cta.take': 'Obtenir · {cost}',
-  'sim.cta.path': 'Tout débloquer jusqu’ici',
-  'sim.missing': 'Prérequis manquants : {list}',
-  'sim.needRank': '{name} doit atteindre le niv. {rank} (actuellement {now})',
-  'sim.notOwned': 'non possédé',
-  'sim.unlockNote': 'Condition d’obtention : {note}',
-  'sim.taken': '{name} obtenu',
-  'sim.cascade': 'Nœuds suivants également retirés : {n} (annulation possible)',
-  'sim.blocked': 'Cochez d’abord ces dés dans « Dés initiaux » : {list}',
-  'sim.levelTo': '{name} au niv. {n}',
-  'sim.lit': 'Nœuds débloqués : {n}',
-  'sim.litLevels': ' ; niveaux augmentés : {levels}',
-  'sim.alreadyEmpty': 'Le plan est déjà vide',
-  'sim.resetDone': 'Plan réinitialisé',
-  'sim.copied': 'Copié dans le presse-papiers',
-  'sim.copyFailed': 'Presse-papiers indisponible. Copiez le texte sélectionné manuellement.',
-  'sim.imageFailed': 'Impossible de créer l’image',
-  'sim.imageDone': 'Image créée',
-  'sim.noAbilities': 'Aucun passif de joueur obtenu pour le moment.',
-  'sim.groupGlobal': 'Tous les dés',
-  'sim.short': 'Manque : {n}', 'sim.left': 'Restant : {n}',
-
-  'report.title': 'Plan de l’arbre des dés de Random Dice 2',
-  'report.initial': 'Dés initiaux : {list}',
-  'report.initialNone': 'Aucun (seulement les 5 dés de départ)',
-  'report.owned': 'Nœuds possédés : {n} / {total}',
-  'report.total': 'Total des ressources : {cost}',
-  'report.unlock': 'Déblocages : {cost}',
-  'report.upgrade': 'Améliorations : {cost}',
-  'report.nodes': 'Nœuds obtenus :',
-  'image.title': 'Plan de l’arbre des dés de Random Dice 2',
-  'image.total': 'Total : {cost}',
-  'image.empty': 'Aucun nœud obtenu',
-};
-
-/** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
+/**
+ * 全部語言的字典。測試逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）；建置期的 `t()` 也查它。
+ * 瀏覽器不查它：客戶端建置裡 `import.meta.env.SSR` 是 `false`，`dictFor()` 那個分支連同 `i18n-dicts.ts`
+ * 被搖掉，瀏覽器改讀頁面內嵌的那一份（`uiDictJson()`）。
+ */
 export const DICT: Record<Lang, Partial<Record<UiKey, string>>> = { 'zh-Hant': zh, en, fr };
+
+/**
+ * 譯文頁內嵌給瀏覽器腳本的字典（Base.astro 傳了 `uiDict` 才輸出 `#ui-dict`）。只帶頁面這個語言的那一份，
+ * 繁中正本本來就在模組裡（缺鍵的退回值）。
+ */
+export function uiDictJson(lang: Lang): string {
+  return JSON.stringify({ lang, dict: DICT[lang] });
+}
+
+let inlined: { lang: Lang; dict: Partial<Record<UiKey, string>> } | undefined;
+
+/**
+ * 瀏覽器端讀 `#ui-dict`（第一次查字串時讀一次）。譯文頁缺它直接丟例外：安靜退回繁中的話，
+ * 英文頁的畫布與詳情卡片會整片變中文而沒有任何錯誤（E2E 的 pageerror 接得到例外）。
+ */
+function inlinedDict(lang: Lang): Partial<Record<UiKey, string>> {
+  if (!inlined) {
+    const text = document.getElementById('ui-dict')?.textContent;
+    if (!text) throw new Error(`${lang} 頁面沒有 #ui-dict：用到 t() 的頁面要給 Base 傳 uiDict`);
+    inlined = JSON.parse(text) as NonNullable<typeof inlined>;
+  }
+  if (inlined.lang !== lang) throw new Error(`#ui-dict 是 ${inlined.lang} 的字典，查的是 ${lang}`);
+  return inlined.dict;
+}
+
+/** 測試用：清掉讀過的 `#ui-dict`。 */
+export function resetInlinedDict(): void {
+  inlined = undefined;
+}
+
+function dictFor(lang: Lang): Partial<Record<UiKey, string>> {
+  if (lang === DEFAULT_LANG) return zh;
+  return import.meta.env.SSR ? DICT[lang] : inlinedDict(lang);
+}
 
 /** 執行期才知道的鍵（例如貨幣種類組出來的）先問有沒有。 */
 export function hasUiKey(key: string): key is UiKey {
@@ -634,6 +339,6 @@ export function hasUiKey(key: string): key is UiKey {
 
 /** 查字串並代入 `{名字}`。這個語言沒有這個鍵時退回繁中。 */
 export function t(lang: Lang, key: UiKey, vars?: Record<string, string | number>): string {
-  const s = DICT[lang][key] ?? zh[key];
+  const s = dictFor(lang)[key] ?? zh[key];
   return vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s;
 }

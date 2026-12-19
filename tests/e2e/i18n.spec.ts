@@ -1,6 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test, expect, type Page } from './fixtures';
 import { readTree } from '../helpers/read-tree';
+import { DICT, type Lang } from '../../src/lib/i18n';
 
 test('FR1. Les interfaces de l’arbre et du simulateur sont en français sans publier la langue', async ({ page }) => {
   for (const [path, title] of [['/fr/tree/', 'Arbre des dés'], ['/fr/sim/', 'Simulateur de l’arbre des dés']] as const) {
@@ -746,4 +747,26 @@ test('EN34. 語言切換在 320／390／720／721／1280 都完整看得見、�
       expect(Math.abs(r.rightGap), `${at}：語言切換沒有貼在導覽列最右端（差 ${r.rightGap}px）`).toBeLessThan(1);
     }
   }
+});
+
+test('EN36. 瀏覽器端的 JS 不帶譯文介面字典；/tree、/sim、/board 的譯文頁內嵌自己語言的那一份（#ui-dict）', async ({ page }) => {
+  // 掃全部打包出的 JS：字典進了共用 chunk 的話，繁中讀者也要下載每一種語言（i18n.ts 的 DICT 註解）。
+  // 短字串（`Dice`、`Nature`）本來就會在骰子名稱等資料裡出現，只看 12 字元以上的句子。
+  const js = readdirSync('dist/_astro').filter(f => f.endsWith('.js')).map(f => readFileSync(`dist/_astro/${f}`, 'utf8')).join('\n');
+  // 剛加進來的語言字典可以是空的（缺鍵退回繁中），句數只對全部語言加總要求，免得這條掃了個空。
+  let scanned = 0;
+  for (const lang of Object.keys(DICT).filter(l => l !== 'zh-Hant') as Lang[]) {
+    const own = Object.values(DICT[lang]).filter(s => s.length >= 12);
+    scanned += own.length;
+    expect(own.filter(s => js.includes(JSON.stringify(s).slice(1, -1))), lang).toEqual([]);
+  }
+  expect(scanned).toBeGreaterThan(50);
+  for (const path of ['/en/tree/', '/en/sim/', '/en/board/', '/fr/tree/']) {
+    await page.goto(path);
+    const lang = path.split('/')[1];
+    expect(JSON.parse(await page.locator('#ui-dict').textContent() ?? '').lang, path).toBe(lang);
+  }
+  // 繁中頁不內嵌（字典本來就在模組裡），HTML 不變。
+  await page.goto('/tree/');
+  await expect(page.locator('#ui-dict')).toHaveCount(0);
 });
