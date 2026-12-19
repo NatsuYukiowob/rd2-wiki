@@ -28,15 +28,15 @@
   ⚠️ **過場期間整頁點不到**（長度 `--slide-ms`），所以頁內的互動（篩選、切換）不准用 View Transitions 做。
 - **導覽列目前分頁的標記線有名字 `nav-marker`**（`chrome.css`，畫在 `::before`）：換頁時滑到新分頁，`--slide-ms`、`--e-out`（不回彈）。
   **同一頁只能有一個元素帶這個名字**，重複的話瀏覽器把整個過場中止而不報錯：下拉裡的項目不畫標記線（`content: none`，MO4）。
-  視窗窄於門檻不命名（連結列開始橫捲，標記會畫到捲動盒外；繁中 `25em`、英文的連結比較寬另一個 `32em`、法文 `38em`，`:lang(en)`／`:lang(fr)` 掛在 `#site-nav` 上，MO7）。首頁的標記在站名底下；404 沒有，進出它時標記直接出現或消失（`:only-child`，MO3）。上一頁／下一頁也有過場（MO5；bfcache 還原自動化量不到）。
+  視窗窄於門檻不命名（連結列開始橫捲，標記會畫到捲動盒外；繁中 `28em`、譯文的連結比較寬：英文與韓文 `35em`、法文 `41em`，`:lang(…)` 掛在 `#site-nav` 上，MO7）。首頁的標記在站名底下；404 沒有，進出它時標記直接出現或消失（`:only-child`，MO3）。上一頁／下一頁也有過場（MO5；bfcache 還原自動化量不到）。
 - **`::view-transition-*` 的規則吃的是目的頁的樣式**：進出兩頁都要生效的規則放全站的 `chrome.css`，不放元件或頁面的 CSS
   （寫在元件裡，「離開」那一半不會生效，MO8）。長度與曲線只走 token（`tokens.test.ts` 守）。
-- **導覽列的語言切換**（`Base.astro` 的 `.nav-lang`，`langSwitchLinks()`）：導覽列最後一個子元素，在 `.nav-links` 捲動盒外面
+- **導覽列的語言切換**（`Base.astro` 的 `.nav-lang`，`langSwitchLinks()`）：導覽列最後面的子元素（每個語言一條），在 `.nav-links` 捲動盒外面
   （窄螢幕上一直看得到）。目標是同一頁的另一個語言版本，沒有的話連那個語言的首頁（`/events/` → `/en/`；404 一律連首頁）；
-  href 不帶查詢字串；連到同一頁時按下那一刻補上 `?node=` 與錨點（`data-same-page`，`Base.astro` 的腳本），其他參數（`q` 是那個語言的名稱）不帶。字是語言自稱（`EN`／`中文`，帶 `lang`、`hreflang`、`aria-label`），不進 i18n 字典。英文頁上的「中文」
-  是唯一合法的漢字，`i18n.spec.ts` 掃漢字時排除它。英文導覽列比較寬：`.nav-updated` 在英文頁 `50em`、法文頁 `56em` 以下就藏起來（`chrome.css`，FR2）。
-  日期藏起來時只有**第一條**切換連結帶 `margin-left: auto`（`.nav-updated + .nav-lang`）：切換連結不只一條時（未上線語言的頁面、
-  或之後三語言都上線），每條都帶的話空間會平分、連結被拆開（FR2 量兩條相鄰且貼右緣）。
+  href 不帶查詢字串；連到同一頁時按下那一刻補上 `?node=` 與錨點（`data-same-page`，`Base.astro` 的腳本），其他參數（`q` 是那個語言的名稱）不帶。字是語言自稱（`EN`／`KO`／`中文`，帶 `lang`、`hreflang`、`aria-label`），不進 i18n 字典。譯文頁上的「中文」
+  是唯一合法的漢字，`i18n.spec.ts`／`i18n-ko.spec.ts` 掃漢字時排除它。譯文導覽列比較寬：`.nav-updated` 在英文與韓文頁 `52em`、法文頁 `60em` 以下就藏起來（`chrome.css`，EN34、FR2）。
+  日期藏起來時只有**第一條**切換連結帶 `margin-left: auto`（`.nav-updated + .nav-lang`）：切換連結不只一條時（繁中以外已上線兩種語言，
+  未上線語言的頁面更多），每條都帶的話空間會平分、連結被拆開（FR2 量逐條相鄰且貼右緣）。
   ≤720px 連結列還能往右捲時右緣淡出（`.nav-links[data-more]`，D21b）。
   EN33（目標與點擊）、EN34（320–1280 看得見、點得到、導覽列一行）、D9／D13／D19／D21 守。
 - **E2E 在關掉 JS 的 context 換頁後，點下一下之前先 `settleViewTransition(page)`**（`tests/e2e/probe.ts`，原因在該處）。
@@ -126,7 +126,7 @@ visible（`overflow-x: hidden` 明寫，`detail.css`）。
   不要改回「去別頁時 `pageswap` 略過整個過場」：導覽列的標記會跟著不滑。
 - `.seg` 的 hover／active 對 `<a>` 另列一條，**不要併成 `:is(button, a[href])`**：具體度會被抬高、壓過減少動態的覆寫（MS4）。
 - **桌機兩頁工具列同高、切換鈕同一位置**：/sim 的內距與搜尋框高度對齊 `/tree`（sim.astro 桌機段）。英文在 1280 兩頁都折成兩行，
-  `#sim-toolbar:is(:lang(en), :lang(fr))` 的列距跟 `/tree` 同為 `--space-3`（只給譯文頁，繁中折行時的高度不動；EN32、FR3 守）。
+  `#sim-toolbar:is(:lang(en), :lang(fr), :lang(ko))` 的列距跟 `/tree` 同為 `--space-3`（只給譯文頁，繁中折行時的高度不動；EN32、FR3 守）。
   /sim 的搜尋框平常收成放大鏡、聚焦時用負 margin 浮蓋展開（工具列尺寸不隨狀態改變），1280 寬才放得下。
   `/tree` 的 `#search` 固定 `11rem`，1280 寬工具列一行（O4、P 守）。改其中一邊先在 1280 量兩頁 `#toolbar`／`#sim-toolbar` 高度。
 

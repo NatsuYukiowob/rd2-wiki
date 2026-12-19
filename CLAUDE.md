@@ -305,7 +305,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 
 - ⚠️ **頁面級 `import '../styles/x.css'` 一定寫在 `import Base` 之後**；`Base.astro` 那五行 CSS import 的順序也是層疊順序。
   寫反是零錯誤零警告（`tokens.test.ts`「import 順序＝層疊順序」守）。
-- **導覽列 sticky，不准換行**：每項 `white-space: nowrap`、≤720px 隱藏「上次更新」（D9；英文頁 `50em` 以下就隱藏，EN34）；塞不下時是**內層
+- **導覽列 sticky，不准換行**：每項 `white-space: nowrap`、≤720px 隱藏「上次更新」（D9；英文與韓文頁 `52em`、法文頁 `60em` 以下就隱藏，EN34、FR2）；塞不下時是**內層
   `.nav-links` 橫向捲動**，不換行、不縮字、不拿掉入口；「遊戲介紹」`<details>` 與語言切換留在捲動盒外（D13、D19、
   `tests/e2e/navigation.spec.ts`，`webkit-nav` project 只在 CI 有 WebKit）。點外面關閉聽 `pointerdown` 也聽 `click`。≤720px 品牌只留圖示（`.brand-text` 用 clip-path，
   不能 `display:none`）；「還能滑」的線索有兩個：還能往右捲時右緣淡出（`Base.astro` 的腳本掛 `data-more`，淡出寬度要大於項目間距，D21b 掃寬度量它蓋到字），

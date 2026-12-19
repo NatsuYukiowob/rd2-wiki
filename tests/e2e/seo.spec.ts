@@ -59,6 +59,21 @@ const PAGES = [
   { request: '/en/guide', canonical: `${SITE}/en/guide/`, name: 'Overview' },
   { request: '/en/guide/keywords', canonical: `${SITE}/en/guide/keywords/`, name: 'Glossary' },
   { request: '/en/about', canonical: `${SITE}/en/about/`, name: 'Contribute' },
+  // 韓文版（同上，`LAUNCHED_LANGS` 有 'ko'）。
+  { request: '/ko/', canonical: `${SITE}/ko/`, name: '홈' },
+  { request: '/ko/tree', canonical: `${SITE}/ko/tree/`, name: '다이스 트리' },
+  { request: '/ko/dice', canonical: `${SITE}/ko/dice/`, name: '주사위 도감' },
+  { request: '/ko/board', canonical: `${SITE}/ko/board/`, name: '필드' },
+  { request: '/ko/tactic', canonical: `${SITE}/ko/tactic/`, name: '전술' },
+  { request: '/ko/boss', canonical: `${SITE}/ko/boss/`, name: '몬스터 도감' },
+  { request: '/ko/rift-shop', canonical: `${SITE}/ko/rift-shop/`, name: '균열 상점' },
+  { request: '/ko/relic', canonical: `${SITE}/ko/relic/`, name: '아티팩트' },
+  { request: '/ko/season', canonical: `${SITE}/ko/season/`, name: '시즌' },
+  { request: '/ko/rewards', canonical: `${SITE}/ko/rewards/`, name: '보상' },
+  { request: '/ko/sim', canonical: `${SITE}/ko/sim/`, name: '다이스 트리 시뮬레이터' },
+  { request: '/ko/guide', canonical: `${SITE}/ko/guide/`, name: '개요' },
+  { request: '/ko/guide/keywords', canonical: `${SITE}/ko/guide/keywords/`, name: '용어집' },
+  { request: '/ko/about', canonical: `${SITE}/ko/about/`, name: '기여하기' },
 ] as const;
 
 /** 一份 HTML 裡的 `<link rel="alternate" hreflang>`：hreflang → href（屬性順序不拘）。 */
@@ -134,7 +149,7 @@ test('SEO-7. 每一頁的搜尋摘要（meta description）都不一樣，而且
   }
 });
 
-test('SEO-11. hreflang：有英文版的頁兩個版本互相指向、各自指向自己，x-default 是英文版；canonical 是自己', async ({ request }) => {
+test('SEO-11. hreflang：有譯文版的頁各版本互相指向、各自指向自己，x-default 是英文版；canonical 是自己', async ({ request }) => {
   // Google 只認「雙向」的 hreflang：A 列了 B、B 沒列回 A，整組作廢。自我指涉也是必要的。
   // 決策：x-default 指英文版（Base.astro 的註解）。網址要跟每個版本自己的 canonical 一字不差。
   const byUrl = new Map<string, { canonical: string | undefined; alt: Record<string, string> }>();
@@ -148,35 +163,34 @@ test('SEO-11. hreflang：有英文版的頁兩個版本互相指向、各自指�
   let withAlt = 0;
   for (const [url, { canonical, alt }] of byUrl) {
     expect(canonical, `${url} 的 canonical`).toBe(url);
-    const isEn = url.startsWith(`${SITE}/en/`);
-    // 有英文版的頁：活動頁以外全部（英文頁本身當然也是）。
-    const hasEn = isEn || !url.startsWith(`${SITE}/events/`);
-    if (!hasEn) {
-      expect(alt, `${url} 沒有英文版，不該有 hreflang`).toEqual({});
+    // 有譯文版的頁：活動頁以外全部（譯文頁本身當然也是）。
+    if (url.startsWith(`${SITE}/events/`)) {
+      expect(alt, `${url} 沒有譯文版，不該有 hreflang`).toEqual({});
       continue;
     }
     withAlt++;
-    const zh = isEn ? url.replace(`${SITE}/en/`, `${SITE}/`) : url;
-    const en = isEn ? url : url.replace(`${SITE}/`, `${SITE}/en/`);
-    expect(alt, `${url} 的 hreflang`).toEqual({ 'zh-Hant': zh, en, 'x-default': en });
+    const zh = url.replace(/^(https:\/\/[^/]+)\/(en|ko)\//, '$1/');
+    const en = zh.replace(`${SITE}/`, `${SITE}/en/`);
+    const ko = zh.replace(`${SITE}/`, `${SITE}/ko/`);
+    expect(alt, `${url} 的 hreflang`).toEqual({ 'zh-Hant': zh, en, ko, 'x-default': en });
     // 對方也要一字不差地列回來（雙向）。
-    for (const other of [zh, en]) {
+    for (const other of [zh, en, ko]) {
       expect(byUrl.get(other)?.alt, `${url} 指向 ${other}，對方沒有列回來`).toEqual(alt);
     }
   }
-  // 正向控制：上面的分支真的走到了（繁中、英文各 14 頁）。
-  expect(withAlt).toBe(28);
+  // 正向控制：上面的分支真的走到了（繁中、英文、韓文各 14 頁）。
+  expect(withAlt).toBe(42);
 });
 
-test('SEO-12. 沒有英文版的頁（/events/ 與活動頁）不輸出任何 alternate 連結', async ({ page }) => {
+test('SEO-12. 沒有譯文版的頁（/events/ 與活動頁）不輸出任何 alternate 連結', async ({ page }) => {
   for (const path of ['/events/', '/events/rick-lab-2026/']) {
     await page.goto(path);
     await expect(page.locator('link[rel="alternate"]'), path).toHaveCount(0);
     await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute('href', `${SITE}${path}`);
   }
-  // 反面：有英文版的頁確實有（否則上面那條永遠是綠的）。
+  // 反面：有譯文版的頁確實有（否則上面那條永遠是綠的）：繁中、英文、韓文、x-default。
   await page.goto('/tree/');
-  await expect(page.locator('link[rel="alternate"]')).toHaveCount(3);
+  await expect(page.locator('link[rel="alternate"]')).toHaveCount(4);
 });
 
 test('SEO-10. 首頁帶著舊網域資源的 Search Console 驗證標記', async ({ request }) => {

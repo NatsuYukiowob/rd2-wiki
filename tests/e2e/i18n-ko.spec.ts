@@ -87,7 +87,8 @@ test('KO3. /ko/sim/ 操作過程中整頁沒有漢字（詳情、等級、提示
 test('KO4. /ko/board/ 互動：數值卡片、局外加成明細、合作模式播報都沒有漢字', async ({ page }) => {
   await page.goto('/ko/board/');
   await page.locator('#deck-row .deck-dice[data-slot="0"]').click();
-  await page.locator('.picker-dice[data-dice-id="1001"]').click();
+  // 1002 有手寫樣板的局外加成（data/offgame-effects.json 的 template），「全滿」時明細會印出 ko 樣板；沒有樣板的骰子守不到 board.astro 的接線。
+  await page.locator('.picker-dice[data-dice-id="1002"]').click();
   const src = await page.locator('#deck-row .deck-dice[data-slot="0"]').boundingBox();
   const dst = await page.locator('#board-grid .board-cell[data-index="6"]').boundingBox();
   await page.mouse.move(src!.x + src!.width / 2, src!.y + src!.height / 2);

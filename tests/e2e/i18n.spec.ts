@@ -17,17 +17,18 @@ test('FR2. La date ne fait pas grandir la navigation française et les liens de 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/fr/dice/');
   const navHeight = (await page.locator('#site-nav').boundingBox())!.height;
-  for (const width of [320, 721, 760, 800, 878, 896, 897, 1280]) {
+  for (const width of [320, 721, 760, 800, 878, 919, 960, 961, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/fr/dice/');
     const updated = page.locator('#site-nav .nav-updated');
-    if (width <= 896) await expect(updated).toBeHidden();
+    if (width <= 960) await expect(updated).toBeHidden();
     else await expect(updated).toBeVisible();
     expect((await page.locator('#site-nav').boundingBox())!.height, `${width}px`).toBe(navHeight);
     const links = page.locator('#site-nav .nav-lang');
-    await expect(links).toHaveCount(2);
-    const first = (await links.nth(0).boundingBox())!;
-    const last = (await links.nth(1).boundingBox())!;
+    // 法文還沒上線：別的語言頁不放法文的切換，法文頁自己連到每一個已上線的語言。
+    await expect(links).toHaveCount(3);
+    const boxes = await Promise.all([0, 1, 2].map(async i => (await links.nth(i).boundingBox())!));
+    const last = boxes[2]!;
     const nav = page.locator('#site-nav');
     const navBox = (await nav.boundingBox())!;
     const spacing = await nav.evaluate(el => {
@@ -35,7 +36,9 @@ test('FR2. La date ne fait pas grandir la navigation française et les liens de 
       return { gap: parseFloat(style.gap), paddingRight: parseFloat(style.paddingRight) };
     });
     expect(Math.abs(last.x + last.width - (navBox.x + navBox.width - spacing.paddingRight)), `${width}px: dernier lien à droite`).toBeLessThan(1);
-    expect(Math.abs(last.x - (first.x + first.width) - spacing.gap), `${width}px: liens de langue groupés`).toBeLessThan(1);
+    for (let i = 1; i < boxes.length; i++) {
+      expect(Math.abs(boxes[i]!.x - (boxes[i - 1]!.x + boxes[i - 1]!.width) - spacing.gap), `${width}px: liens de langue groupés (${i})`).toBeLessThan(1);
+    }
   }
 });
 
@@ -627,7 +630,7 @@ test('EN31. 英文骰盤頁在 320／280 寬不橫捲（對戰與合作模式）
 
 // --- 工具列同高、語言切換 ---------------------------------------------------
 
-test('EN32. 1280 寬：英文 /tree 與 /sim 的工具列同高（兩頁都折成兩行），模式切換在同一個位置', async ({ page }) => {
+test('EN32. 1280 寬：英文、韓文 /tree 與 /sim 的工具列同高（兩頁都折成兩行），模式切換在同一個位置', async ({ page }) => {
   // 契約見 src/CLAUDE.md〈/tree ⇄ /sim 模式切換〉「桌機兩頁工具列同高」。英文字比較寬，兩頁在 1280 都折成兩行，
   // /sim 的列距原本比 /tree 小一階（--space-2 對 --space-3），兩頁差 4px，換頁時整條工具列跳一下。
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -638,13 +641,15 @@ test('EN32. 1280 寬：英文 /tree 與 /sim 的工具列同高（兩頁都折�
     const ms = (await page.locator('.mode-switch').boundingBox())!;
     return { h: tb.height, x: ms.x, y: ms.y };
   };
-  const tree = await measure('/en/tree/', '#toolbar');
-  const sim = await measure('/en/sim/', '#sim-toolbar');
-  // 前提：兩頁都真的折行了（一行約 61px），否則量的是另一種情況。
-  expect(tree.h, '/en/tree/ 的工具列沒有折行，這條量不到它要量的').toBeGreaterThan(90);
-  expect(Math.abs(tree.h - sim.h), `工具列 /en/tree/ ${tree.h}px、/en/sim/ ${sim.h}px`).toBeLessThanOrEqual(0.5);
-  expect(Math.abs(tree.x - sim.x), '模式切換的 x 不同').toBeLessThanOrEqual(0.5);
-  expect(Math.abs(tree.y - sim.y), '模式切換的 y 不同').toBeLessThanOrEqual(0.5);
+  for (const lang of ['en', 'ko']) {
+    const tree = await measure(`/${lang}/tree/`, '#toolbar');
+    const sim = await measure(`/${lang}/sim/`, '#sim-toolbar');
+    // 前提：兩頁都真的折行了（一行約 61px），否則量的是另一種情況。
+    expect(tree.h, `/${lang}/tree/ 的工具列沒有折行，這條量不到它要量的`).toBeGreaterThan(90);
+    expect(Math.abs(tree.h - sim.h), `工具列 /${lang}/tree/ ${tree.h}px、/${lang}/sim/ ${sim.h}px`).toBeLessThanOrEqual(0.5);
+    expect(Math.abs(tree.x - sim.x), `${lang}：模式切換的 x 不同`).toBeLessThanOrEqual(0.5);
+    expect(Math.abs(tree.y - sim.y), `${lang}：模式切換的 y 不同`).toBeLessThanOrEqual(0.5);
+  }
 });
 
 /** [所在頁, 切換鈕的目標, 字, lang／hreflang, aria-label] */
@@ -656,27 +661,39 @@ const SWITCH = [
   ['/events/rick-lab-2026/', '/en/', 'EN', 'en', 'English'],
   ['/en/', '/', '中文', 'zh-Hant', '繁體中文'],
   ['/', '/en/', 'EN', 'en', 'English'],
+  ['/tree/', '/ko/tree/', 'KO', 'ko', '한국어'],
+  ['/en/dice/', '/ko/dice/', 'KO', 'ko', '한국어'],
+  ['/events/', '/ko/', 'KO', 'ko', '한국어'],
+  ['/ko/rewards/', '/rewards/', '中文', 'zh-Hant', '繁體中文'],
+  ['/ko/rewards/', '/en/rewards/', 'EN', 'en', 'English'],
 ] as const;
+/** 指名一條語言切換連結（已上線的語言不只一種時，導覽列右端有好幾條）。 */
+const switchTo = (lang: string) => `${LANG_SWITCH}[hreflang="${lang}"]`;
 
 test('EN33. 導覽列的語言切換：連同一頁的另一個語言（沒有就連那個語言的首頁），按下去就換過去', async ({ page }) => {
   for (const [from, to, text, lang, label] of SWITCH) {
     await page.goto(from);
-    const sw = page.locator(LANG_SWITCH);
+    await expect(page.locator(LANG_SWITCH), from).toHaveCount(2);
+    const sw = page.locator(switchTo(lang));
     await expect(sw, from).toHaveCount(1);
     await expect(sw, from).toHaveAttribute('href', to);
     await expect(sw, from).toHaveText(text);
     await expect(sw, from).toHaveAttribute('lang', lang);
     await expect(sw, from).toHaveAttribute('hreflang', lang);
     await expect(sw, from).toHaveAccessibleName(label);
-    // 在導覽列最右端、捲動盒外面（窄螢幕上不會被捲走）。
-    expect(await sw.evaluate(el => el.parentElement!.id === 'site-nav' && !el.nextElementSibling), from).toBe(true);
+    // 在導覽列最右端、捲動盒外面（窄螢幕上不會被捲走）：後面只剩別的語言切換。
+    expect(await sw.evaluate(el => {
+      let next = el.nextElementSibling;
+      while (next?.classList.contains('nav-lang')) next = next.nextElementSibling;
+      return el.parentElement!.id === 'site-nav' && !next;
+    }), from).toBe(true);
   }
   // 真的按下去：繁中 → 英文 → 繁中，回到同一頁。
   await page.goto('/tree/');
-  await page.locator(LANG_SWITCH).click();
+  await page.locator(switchTo('en')).click();
   await page.waitForURL(/\/en\/tree\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await page.locator(LANG_SWITCH).click();
+  await page.locator(switchTo('zh-Hant')).click();
   await page.waitForURL(/\/tree\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hant');
   expect(new URL(page.url()).pathname).toBe('/tree/');
@@ -684,12 +701,12 @@ test('EN33. 導覽列的語言切換：連同一頁的另一個語言（沒有�
   // 選取的節點來回帶著走；搜尋字（`q`，那個語言的名稱）不帶。
   await page.goto('/tree/?node=1001&q=火');
   await ready(page);
-  await page.locator(LANG_SWITCH).click();
+  await page.locator(switchTo('en')).click();
   await page.waitForURL(u => u.pathname === '/en/tree/');
   expect(new URL(page.url()).search).toBe('?node=1001');
   await ready(page);
   await expect(page.locator('#detail h2').first()).toHaveText(EN['1001']!.name);
-  await page.locator(LANG_SWITCH).click();
+  await page.locator(switchTo('zh-Hant')).click();
   await page.waitForURL(u => u.pathname === '/tree/');
   expect(new URL(page.url()).search).toBe('?node=1001');
   await ready(page);
@@ -697,52 +714,58 @@ test('EN33. 導覽列的語言切換：連同一頁的另一個語言（沒有�
 
   // 詞條錨點來回帶著走（BURN 在第三個分類，看得見＝真的跳到它）。
   await page.goto('/en/guide/keywords/#BURN');
-  await page.locator(LANG_SWITCH).click();
+  await page.locator(switchTo('zh-Hant')).click();
   await page.waitForURL(u => u.pathname === '/guide/keywords/');
   expect(new URL(page.url()).hash).toBe('#BURN');
   await expect(page.locator('#BURN')).toBeVisible();
-  await page.locator(LANG_SWITCH).click();
+  await page.locator(switchTo('en')).click();
   await page.waitForURL(u => u.pathname === '/en/guide/keywords/');
   expect(new URL(page.url()).hash).toBe('#BURN');
   await expect(page.locator('#BURN')).toBeVisible();
 
   // 沒有對應譯頁（連那個語言的首頁）時什麼都不帶。
   await page.goto('/events/?node=1001#x');
-  await page.locator(LANG_SWITCH).dispatchEvent('pointerdown');
-  await expect(page.locator(LANG_SWITCH)).toHaveAttribute('href', '/en/');
+  await page.locator(switchTo('en')).dispatchEvent('pointerdown');
+  await expect(page.locator(switchTo('en'))).toHaveAttribute('href', '/en/');
 });
 
-test('EN34. 語言切換在 320／390／720／721／1280 都完整看得見、點得到；導覽列一行、高度跟 1280 一樣（英文頁 721 寬也是）', { tag: '@mobile' }, async ({ page }) => {
+test('EN34. 語言切換在 320／390／720／721／1280 都完整看得見、點得到；導覽列一行、高度跟 1280 一樣（譯文頁 721 寬也是）', { tag: '@mobile' }, async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/dice/');
   const navH = (await page.locator('#site-nav').boundingBox())!.height;
-  for (const width of [320, 390, 720, 721, 800, 801, 1280]) {
+  for (const width of [320, 390, 720, 721, 832, 833, 1280]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ['/dice/', '/en/dice/']) {
+    for (const path of ['/dice/', '/en/dice/', '/ko/dice/']) {
       await page.goto(path);
       const r = await page.evaluate(sel => {
         const nav = document.getElementById('site-nav')!;
-        const sw = document.querySelector(sel)!;
-        const b = sw.getBoundingClientRect();
-        const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+        const links = [...document.querySelectorAll(sel)];
+        const boxes = links.map(sw => {
+          const b = sw.getBoundingClientRect();
+          const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+          return { b, inView: b.left >= 0 && b.right <= document.documentElement.clientWidth && b.width > 0, hit: hit === sw || sw.contains(hit) };
+        });
+        const last = boxes[boxes.length - 1]!.b;
         return {
+          count: links.length,
           navH: nav.getBoundingClientRect().height,
           rows: new Set([...nav.querySelectorAll('.nav-links > a, :scope > a, :scope > .nav-menu > summary')]
             .map(n => Math.round(n.getBoundingClientRect().top))).size,
-          inView: b.left >= 0 && b.right <= document.documentElement.clientWidth && b.width > 0,
-          hit: hit === sw || sw.contains(hit),
+          inView: boxes.every(x => x.inView),
+          hit: boxes.every(x => x.hit),
           updated: getComputedStyle(nav.querySelector('.nav-updated')!).display !== 'none',
-          // 切換鈕的右緣離導覽列內容區右緣多遠（它要貼在最右端）。
-          rightGap: nav.getBoundingClientRect().right - parseFloat(getComputedStyle(nav).paddingRight) - b.right,
+          // 最後一條切換連結的右緣離導覽列內容區右緣多遠（切換連結一起貼在最右端；彼此相鄰由 FR2 量）。
+          rightGap: nav.getBoundingClientRect().right - parseFloat(getComputedStyle(nav).paddingRight) - last.right,
         };
       }, LANG_SWITCH);
       const at = `${path} @${width}`;
+      expect(r.count, `${at}：語言切換的條數`).toBe(2);
       expect(r.inView, `${at}：語言切換不在畫面內`).toBe(true);
       expect(r.hit, `${at}：語言切換被別的東西蓋住`).toBe(true);
       expect(r.rows, `${at}：導覽列折成 ${r.rows} 列`).toBe(1);
       expect(Math.abs(r.navH - navH), `${at}：導覽列高 ${r.navH}px（1280 是 ${navH}px）`).toBeLessThan(0.5);
-      // 「上次更新」：繁中 721 起顯示；英文的字比較寬，50em（800px）以下藏起來才放得下（chrome.css）。
-      const shown = width > 720 && (path === '/dice/' || width > 800);
+      // 「上次更新」：繁中 721 起顯示；譯文的字比較寬，52em（832px）以下藏起來才放得下（chrome.css）。
+      const shown = width > 720 && (path === '/dice/' || width > 832);
       expect(r.updated, `${at}：「上次更新」${r.updated ? '顯示' : '隱藏'}`).toBe(shown);
       expect(Math.abs(r.rightGap), `${at}：語言切換沒有貼在導覽列最右端（差 ${r.rightGap}px）`).toBeLessThan(1);
     }
@@ -754,11 +777,13 @@ test('EN36. 瀏覽器端的 JS 不帶譯文介面字典；/tree、/sim、/board 
   // 短字串（`Dice`、`Nature`）本來就會在骰子名稱等資料裡出現，只看 12 字元以上的句子。
   const js = readdirSync('dist/_astro').filter(f => f.endsWith('.js')).map(f => readFileSync(`dist/_astro/${f}`, 'utf8')).join('\n');
   // 剛加進來的語言字典可以是空的（缺鍵退回繁中），句數只對全部語言加總要求，免得這條掃了個空。
+  // 比對整個字串字面值（含引號）：`/board` 的腳本合法地帶著 board-i18n.ts 的每一種語言，那裡的長句可能包含字典裡的短句。
+  const literal = (s: string) => ['"', "'", '`'].some(q => js.includes(`${q}${JSON.stringify(s).slice(1, -1)}${q}`));
   let scanned = 0;
   for (const lang of Object.keys(DICT).filter(l => l !== 'zh-Hant') as Lang[]) {
     const own = Object.values(DICT[lang]).filter(s => s.length >= 12);
     scanned += own.length;
-    expect(own.filter(s => js.includes(JSON.stringify(s).slice(1, -1))), lang).toEqual([]);
+    expect(own.filter(literal), lang).toEqual([]);
   }
   expect(scanned).toBeGreaterThan(50);
   for (const path of ['/en/tree/', '/en/sim/', '/en/board/', '/fr/tree/']) {
