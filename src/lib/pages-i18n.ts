@@ -328,7 +328,7 @@ const fr: Partial<Record<PagesKey, string>> = {
   'guide.bossIntro': 'Monstres et boss du duel et de la coopération, avec leurs caractéristiques et compétences.',
   'guide.bossCount': 'Monstres : {n}',
   'guide.riftTitle': 'Boutique de la faille',
-  'guide.riftIntro': 'Boutique accessible en coopération difficile : échangez les pièces de raid obtenues contre des effets de faille.',
+  'guide.riftIntro': 'Boutique accessible en coopération difficile, en mode Enfer (bêta) et en arène : échangez les pièces de raid obtenues contre des effets de faille.',
   'guide.riftCount': 'Effets : {n}',
   'guide.relicTitle': 'Artefacts',
   'guide.relicIntro': 'Effets, valeurs par niveau, coûts d’amélioration, bonus de collection et moyens d’obtenir des cristaux de faille.',
