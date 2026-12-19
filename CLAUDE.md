@@ -343,7 +343,10 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 
 - **繁中是正本，譯文只是顯示層**：圖結構、成本、成長值、解析（`parseCost`／`parseGrowth`）一律吃繁中正本，
   譯文只換玩家看得到的字。遊戲文字的譯文在 `data/locales/<語言>/`（規則 35，由本機產生器從客戶端官方欄位產生），
-  介面字串在 `src/lib/i18n.ts`（繁中一份完整字典，其他語言 `Partial`、缺鍵退回繁中）。
+  介面字串的繁中正本在 `src/lib/i18n.ts`，其他語言在 `src/lib/i18n-dicts.ts`（`Partial`、缺鍵退回繁中）。
+- **譯文介面字典不進瀏覽器的 JS**：`i18n-dicts.ts` 只准 `i18n.ts` import，客戶端建置把它整份搖掉（`import.meta.env.SSR` 分支）；
+  瀏覽器腳本會呼叫 `t()` 的頁面給 `Base` 傳 `uiDict`，譯文頁就內嵌那個語言的 `#ui-dict`（漏傳的話譯文頁的 `t()` 丟例外）。
+  新頁面的腳本用到 `t()` 要記得傳。EN36 掃打包出的 JS 守。
 - **譯文裡的關鍵字寫 `#{CODE}`**，不寫譯名；`localizeTree()`（`src/lib/localize-tree.ts`）換成 `#譯名` 並造出譯名當鍵的詞彙表，
   之後的斷詞、卡片、搜尋跟繁中同一條路。**缺譯不擋建置**：退回繁中，`build:data` 印缺譯清單。
 - **語言由網址決定**（`/en/…`），不用 Astro 的 i18n 設定。有譯文版的頁面列在 `i18n.ts` 的 `LOCALIZED_PAGES`，
@@ -360,10 +363,10 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   文字包載 `src/generated/<語言>/tree-text.json`。繁中的 `tree.json` 只有一份，兩邊共用。E2E `i18n.spec.ts`（EN 系列）守。
 - `[...lang]/` 頁面的 `getStaticPaths()` 一律 `langPaths(page)`（從 `LOCALIZED_PAGES` 導出），不在頁面檔另寫語言清單。
 - 英文文案同樣不用破折號與 → ←（`tests/lib/i18n.test.ts` 掃字典）。
-- **加一個語言**：`i18n.ts` 的 `LANGS`、`PREFIX`、`LOCALIZED_PAGES` 各加一筆，`tsc` 會列出其餘要補的字典（給 `fr: {}` 即退回繁中）；
+- **加一個語言**：`i18n.ts` 的 `LANGS`、`PREFIX`、`LOCALIZED_PAGES`、`DICT`（字典本身寫在 `i18n-dicts.ts`）各加一筆，`tsc` 會列出其餘要補的字典（給 `fr: {}` 即退回繁中）；
   `data/locales/<語言>/` 的 import 型別抓不到，要自己接：`tree-data.ts`、`tree-client.ts`、`battle-i18n.ts`、`dice-i18n.ts`、`rewards-i18n.ts`，
   有 `offgame-effects.json` 時還有 `board.astro`。`dice-i18n.ts` 的單位／固定詞／成長句缺這個語言時印繁中原文，**不准借用英文**（`dice-i18n.test.ts` 守）。
-- **只在建置期用的字串不進 `i18n.ts`**（瀏覽器會 import 它，字典進共用 chunk）：`/dice` 的放 `src/lib/dice-i18n.ts`、`/tactic`／`/boss`／`/rift-shop` 的放 `src/lib/battle-i18n.ts`、`/relic`／`/season` 的放 `src/lib/relic-i18n.ts`（記錄型譯文共用 `battle-i18n.ts` 的 `localizeRecords()`）、`/guide/keywords` 的放 `src/lib/guide-i18n.ts`、`/rewards` 的放 `src/lib/rewards-i18n.ts`（獎勵的遊戲文字用 `localizeRewards()` 套整份資料），首頁、`/guide`、`/about`、404 與 `/board` 的靜態字串放 `src/lib/pages-i18n.ts`（`/board` 在瀏覽器裡組的句子放 `src/lib/board-i18n.ts`，只准 board 的腳本與 lib import），
+- **只在建置期用的字串不進 `i18n.ts`**（瀏覽器會 import 它，繁中字典在共用 chunk 裡）：`/dice` 的放 `src/lib/dice-i18n.ts`、`/tactic`／`/boss`／`/rift-shop` 的放 `src/lib/battle-i18n.ts`、`/relic`／`/season` 的放 `src/lib/relic-i18n.ts`（記錄型譯文共用 `battle-i18n.ts` 的 `localizeRecords()`）、`/guide/keywords` 的放 `src/lib/guide-i18n.ts`、`/rewards` 的放 `src/lib/rewards-i18n.ts`（獎勵的遊戲文字用 `localizeRewards()` 套整份資料），首頁、`/guide`、`/about`、404 與 `/board` 的靜態字串放 `src/lib/pages-i18n.ts`（`/board` 在瀏覽器裡組的句子放 `src/lib/board-i18n.ts`，只准 board 的腳本與 lib import），
   頁面腳本要的幾句由 data 屬性帶過去。數值文字（`dice-stats.json` 的值）只在印出時用 `statText()` 換字，
   認得的格式是封閉集合，**沒見過的形狀直接丟例外**（不要改成原樣放行，否則英文頁安靜地印出中文；`dice-i18n.test.ts` 掃全部值）。
 

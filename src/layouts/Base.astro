@@ -20,7 +20,7 @@ import { treeData as data } from '../lib/tree-data';
 import { FEATURES } from '../lib/flags';
 import { KEYWORDS_PATH } from '../lib/glossary-groups';
 import { ICONS } from '../lib/icons';
-import { isUnlaunchedPath, langOfPath, langSwitchLinks, localizedPath, pageVersions, pathWithoutLang, t, type Lang } from '../lib/i18n';
+import { DEFAULT_LANG, isUnlaunchedPath, langOfPath, langSwitchLinks, localizedPath, pageVersions, pathWithoutLang, t, uiDictJson, type Lang } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -35,9 +35,14 @@ interface Props {
    * `tests/e2e/seo.spec.ts` 守各頁互不相同。
    */
   description?: string;
+  /**
+   * 這一頁的瀏覽器腳本會呼叫 `t()`（`/tree`、`/sim`、`/board`）：譯文頁內嵌這個語言的介面字典 `#ui-dict`。
+   * 腳本不 import 譯文字典（見 `src/lib/i18n.ts` 的 `DICT`），漏傳的話譯文頁的 `t()` 丟例外。
+   */
+  uiDict?: boolean;
 }
 
-const { title, noIndex: noIndexProp = false, description: pageDescription } = Astro.props;
+const { title, noIndex: noIndexProp = false, description: pageDescription, uiDict = false } = Astro.props;
 
 /**
  * 頁面語言由網址決定（`src/lib/i18n.ts`）。不在 `LAUNCHED_LANGS` 的語言（還沒上線）一律 `noIndex`
@@ -227,6 +232,7 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
         <a class="nav-lang" href={l.path} data-same-page={l.samePage || undefined} lang={l.lang} hreflang={l.lang} aria-label={LANG_NAMES[l.lang].label}>{LANG_NAMES[l.lang].short}</a>
       ))}
     </nav>
+    {uiDict && lang !== DEFAULT_LANG && <script is:inline id="ui-dict" type="application/json" set:html={uiDictJson(lang).replaceAll('<', '\\u003c')} />}
     <main>
       <slot />
     </main>
