@@ -43,7 +43,7 @@ const en: Partial<Record<GuideKey, string>> = {
 };
 
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const GUIDE_DICT: Record<Lang, Partial<Record<GuideKey, string>>> = { 'zh-Hant': zh, en, fr: {} };
+export const GUIDE_DICT: Record<Lang, Partial<Record<GuideKey, string>>> = { 'zh-Hant': zh, en, fr: {}, ko: {} };
 
 export function tg(lang: Lang, key: GuideKey, vars?: Record<string, string | number>): string {
   const s = GUIDE_DICT[lang][key] ?? zh[key];

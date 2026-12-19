@@ -14,7 +14,7 @@ describe('i18n', () => {
   });
 
   it('translatedLangPaths：每個譯文語言一條，不含繁中', () => {
-    expect(translatedLangPaths()).toEqual([{ params: { lang: 'en' } }, { params: { lang: 'fr' } }]);
+    expect(translatedLangPaths()).toEqual([{ params: { lang: 'en' } }, { params: { lang: 'fr' } }, { params: { lang: 'ko' } }]);
   });
   it('有譯文版的頁才加前綴，沒有的連繁中版', () => {
     expect(localizedPath('en', '/tree/')).toBe('/en/tree/');
@@ -46,8 +46,8 @@ describe('i18n', () => {
   });
 
   it('langPaths：繁中一定有，其他語言只在 LOCALIZED_PAGES 有這頁時才有', () => {
-    expect(langPaths('/sim/')).toEqual([{ params: { lang: undefined } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } }]);
-    expect(langPaths('/board/')).toEqual([{ params: { lang: undefined } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } }]);
+    expect(langPaths('/sim/')).toEqual([{ params: { lang: undefined } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } }, { params: { lang: 'ko' } }]);
+    expect(langPaths('/board/')).toEqual([{ params: { lang: undefined } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } }, { params: { lang: 'ko' } }]);
     expect(langPaths('/events/')).toEqual([{ params: { lang: undefined } }]);
   });
 

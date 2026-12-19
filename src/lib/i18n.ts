@@ -9,9 +9,9 @@
 // 語言由網址決定（`/en/…` ＝英文、`/fr/…` ＝法文，其餘繁中），建置期用 `langOfPath(Astro.url.pathname)`，
 // 瀏覽器用 `docLang()`（讀 `<html lang>`，由 Base.astro 依同一個判準寫上）。
 
-import { en, fr } from './i18n-dicts.js';
+import { en, fr, ko } from './i18n-dicts.js';
 
-export const LANGS = ['zh-Hant', 'en', 'fr'] as const;
+export const LANGS = ['zh-Hant', 'en', 'fr', 'ko'] as const;
 export type Lang = typeof LANGS[number];
 export const DEFAULT_LANG: Lang = 'zh-Hant';
 
@@ -22,6 +22,7 @@ export const DEFAULT_LANG: Lang = 'zh-Hant';
 const LOCALIZED_PAGES: Record<Exclude<Lang, 'zh-Hant'>, readonly string[]> = {
   en: ['/tree/', '/sim/', '/dice/', '/tactic/', '/boss/', '/rift-shop/', '/relic/', '/season/', '/guide/keywords/', '/rewards/', '/', '/guide/', '/about/', '/board/'],
   fr: ['/tree/', '/sim/', '/dice/', '/tactic/', '/boss/', '/rift-shop/', '/relic/', '/season/', '/guide/keywords/', '/rewards/', '/', '/guide/', '/about/', '/board/'],
+  ko: ['/tree/', '/sim/', '/dice/', '/tactic/', '/boss/', '/rift-shop/', '/relic/', '/season/', '/guide/keywords/', '/rewards/', '/', '/guide/', '/about/', '/board/'],
 };
 
 /**
@@ -49,7 +50,7 @@ export function translatedLangPaths(): { params: { lang: string } }[] {
  */
 export const LAUNCHED_LANGS: readonly Lang[] = [DEFAULT_LANG, 'en'];
 
-const PREFIX: Record<Lang, string> = { 'zh-Hant': '', en: '/en', fr: '/fr' };
+const PREFIX: Record<Lang, string> = { 'zh-Hant': '', en: '/en', fr: '/fr', ko: '/ko' };
 
 export function langOfPath(pathname: string): Lang {
   return LANGS.find(l => l !== DEFAULT_LANG && (pathname === PREFIX[l] || pathname.startsWith(`${PREFIX[l]}/`))) ?? DEFAULT_LANG;
@@ -296,7 +297,7 @@ export type UiKey = keyof typeof zh;
  * 瀏覽器不查它：客戶端建置裡 `import.meta.env.SSR` 是 `false`，`dictFor()` 那個分支連同 `i18n-dicts.ts`
  * 被搖掉，瀏覽器改讀頁面內嵌的那一份（`uiDictJson()`）。
  */
-export const DICT: Record<Lang, Partial<Record<UiKey, string>>> = { 'zh-Hant': zh, en, fr };
+export const DICT: Record<Lang, Partial<Record<UiKey, string>>> = { 'zh-Hant': zh, en, fr, ko };
 
 /**
  * 譯文頁內嵌給瀏覽器腳本的字典（Base.astro 傳了 `uiDict` 才輸出 `#ui-dict`）。只帶頁面這個語言的那一份，

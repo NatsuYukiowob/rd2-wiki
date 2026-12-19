@@ -197,7 +197,7 @@ const en: Partial<Record<PagesKey, string>> = {
   'zhOnly': ' (in Chinese)',
 };
 
-export const PAGES_DICT: Record<Lang, Partial<Record<PagesKey, string>>> = { 'zh-Hant': zh, en, fr: {} };
+export const PAGES_DICT: Record<Lang, Partial<Record<PagesKey, string>>> = { 'zh-Hant': zh, en, fr: {}, ko: {} };
 
 export function tp(lang: Lang, key: PagesKey, vars?: Record<string, string | number>): string {
   const s = PAGES_DICT[lang][key] ?? zh[key];

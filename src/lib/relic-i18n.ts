@@ -144,7 +144,17 @@ const fr: Partial<Record<RelicKey, string>> = {
   'unit.隻': '',
 };
 
-export const RELIC_DICT: Record<Lang, Partial<Record<RelicKey, string>>> = { 'zh-Hant': zh, en, fr };
+// 韓文的單位照客戶端效果句（`{0}%`、`{0}초`、`{0}배`、`{0}마리`，數字與單位之間不空格），規則 35(g) 逐筆比對。
+const ko: Partial<Record<RelicKey, string>> = {
+  'unit.%': '%',
+  'unit.秒': '초',
+  'unit.次': '회',
+  'unit.個': '개',
+  'unit.倍': '배',
+  'unit.隻': '마리',
+};
+
+export const RELIC_DICT: Record<Lang, Partial<Record<RelicKey, string>>> = { 'zh-Hant': zh, en, fr, ko };
 
 export function tr(lang: Lang, key: RelicKey, vars?: Record<string, string | number>): string {
   const s = RELIC_DICT[lang][key] ?? zh[key];

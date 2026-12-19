@@ -8,6 +8,7 @@
 // 計算（`deriveParams()`、`SP_STEP`、`levelStep()`）一律吃繁中原文，換字只發生在最後印出來的那一步。
 import enStatNames from '../../data/locales/en/dice-stats.json';
 import frStatNames from '../../data/locales/fr/dice-stats.json';
+import koStatNames from '../../data/locales/ko/dice-stats.json';
 import type { Lang } from './i18n.js';
 import type { DiceStat, DiceStatEntry } from './types.js';
 import type { StatMode } from './dice-stats.js';
@@ -59,7 +60,7 @@ const en: Partial<Record<DiceKey, string>> = {
 };
 
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const DICE_DICT: Record<Lang, Partial<Record<DiceKey, string>>> = { 'zh-Hant': zh, en, fr: {} };
+export const DICE_DICT: Record<Lang, Partial<Record<DiceKey, string>>> = { 'zh-Hant': zh, en, fr: {}, ko: {} };
 
 /** 查字串並代入 `{名字}`。這個語言沒有這個鍵時退回繁中（同 `i18n.ts` 的 `t()`）。 */
 export function td(lang: Lang, key: DiceKey, vars?: Record<string, string | number>): string {
@@ -68,7 +69,7 @@ export function td(lang: Lang, key: DiceKey, vars?: Record<string, string | numb
 }
 
 interface StatLocale { stats: Record<string, string>; notes?: Record<string, string> }
-const STAT_LOCALES: Partial<Record<Lang, StatLocale>> = { en: enStatNames as StatLocale, fr: frStatNames as StatLocale };
+const STAT_LOCALES: Partial<Record<Lang, StatLocale>> = { en: enStatNames as StatLocale, fr: frStatNames as StatLocale, ko: koStatNames as StatLocale };
 
 /** 數值名稱。沒有 key 或缺譯時退回繁中。 */
 export function statLabel(stat: DiceStat, lang: Lang): string {

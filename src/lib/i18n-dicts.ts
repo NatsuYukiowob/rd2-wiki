@@ -339,3 +339,6 @@ export const fr: Partial<Record<UiKey, string>> = {
   'image.total': 'Total : {cost}',
   'image.empty': 'Aucun nœud obtenu',
 };
+
+export const ko: Partial<Record<UiKey, string>> = {
+};
