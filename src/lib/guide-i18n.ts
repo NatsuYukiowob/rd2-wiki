@@ -42,8 +42,27 @@ const en: Partial<Record<GuideKey, string>> = {
   'listSep': ', ',
 };
 
+// 導言由頁面依固定順序拼接（前文、<code>#</code>、ledeTags、<strong>ledeColor</strong>、ledeGroups、連結、ledeAfter），
+// 韓文照這個順序斷句；`#` 後面接「표시가」，不直接接助詞。
+const ko: Partial<Record<GuideKey, string>> = {
+  'kw.title': '용어집',
+  'kw.description': 'Random Dice 2 주사위 설명에 나오는 # 태그 {total}개의 뜻을 공식 태그 색상별로 정리했습니다.',
+  'kw.ledeBefore': '주사위 설명에서 ',
+  'kw.ledeTags': ' 표시가 붙은 단어는 게임의 공식 태그로, 모두 {total}개입니다. 분류는 공식 데이터가 태그마다 지정한 ',
+  'kw.ledeColor': '배경색 코드',
+  'kw.ledeGroups': '를 따르며(같은 색은 같은 종류의 메커니즘), 그룹 이름은 이 사이트에서 붙였습니다. ',
+  'kw.ledeLink': '주사위 도감',
+  'kw.ledeAfter': ' 카드에서 태그를 누르면 같은 설명이 그 자리에 펼쳐집니다.',
+  'kw.tabsAria': '용어 분류',
+  'kw.intro': '{intro} ({n}개)',
+  'kw.aliases': '별칭: {list}',
+  'kw.search': '다이스 트리에서 #{term} 검색',
+  'kw.unused': '다이스 트리 노드 설명에 쓰이지 않는 태그입니다',
+  'listSep': ', ',
+};
+
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const GUIDE_DICT: Record<Lang, Partial<Record<GuideKey, string>>> = { 'zh-Hant': zh, en, fr: {}, ko: {} };
+export const GUIDE_DICT: Record<Lang, Partial<Record<GuideKey, string>>> = { 'zh-Hant': zh, en, fr: {}, ko };
 
 export function tg(lang: Lang, key: GuideKey, vars?: Record<string, string | number>): string {
   const s = GUIDE_DICT[lang][key] ?? zh[key];
@@ -59,6 +78,13 @@ const GROUP_TEXT: Partial<Record<Lang, Record<GroupSlug, { title: string; blurb:
     buffs: { title: 'Buffs and Debuffs', blurb: 'Tags that raise or lower a stat directly.' },
     monsters: { title: 'Monsters and Basic Terms', blurb: 'Monster types and basic game terms, not effects in themselves.' },
   },
+  ko: {
+    mechanics: { title: '주사위 메커니즘과 발동', blurb: '주사위 자체의 메커니즘: 합성, 중첩, 효과가 발동하는 시점. 주사위 설명에 가장 자주 나오는 그룹입니다.' },
+    summons: { title: '소환물과 투사체', blurb: '주사위가 필드에 내보내는 것: 투사체, 소환물, 필드 위의 오브젝트.' },
+    status: { title: '몬스터에게 거는 효과', blurb: '몬스터에게 거는 효과: 감속, 지속 대미지, 제어 효과.' },
+    buffs: { title: '버프와 디버프', blurb: '능력치를 직접 올리거나 내리는 태그입니다.' },
+    monsters: { title: '몬스터와 기본 용어', blurb: '몬스터 종류와 게임의 기본 용어로, 효과 자체는 아닙니다.' },
+  },
 };
 const TAB_TEXT: Partial<Record<Lang, Record<string, { title: string; intro: string }>>> = {
   en: {
@@ -66,6 +92,12 @@ const TAB_TEXT: Partial<Record<Lang, Record<string, { title: string; intro: stri
     summons: { title: 'Summons and Projectiles', intro: 'What dice put on the field. When one of these words appears in a dice description, it means an actual object on the field, not an effect applied to something.' },
     status: { title: 'Status Effects, Buffs and Debuffs', intro: 'Effects on monsters or dice. The first group is crowd control and damage over time placed on monsters; the second is tags that raise or lower a stat directly.' },
     monsters: { title: 'Monsters and Basic Terms', intro: 'Monster types and basic game terms. They are not effects themselves, but almost every effect description refers to them.' },
+  },
+  ko: {
+    mechanics: { title: '주사위 메커니즘과 발동', intro: '주사위 자체의 메커니즘: 합성, 중첩, 효과가 발동하는 시점. 주사위 설명에 가장 자주 나오는 그룹입니다.' },
+    summons: { title: '소환물과 투사체', intro: '주사위가 필드에 내보내는 것들입니다. 주사위 설명에 이 단어가 나오면 무언가에 거는 효과가 아니라 필드에 실제로 존재하는 오브젝트를 뜻합니다.' },
+    status: { title: '상태 효과와 버프/디버프', intro: '몬스터나 주사위에 걸리는 효과입니다. 첫 번째 그룹은 몬스터에게 거는 제어 효과와 지속 대미지, 두 번째 그룹은 능력치를 직접 올리거나 내리는 태그입니다.' },
+    monsters: { title: '몬스터와 기본 용어', intro: '몬스터 종류와 게임의 기본 용어입니다. 그 자체로 효과는 아니지만, 거의 모든 효과 설명이 이 용어를 참조합니다.' },
   },
 };
 

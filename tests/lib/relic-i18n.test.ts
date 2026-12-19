@@ -20,6 +20,18 @@ describe('RELIC_DICT', () => {
       expect(v, key).not.toMatch(/[—–→←<>&]/);
     }
   });
+  it('韓文：英文有的鍵都有；佔位符跟繁中一樣、沒有漢字、全形標點、破折號、箭頭、HTML 字元', () => {
+    const zh = RELIC_DICT['zh-Hant'] as Record<string, string>;
+    const ko = RELIC_DICT.ko as Record<string, string>;
+    expect(Object.keys(RELIC_DICT.en).filter(k => !(k in ko))).toEqual([]);
+    const holes = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
+    for (const [key, v] of Object.entries(ko)) {
+      expect(holes(v), key).toEqual(holes(zh[key]!));
+      expect(v, key).not.toMatch(HAN);
+      expect(v, key).not.toMatch(/[\u3000-\u303F\uFF00-\uFFEF]/);
+      expect(v, key).not.toMatch(/[—–―→←<>&]/);
+    }
+  });
   it('單位：繁中原樣、英文換寫法（次／個／隻 不印、秒＝s）；不認得的單位原樣', () => {
     expect(['%', '秒', '次', '倍'].map(u => unitLabel(u, 'zh-Hant'))).toEqual(['%', '秒', '次', '倍']);
     expect(['%', '秒', '次', '個', '倍', '隻', ''].map(u => unitLabel(u, 'en'))).toEqual(['%', 's', '', '', 'x', '', '']);
@@ -30,6 +42,16 @@ describe('RELIC_DICT', () => {
     for (const r of read<Relic[]>('data/relics.json')) {
       r.values.forEach((_, k) => expect(unitLabel(relicUnit(r.effect, k), 'en'), `${r.id} {${k}}`).not.toMatch(HAN));
     }
+  });
+});
+
+describe('RELIC_DICT（韓文的單位與範圍符號）', () => {
+  it('資料裡出現的每一種單位都有韓文寫法；範圍符號是 ~', () => {
+    for (const r of read<Relic[]>('data/relics.json')) {
+      r.values.forEach((_, k) => expect(unitLabel(relicUnit(r.effect, k), 'ko'), `${r.id} {${k}}`).not.toMatch(HAN));
+    }
+    expect(tr('ko', 'rangeSep')).toBe('~');
+    expect(goodsLabel('crystal', 'ko')).toBe('균열 결정');
   });
 });
 

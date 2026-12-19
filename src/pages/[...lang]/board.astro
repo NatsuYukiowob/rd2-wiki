@@ -34,6 +34,7 @@ import { tp } from '../../lib/pages-i18n';
 import { tb } from '../../lib/board-i18n';
 import { localizeStatParams } from '../../lib/dice-i18n';
 import offgameTemplatesEn from '../../../data/locales/en/offgame-effects.json';
+import offgameTemplatesKo from '../../../data/locales/ko/offgame-effects.json';
 import { iconHashOf } from '../../lib/dice-icon';
 import { deriveTable, type StatParams } from '../../lib/dice-calc';
 import offgameRaw from '../../../data/offgame-effects.json';
@@ -89,6 +90,7 @@ const nodeTextOf = (t: TreeData): Record<string, { name: string; description: st
 // 局外加成手寫說明樣板的譯文（規則 35(i)），依語言查表；沒有這個語言的檔＝undefined＝退回繁中樣板。
 const OFFGAME_TEMPLATES: Partial<Record<Lang, Record<string, { template?: string }>>> = {
   en: offgameTemplatesEn as Record<string, { template?: string }>,
+  ko: offgameTemplatesKo as Record<string, { template?: string }>,
 };
 const offgamePayload = {
   effects: namedEffects(

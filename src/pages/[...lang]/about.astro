@@ -3,11 +3,12 @@
 // 用 Astro 內建的 Markdown 匯入（.md 檔可直接 import 取得 <Content />）渲染成排版後的
 // HTML，不需要額外安裝 Markdown 解析套件。
 //
-// 英文版不翻 CONTRIBUTING.md（整份翻會多一份沒人守的正本）：`src/components/about-en.md` 是一頁手寫的短版
-// （回報錯誤、翻譯、連到完整的繁中指南）。
+// 英文、韓文版不翻 CONTRIBUTING.md（整份翻會多一份沒人守的正本）：`src/components/about-en.md`、`about-ko.md` 是一頁手寫的短版
+// （回報錯誤、翻譯、連到完整的繁中指南）；沒有短版的語言顯示繁中正本。
 import Base from '../../layouts/Base.astro';
 import { Content } from '../../../CONTRIBUTING.md';
 import { Content as ContentEn } from '../../components/about-en.md';
+import { Content as ContentKo } from '../../components/about-ko.md';
 import { langOfPath, langPaths } from '../../lib/i18n';
 import { tp } from '../../lib/pages-i18n';
 
@@ -20,7 +21,7 @@ const lang = langOfPath(Astro.url.pathname);
 
 <Base title={tp(lang, 'about.title')} description={tp(lang, 'about.description')}>
   <article class="contributing">
-    {lang === 'en' ? <ContentEn /> : <Content />}
+    {lang === 'en' ? <ContentEn /> : lang === 'ko' ? <ContentKo /> : <Content />}
   </article>
 </Base>
 

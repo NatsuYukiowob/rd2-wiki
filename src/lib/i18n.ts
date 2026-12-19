@@ -48,7 +48,7 @@ export function translatedLangPaths(): { params: { lang: string } }[] {
  * 新語言先不加進來＝還沒上線：頁面照樣建置（可以直接開網址驗收），但 `noindex`、不進 sitemap、
  * 不出現在 hreflang，別的語言頁也不放切換過去的鈕。上線＝把語言加進來，其餘全部跟著這份清單走。
  */
-export const LAUNCHED_LANGS: readonly Lang[] = [DEFAULT_LANG, 'en'];
+export const LAUNCHED_LANGS: readonly Lang[] = [DEFAULT_LANG, 'en', 'ko'];
 
 const PREFIX: Record<Lang, string> = { 'zh-Hant': '', en: '/en', fr: '/fr', ko: '/ko' };
 

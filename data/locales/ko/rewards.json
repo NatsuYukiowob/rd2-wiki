@@ -1,12 +1,23 @@
 {
+  "raid-normal": {
+    "name": "토벌 (일반)",
+    "requirementLabel": "누적 킬 수"
+  },
+  "raid-hard": {
+    "name": "토벌 (어려움)",
+    "requirementLabel": "누적 킬 수"
+  },
   "arena-pass": {
-    "name": "아레나 패스"
+    "name": "아레나 패스",
+    "requirementLabel": "누적 포인트"
   },
   "journey-7day": {
-    "name": "7일간의 여정"
+    "name": "7일간의 여정",
+    "requirementLabel": "누적 포인트"
   },
   "hunt-event": {
-    "name": "사냥 이벤트"
+    "name": "사냥 이벤트",
+    "requirementLabel": "누적 포인트"
   },
   "achievements": {
     "name": "업적"
@@ -467,11 +478,23 @@
   "KillMonsterLeon_Hard": {
     "name": "레온 처치"
   },
+  "repeatable": {
+    "name": "반복 보상"
+  },
+  "arena-streak": {
+    "title": "아레나 연승",
+    "metricLabel": "연승 수",
+    "note": "연승이 끊기면 마지막 연승 수에 해당하는 보상을 받습니다. 단계별 보상은 누적되지 않습니다. 아레나 토큰은 매주 월요일 00:00(UTC+9)에 초기화됩니다.",
+    "tierAlt": "{n}연승 저금통"
+  },
   "arena-shop": {
-    "title": "아레나 상점"
+    "title": "아레나 상점",
+    "note": "아레나 토큰으로 구매합니다. 상품은 고정이며, 구매 횟수와 보유한 아레나 토큰은 매주 월요일 00:00(UTC+9)에 초기화됩니다."
   },
   "daily-points": {
-    "title": "보상"
+    "title": "보상",
+    "metricLabel": "누적 포인트",
+    "note": "이 구간의 보상 아이콘은 아직 확인되지 않았습니다. 보상은 원본 시트의 리소스 ID와 수량을 따릅니다."
   },
   "RAW:Profile_Banner_simple": {
     "label": "신입 배너"
@@ -488,11 +511,17 @@
   "RAW:Profile_Banner_green": {
     "label": "그린 배너"
   },
+  "emote:STOP": {
+    "label": "STOP 이모티콘"
+  },
   "RAW:Profile_engineering": {
     "label": "릭"
   },
   "RAW:Profile_Invader": {
     "label": "이안"
+  },
+  "emote:NO_SIGN": {
+    "label": "NO_SIGN 이모티콘"
   },
   "RAW:Profile_Magic": {
     "label": "에코"
@@ -526,6 +555,12 @@
   },
   "UNIQUE:Dice_BINGO3": {
     "label": "태극 주사위"
+  },
+  "UNIQUE:target": {
+    "label": "target 이모티콘"
+  },
+  "UNIQUE:Dice_Predator3_skin1": {
+    "label": "포식 주사위 스킨: 상어"
   },
   "currencies": {
     "arenaTicket": "아레나 입장권",

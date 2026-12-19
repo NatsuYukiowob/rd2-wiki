@@ -3,7 +3,8 @@
     "name": "불 주사위",
     "label": "불",
     "description": "기본 공격 적중 시 대상 주변 몬스터 추가 대미지",
-    "awakening": "불렛 공격에 적중한 몬스터에게 #{BURN} 부여"
+    "awakening": "불렛 공격에 적중한 몬스터에게 #{BURN} 부여",
+    "unlockNote": "기본 해금"
   },
   "1002": {
     "name": "가시 주사위",
@@ -27,7 +28,8 @@
     "name": "바람 주사위",
     "label": "바람",
     "description": "빠른 공격 속도 공격",
-    "awakening": "111회 공격마다 대미지 111 증가"
+    "awakening": "111회 공격마다 대미지 111 증가",
+    "unlockNote": "기본 해금"
   },
   "1006": {
     "name": "빛 주사위",
@@ -39,7 +41,8 @@
     "name": "얼음 주사위",
     "label": "얼음",
     "description": "기본 공격 적중 시 대상 #{FROZEN} 부여",
-    "awakening": "10초마다 #{FROZEN} 상태 몬스터 최대 7마리 대상 주사위 대미지 300% 고드름 발사"
+    "awakening": "10초마다 #{FROZEN} 상태 몬스터 최대 7마리 대상 주사위 대미지 300% 고드름 발사",
+    "unlockNote": "기본 해금"
   },
   "1008": {
     "name": "독 주사위",
@@ -221,7 +224,8 @@
     "name": "철갑 주사위",
     "label": "철갑",
     "description": "#{BOSS_MONSTER}대상 대미지 증가",
-    "awakening": "#{BOSS_MONSTER} 공격 시 주변 몬스터에게 100% 범위 대미지"
+    "awakening": "#{BOSS_MONSTER} 공격 시 주변 몬스터에게 100% 범위 대미지",
+    "unlockNote": "기본 해금"
   },
   "2002": {
     "name": "스위치 주사위",
@@ -457,7 +461,8 @@
     "name": "전기 주사위",
     "label": "전기",
     "description": "기본 공격 다른 몬스터 연쇄 추가 대미지",
-    "awakening": "연쇄 공격 적중 시 10% 확률 대상 짧은 시간 #{STUN} 부여"
+    "awakening": "연쇄 공격 적중 시 10% 확률 대상 짧은 시간 #{STUN} 부여",
+    "unlockNote": "기본 해금"
   },
   "3002": {
     "name": "공명 주사위",
@@ -709,7 +714,8 @@
     "name": "태극 주사위",
     "label": "태극",
     "description": "가로줄 또는 세로줄에 태극 주사위 배치 시 해당 줄 #{TAEGEUK} 활성화 / 두 방향으로 #{TAEGEUK}효과가 활성화된 주사위는 #{HARMONY} 발동",
-    "awakening": "7눈금 #{TAEGEUK} 주사위 소환 시 같은 가로줄 세로줄 모든 주사위 태극 주사위 변경"
+    "awakening": "7눈금 #{TAEGEUK} 주사위 소환 시 같은 가로줄 세로줄 모든 주사위 태극 주사위 변경",
+    "unlockNote": "7일간의 여정 700포인트 보상"
   },
   "4101": {
     "name": "모든 주사위 대미지",
@@ -881,7 +887,8 @@
     "name": "공포 주사위",
     "label": "공포",
     "description": "일정 횟수 공격마다 주변 몬스터 짧은 시간 #{STUN} 부여",
-    "awakening": "#{STUN} 범위 2배 증가"
+    "awakening": "#{STUN} 범위 2배 증가",
+    "unlockNote": "협동 몬스터 킬 누적 900 달성 후 다이스 코어 8개로 해금"
   },
   "5003": {
     "name": "폭군 주사위",
@@ -905,7 +912,8 @@
     "name": "탐욕 주사위",
     "label": "탐욕",
     "description": "합성 시 내 경로에 눈금 수 만큼의 #{TRANSFER}를 소환",
-    "awakening": "일정 시간 마다 #{TRANSFER} 소환"
+    "awakening": "일정 시간 마다 #{TRANSFER} 소환",
+    "unlockNote": "협동 몬스터 킬 누적 2,100 달성 후 토벌 보상에서 수령 (다이스 트리 선행 노드 무시)"
   },
   "5007": {
     "name": "포식 주사위",
@@ -917,7 +925,8 @@
     "name": "공허 주사위",
     "label": "공허",
     "description": "몬스터 공격 시 일정 체력이하의 #{NORMAL_MONSTER} 확률로 처치",
-    "awakening": "10초마다 #{NORMAL_MONSTER}를 즉사 시키는 사신 불렛 7개 발사"
+    "awakening": "10초마다 #{NORMAL_MONSTER}를 즉사 시키는 사신 불렛 7개 발사",
+    "unlockNote": "아레나 포인트 300 달성 후 아레나 패스에서 수령 (다이스 트리 선행 노드 무시)"
   },
   "5009": {
     "name": "부패 주사위",

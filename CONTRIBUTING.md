@@ -525,8 +525,8 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 
 ## 10. 翻譯（其他語言版本）
 
-英文版已上線（`/en/` 開頭的網址，導覽列右端可切換語言），法文版製作中（`/fr/`，尚未上線），討論在 [issue #146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146)。
-更新日誌與活動頁不翻，英文頁連到繁中版。新的語言上線前一樣可以直接打開 `/<語言>/` 開頭的網址預覽，
+英文版、韓文版已上線（`/en/`、`/ko/` 開頭的網址，導覽列右端可切換語言），法文版製作中（`/fr/`，尚未上線），討論在 [issue #146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146)。
+更新日誌與活動頁不翻，譯文頁連到繁中版。新的語言上線前一樣可以直接打開 `/<語言>/` 開頭的網址預覽，
 但不會被搜尋引擎收錄，網站上也不放連結。
 
 **遊戲裡有的文字不收手改**：節點名稱、描述、覺醒、關鍵字的名稱與解釋、骰子數值的名稱、戰術／怪物／裂縫效果的名稱與效果（`data/locales/<語言>/`）由維護者
@@ -535,14 +535,14 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 
 **歡迎送 PR 的部分**：
 
-- **介面文字**：`src/lib/i18n.ts` 裡各語言的字典（導覽列、按鈕、詳情卡片上的說明句）。
+- **介面文字**：`src/lib/i18n-dicts.ts` 裡各語言的字典（導覽列、按鈕、詳情卡片上的說明句）。
   沒翻到的鍵會自動顯示繁體中文，所以可以只補一部分；`{n}` 這類佔位要原樣保留。
 - **客戶端沒有的說明**：`data/locales/<語言>/nodes.json` 的 `unlockNote`（解鎖條件的補充說明）、
   `dice-stats.json` 的 `notes`（骰子數值底下的備註）與 `site_` 開頭的數值名稱。
 - **數值的寫法**：`/dice` 卡片上的單位與「每提升1骰點」這類句子不在譯文檔，在 `src/lib/dice-i18n.ts`（建置期才用、不進瀏覽器）。
-  `/tactic`、`/boss`、`/rift-shop` 的頁面文字（標題、篩選、分組名）在 `src/lib/battle-i18n.ts`，`/relic`、`/season` 的在 `src/lib/relic-i18n.ts`，`/guide/keywords` 的（含分組名稱）在 `src/lib/guide-i18n.ts`，`/rewards` 的在 `src/lib/rewards-i18n.ts`，首頁、`/guide`、`/about`、404 與 `/board` 的靜態文字在 `src/lib/pages-i18n.ts`（`/about` 的英文內文是 `src/components/about-en.md`）。`/board` 在瀏覽器裡組出來的句子（播報、aria-label、卡片標題）在 `src/lib/board-i18n.ts`，局外加成的手寫說明樣板在 `data/locales/<語言>/offgame-effects.json`。
+  `/tactic`、`/boss`、`/rift-shop` 的頁面文字（標題、篩選、分組名）在 `src/lib/battle-i18n.ts`，`/relic`、`/season` 的在 `src/lib/relic-i18n.ts`，`/guide/keywords` 的（含分組名稱）在 `src/lib/guide-i18n.ts`，`/rewards` 的在 `src/lib/rewards-i18n.ts`，首頁、`/guide`、`/about`、404 與 `/board` 的靜態文字在 `src/lib/pages-i18n.ts`（`/about` 的英文、韓文內文是 `src/components/about-en.md`、`about-ko.md`）。`/board` 在瀏覽器裡組出來的句子（播報、aria-label、卡片標題）在 `src/lib/board-i18n.ts`，局外加成的手寫說明樣板在 `data/locales/<語言>/offgame-effects.json`。
 - **客戶端沒有的表頭**：`data/locales/<語言>/relics.json` 的 `valueLabels`（有兩組數值的神器，逐級表的欄名）。
-- **新的語言**：遊戲客戶端另外還有韓文、日文、德文、法文、俄文、葡萄牙文、西班牙文。想做哪一種，
+- **新的語言**：遊戲客戶端另外還有日文、德文、法文、俄文、葡萄牙文、西班牙文。想做哪一種，
   請先在 issue 說一聲，遊戲文字由維護者產生，介面文字再請你補。
 
 寫譯文時注意：
