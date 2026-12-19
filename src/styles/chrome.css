@@ -86,21 +86,21 @@
    它在導覽列最右端、捲動盒外面；日期顯示時接在「上次更新」後面（日期的 margin-left: auto 把兩個一起推到右端），
    日期隱藏時：≤720px 由撐滿的捲動盒推到右端，英文頁 721–800px 由第一條語言連結的 margin-left: auto 推（EN34 量右緣）。 */
 
-/* 英文的連結比較寬：721px 起不再隱藏「上次更新」的話，英文頁的導覽列在 763px 以下會把日期擠成兩行
-   （實測，含語言切換）。英文頁把隱藏日期的門檻拉到 50em，繁中不受影響。
-   ⚠️ `:lang(en)` 掛在 #site-nav 上，理由同下面標記線那一段。 */
-@media (max-width: 50em) {
-  #site-nav:lang(en) .nav-updated {
+/* 譯文的連結比較寬：日期照繁中在 721px 起顯示的話，譯文頁的導覽列會折成兩行。實測（Chromium、本機字型、
+   右端兩條語言切換）英文 805px、韓文 771px 起才排得進一行，兩個語言共用 52em（832px）的門檻，繁中不受影響。
+   ⚠️ `:lang(…)` 掛在 #site-nav 上，理由同下面標記線那一段。 */
+@media (max-width: 52em) {
+  #site-nav:is(:lang(en), :lang(ko)) .nav-updated {
     display: none;
   }
 
-  #site-nav:lang(en) .nav-updated + .nav-lang {
+  #site-nav:is(:lang(en), :lang(ko)) .nav-updated + .nav-lang {
     margin-left: auto;
   }
 }
 
-/* 法文的「上次更新」（Mis à jour le …）更長：879px 起才排得進一行，所以法文頁到 56em（896px）都藏起來（FR2）。 */
-@media (max-width: 56em) {
+/* 法文的「上次更新」（Mis à jour le …）更長、右端還有三條語言切換：919px 起才排得進一行，所以法文頁到 60em（960px）都藏起來（FR2）。 */
+@media (max-width: 60em) {
   #site-nav:lang(fr) .nav-updated {
     display: none;
   }
@@ -242,22 +242,39 @@
 }
 /* 連結列塞不下、開始橫捲的寬度：目前分頁的連結可能有一部分在捲動盒外面，而過場的快照不受
    捲動盒裁切，標記會畫到框外（實測 320 寬的 /sim）。這個寬度以下不滑，直接換。
-   用 em 是因為連結的寬度跟著字級走。門檻跟著字走：英文與法文的連結比較寬，各有門檻。
-   實測（Chromium、本機字型）繁中從 387px、英文從 492px、法文從 580px 起塞得下（右端多了語言切換之後），
-   兩個門檻各留一截餘裕。門檻有沒有過期由 MO7 守。
-   ⚠️ `:lang(en)` 要掛在 #site-nav 上：語言切換的連結自己帶 `lang`，繁中頁上它也是 `:lang(en)`。 */
+   用 em 是因為連結的寬度跟著字級走。門檻跟著字走：譯文的連結比較寬，各有門檻；連結列最後一條（/sim）
+   離右端的語言切換最近，另外一組較高的門檻，其他連結在常見的手機寬度照樣會滑。
+   實測（Chromium、本機字型、右端的語言切換算進去）前三條最晚：繁中 364px、英文 442px、韓文 414px、法文 522px；
+   最後一條：繁中 424px、英文 528px、韓文 502px、法文 616px。門檻各留一截餘裕（英文與韓文共用）。
+   門檻有沒有過期由 MO7 守。
+   ⚠️ `:lang(…)` 要掛在 #site-nav 上：語言切換的連結自己帶 `lang`，繁中頁上它也是 `:lang(en)`。 */
 @media (width < 25em) {
   #site-nav [aria-current='page']::before {
     view-transition-name: none;
   }
 }
-@media (width < 32em) {
-  #site-nav:lang(en) [aria-current='page']::before {
+@media (width < 28em) {
+  #site-nav .nav-links > a:last-child[aria-current='page']::before {
     view-transition-name: none;
   }
 }
-@media (width < 38em) {
+@media (width < 29em) {
+  #site-nav:is(:lang(en), :lang(ko)) [aria-current='page']::before {
+    view-transition-name: none;
+  }
+}
+@media (width < 35em) {
+  #site-nav:is(:lang(en), :lang(ko)) .nav-links > a:last-child[aria-current='page']::before {
+    view-transition-name: none;
+  }
+}
+@media (width < 34em) {
   #site-nav:lang(fr) [aria-current='page']::before {
+    view-transition-name: none;
+  }
+}
+@media (width < 41em) {
+  #site-nav:lang(fr) .nav-links > a:last-child[aria-current='page']::before {
     view-transition-name: none;
   }
 }

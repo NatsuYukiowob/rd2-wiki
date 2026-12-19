@@ -1,8 +1,8 @@
 // 首頁、`/guide`、`/about`、404 的頁面字（只在建置期用，理由同 `dice-i18n.ts`：不要從瀏覽器腳本 import）。
 //
 // 這幾頁沒有遊戲文字，全部是本站自己寫的句子；英文是手寫的。更新日誌（`data/changelog.json`）與 `/events`
-// 不翻：譯文頁不嵌入日誌內容，只連到繁中版。`/about` 的繁中內文是 CONTRIBUTING.md，英文內文是
-// `src/components/about-en.md`，這裡只有標題與描述。
+// 不翻：譯文頁不嵌入日誌內容，只連到繁中版。`/about` 的繁中內文是 CONTRIBUTING.md，英文、韓文內文是
+// `src/components/about-en.md`、`about-ko.md`，這裡只有標題與描述。
 // 數量一律寫成「名稱：數字」的形式（同 `i18n.ts`），英文不用處理單複數。
 import type { Lang } from './i18n.js';
 
@@ -197,7 +197,103 @@ const en: Partial<Record<PagesKey, string>> = {
   'zhOnly': ' (in Chinese)',
 };
 
-export const PAGES_DICT: Record<Lang, Partial<Record<PagesKey, string>>> = { 'zh-Hant': zh, en, fr: {} };
+// 遊戲裡有的詞照客戶端韓文（다이스 트리、필드＝骰盤、눈금、파워업、대전／협동、균열 상점、아티팩트）。
+// 佔位符後面不接助詞（이／가、을／를 依前字收尾而變），句子改成名詞片語或「標籤: 值」。
+const ko: Partial<Record<PagesKey, string>> = {
+  'home.title': '홈',
+  'home.description': 'Random Dice 2(랜덤 다이스2) 비공식 공략 사이트. 다이스 트리, 주사위 도감, 필드와 다이스 트리 시뮬레이터는 물론 전술, 몬스터, 이벤트, 보상 정보까지 확인할 수 있습니다.',
+  'home.tagline': 'Random Dice 2 비공식 위키',
+  'home.ctaTree': '다이스 트리 열기',
+  'home.ctaDice': '주사위 도감',
+  'home.version': '게임 버전 v{version} ({date} 업데이트)',
+  'home.thumbAria': '{name}의 선행 노드: {n}개',
+  'home.boardTitle': '필드',
+  'home.boardDesc': '필드에 주사위를 배치하고 칸마다 능력치와 필드 보너스를 확인해 보세요.',
+  'home.simTitle': '다이스 트리 시뮬레이터',
+  'home.simDesc': '노드를 하나씩 해금하고 레벨을 맞춰 보면, 전체 계획에 드는 비용과 아직 부족한 재화를 바로 계산해 줍니다.',
+  'home.eventsTitle': '이벤트',
+  'home.eventsDesc': '게임에서 열렸던 기간 한정 이벤트를 회차별로 빠짐없이 정리했습니다.',
+  'home.guideTitle': '게임 가이드',
+  'home.guideDesc': '전술, 몬스터, 아티팩트, 시즌, 그리고 주사위 설명 속 # 공식 태그까지 한곳에 모았습니다.',
+  'home.repo': 'GitHub에서 소스 코드 보기',
+  'home.changelog': '업데이트 내역',
+  'home.changelogZh': '업데이트 내역 (중국어 번체)',
+  'home.hitBefore': '',
+  'home.hitAfter': '번째 방문자입니다',
+
+  'guide.title': '개요',
+  'guide.description': 'Random Dice 2 게임 가이드 개요: 용어집, 전술, 몬스터 도감, 균열 상점, 아티팩트, 시즌, 이벤트, 보상.',
+  'guide.lede': '용어집, 전술, 몬스터, 상점, 아티팩트, 시즌, 이벤트, 보상.',
+  'guide.keywordsTitle': '용어집',
+  'guide.keywordsIntro': '주사위 설명에 나오는 # 공식 태그를 공식 색상 코드에 따라 네 가지로 나눴습니다: 주사위 메커니즘과 발동, 소환물과 투사체, 상태 효과와 버프/디버프, 몬스터와 기본 용어.',
+  'guide.keywordsCount': '{n}개',
+  'guide.tacticTitle': '전술',
+  'guide.tacticIntro': '대전과 협동 모드의 전술 효과입니다. 단계별로 필터링할 수 있고, 협동 모드 버전으로 전환해 볼 수도 있습니다.',
+  'guide.tacticCount': '{n}개',
+  'guide.bossTitle': '몬스터 도감',
+  'guide.bossIntro': '대전과 협동 모드에 등장하는 몬스터와 보스, 그리고 각각의 특성과 스킬 효과입니다.',
+  'guide.bossCount': '{n}종',
+  'guide.riftTitle': '균열 상점',
+  'guide.riftIntro': '협동 어려움, 지옥 (베타), 아레나의 게임 내 상점입니다. 보스를 처치해 토벌 코인을 모으고 균열 효과로 교환할 수 있습니다.',
+  'guide.riftCount': '{n}종',
+  'guide.relicTitle': '아티팩트',
+  'guide.relicIntro': '누적 처치 수로 해금되는 게임 외 성장 요소입니다. 아티팩트별 효과, 레벨별 수치, 업그레이드 비용, 컬렉션 레벨에 따른 치명타 대미지 보너스, 균열 결정 획득 방법을 정리했습니다.',
+  'guide.relicCount': '{n}종',
+  'guide.seasonTitle': '시즌',
+  'guide.seasonIntro': '랭킹 정산 기준이 되는 시즌입니다. 시즌별 시작과 종료 시각, 오픈 조건, 시즌이 바뀔 때 일어나는 일을 정리했습니다.',
+  'guide.seasonCount': '{n}개',
+  'guide.eventsTitle': '이벤트',
+  'guide.eventsIntro': '게임에서 열렸던 기간 한정 이벤트를 회차별로 빠짐없이 정리했습니다.',
+  'guide.eventsCount': '{n}회',
+  'guide.rewardsTitle': '보상',
+  'guide.rewardsIntro': '모드, 이벤트, 업적별 마일스톤 보상과, 분류마다 전부 수령했을 때 얻는 총 재화량을 정리했습니다.',
+  'guide.rewardsCount': '{n}개 분류',
+
+  'about.title': '기여하기',
+  'about.description': 'Random Dice 2 wiki의 데이터 오류 제보, 데이터 관리 참여, 수정 제출 방법을 안내합니다.',
+
+  '404.title': '페이지를 찾을 수 없음',
+  '404.heading': '페이지를 찾을 수 없습니다',
+  '404.lede': '주소를 잘못 입력했거나 페이지가 이동되었을 수 있습니다.',
+  '404.tree': '다이스 트리 열기',
+  '404.home': '홈으로 돌아가기',
+
+  // /board
+  'board.title': '필드',
+  'board.description': 'Random Dice 2 필드 배치 도구: 주사위를 골라 필드로 끌어다 놓을 수 있으며, 대전과 협동 모두 지원합니다.',
+  'board.lede': '주사위를 골라 필드로 바로 끌어다 놓으세요.',
+  'board.coopAria': '대전 또는 협동',
+  'board.pvp': '대전',
+  'board.coop': '협동',
+  'board.offgame': '게임 외',
+  'board.offgameAria': '게임 외 보너스',
+  'board.partnerOffgameAria': '동료의 게임 외 보너스',
+  'board.nosaveBefore': '',
+  'board.nosaveAfter': ' 저장 데이터를 찾을 수 없습니다',
+  'board.pipsDec': '{prefix}{slot}번 슬롯 눈금 낮추기',
+  'board.pipsInc': '{prefix}{slot}번 슬롯 눈금 올리기',
+  'board.legend': '위: 눈금, 아래: 파워업 Lv',
+  'board.pickerTitle': '{name} ({branch})',
+  'board.pickerTitleAria': '주사위 선택',
+  'board.pickerClose': '닫기',
+  'board.partnerGridAria': '동료의 필드, 5열 3행',
+  'board.gridAria': '필드, 5열 3행',
+  'board.clear': '필드 비우기',
+  'board.export': '공유 이미지 만들기',
+  'board.hidePips': '눈금 숨기기',
+  'board.detailTitle': '보너스 상세',
+  'board.detailEmpty': '필드의 주사위를 선택하면 보너스 출처를 볼 수 있습니다',
+  'board.detailOffgame': '게임 외',
+  'board.detailMechanic': '메커니즘',
+  'board.detailBoard': '필드',
+  'board.cardAria': '주사위 능력치',
+  'board.exportHint': '휴대폰에서 다운로드가 되지 않으면 아래 이미지를 길게 눌러 저장하세요.',
+  'board.exportAlt': '필드 공유 이미지',
+
+  'zhOnly': ' (중국어)',
+};
+
+export const PAGES_DICT: Record<Lang, Partial<Record<PagesKey, string>>> = { 'zh-Hant': zh, en, fr: {}, ko };
 
 export function tp(lang: Lang, key: PagesKey, vars?: Record<string, string | number>): string {
   const s = PAGES_DICT[lang][key] ?? zh[key];

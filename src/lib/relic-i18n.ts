@@ -144,7 +144,73 @@ const fr: Partial<Record<RelicKey, string>> = {
   'unit.隻': '',
 };
 
-export const RELIC_DICT: Record<Lang, Partial<Record<RelicKey, string>>> = { 'zh-Hant': zh, en, fr };
+// 韓文的單位照客戶端效果句（`{0}%`、`{0}초`、`{0}배`、`{0}마리`，數字與單位之間不空格），規則 35(g) 逐筆比對。
+// 官方用語（客戶端 ko）：아티팩트（common_relic）、아티팩트 패스（common_relicpass）、각성 항아리（menu_relicpass）、
+// 균열 결정（common_crystal）、각성 포인트（menu_relicpass_info_*）、아티팩트 컬렉션（relic_collection_total_title）、
+// 최고／시즌 아레나 포인트（common_arena_pt_*）、다이스 패스（common_dicepass）、배수 플레이（menu_relicpass_info_04）。範圍用 `~`。
+// 句子避免把助詞接在值會變的佔位符後面（韓文助詞隨前一字有無收音而變）。
+const ko: Partial<Record<RelicKey, string>> = {
+  'relic.title': '아티팩트',
+  'relic.description': 'Random Dice 2 아티팩트 {n}종: 효과, Lv.1~{max}의 레벨별 수치, 업그레이드 비용, 컬렉션 레벨에 따른 치명타 대미지 보너스, 균열 결정 획득 방법.',
+  'relic.ledeBefore': '몬스터를 누적 {kills}마리 처치하면 해금됩니다. ',
+  'relic.ledeAfter': '으로 아티팩트를 제작하고, 중복으로 얻은 같은 아티팩트와 골드로 레벨을 올립니다. 아티팩트마다 최대 Lv.{max}입니다.',
+  'relic.listHeading': '아티팩트 목록',
+  'relic.effectsHeading': '효과와 레벨별 수치',
+  'relic.effectsNote': '효과의 수치는 Lv.1~Lv.{max}의 범위입니다. 펼치면 레벨마다의 수치를 확인할 수 있습니다.',
+  'relic.levels': '레벨별 수치',
+  'relic.levelsAria': '{name}의 레벨별 수치',
+  'relic.level': '레벨',
+  'relic.value': '수치',
+  'relic.costHeading': '업그레이드 비용',
+  'relic.costNote': '아티팩트 {n}종의 업그레이드 비용은 모두 같습니다. 아티팩트 하나를 Lv.1에서 Lv.{max}까지 올리려면 같은 아티팩트 {pieces}개와 {gold} 골드가 필요합니다.',
+  'relic.costTo': '목표 레벨',
+  'relic.costPieces': '같은 아티팩트',
+  'relic.costGold': '골드',
+  'relic.costSumPieces': '누적 아티팩트',
+  'relic.costSumGold': '누적 골드',
+  'relic.costRow': 'Lv.{level}',
+  'relic.collectionHeading': '컬렉션 레벨',
+  'relic.collectionNote': '모든 아티팩트의 레벨을 합산하여 {step}레벨마다 치명타 대미지가 증가하며, 총 레벨 {maxTotal}(아티팩트 {n}종 모두 Lv.{max})까지 합계 +{total}%입니다. 총 레벨이 {step} 미만이면 보너스가 없습니다.',
+  'relic.collectionTotal': '아티팩트 총 레벨',
+  'relic.collectionPer': '{step}레벨당 증가',
+  'relic.collectionSum': '구간 끝까지의 누적',
+  'relic.crystalHeading': '균열 결정 획득',
+  'relic.crystalNote': '아티팩트 제작에 쓰이는 균열 결정은 각성 항아리와 아티팩트 패스에서 얻을 수 있습니다.',
+  'relic.potHeading': '각성 항아리',
+  'relic.potNote': '대전이나 협동전에서 덱의 주사위를 7눈금까지 합성하면 각성 포인트 1점을 얻습니다. 주사위마다 한 판에 한 번씩, 한 판에 최대 5점이며, 배수 플레이 시 포인트에 배수가 곱해집니다. 포인트는 계속 누적되며 기준에 도달한 단계마다 보상을 수령할 수 있고, {count}단계를 모두 수령하면 합계 {total}입니다. 이후에는 {repeat}점을 더 모을 때마다 {repeatReward}씩 받을 수 있습니다.',
+  'relic.potPoints': '누적 각성 포인트',
+  'relic.potReward': '보상',
+  'relic.potSum': '누적 보상',
+  'relic.passHeading': '아티팩트 패스',
+  'relic.passNote': '퀘스트 {n}개. 완료하면 무료 보상을 받을 수 있고, 패스를 구매하면 퀘스트마다 프리미엄 보상이 하나씩 추가됩니다. 모두 완료하면 무료 보상 합계 {free}, 프리미엄 보상 합계 {paid}입니다.',
+  'relic.passMission': '퀘스트',
+  'relic.passFree': '무료 보상',
+  'relic.passPaid': '프리미엄 보상',
+  'goods.crystal': '균열 결정',
+  'goods.gold': '골드',
+  'listSep': ', ',
+  'rangeSep': '~',
+  'unit.%': '%',
+  'unit.秒': '초',
+  'unit.次': '회',
+  'unit.個': '개',
+  'unit.倍': '배',
+  'unit.隻': '마리',
+  'season.title': '시즌',
+  'season.description': 'Random Dice 2 시즌 일정: 각 시즌의 시작과 종료 시각, 해금 조건, 시즌이 바뀔 때 일어나는 일.',
+  'season.lede': '시즌은 아레나와 협동전 랭킹의 정산 주기이며, 몬스터를 누적 {kills}마리 처치하면 해금됩니다. 게임에서 매달 열리는 다이스 패스도 "시즌"이라고 부르지만, 여기서 말하는 시즌과는 다릅니다.',
+  'season.scheduleHeading': '시즌 일정',
+  'season.season': '시즌',
+  'season.begin': '시작',
+  'season.finish': '종료',
+  'season.tz': '시각은 {tz} 기준입니다.',
+  'season.notesHeading': '시즌의 구성',
+  'season.note1': '아레나 포인트는 "최고 아레나 포인트"와 "시즌 아레나 포인트"로 나뉘며, 시즌 아레나 포인트는 해당 시즌만 집계합니다.',
+  'season.note2': '아레나, 협동전, 협동전 어려움 모드는 시즌마다 각각 랭킹이 있습니다.',
+  'season.note3': '시즌 1이 시작될 때 다이스 트리를 1회 무료로 초기화할 수 있었습니다.',
+};
+
+export const RELIC_DICT: Record<Lang, Partial<Record<RelicKey, string>>> = { 'zh-Hant': zh, en, fr, ko };
 
 export function tr(lang: Lang, key: RelicKey, vars?: Record<string, string | number>): string {
   const s = RELIC_DICT[lang][key] ?? zh[key];

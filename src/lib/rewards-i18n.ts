@@ -3,6 +3,7 @@
 // 頁面自己的字在這裡。值一律純文字，`{n}`／`{name}` 由 `tw()` 代入。
 import enRewards from '../../data/locales/en/rewards.json';
 import frRewards from '../../data/locales/fr/rewards.json';
+import koRewards from '../../data/locales/ko/rewards.json';
 import type { Lang } from './i18n.js';
 import type { RewardCatalog, RewardGrant, RewardReferenceSection, RewardShopSection } from './types.js';
 
@@ -79,7 +80,44 @@ const EN: Partial<Record<RewardsKey, string>> = {
   'fallback.cosmetic': 'Cosmetic',
   'fallback.other': 'Collectible',
 };
-export const REWARDS_DICT = { 'zh-Hant': ZH, en: EN } as const satisfies Partial<Record<Lang, Partial<Record<RewardsKey, string>>>>;
+
+// 韓文的數字與單位之間不空格（「{n}포인트」「{n}단계」）；佔位符後面不接助詞（{name}／{label} 的收尾音不定）。
+const KO: Partial<Record<RewardsKey, string>> = {
+  'title': '보상',
+  'description': 'Random Dice 2 모드, 이벤트, 업적별 마일스톤 보상과 전부 수령했을 때 얻는 총 재화량.',
+  'lede': '모드, 이벤트, 업적별 마일스톤 보상입니다. 분류마다 맨 위에 전부 수령했을 때의 총합을 표시하며, 반복해서 받을 수 있는 보상은 따로 정리했습니다.',
+  'modes': '보상 분류',
+  'thresholdMeta': '{label} 기준, {n}단계',
+  'achievementMeta': '업적 {groups}개, {n}단계',
+  'totals': '전부 수령 시 획득량',
+  'currency': '재화',
+  'collectible': '수집형 보상',
+  'taskPanel': '일일 퀘스트와 포인트',
+  'dayAria': '{n}일차 퀘스트',
+  'day': '{n}일차',
+  'dayTotal': '당일 합계 {n}포인트',
+  'points': '{n}포인트',
+  'rewards': '보상 내용',
+  'tiersAria': '{name} 보상 단계',
+  'groupsAria': '업적 그룹',
+  'groupCount': '{n}단계',
+  'stageGoal': '단계 / 목표',
+  'stageAria': '{name} 단계',
+  'goal': '목표 {n}',
+  'daily': '일일 퀘스트',
+  'dailyTotal': '일일 합계 {n}포인트',
+  'streakIcon': '연승 아이콘',
+  'sectionAria': '{title} 목록',
+  'shopItem': '상품',
+  'shopPrice': '가격',
+  'shopLimit': '주간 구매 제한',
+  'shopAria': '{title} 상품',
+  'switched': '{name} 분류로 전환했습니다.',
+  'fallback.emote': '이모티콘',
+  'fallback.cosmetic': '꾸미기 아이템',
+  'fallback.other': '수집품',
+};
+export const REWARDS_DICT = { 'zh-Hant': ZH, en: EN, ko: KO } as const satisfies Partial<Record<Lang, Partial<Record<RewardsKey, string>>>>;
 
 export function tw(lang: Lang, key: RewardsKey, vars: Record<string, string | number> = {}): string {
   const text = (REWARDS_DICT as Partial<Record<Lang, Partial<Record<RewardsKey, string>>>>)[lang]?.[key] ?? ZH[key];
@@ -88,7 +126,7 @@ export function tw(lang: Lang, key: RewardsKey, vars: Record<string, string | nu
 
 /** 譯文檔的形狀：`{ <資料檔的 id>: { 欄位: 譯文 }, currencies: { 貨幣種類: 名稱 } }`。 */
 export type RewardsLocale = Record<string, Record<string, string>>;
-const LOCALES: Partial<Record<Lang, RewardsLocale>> = { en: enRewards as RewardsLocale, fr: frRewards as RewardsLocale };
+const LOCALES: Partial<Record<Lang, RewardsLocale>> = { en: enRewards as RewardsLocale, fr: frRewards as RewardsLocale, ko: koRewards as RewardsLocale };
 
 /** 跟資料檔的 id 撞不到的保留鍵：貨幣名稱。 */
 export const REWARD_CURRENCY_KEY = 'currencies';

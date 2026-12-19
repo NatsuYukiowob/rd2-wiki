@@ -1,0 +1,576 @@
+{
+  "raid-normal": {
+    "name": "토벌 (일반)",
+    "requirementLabel": "누적 킬 수"
+  },
+  "raid-hard": {
+    "name": "토벌 (어려움)",
+    "requirementLabel": "누적 킬 수"
+  },
+  "arena-pass": {
+    "name": "아레나 패스",
+    "requirementLabel": "누적 포인트"
+  },
+  "journey-7day": {
+    "name": "7일간의 여정",
+    "requirementLabel": "누적 포인트"
+  },
+  "hunt-event": {
+    "name": "사냥 이벤트",
+    "requirementLabel": "누적 포인트"
+  },
+  "achievements": {
+    "name": "업적"
+  },
+  "journey-7day-task-5": {
+    "name": "로그인"
+  },
+  "journey-7day-task-6": {
+    "name": "주사위 소환"
+  },
+  "journey-7day-task-7": {
+    "name": "주사위 합성"
+  },
+  "journey-7day-task-8": {
+    "name": "주사위 파워업"
+  },
+  "journey-7day-task-9": {
+    "name": "주사위 노드 해금"
+  },
+  "journey-7day-task-10": {
+    "name": "로그인"
+  },
+  "journey-7day-task-11": {
+    "name": "아레나 플레이"
+  },
+  "journey-7day-task-12": {
+    "name": "노드 20레벨 달성"
+  },
+  "journey-7day-task-13": {
+    "name": "주사위 특성 노드 해금"
+  },
+  "journey-7day-task-14": {
+    "name": "다이스 코어 사용"
+  },
+  "journey-7day-task-15": {
+    "name": "일반 몬스터 처치"
+  },
+  "journey-7day-task-16": {
+    "name": "아레나 승리"
+  },
+  "journey-7day-task-17": {
+    "name": "보스 처치"
+  },
+  "journey-7day-task-18": {
+    "name": "주사위 합성"
+  },
+  "journey-7day-task-19": {
+    "name": "주사위 노드 해금"
+  },
+  "journey-7day-task-20": {
+    "name": "로그인"
+  },
+  "journey-7day-task-21": {
+    "name": "협동 플레이"
+  },
+  "journey-7day-task-22": {
+    "name": "협동에서 몬스터 처치"
+  },
+  "journey-7day-task-23": {
+    "name": "주사위 파워업 8레벨 달성"
+  },
+  "journey-7day-task-24": {
+    "name": "특성 노드/패시브 노드 해금"
+  },
+  "journey-7day-task-25": {
+    "name": "전술 효과 경험"
+  },
+  "journey-7day-task-26": {
+    "name": "아레나에서 보스 처치"
+  },
+  "journey-7day-task-27": {
+    "name": "필드 내 주사위 3눈금 10개 채우기"
+  },
+  "journey-7day-task-28": {
+    "name": "SP골렘 처치"
+  },
+  "journey-7day-task-29": {
+    "name": "주사위 노드 해금"
+  },
+  "journey-7day-task-30": {
+    "name": "4눈금 주사위 만들기"
+  },
+  "journey-7day-task-31": {
+    "name": "협동 최고킬 달성"
+  },
+  "journey-7day-task-32": {
+    "name": "아레나 플레이"
+  },
+  "journey-7day-task-33": {
+    "name": "대전/협동 플레이"
+  },
+  "journey-7day-task-34": {
+    "name": "보스 처치"
+  },
+  "journey-7day-task-35": {
+    "name": "로그인"
+  },
+  "journey-7day-task-36": {
+    "name": "아레나 연승하기"
+  },
+  "journey-7day-task-37": {
+    "name": "7눈금 주사위 만들기"
+  },
+  "journey-7day-task-38": {
+    "name": "주사위 파워업 12레벨 달성"
+  },
+  "journey-7day-task-39": {
+    "name": "주사위 노드 해금"
+  },
+  "hunt-event-task-50": {
+    "name": "로그인"
+  },
+  "hunt-event-task-51": {
+    "name": "주사위 소환"
+  },
+  "hunt-event-task-52": {
+    "name": "일반 몬스터 처치"
+  },
+  "hunt-event-task-53": {
+    "name": "주사위 노드 해금"
+  },
+  "hunt-event-task-54": {
+    "name": "주사위 합성"
+  },
+  "hunt-event-task-55": {
+    "name": "로그인"
+  },
+  "hunt-event-task-56": {
+    "name": "아레나 플레이"
+  },
+  "hunt-event-task-57": {
+    "name": "주사위 파워업"
+  },
+  "hunt-event-task-58": {
+    "name": "다이스 코어 사용"
+  },
+  "hunt-event-task-59": {
+    "name": "보스 몬스터 처치"
+  },
+  "hunt-event-task-60": {
+    "name": "협동 플레이"
+  },
+  "hunt-event-task-61": {
+    "name": "주사위 합성"
+  },
+  "hunt-event-task-62": {
+    "name": "노드 20레벨 달성"
+  },
+  "hunt-event-task-63": {
+    "name": "주사위 특성 노드 해금"
+  },
+  "hunt-event-task-64": {
+    "name": "협동에서 몬스터 처치"
+  },
+  "hunt-event-task-65": {
+    "name": "로그인"
+  },
+  "hunt-event-task-66": {
+    "name": "아레나 승리"
+  },
+  "hunt-event-task-67": {
+    "name": "7눈금 주사위 만들기"
+  },
+  "hunt-event-task-68": {
+    "name": "주사위 파워업 12레벨 달성"
+  },
+  "hunt-event-task-69": {
+    "name": "주사위 노드 해금"
+  },
+  "hunt-event-task-70": {
+    "name": "전술 효과 경험"
+  },
+  "hunt-event-task-71": {
+    "name": "SP 골렘 처치"
+  },
+  "hunt-event-task-72": {
+    "name": "주사위 소환"
+  },
+  "hunt-event-task-73": {
+    "name": "아레나에서 보스 처치"
+  },
+  "hunt-event-task-74": {
+    "name": "주사위 합성"
+  },
+  "hunt-event-task-75": {
+    "name": "로그인"
+  },
+  "hunt-event-task-76": {
+    "name": "협동 최고킬 달성"
+  },
+  "hunt-event-task-77": {
+    "name": "아레나 플레이"
+  },
+  "hunt-event-task-78": {
+    "name": "대전/협동 플레이"
+  },
+  "hunt-event-task-79": {
+    "name": "보스 몬스터 처치"
+  },
+  "hunt-event-task-80": {
+    "name": "로그인"
+  },
+  "hunt-event-task-81": {
+    "name": "아레나 연승"
+  },
+  "hunt-event-task-82": {
+    "name": "7눈금 주사위 만들기"
+  },
+  "hunt-event-task-83": {
+    "name": "주사위 파워업 14레벨 달성"
+  },
+  "hunt-event-task-84": {
+    "name": "아레나 승리"
+  },
+  "hunt-event-task-85": {
+    "name": "로그인"
+  },
+  "hunt-event-task-86": {
+    "name": "[어려움] 일반 몬스터 처치"
+  },
+  "hunt-event-task-87": {
+    "name": "토벌 코인 누적 획득"
+  },
+  "hunt-event-task-88": {
+    "name": "일반 등급 균열 효과 구매"
+  },
+  "hunt-event-task-89": {
+    "name": "주사위 합성"
+  },
+  "hunt-event-task-90": {
+    "name": "아레나 플레이"
+  },
+  "hunt-event-task-91": {
+    "name": "SP 골렘 처치"
+  },
+  "hunt-event-task-92": {
+    "name": "레어 등급 균열 효과 구매"
+  },
+  "hunt-event-task-93": {
+    "name": "다이스 코어 사용"
+  },
+  "hunt-event-task-94": {
+    "name": "주사위 소환"
+  },
+  "hunt-event-task-95": {
+    "name": "로그인"
+  },
+  "hunt-event-task-96": {
+    "name": "초월 주사위 해금"
+  },
+  "hunt-event-task-97": {
+    "name": "[어려움] 보스 처치"
+  },
+  "hunt-event-task-98": {
+    "name": "토벌 코인 누적 획득"
+  },
+  "hunt-event-task-99": {
+    "name": "[어려움] 최고킬 달성"
+  },
+  "hunt-event-task-100": {
+    "name": "[어려움] 일반 몬스터 처치"
+  },
+  "hunt-event-task-101": {
+    "name": "일반 등급 균열 효과 구매"
+  },
+  "hunt-event-task-102": {
+    "name": "균열 효과 구매"
+  },
+  "hunt-event-task-103": {
+    "name": "주사위 소환"
+  },
+  "hunt-event-task-104": {
+    "name": "아레나 승리"
+  },
+  "hunt-event-task-105": {
+    "name": "로그인"
+  },
+  "hunt-event-task-106": {
+    "name": "주사위 합성"
+  },
+  "hunt-event-task-107": {
+    "name": "7눈금 주사위 만들기"
+  },
+  "hunt-event-task-108": {
+    "name": "전설 등급 균열 효과 구매"
+  },
+  "hunt-event-task-109": {
+    "name": "SP 골렘 처치"
+  },
+  "hunt-event-task-110": {
+    "name": "주사위 합성"
+  },
+  "hunt-event-task-111": {
+    "name": "[어려움] 보스 처치"
+  },
+  "hunt-event-task-112": {
+    "name": "토벌 코인 누적 획득"
+  },
+  "hunt-event-task-113": {
+    "name": "레어 등급 균열 효과 구매"
+  },
+  "hunt-event-task-114": {
+    "name": "[어려움] 협동 플레이"
+  },
+  "hunt-event-task-115": {
+    "name": "로그인"
+  },
+  "hunt-event-task-116": {
+    "name": "전술 효과 경험"
+  },
+  "hunt-event-task-117": {
+    "name": "[어려움] 일반 몬스터 처치"
+  },
+  "hunt-event-task-118": {
+    "name": "전설 등급 균열 효과 구매"
+  },
+  "hunt-event-task-119": {
+    "name": "[어려움] 최고킬 달성"
+  },
+  "daily-task-139": {
+    "name": "로그인"
+  },
+  "daily-task-140": {
+    "name": "협동 플레이"
+  },
+  "daily-task-141": {
+    "name": "주사위 합성"
+  },
+  "daily-task-142": {
+    "name": "일반 몬스터 처치"
+  },
+  "daily-task-143": {
+    "name": "보스 몬스터 처치"
+  },
+  "daily-task-144": {
+    "name": "SP골렘 사냥하기"
+  },
+  "daily-task-145": {
+    "name": "이모티콘 사용하기"
+  },
+  "daily-task-146": {
+    "name": "아레나 플레이"
+  },
+  "DiceSpawn": {
+    "name": "주사위 소환"
+  },
+  "DiceMerge": {
+    "name": "주사위 합성"
+  },
+  "DiceUpgrade": {
+    "name": "주사위 파워업"
+  },
+  "KillMonsterHunt": {
+    "name": "SP골렘 사냥"
+  },
+  "ArenaMatch": {
+    "name": "아레나 플레이"
+  },
+  "TacticsShow": {
+    "name": "전술 효과 경험"
+  },
+  "CoopKillCountHigh": {
+    "name": "[일반] 난이도 협동 몬스터 킬 달성"
+  },
+  "ArenaWinStreak3": {
+    "name": "아레나 3연승 달성"
+  },
+  "ArenaWinStreak4": {
+    "name": "아레나 4연승 달성"
+  },
+  "ArenaWinStreak5": {
+    "name": "아레나 5연승 달성"
+  },
+  "KillMonsterBoss": {
+    "name": "보스 처치"
+  },
+  "KillMonsterSnake": {
+    "name": "스네이크 보스 처치"
+  },
+  "KillMonsterRoyal": {
+    "name": "나이트 보스 처치"
+  },
+  "KillMonsterBubble": {
+    "name": "슬러지 보스 처치"
+  },
+  "KillMonsterQuick": {
+    "name": "스피드픽시 보스 처치"
+  },
+  "KillMonsterRecovery": {
+    "name": "엔트로피 보스 처치"
+  },
+  "KillMonsterThief": {
+    "name": "스내처 보스 처치"
+  },
+  "KillMonsterAssassin": {
+    "name": "볼케이노 보스 처치"
+  },
+  "KillMonsterHacking": {
+    "name": "패러독스 보스 처치"
+  },
+  "KillMonsterSlime": {
+    "name": "슬라임 보스 처치"
+  },
+  "KillMonsterJoker": {
+    "name": "조커 보스 처치"
+  },
+  "KillMonster": {
+    "name": "아무 모드에서 몬스터 처치"
+  },
+  "CoopKillCountHigh_Hard": {
+    "name": "[어려움] 난이도 협동 몬스터 킬 달성"
+  },
+  "TacticsCoinAccum": {
+    "name": "토벌 코인 획득 누적"
+  },
+  "TacticsBuyAccum": {
+    "name": "균열 효과 구매 누적"
+  },
+  "TacticsNormalBuyAccum": {
+    "name": "일반 등급 균열 효과 구매 누적"
+  },
+  "TacticsRairBuyAccum": {
+    "name": "레어 등급 균열 효과 구매 누적"
+  },
+  "TacticsLegendBuyAccum": {
+    "name": "전설 등급 균열 효과 구매 누적"
+  },
+  "MythicDiceCount": {
+    "name": "초월 주사위 보유 누적"
+  },
+  "MythicNodeRankSum": {
+    "name": "초월 주사위 특성 노드 랭크 총합"
+  },
+  "KillMonsterRoyal_Hard": {
+    "name": "로얄 나이트 처치"
+  },
+  "KillMonsterSlime_Hard": {
+    "name": "킹 슬라임 처치"
+  },
+  "KillMonsterBubble_Hard": {
+    "name": "딮 슬러지 처치"
+  },
+  "KillMonsterSnake_Hard": {
+    "name": "퀸 스네이크 처치"
+  },
+  "KillMonsterThief_Hard": {
+    "name": "팬텀 스내처 처치"
+  },
+  "KillMonsterJoker_Hard": {
+    "name": "매드 조커 처치"
+  },
+  "KillMonsterAssassin_Hard": {
+    "name": "핫 볼케이노 처치"
+  },
+  "KillMonsterQuick_Hard": {
+    "name": "퀵픽시 처치"
+  },
+  "KillMonsterLeon_Hard": {
+    "name": "레온 처치"
+  },
+  "repeatable": {
+    "name": "반복 보상"
+  },
+  "arena-streak": {
+    "title": "아레나 연승",
+    "metricLabel": "연승 수",
+    "note": "연승이 끊기면 마지막 연승 수에 해당하는 보상을 받습니다. 단계별 보상은 누적되지 않습니다. 아레나 토큰은 매주 월요일 00:00(UTC+9)에 초기화됩니다.",
+    "tierAlt": "{n}연승 저금통"
+  },
+  "arena-shop": {
+    "title": "아레나 상점",
+    "note": "아레나 토큰으로 구매합니다. 상품은 고정이며, 구매 횟수와 보유한 아레나 토큰은 매주 월요일 00:00(UTC+9)에 초기화됩니다."
+  },
+  "daily-points": {
+    "title": "보상",
+    "metricLabel": "누적 포인트",
+    "note": "이 구간의 보상 아이콘은 아직 확인되지 않았습니다. 보상은 원본 시트의 리소스 ID와 수량을 따릅니다."
+  },
+  "RAW:Profile_Banner_simple": {
+    "label": "신입 배너"
+  },
+  "RAW:Dice_Slow3": {
+    "label": "탐욕 주사위"
+  },
+  "RAW:Profile_Banner_spark": {
+    "label": "베테랑 배너"
+  },
+  "RAW:Profile_nature": {
+    "label": "청"
+  },
+  "RAW:Profile_Banner_green": {
+    "label": "그린 배너"
+  },
+  "emote:STOP": {
+    "label": "STOP 이모티콘"
+  },
+  "RAW:Profile_engineering": {
+    "label": "릭"
+  },
+  "RAW:Profile_Invader": {
+    "label": "이안"
+  },
+  "emote:NO_SIGN": {
+    "label": "NO_SIGN 이모티콘"
+  },
+  "RAW:Profile_Magic": {
+    "label": "에코"
+  },
+  "RAW:Profile_Banner_Hard_Clear": {
+    "label": "마스터 배너"
+  },
+  "RAW:Dice_SPEEDGUN3": {
+    "label": "공허 주사위"
+  },
+  "RAW:rd2_ui_profile_rank_base_bronze": {
+    "label": "아레나 브론즈 아이콘"
+  },
+  "RAW:rd2_ui_profile_rank_border_bronze": {
+    "label": "브론즈 프레임"
+  },
+  "RAW:rd2_ui_profile_rank_base_silver": {
+    "label": "아레나 실버 아이콘"
+  },
+  "RAW:rd2_ui_profile_rank_border_silver": {
+    "label": "실버 프레임"
+  },
+  "RAW:rd2_ui_profile_rank_base_gold": {
+    "label": "아레나 골드 아이콘"
+  },
+  "RAW:rd2_ui_profile_rank_border_gold": {
+    "label": "골드 프레임"
+  },
+  "RAW:profile_arena": {
+    "label": "아레나의 왕"
+  },
+  "UNIQUE:Dice_BINGO3": {
+    "label": "태극 주사위"
+  },
+  "UNIQUE:target": {
+    "label": "target 이모티콘"
+  },
+  "UNIQUE:Dice_Predator3_skin1": {
+    "label": "포식 주사위 스킨: 상어"
+  },
+  "currencies": {
+    "arenaTicket": "아레나 입장권",
+    "arenaToken": "아레나 토큰",
+    "coopTicket": "협동전 입장권",
+    "core": "다이스 코어",
+    "gold": "골드",
+    "luckyDiceTicket": "행운의 주사위 티켓",
+    "relicCrystal": "균열 결정",
+    "skinCoin": "스킨 코인",
+    "treeSeed": "다이스 트리의 씨앗"
+  }
+}

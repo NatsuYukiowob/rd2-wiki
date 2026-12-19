@@ -88,7 +88,7 @@ const WILLS = [
   <section class="page battle-page" id="rift-shop-page">
     <h1 class="page-head">{tb(lang, 'rift.title')}</h1>
     <p class="lede">
-      {tb(lang, 'rift.ledeBefore')}<strong>{tb(lang, 'rift.coin')}</strong>{tb(lang, 'rift.ledeAfter', { n: effects.length })}{lang === 'en' ? ' ' : ''}{tb(lang, 'rift.hellNote', { h: hellOnlyCount, m: mutationCount })}{lang === 'en' ? ' ' : ''}{tb(lang, 'rift.arenaNote', { a: arenaOnlyCount })}
+      {tb(lang, 'rift.ledeBefore')}<strong>{tb(lang, 'rift.coin')}</strong>{tb(lang, 'rift.ledeAfter', { n: effects.length })}{lang === 'zh-Hant' ? '' : ' '}{tb(lang, 'rift.hellNote', { h: hellOnlyCount, m: mutationCount })}{lang === 'zh-Hant' ? '' : ' '}{tb(lang, 'rift.arenaNote', { a: arenaOnlyCount })}
     </p>
 
     {/* 困難模式的共通條件。⚠️ 這一段不是商品清單的一部分，所以在篩選器上面、不受篩選影響。 */}

@@ -15,12 +15,22 @@ const CJK = /[㐀-鿿！-｠　-〿]/;
 
 const zh = BOARD_DICT['zh-Hant'] as Record<string, string>;
 const en = BOARD_DICT.en as Record<string, string>;
+const ko = BOARD_DICT.ko as Record<string, string>;
 const holes = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
 
 describe('/board 執行期字典', () => {
   it('英文每個鍵都有、佔位跟繁中一樣、沒有中文與破折號／箭頭', () => {
     expect(Object.keys(en).sort()).toEqual(Object.keys(zh).sort());
     for (const [k, v] of Object.entries(en)) {
+      expect(holes(v), k).toEqual(holes(zh[k]!));
+      expect(v, k).not.toMatch(CJK);
+      expect(v, k).not.toMatch(/[—–→←]/);
+    }
+  });
+
+  it('韓文每個鍵都有、佔位跟繁中一樣、沒有漢字、全形標點與破折號／箭頭', () => {
+    expect(Object.keys(ko).sort()).toEqual(Object.keys(zh).sort());
+    for (const [k, v] of Object.entries(ko)) {
       expect(holes(v), k).toEqual(holes(zh[k]!));
       expect(v, k).not.toMatch(CJK);
       expect(v, k).not.toMatch(/[—–→←]/);

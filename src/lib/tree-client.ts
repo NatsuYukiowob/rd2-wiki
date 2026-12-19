@@ -24,6 +24,7 @@ const TEXT: Record<Lang, () => Promise<{ default: Parameters<typeof applyTreeTex
   'zh-Hant': () => import('../generated/tree-text.json'),
   en: () => import('../generated/en/tree-text.json'),
   fr: () => import('../generated/fr/tree-text.json'),
+  ko: () => import('../generated/ko/tree-text.json'),
 };
 
 export const treeTextReady: Promise<void> = TEXT[lang]()

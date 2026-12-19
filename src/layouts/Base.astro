@@ -101,7 +101,7 @@ const alternates = versions.length > 1
   : [];
 const xDefault = alternates.find(a => a.hreflang === X_DEFAULT_LANG);
 /** 連結預覽的語系（og:locale 用底線、地區碼）。 */
-const OG_LOCALE: Record<Lang, string> = { 'zh-Hant': 'zh_TW', en: 'en_US', fr: 'fr_FR' };
+const OG_LOCALE: Record<Lang, string> = { 'zh-Hant': 'zh_TW', en: 'en_US', fr: 'fr_FR', ko: 'ko_KR' };
 
 /**
  * 導覽列右端的語言切換：連到同一頁的另一個語言版本，沒有的話連那個語言的首頁（`langSwitchLinks()`）。
@@ -114,6 +114,7 @@ const LANG_NAMES: Record<Lang, { short: string; label: string }> = {
   'zh-Hant': { short: '中文', label: '繁體中文' },
   en: { short: 'EN', label: 'English' },
   fr: { short: 'FR', label: 'Français' },
+  ko: { short: 'KO', label: '한국어' },
 };
 const langLinks = langSwitchLinks(Astro.url.pathname, !noIndexProp);
 const imageUrl = new URL('/favicon.png', Astro.site).href;

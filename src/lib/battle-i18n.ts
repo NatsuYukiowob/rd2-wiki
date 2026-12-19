@@ -15,6 +15,12 @@ import frRiftShop from '../../data/locales/fr/rift-shop.json';
 import frRelics from '../../data/locales/fr/relics.json';
 import frRelicCrystal from '../../data/locales/fr/relic-crystal.json';
 import frSeasons from '../../data/locales/fr/seasons.json';
+import koTactics from '../../data/locales/ko/tactics.json';
+import koBoss from '../../data/locales/ko/boss.json';
+import koRiftShop from '../../data/locales/ko/rift-shop.json';
+import koRelics from '../../data/locales/ko/relics.json';
+import koRelicCrystal from '../../data/locales/ko/relic-crystal.json';
+import koSeasons from '../../data/locales/ko/seasons.json';
 import type { Lang } from './i18n.js';
 import type { BossDifficulty, GlossaryRecord, MonsterKind, RiftShopGrade, TacticMode, TacticStage } from './types.js';
 import { isGlossaryAlias } from './types.js';
@@ -143,8 +149,70 @@ const en: Partial<Record<BattleKey, string>> = {
 };
 
 
+// 官方用語（客戶端 ko）：토벌 코인（common_ingame_hard_desc_07）、균열 상점（common_ingame_hard_shop）、몬스터 도감（common_monsterinfo）、
+// 불굴의 의지／수호의 의지（common_ingame_hard_desc_03／04）、협동／대전／아레나（btn_match_*）、일반／어려움／지옥 (베타)（difficulty_title_*）、
+// 일반／희귀／전설（rune_grade_*）、돌연변이（coop_mutation_info_gauge）、전술（tactical_effect）。階段名遊戲內不顯示，自己取。
+const ko: Partial<Record<BattleKey, string>> = {
+  'tactic.title': '전술',
+  'tactic.description': 'Random Dice 2 대전과 협동 모드의 전술 효과를 단계와 모드별로 확인할 수 있습니다.',
+  'tactic.lede': '대전과 협동 모드의 전술 효과입니다.',
+  'tactic.modeGroup': '모드 선택',
+  'tactic.stageGroup': '단계별 필터',
+  'tactic.options': '선택지 {n}개 보기',
+  'tactic.empty': '현재 필터 조건에 맞는 전술이 없습니다.',
+  'mode.coopNormal': '협동 일반',
+  'mode.coopHard': '협동 어려움',
+  'mode.versus': '대전',
+  'stage.前期': '초반',
+  'stage.中期': '중반',
+  'stage.後期': '후반',
+  'stage.終盤': '종반',
+  'all': '전체',
+  'count': '표시',
+  'boss.title': '몬스터 도감',
+  'boss.description': 'Random Dice 2 몬스터 도감: 대전과 협동 모드의 몬스터와 보스, 각각의 특성과 스킬 효과.',
+  'boss.lede': '대전과 협동 모드에 등장하는 몬스터와 보스, 각각의 특성과 스킬 효과입니다.',
+  'boss.ledeCounts': '일반 몬스터 {normal}종, 일반 보스 {boss}마리, 어려움 보스 {hard}마리, 지옥 보스 {hell}마리(베타).',
+  'boss.group.normal': '일반 몬스터',
+  'boss.group.normalNote': '모든 모드에 등장',
+  'boss.group.boss': '보스(일반)',
+  'boss.group.bossNote': '대전과 협동 일반 모드',
+  'boss.group.hard': '보스(어려움)',
+  'boss.group.hardNote': '협동 어려움 모드',
+  'boss.group.hell': '보스(지옥)',
+  'boss.group.hellNote': '협동 지옥 모드(베타)',
+  'rift.title': '균열 상점',
+  'rift.description': 'Random Dice 2 협동 어려움, 지옥 (베타), 아레나의 균열 상점: 토벌 코인으로 구매할 수 있는 균열 효과 {n}가지.',
+  'rift.ledeBefore': '협동 어려움, 지옥 (베타), 아레나의 게임 내 상점입니다. 보스(협동 모드에서는 SP골렘도)를 처치하면 ',
+  'rift.coin': '토벌 코인',
+  'rift.ledeAfter': '을 얻으며, 균열 상점에서 아래 균열 효과 {n}가지와 교환할 수 있습니다.',
+  'rift.hellNote': '그중 {h}가지는 지옥에서만 등장하며("지옥 한정" 표시), {m}가지는 "돌연변이 수치"로 가격이 매겨집니다. 돌연변이 수치의 효과는 아직 확인되지 않았습니다.',
+  'rift.arenaNote': '{a}가지는 아레나에서만 등장합니다("아레나 한정" 표시).',
+  'rift.willsIntro': '어려움 모드의 모든 몬스터는 두 가지 의지를 지니고 있습니다.',
+  'rift.will1.name': '불굴의 의지',
+  'rift.will1.effect': '경직이 0.15초 늦게 적용',
+  'rift.will2.name': '수호의 의지',
+  'rift.will2.effect': '체력 비례 대미지 50% 감소',
+  'rift.modeGroup': '모드별 필터',
+  'rift.mode.all': '전체',
+  'rift.mode.coopHard': '어려움',
+  'rift.mode.coopHell': '지옥 (베타)',
+  'rift.mode.arena': '아레나',
+  'rift.hellTag': '지옥 한정',
+  'rift.arenaTag': '아레나 한정',
+  'rift.mutation': '돌연변이 {v}',
+  'rift.gradeGroup': '등급별 필터',
+  'grade.一般': '일반',
+  'grade.稀有': '희귀',
+  'grade.傳說': '전설',
+  'rift.groupTitle': '{grade} 등급',
+  'rift.groupNote': '{costs} 토벌 코인 · 출현 가중치 {weights}',
+  'rift.costSep': ' / ',
+  'rift.empty': '현재 필터 조건에 맞는 균열 효과가 없습니다.',
+};
+
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const BATTLE_DICT: Record<Lang, Partial<Record<BattleKey, string>>> = { 'zh-Hant': zh, en, fr: {} };
+export const BATTLE_DICT: Record<Lang, Partial<Record<BattleKey, string>>> = { 'zh-Hant': zh, en, fr: {}, ko };
 
 export function tb(lang: Lang, key: BattleKey, vars?: Record<string, string | number>): string {
   const s = BATTLE_DICT[lang][key] ?? zh[key];
@@ -165,12 +233,12 @@ export const BOSS_GROUPS: { key: BossGroupKey; kind: MonsterKind; difficulty: Bo
 type RecordLocale = Record<string, Record<string, string | string[]>>;
 // `/relic`、`/season` 的三份（規則 35(g)）也走這裡：`relic-crystal` 的鍵是通行證任務的 id、`seasons` 的鍵是賽季 id。
 const LOCALES: Record<'tactics' | 'boss' | 'rift-shop' | 'relics' | 'relic-crystal' | 'seasons', Partial<Record<Lang, RecordLocale>>> = {
-  'tactics': { en: enTactics as RecordLocale, fr: frTactics as RecordLocale },
-  'boss': { en: enBoss as RecordLocale, fr: frBoss as RecordLocale },
-  'rift-shop': { en: enRiftShop as RecordLocale, fr: frRiftShop as RecordLocale },
-  'relics': { en: enRelics as RecordLocale, fr: frRelics as RecordLocale },
-  'relic-crystal': { en: enRelicCrystal as RecordLocale, fr: frRelicCrystal as RecordLocale },
-  'seasons': { en: enSeasons as RecordLocale, fr: frSeasons as RecordLocale },
+  'tactics': { en: enTactics as RecordLocale, fr: frTactics as RecordLocale, ko: koTactics as RecordLocale },
+  'boss': { en: enBoss as RecordLocale, fr: frBoss as RecordLocale, ko: koBoss as RecordLocale },
+  'rift-shop': { en: enRiftShop as RecordLocale, fr: frRiftShop as RecordLocale, ko: koRiftShop as RecordLocale },
+  'relics': { en: enRelics as RecordLocale, fr: frRelics as RecordLocale, ko: koRelics as RecordLocale },
+  'relic-crystal': { en: enRelicCrystal as RecordLocale, fr: frRelicCrystal as RecordLocale, ko: koRelicCrystal as RecordLocale },
+  'seasons': { en: enSeasons as RecordLocale, fr: frSeasons as RecordLocale, ko: koSeasons as RecordLocale },
 };
 
 /**

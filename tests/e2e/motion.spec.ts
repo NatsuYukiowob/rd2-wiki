@@ -155,6 +155,8 @@ test('MO6. 減少動態：不開跨頁過場，直接換頁', async ({ page }) =
 });
 
 test('MO7. 連結列會橫捲的窄手機不讓標記滑；會滑的寬度，目前分頁的連結都完整在捲動盒裡', async ({ page }) => {
+  // 每組寬度 × 每頁各載一次（四個語言、兩組門檻），預設 30 秒在 mobile 不夠。
+  test.setTimeout(90_000);
   const probe = (path: string, width: number) => page.setViewportSize({ width, height: 700 })
     .then(() => page.goto(path))
     .then(() => page.locator('#site-nav .nav-links > [aria-current="page"]').evaluate(el => {
@@ -168,13 +170,17 @@ test('MO7. 連結列會橫捲的窄手機不讓標記滑；會滑的寬度，目
         below: link.bottom - parseFloat(marker.bottom) - box.bottom,
       };
     }));
-  // 門檻（chrome.css）：繁中 25em＝400px，英文 32em＝512px，法文 38em＝608px。導覽列右端多了語言切換之後
-  // 繁中 360 也塞不下了（實測 387px 起塞得下）。導覽列日後變長，門檻以上的寬度也可能塞不下，
+  // 門檻（chrome.css）：連結列最後一條（/sim）離右端的語言切換最近，門檻比其他連結高。
+  // 繁中 25em＝400px／最後一條 28em＝448px，英文與韓文 29em＝464px／35em＝560px，法文 34em＝544px／41em＝656px
+  // （右端的語言切換算進去）。導覽列日後變長，門檻以上的寬度也可能塞不下，
   // 那時這條會紅，門檻要跟著調。每一組都要有門檻兩邊的寬度，否則「會滑時連結完整在盒裡」那一半量不到。
   const CASES = [
-    { paths: ['/tree/', '/dice/', '/board/', '/sim/'], widths: [320, 360, 390, 412], threshold: 400 },
-    { paths: ['/en/tree/', '/en/dice/', '/en/board/', '/en/sim/'], widths: [412, 480, 512, 600], threshold: 512 },
-    { paths: ['/fr/tree/', '/fr/dice/', '/fr/board/', '/fr/sim/'], widths: [512, 560, 608, 650], threshold: 608 },
+    { paths: ['/tree/', '/dice/', '/board/'], widths: [320, 390, 399, 400, 412], threshold: 400 },
+    { paths: ['/sim/'], widths: [390, 412, 447, 448, 480], threshold: 448 },
+    { paths: ['/en/tree/', '/en/dice/', '/en/board/', '/ko/tree/', '/ko/dice/', '/ko/board/'], widths: [412, 463, 464, 500], threshold: 464 },
+    { paths: ['/en/sim/', '/ko/sim/'], widths: [464, 528, 559, 560, 600], threshold: 560 },
+    { paths: ['/fr/tree/', '/fr/dice/', '/fr/board/'], widths: [500, 543, 544, 600], threshold: 544 },
+    { paths: ['/fr/sim/'], widths: [560, 616, 655, 656, 700], threshold: 656 },
   ];
   for (const { paths, widths, threshold } of CASES) {
     for (const width of widths) {

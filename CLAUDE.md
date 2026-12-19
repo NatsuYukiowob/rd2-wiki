@@ -305,7 +305,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 
 - ⚠️ **頁面級 `import '../styles/x.css'` 一定寫在 `import Base` 之後**；`Base.astro` 那五行 CSS import 的順序也是層疊順序。
   寫反是零錯誤零警告（`tokens.test.ts`「import 順序＝層疊順序」守）。
-- **導覽列 sticky，不准換行**：每項 `white-space: nowrap`、≤720px 隱藏「上次更新」（D9；英文頁 `50em` 以下就隱藏，EN34）；塞不下時是**內層
+- **導覽列 sticky，不准換行**：每項 `white-space: nowrap`、≤720px 隱藏「上次更新」（D9；英文與韓文頁 `52em`、法文頁 `60em` 以下就隱藏，EN34、FR2）；塞不下時是**內層
   `.nav-links` 橫向捲動**，不換行、不縮字、不拿掉入口；「遊戲介紹」`<details>` 與語言切換留在捲動盒外（D13、D19、
   `tests/e2e/navigation.spec.ts`，`webkit-nav` project 只在 CI 有 WebKit）。點外面關閉聽 `pointerdown` 也聽 `click`。≤720px 品牌只留圖示（`.brand-text` 用 clip-path，
   不能 `display:none`）；「還能滑」的線索有兩個：還能往右捲時右緣淡出（`Base.astro` 的腳本掛 `data-more`，淡出寬度要大於項目間距，D21b 掃寬度量它蓋到字），
@@ -351,7 +351,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
   之後的斷詞、卡片、搜尋跟繁中同一條路。**缺譯不擋建置**：退回繁中，`build:data` 印缺譯清單。
 - **語言由網址決定**（`/en/…`），不用 Astro 的 i18n 設定。有譯文版的頁面列在 `i18n.ts` 的 `LOCALIZED_PAGES`，
   同一支頁面檔用 `src/pages/[...lang]/` 輸出每個語言；站內連結一律 `localizedPath(lang, path)`（沒譯的頁連繁中版）。
-- **上線＝在 `i18n.ts` 的 `LAUNCHED_LANGS`**（目前繁中、英文）。新語言一開始不放進去：頁面照建（可直接開網址驗收），
+- **上線＝在 `i18n.ts` 的 `LAUNCHED_LANGS`**（目前繁中、英文、韓文）。新語言一開始不放進去：頁面照建（可直接開網址驗收），
   但 `noindex`、不進 sitemap、沒有 hreflang、別的語言頁不放切換。加進去之後 canonical、sitemap、hreflang、切換全部跟著它走。
 - **hreflang**（`Base.astro` 的 `<head>`）：只在可收錄、而且有 ≥2 個語言版本的頁輸出（`/events/` 沒有英文版，不輸出），
   每個版本一條（含自己），網址＝各版本的 canonical。決策：`x-default` 指英文版（不要改回繁中）。版本從
