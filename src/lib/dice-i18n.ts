@@ -59,7 +59,28 @@ const en: Partial<Record<DiceKey, string>> = {
 };
 
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const DICE_DICT: Record<Lang, Partial<Record<DiceKey, string>>> = { 'zh-Hant': zh, en, fr: {} };
+const fr: Partial<Record<DiceKey, string>> = {
+  'title': 'Encyclopédie des dés',
+  'description': 'Random Dice 2 : effets de base, éveils à 7 points et statistiques des {n} dés.',
+  'lede': 'Effets de base, éveils à 7 points, statistiques et identifiants officiels des {n} dés.',
+  'ledeTree': 'Les runes, passifs de joueur et soutiens améliorent les dés ou le joueur. Retrouvez leur emplacement et leurs prérequis dans l’<a href="{href}">arbre des dés</a>.',
+  'filterBranch': 'Classe',
+  'filterAll': 'Tout',
+  'count': '{shown} / {total} affichés',
+  'listHeading': 'Liste des dés',
+  'termBack': 'Retour',
+  'termSearch': 'Rechercher #{term} dans l’arbre des dés',
+  'statModes': 'Mode de statistiques de {name}',
+  'powerUp': 'Amélioration en partie',
+  'unlock': 'Débloquer : {cost}',
+  'treeLink': 'Voir les prérequis dans l’arbre des dés',
+  'mode.base': 'Base',
+  'mode.dice7': '7 points',
+  'mode.lv15': 'Niv. 15',
+  'mode.lv15dice7': 'Niv. 15 + 7 points',
+  'growthNote': 'Points : {rule}',
+};
+export const DICE_DICT: Record<Lang, Partial<Record<DiceKey, string>>> = { 'zh-Hant': zh, en, fr };
 
 /** 查字串並代入 `{名字}`。這個語言沒有這個鍵時退回繁中（同 `i18n.ts` 的 `t()`）。 */
 export function td(lang: Lang, key: DiceKey, vars?: Record<string, string | number>): string {
@@ -96,32 +117,32 @@ type PerLang<T> = { en: T } & Partial<Record<Exclude<Lang, 'zh-Hant' | 'en'>, T>
 
 /** 數字後面接的單位。繁中 → 譯文；空字串與英文單位兩邊相同。 */
 const UNITS: Record<string, PerLang<string>> = {
-  '': { en: '' },
-  's': { en: 's' },
-  '%': { en: '%' },
-  ' SP': { en: ' SP' },
-  ' 秒/次': { en: ' s/hit' },
-  ' 傷害/層': { en: ' DMG/stack' },
-  '倍': { en: '×' },
+  '': { en: '', fr: '' },
+  's': { en: 's', fr: 's' },
+  '%': { en: '%', fr: ' %' },
+  ' SP': { en: ' SP', fr: ' SP' },
+  ' 秒/次': { en: ' s/hit', fr: ' s/coup' },
+  ' 傷害/層': { en: ' DMG/stack', fr: ' dégâts/couche' },
+  '倍': { en: '×', fr: ' fois' },
 };
 const UNIT_RE = new RegExp(`^(${NUM})(${Object.keys(UNITS).map(u => u.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|')})$`);
 
 /** 整句換字的固定詞（目標、成長規則的特例）。英文目標詞照抄客戶端 `target_*`；「範圍內」客戶端沒有。英文不用破折號，「無此值」寫 N/A。 */
 const WORDS: Record<string, PerLang<string>> = {
-  '—': { en: 'N/A' },
-  '前方': { en: 'Front' },
-  '隨機': { en: 'Random' },
-  '高生命值': { en: 'High HP' },
-  '範圍內': { en: 'In range' },
-  '無變化': { en: 'No change' },
-  '骰點不變': { en: 'Same at every dot count' },
-  '基礎值 ÷ 骰點': { en: 'Base value ÷ dots' },
+  '—': { en: 'N/A', fr: 'Sans objet' },
+  '前方': { en: 'Front', fr: 'Devant' },
+  '隨機': { en: 'Random', fr: 'Aléatoire' },
+  '高生命值': { en: 'High HP', fr: 'PV élevés' },
+  '範圍內': { en: 'In range', fr: 'Dans la portée' },
+  '無變化': { en: 'No change', fr: 'Aucun changement' },
+  '骰點不變': { en: 'Same at every dot count', fr: 'Identique quel que soit le nombre de points' },
+  '基礎值 ÷ 骰點': { en: 'Base value ÷ dots', fr: 'Valeur de base ÷ nombre de points' },
 };
 
 type Growth = (n: string, v: string) => string;
 const GROWTH: { re: RegExp; tr: PerLang<Growth> }[] = [
-  { re: new RegExp(`^每提升(\\d+)骰點：(.+)$`), tr: { en: (n, v) => `Per +${n} dot: ${v}` } },
-  { re: new RegExp(`^每強化(\\d+)級：(.+)$`), tr: { en: (n, v) => `Per +${n} Power-Up level: ${v}` } },
+  { re: new RegExp(`^每提升(\\d+)骰點：(.+)$`), tr: { en: (n, v) => `Per +${n} dot: ${v}`, fr: (n, v) => n === '1' ? `À chaque point supplémentaire : ${v}` : `Tous les ${n} points supplémentaires : ${v}` } },
+  { re: new RegExp(`^每強化(\\d+)級：(.+)$`), tr: { en: (n, v) => `Per +${n} Power-Up level: ${v}`, fr: (n, v) => n === '1' ? `À chaque niveau d’amélioration : ${v}` : `Tous les ${n} niveaux d’amélioration : ${v}` } },
 ];
 
 /**
@@ -133,7 +154,10 @@ export function statText(v: string, lang: Lang): string {
   const word = WORDS[v];
   if (word) return word[lang] ?? v;
   const u = UNIT_RE.exec(v);
-  if (u) return `${u[1]}${UNITS[u[2]!]![lang] ?? u[2]}`;
+  if (u) {
+    const number = lang === 'fr' && u[1]!.endsWith('%') ? `${u[1]!.slice(0, -1)} %` : u[1]!;
+    return `${number}${UNITS[u[2]!]![lang] ?? u[2]}`;
+  }
   for (const g of GROWTH) {
     const m = g.re.exec(v);
     if (m) return g.tr[lang]?.(m[1]!, statText(m[2]!, lang)) ?? v;

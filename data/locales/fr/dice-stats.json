@@ -71,7 +71,19 @@
     "pa_poison_effect_stackmax": "Cumul max.",
     "pa_poison_effect_value": "Dégâts de poison",
     "pa_shuriken_count_value": "Nombre d'attaques requis",
-    "targetingtype": "Cible"
+    "targetingtype": "Cible",
+    "site_BossAttackPer": "Multiplicateur de dégâts contre les boss"
   },
-  "notes": {}
+  "notes": {
+    "D005": "Pas de cible d'attaque de base standard",
+    "D008": "Se transcende en dé solaire lorsque vous possédez au moins trois dés de feu à 3 points. S'active lorsque 3, 5, 7 ou 9 dés solaires sont invoqués.",
+    "D102": "« Charge max. » est le libellé du jeu ; cette valeur indique en réalité le nombre d'attaques de projectile nécessaires pour une charge.",
+    "D104": "Pas de cible d'attaque de base standard",
+    "D201": "Objet de compétence sans attaque de base standard",
+    "D208": "Invoque un atome par point",
+    "D209": "Se transcende en dé Gear Second lorsque 9 dés d'engrenage sont liés. Chaque dé apparaît sous la forme Renforcé, Permutation ou Puissance.",
+    "D307": "Se transcende en dé extrême lorsque le dé de combo atteint 111 combos.",
+    "D308": "Se transcende en dé de transmutation lorsque 15 dés ou plus portent des cumuls de potion sur le plateau.",
+    "D410": "Posséder 5 dés de terreur à 2 points permet de les transcender en dé de pandémonium."
+  }
 }
