@@ -83,6 +83,7 @@
     "D208": "Invoque un atome par point",
     "D209": "Se transcende en dé Gear Second lorsque 9 dés d'engrenage sont liés. Chaque dé apparaît sous la forme Renforcé, Permutation ou Puissance.",
     "D307": "Se transcende en dé extrême lorsque le dé de combo atteint 111 combos.",
-    "D308": "Se transcende en dé de transmutation lorsque 15 dés ou plus portent des cumuls de potion sur le plateau."
+    "D308": "Se transcende en dé de transmutation lorsque 15 dés ou plus portent des cumuls de potion sur le plateau.",
+    "D410": "Posséder 5 dés de terreur à 2 points permet de les transcender en dé de pandémonium."
   }
 }
