@@ -733,6 +733,22 @@ test('EN33. 導覽列的語言切換：連同一頁的另一個語言（沒有�
   expect(new URL(page.url()).hash).toBe('#BURN');
   await expect(page.locator('#BURN')).toBeVisible();
 
+  // 關閉：跟「遊戲介紹」同一支腳本（Base.astro 的 menus）。Esc 關掉、焦點回開關；點外面關掉；開另一個下拉時它收起來。
+  await page.goto('/dice/');
+  const lm = page.locator('#site-nav .nav-lang-menu');
+  await page.locator(LANG_MENU).click();
+  await expect(lm).toHaveAttribute('open', '');
+  await page.keyboard.press('Escape');
+  await expect(lm).not.toHaveAttribute('open');
+  await expect(page.locator(LANG_MENU)).toBeFocused();
+  await page.locator(LANG_MENU).click();
+  await page.locator('main h1').click();
+  await expect(lm).not.toHaveAttribute('open');
+  await page.locator(LANG_MENU).click();
+  await page.locator('#site-nav .nav-menu > summary').click();
+  await expect(page.locator('#site-nav .nav-menu')).toHaveAttribute('open', '');
+  await expect(lm).not.toHaveAttribute('open');
+
   // 沒有對應譯頁（連那個語言的首頁）時什麼都不帶。
   await page.goto('/events/?node=1001#x');
   await page.locator(switchTo('en')).dispatchEvent('pointerdown');
