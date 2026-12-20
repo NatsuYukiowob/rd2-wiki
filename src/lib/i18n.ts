@@ -115,6 +115,7 @@ const zh = {
   'nav.board': '骰盤',
   'nav.sim': '模擬器',
   'nav.guideMenu': '遊戲介紹',
+  'nav.language': '語言',
   'nav.guide': '總覽',
   'nav.keywords': '遊戲名詞',
   'nav.tactic': '戰術',

@@ -199,7 +199,7 @@ test('D9. 導覽列永遠是一行：每一項都在同一列，高度不吃掉�
   expect(box.height, '導覽列不只一行').toBeLessThan(64);
 
   const rows = await nav.evaluate(el =>
-    [...el.querySelectorAll('.nav-links > a, :scope > a, :scope > .nav-menu > summary')]
+    [...el.querySelectorAll('.nav-links > a, :scope > a, :scope > :is(.nav-menu, .nav-lang-menu) > summary')]
       .map(n => Math.round(n.getBoundingClientRect().top)));
   expect(new Set(rows).size, `導覽列的項目落在 ${new Set(rows).size} 列上`).toBe(1);
 });
@@ -279,7 +279,7 @@ test('D13. 窄螢幕：導覽列自己橫向捲動，不換行也不把整份文
         docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         overflowing: nav.querySelector('.nav-links')!.scrollWidth > nav.querySelector('.nav-links')!.clientWidth,
         overflowX: getComputedStyle(nav.querySelector('.nav-links')!).overflowX,
-        rows: new Set([...nav.querySelectorAll('.nav-links > a, :scope > a, :scope > .nav-menu > summary')]
+        rows: new Set([...nav.querySelectorAll('.nav-links > a, :scope > a, :scope > :is(.nav-menu, .nav-lang-menu) > summary')]
           .map(n => Math.round(n.getBoundingClientRect().top))).size,
       };
     });

@@ -104,7 +104,8 @@ const xDefault = alternates.find(a => a.hreflang === X_DEFAULT_LANG);
 const OG_LOCALE: Record<Lang, string> = { 'zh-Hant': 'zh_TW', en: 'en_US', fr: 'fr_FR', ko: 'ko_KR' };
 
 /**
- * 導覽列右端的語言切換：連到同一頁的另一個語言版本，沒有的話連那個語言的首頁（`langSwitchLinks()`）。
+ * 導覽列右端的語言切換：一個下拉，`<summary>` 寫目前的語言（`short`），展開後每個其他語言一條連結（`label`），
+ * 連到同一頁的另一個語言版本，沒有的話連那個語言的首頁（`langSwitchLinks()`）。
  * 同一頁的連結按下時帶上 `?node=` 與錨點（底下的 `<script>`）。
  * 404 不是「一頁」，一律連首頁。只是一般連結：不依瀏覽器語言自動轉址，也不記住選擇。
  * 字是語言的自稱（endonym）、用那個語言寫，不是介面文案，所以不進 i18n.ts 的字典（英文字典也掃漢字）。
@@ -228,10 +229,21 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
            （tools/build-data.ts 解析進 meta.updated），會隨資料更新自動變動，
            不是寫死在頁面上的字串。 */}
       <span class="nav-updated">{t(lang, 'nav.updated', { date: data.meta.updated })}</span>
-      {/* 語言切換放在最右端、捲動盒（.nav-links）外面：窄螢幕上它跟「遊戲介紹」一樣一直看得到。 */}
-      {langLinks.map(l => (
-        <a class="nav-lang" href={l.path} data-same-page={l.samePage || undefined} lang={l.lang} hreflang={l.lang} aria-label={LANG_NAMES[l.lang].label}>{LANG_NAMES[l.lang].short}</a>
-      ))}
+      {/* 語言切換放在最右端、捲動盒（.nav-links）外面：窄螢幕上它跟「遊戲介紹」一樣一直看得到。
+           跟「遊戲介紹」同樣是原生 <details>（理由見上），但 class 分開：`.nav-menu` 指的是「遊戲介紹」那一個（測試與 guideCurrent 都綁它）。
+           summary 不帶 aria-current：那個選擇器會命名 nav-marker，同頁兩個同名元素會讓整個跨頁過場中止。
+           summary 的名字＝看得見的字＋只給讀屏的「語言」：不用 aria-label 蓋掉看得見的「KO」（語音控制說「KO」要點得到），
+           也要讓讀屏聽得出這是語言選單。 */}
+      {langLinks.length > 0 && (
+        <details class="nav-lang-menu">
+          <summary>{LANG_NAMES[lang].short}<span class="sr-only"> {t(lang, 'nav.language')}</span><Fragment set:html={ICONS.down} /></summary>
+          <div class="nav-lang-items">
+            {langLinks.map(l => (
+              <a class="nav-lang" href={l.path} data-same-page={l.samePage || undefined} lang={l.lang} hreflang={l.lang}>{LANG_NAMES[l.lang].label}</a>
+            ))}
+          </div>
+        </details>
+      )}
     </nav>
     {uiDict && lang !== DEFAULT_LANG && <script is:inline id="ui-dict" type="application/json" set:html={uiDictJson(lang).replaceAll('<', '\\u003c')} />}
     <main>
@@ -278,7 +290,7 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
 
       // <details> 唯一缺的兩件事：點到選單外面、以及按 Esc，都要收起來。
       // 沒有這兩條的話，選單一開就只能再點一次 summary 才關得掉——在手機上等於擋住半頁。
-      const menus = [...document.querySelectorAll<HTMLDetailsElement>('#site-nav .nav-menu')];
+      const menus = [...document.querySelectorAll<HTMLDetailsElement>('#site-nav .nav-menu, #site-nav .nav-lang-menu')];
       const closeAll = (except?: Element) => {
         for (const m of menus) if (m !== except) m.open = false;
       };

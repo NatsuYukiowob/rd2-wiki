@@ -306,7 +306,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 - ⚠️ **頁面級 `import '../styles/x.css'` 一定寫在 `import Base` 之後**；`Base.astro` 那五行 CSS import 的順序也是層疊順序。
   寫反是零錯誤零警告（`tokens.test.ts`「import 順序＝層疊順序」守）。
 - **導覽列 sticky，不准換行**：每項 `white-space: nowrap`、≤720px 隱藏「上次更新」（D9；英文與韓文頁 `52em`、法文頁 `60em` 以下就隱藏，EN34、FR2）；塞不下時是**內層
-  `.nav-links` 橫向捲動**，不換行、不縮字、不拿掉入口；「遊戲介紹」`<details>` 與語言切換留在捲動盒外（D13、D19、
+  `.nav-links` 橫向捲動**，不換行、不縮字、不拿掉入口；「遊戲介紹」`<details>` 與語言下拉留在捲動盒外（D13、D19、
   `tests/e2e/navigation.spec.ts`，`webkit-nav` project 只在 CI 有 WebKit）。點外面關閉聽 `pointerdown` 也聽 `click`。≤720px 品牌只留圖示（`.brand-text` 用 clip-path，
   不能 `display:none`）；「還能滑」的線索有兩個：還能往右捲時右緣淡出（`Base.astro` 的腳本掛 `data-more`，淡出寬度要大於項目間距，D21b 掃寬度量它蓋到字），
   以及露出半截的最後一項（D21）。
@@ -356,7 +356,7 @@ npm run compare -- <beforeURL> <afterURL>  # computed-style 逐元素比對，�
 - **hreflang**（`Base.astro` 的 `<head>`）：只在可收錄、而且有 ≥2 個語言版本的頁輸出（`/events/` 沒有英文版，不輸出），
   每個版本一條（含自己），網址＝各版本的 canonical。決策：`x-default` 指英文版（不要改回繁中）。版本從
   `pageVersions()` 來（`LOCALIZED_PAGES`）。SEO-11／SEO-12 守雙向與自我指涉。
-- **語言切換**是導覽列右端的一般連結（同一頁的另一語言，沒有就連那個語言的首頁）：不依瀏覽器語言轉址、不記住選擇。
+- **語言切換**是導覽列右端的一個下拉，裡面是一般連結（同一頁的另一語言，沒有就連那個語言的首頁）：不依瀏覽器語言轉址、不記住選擇。
   契約在 `src/CLAUDE.md`〈跨頁共通〉。
 - 函式的 `lang` 參數**預設繁中**，加語言參數時繁中頁的輸出不准變（驗法：改前後各 build 一次，扣掉空白與資產檔名雜湊比 HTML）。
 - 譯文頁的名稱層（`tree-names.json`）內嵌在頁面的 `#tree-names`，`tree-client.ts` 一載入就套上；
