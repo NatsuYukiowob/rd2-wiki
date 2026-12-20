@@ -33,7 +33,7 @@
   （寫在元件裡，「離開」那一半不會生效，MO8）。長度與曲線只走 token（`tokens.test.ts` 守）。
 - **導覽列的語言切換**（`Base.astro` 的 `.nav-lang-menu`，`langSwitchLinks()`）：導覽列最後面的子元素，一個原生 `<details>` 下拉，在 `.nav-links` 捲動盒外面
   （窄螢幕上一直看得到）。class 刻意不用 `.nav-menu`（那是「遊戲介紹」，`guideCurrent` 與許多測試綁它）；樣式在 `chrome.css` 跟它共用，面板（`.nav-lang-items`）改成右緣對齊，
-  點外面／Esc 關閉走同一支腳本。`<summary>` 寫目前的語言（`EN`／`KO`／`中文`，`aria-label` 是全名），**不帶 `aria-current`**（會命名 `nav-marker`，同頁兩個同名元素整個過場中止）。
+  點外面／Esc 關閉走同一支腳本。`<summary>` 寫目前的語言（`EN`／`KO`／`中文`），名字是看得見的字＋`.sr-only` 的 `nav.language`（不用 `aria-label` 蓋掉看得見的字），**不帶 `aria-current`**（會命名 `nav-marker`，同頁兩個同名元素整個過場中止）。
   面板裡每個其他已上線語言一條 `.nav-lang` 連結，字是語言自稱全名（`English`／`한국어`／`繁體中文`，帶 `lang`、`hreflang`），不進 i18n 字典。目標是同一頁的另一個語言版本，沒有的話連那個語言的首頁（`/events/` → `/en/`；404 一律連首頁）；
   href 不帶查詢字串；連到同一頁時按下那一刻補上 `?node=` 與錨點（`data-same-page`，`Base.astro` 的腳本），其他參數（`q` 是那個語言的名稱）不帶。譯文頁上的「繁體中文」
   是唯一合法的漢字，`i18n.spec.ts`／`i18n-ko.spec.ts` 掃漢字時排除 `.nav-lang`。譯文導覽列比較寬：`.nav-updated` 在英文與韓文頁 `52em`、法文頁 `60em` 以下就藏起來（`chrome.css`，EN34、FR2），

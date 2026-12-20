@@ -129,7 +129,7 @@ test('KO6. 語言下拉：繁中、英文頁都有 한국어，連同一頁的�
   await page.goto('/events/');
   await expect(page.locator('#site-nav .nav-lang[lang="ko"]')).toHaveAttribute('href', '/ko/');
   await page.goto('/ko/rewards/');
-  await expect(page.locator('#site-nav .nav-lang-menu > summary')).toHaveText('KO');
+  await expect(page.locator('#site-nav .nav-lang-menu > summary')).toHaveText('KO 언어');
   await expect(page.locator('#site-nav .nav-lang')).toHaveText(['繁體中文', 'English']);
   await expect(page.locator('#site-nav .nav-lang[lang="zh-Hant"]')).toHaveAttribute('href', '/rewards/');
   await page.goto('/tree/?node=1001');

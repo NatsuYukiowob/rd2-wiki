@@ -673,13 +673,14 @@ async function pickLang(page: Page, lang: string) {
 }
 
 test('EN33. 導覽列的語言切換：連同一頁的另一個語言（沒有就連那個語言的首頁），按下去就換過去', async ({ page }) => {
-  const NAMES: Record<string, string> = { 中文: '繁體中文', EN: 'English', KO: '한국어' };
+  // 名字＝看得見的字＋只給讀屏的「語言」（那一頁的語言寫的）。
+  const NAMES: Record<string, string> = { 中文: '中文 語言', EN: 'EN Language', KO: 'KO 언어' };
   for (const [from, to, lang, text, current] of SWITCH) {
     await page.goto(from);
-    // 只有一個開關，寫目前的語言；名字是語言全名。
+    // 只有一個開關，寫目前的語言。
     const menu = page.locator(LANG_MENU);
     await expect(menu, from).toHaveCount(1);
-    await expect(menu, from).toHaveText(current);
+    await expect(menu, from).toHaveText(NAMES[current]!);
     await expect(menu, from).toHaveAccessibleName(NAMES[current]!);
     await expect(page.locator(LANG_SWITCH), from).toHaveCount(2);
     // 收合的 <details> 裡的連結不在無障礙樹上（名字讀出來是空的），先展開。

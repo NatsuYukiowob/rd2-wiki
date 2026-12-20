@@ -231,10 +231,12 @@ const imageUrl = new URL('/favicon.png', Astro.site).href;
       <span class="nav-updated">{t(lang, 'nav.updated', { date: data.meta.updated })}</span>
       {/* 語言切換放在最右端、捲動盒（.nav-links）外面：窄螢幕上它跟「遊戲介紹」一樣一直看得到。
            跟「遊戲介紹」同樣是原生 <details>（理由見上），但 class 分開：`.nav-menu` 指的是「遊戲介紹」那一個（測試與 guideCurrent 都綁它）。
-           summary 不帶 aria-current：那個選擇器會命名 nav-marker，同頁兩個同名元素會讓整個跨頁過場中止。 */}
+           summary 不帶 aria-current：那個選擇器會命名 nav-marker，同頁兩個同名元素會讓整個跨頁過場中止。
+           summary 的名字＝看得見的字＋只給讀屏的「語言」：不用 aria-label 蓋掉看得見的「KO」（語音控制說「KO」要點得到），
+           也要讓讀屏聽得出這是語言選單。 */}
       {langLinks.length > 0 && (
         <details class="nav-lang-menu">
-          <summary aria-label={LANG_NAMES[lang].label}>{LANG_NAMES[lang].short}<Fragment set:html={ICONS.down} /></summary>
+          <summary>{LANG_NAMES[lang].short}<span class="sr-only"> {t(lang, 'nav.language')}</span><Fragment set:html={ICONS.down} /></summary>
           <div class="nav-lang-items">
             {langLinks.map(l => (
               <a class="nav-lang" href={l.path} data-same-page={l.samePage || undefined} lang={l.lang} hreflang={l.lang}>{LANG_NAMES[l.lang].label}</a>
