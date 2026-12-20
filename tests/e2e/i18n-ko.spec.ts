@@ -120,18 +120,20 @@ test('KO5. 韓文頁在 320／280 寬不橫捲', async ({ page }) => {
   }
 });
 
-test('KO6. 語言切換：繁中、英文頁都有 KO，連同一頁的韓文版；韓文頁有 中文、EN；404 連韓文首頁', async ({ page }) => {
+test('KO6. 語言下拉：繁中、英文頁都有 한국어，連同一頁的韓文版；韓文頁開關寫 KO、裡面有繁體中文與 English；404 連韓文首頁', async ({ page }) => {
   await page.goto('/dice/');
   await expect(page.locator('#site-nav .nav-lang[lang="ko"]')).toHaveAttribute('href', '/ko/dice/');
-  await expect(page.locator('#site-nav .nav-lang[lang="ko"]')).toHaveText('KO');
+  await expect(page.locator('#site-nav .nav-lang[lang="ko"]')).toHaveText('한국어');
   await page.goto('/en/relic/');
   await expect(page.locator('#site-nav .nav-lang[lang="ko"]')).toHaveAttribute('href', '/ko/relic/');
   await page.goto('/events/');
   await expect(page.locator('#site-nav .nav-lang[lang="ko"]')).toHaveAttribute('href', '/ko/');
   await page.goto('/ko/rewards/');
-  await expect(page.locator('#site-nav .nav-lang')).toHaveText(['中文', 'EN']);
+  await expect(page.locator('#site-nav .nav-lang-menu > summary')).toHaveText('KO');
+  await expect(page.locator('#site-nav .nav-lang')).toHaveText(['繁體中文', 'English']);
   await expect(page.locator('#site-nav .nav-lang[lang="zh-Hant"]')).toHaveAttribute('href', '/rewards/');
   await page.goto('/tree/?node=1001');
+  await page.locator('#site-nav .nav-lang-menu > summary').click();
   await page.locator('#site-nav .nav-lang[lang="ko"]').click();
   await expect(page).toHaveURL(/\/ko\/tree\/\?node=1001$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ko');

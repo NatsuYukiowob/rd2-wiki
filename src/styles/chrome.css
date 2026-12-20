@@ -65,7 +65,8 @@
    那一條拿掉才會紅。這條 nowrap 是防更窄的裝置與日後變長的項目名，不要因為「拿掉也是綠的」
    就順手刪掉。 */
 #site-nav a,
-#site-nav .nav-menu > summary {
+#site-nav .nav-menu > summary,
+#site-nav .nav-lang-menu > summary {
   white-space: nowrap;
 }
 
@@ -82,30 +83,30 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 語言切換（Base.astro 的 `.nav-lang`）：長相就是一般的導覽列連結（`#site-nav a` 那幾條），這裡不另外畫。
-   它在導覽列最右端、捲動盒外面；日期顯示時接在「上次更新」後面（日期的 margin-left: auto 把兩個一起推到右端），
-   日期隱藏時：≤720px 由撐滿的捲動盒推到右端，英文頁 721–800px 由第一條語言連結的 margin-left: auto 推（EN34 量右緣）。 */
+/* 語言切換（Base.astro 的 `.nav-lang-menu`）：一個下拉，長相跟「遊戲介紹」那個下拉同一套（底下〈導覽列的下拉選單〉），
+   只有面板改成靠右對齊。它在導覽列最右端、捲動盒外面；日期顯示時接在「上次更新」後面（日期的 margin-left: auto 把兩個一起推到右端），
+   日期隱藏時：≤720px 由撐滿的捲動盒推到右端，譯文頁 721px 到下面的門檻之間由它自己的 margin-left: auto 推（EN34 量右緣）。 */
 
 /* 譯文的連結比較寬：日期照繁中在 721px 起顯示的話，譯文頁的導覽列會折成兩行。實測（Chromium、本機字型、
-   右端兩條語言切換）英文 805px、韓文 771px 起才排得進一行，兩個語言共用 52em（832px）的門檻，繁中不受影響。
+   右端是語言下拉）英文 771px、韓文 741px 起才排得進一行，兩個語言共用 52em（832px）的門檻（留一截餘裕），繁中不受影響。
    ⚠️ `:lang(…)` 掛在 #site-nav 上，理由同下面標記線那一段。 */
 @media (max-width: 52em) {
   #site-nav:is(:lang(en), :lang(ko)) .nav-updated {
     display: none;
   }
 
-  #site-nav:is(:lang(en), :lang(ko)) .nav-updated + .nav-lang {
+  #site-nav:is(:lang(en), :lang(ko)) .nav-updated + .nav-lang-menu {
     margin-left: auto;
   }
 }
 
-/* 法文的「上次更新」（Mis à jour le …）更長、右端還有三條語言切換：919px 起才排得進一行，所以法文頁到 60em（960px）都藏起來（FR2）。 */
+/* 法文的「上次更新」（Mis à jour le …）更長：實測 847px 起才排得進一行，法文頁到 60em（960px）都藏起來（FR2）。 */
 @media (max-width: 60em) {
   #site-nav:lang(fr) .nav-updated {
     display: none;
   }
 
-  #site-nav:lang(fr) .nav-updated + .nav-lang {
+  #site-nav:lang(fr) .nav-updated + .nav-lang-menu {
     margin-left: auto;
   }
 }
@@ -244,10 +245,10 @@
    捲動盒裁切，標記會畫到框外（實測 320 寬的 /sim）。這個寬度以下不滑，直接換。
    用 em 是因為連結的寬度跟著字級走。門檻跟著字走：譯文的連結比較寬，各有門檻；連結列最後一條（/sim）
    離右端的語言切換最近，另外一組較高的門檻，其他連結在常見的手機寬度照樣會滑。
-   實測（Chromium、本機字型、右端的語言切換算進去）前三條最晚：繁中 364px、英文 442px、韓文 414px、法文 522px；
-   最後一條：繁中 424px、英文 528px、韓文 502px、法文 616px。門檻各留一截餘裕（英文與韓文共用）。
+   實測（Chromium、本機字型、右端的語言下拉算進去）前三條最晚：繁中 354px、英文 413px、韓文 388px、法文 457px；
+   最後一條：繁中 414px、英文 499px、韓文 475px、法文 551px。門檻各留一截餘裕（英文與韓文共用）。
    門檻有沒有過期由 MO7 守。
-   ⚠️ `:lang(…)` 要掛在 #site-nav 上：語言切換的連結自己帶 `lang`，繁中頁上它也是 `:lang(en)`。 */
+   ⚠️ `:lang(…)` 要掛在 #site-nav 上：語言下拉裡的連結自己帶 `lang`，繁中頁上它也是 `:lang(en)`。 */
 @media (width < 25em) {
   #site-nav [aria-current='page']::before {
     view-transition-name: none;
@@ -280,10 +281,12 @@
 }
 
 /* --- 導覽列的下拉選單（<details>）--- */
-#site-nav .nav-menu {
+#site-nav .nav-menu,
+#site-nav .nav-lang-menu {
   position: relative;
 }
-#site-nav .nav-menu > summary {
+#site-nav .nav-menu > summary,
+#site-nav .nav-lang-menu > summary {
   /* list-style: none ＋ ::-webkit-details-marker：兩者都要，才能在所有瀏覽器上拿掉
      <summary> 預設的三角形。留著的話它會跟自己畫的箭頭疊成兩個記號。 */
   position: relative;
@@ -294,20 +297,24 @@
   user-select: none;
   transition: color var(--t-fast) var(--e-out);
 }
-#site-nav .nav-menu > summary::-webkit-details-marker {
+#site-nav .nav-menu > summary::-webkit-details-marker,
+#site-nav .nav-lang-menu > summary::-webkit-details-marker {
   display: none;
 }
 /* 下拉箭頭是 inline SVG（ICONS.down，2026-09-23 骰桌：跟全站圖示同一套線條，取代文字 ▾）。
    font-size 縮它自己（`.icon` 是 1em 見方），不動 summary 的字。 */
-#site-nav .nav-menu > summary > .icon {
+#site-nav .nav-menu > summary > .icon,
+#site-nav .nav-lang-menu > summary > .icon {
   margin-inline-start: var(--space-1);
   font-size: 0.8em;
   color: var(--muted);
 }
-#site-nav .nav-menu > summary:hover {
+#site-nav .nav-menu > summary:hover,
+#site-nav .nav-lang-menu > summary:hover {
   color: var(--fg);
 }
-#site-nav .nav-menu-items {
+#site-nav .nav-menu-items,
+#site-nav .nav-lang-items {
   position: absolute;
   z-index: 30; /* 蓋過 /tree 的 #tree-controls（它是 position: fixed 的浮層） */
   top: calc(100% + var(--space-2));
@@ -326,18 +333,22 @@
   /* 跟 #detail 同一種東西（浮在內容上的面），用同一個配方。 */
   box-shadow: var(--face-float);
 }
-#site-nav .nav-menu-items a {
+#site-nav .nav-menu-items a,
+#site-nav .nav-lang-items a {
   padding: var(--space-2) var(--space-3);
   border-radius: var(--r-sm);
   font-weight: 500;
 }
 /* 選單是捲動容器（overflow-y: auto），會裁掉畫在內距外的東西；焦點框的外擴（--ring-offset）跟內距
    一樣寬，根字級小於 16px 時左右兩邊就被切掉。這裡把焦點框畫進連結自己裡面。 */
-#site-nav .nav-menu-items a:focus-visible {
+#site-nav .nav-menu-items a:focus-visible,
+#site-nav .nav-lang-items a:focus-visible {
   outline-offset: calc(var(--ring-offset) * -1);
 }
 #site-nav .nav-menu-items a:hover,
-#site-nav .nav-menu-items a:focus-visible {
+#site-nav .nav-menu-items a:focus-visible,
+#site-nav .nav-lang-items a:hover,
+#site-nav .nav-lang-items a:focus-visible {
   background: var(--surface-2);
   color: var(--fg);
   text-decoration: none;
@@ -345,6 +356,14 @@
 /* 下拉選單裡的目前分頁不畫底線槓（那條槓是給導覽列那一列用的），只留亮字。 */
 #site-nav .nav-menu-items [aria-current='page']::before {
   content: none;
+}
+/* 語言下拉在導覽列最右端：面板照「遊戲介紹」那樣往左對齊的話會伸出視窗、撐出橫捲。改成右緣對齊，
+   寬度跟著語言名稱走（不用「遊戲介紹」的 12rem）。窄螢幕也是這一條：它不像「遊戲介紹」那樣改成撐滿整列，
+   面板只有兩三個短名稱，貼在按鈕底下就好。 */
+#site-nav .nav-lang-items {
+  right: calc(var(--space-2) * -1);
+  left: auto;
+  min-width: 0;
 }
 
 /* 窄螢幕的下拉：釘在導覽列正下方、橫向撐滿（左右留導覽列自己的內距）。
@@ -374,7 +393,8 @@
    而 /tree 的篩選淡出是靠 opacity 在**傳達資訊**（這個節點被篩掉了），不是裝飾。 */
 @media (prefers-reduced-motion: reduce) {
   #site-nav a,
-  #site-nav .nav-menu > summary {
+  #site-nav .nav-menu > summary,
+  #site-nav .nav-lang-menu > summary {
     transition: none;
   }
 }

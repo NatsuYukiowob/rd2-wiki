@@ -79,13 +79,13 @@ for (const [width, height] of [[320, 568], [390, 844], [430, 932]]) {
     const noJS = await browser.newContext({ baseURL: testInfo.project.use.baseURL, viewport: { width: width!, height: height! }, isMobile: true, hasTouch: true, javaScriptEnabled: false });
     const fallback = await noJS.newPage();
     await fallback.goto('/');
-    await fallback.locator('summary').tap();
-    await expect(fallback.locator('details')).toHaveAttribute('open', '');
+    await fallback.locator('.nav-menu > summary').tap();
+    await expect(fallback.locator('.nav-menu')).toHaveAttribute('open', '');
     await fallback.locator('.nav-menu-items a[href="/guide/"]').tap();
     await expect(fallback).toHaveURL(/\/guide\/?$/);
     // 關掉 JS 時要自己等過場跑完才點下一下（原因見 settleViewTransition）。
     await settleViewTransition(fallback);
-    await fallback.locator('summary').tap();
+    await fallback.locator('.nav-menu > summary').tap();
     await fallback.locator('.nav-menu-items a[href="/rewards/"]').tap();
     await expect(fallback).toHaveURL(/\/rewards\/?$/);
     await noJS.close();
