@@ -917,7 +917,7 @@
     "label": "Cupidité",
     "description": "Lors de la fusion, invoque des #{TRANSFER} sur le chemin du joueur à hauteur du nombre de points de ce dé",
     "awakening": "Invoque #{TRANSFER} à intervalles réguliers",
-    "unlockNote": "Récompense de chasse après avoir éliminé 2 100 monstres en coopération (sans tenir compte des prérequis de l'arbre des dés)"
+    "unlockNote": "Récompense de raid après avoir éliminé 2 100 monstres en coopération (sans tenir compte des prérequis de l'arbre des dés)"
   },
   "5007": {
     "name": "Dé de prédateur",
@@ -930,7 +930,7 @@
     "label": "Vide",
     "description": "Lors d'une attaque, a une chance d'exécuter un #{NORMAL_MONSTER} sous un certain seuil de PV",
     "awakening": "Toutes les 10 s, tire 7 projectiles du Faucheur qui tuent instantanément les #{NORMAL_MONSTER}",
-    "unlockNote": "Récompense du pass arène à 300 points d'arène (sans tenir compte des prérequis de l'arbre des dés)"
+    "unlockNote": "Récompense du Pass d'arène à 300 points d'arène (sans tenir compte des prérequis de l'arbre des dés)"
   },
   "5009": {
     "name": "Dé de déclin",

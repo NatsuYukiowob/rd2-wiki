@@ -77,7 +77,7 @@
   "notes": {
     "D005": "Pas de cible d'attaque de base standard",
     "D008": "Se transcende en dé solaire lorsque vous possédez au moins trois dés de feu à 3 points. S'active lorsque 3, 5, 7 ou 9 dés solaires sont invoqués.",
-    "D102": "« Charge max. » est le libellé du jeu ; cette valeur indique en réalité le nombre d'attaques de projectile nécessaires pour une charge.",
+    "D102": "Nombre de coups de projectile nécessaires pour charger la compétence.",
     "D104": "Pas de cible d'attaque de base standard",
     "D201": "Objet de compétence sans attaque de base standard",
     "D208": "Invoque un atome par point",

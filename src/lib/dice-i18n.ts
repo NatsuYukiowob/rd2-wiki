@@ -142,19 +142,19 @@ type PerLang<T> = { en: T } & Partial<Record<Exclude<Lang, 'zh-Hant' | 'en'>, T>
 /** 數字後面接的單位。繁中 → 譯文；空字串與英文單位兩邊相同。韓文的時間與倍數照客戶端（`3초`、`2배`，不空格）。 */
 const UNITS: Record<string, PerLang<string>> = {
   '': { en: '', fr: '', ko: '' },
-  's': { en: 's', fr: 's', ko: '초' },
+  's': { en: 's', fr: ' s', ko: '초' },
   '%': { en: '%', fr: ' %', ko: '%' },
   ' SP': { en: ' SP', fr: ' SP', ko: ' SP' },
   ' 秒/次': { en: ' s/hit', fr: ' s/coup', ko: '초/회' },
-  ' 傷害/層': { en: ' DMG/stack', fr: ' dégâts/couche', ko: ' 대미지/중첩' },
-  '倍': { en: '×', fr: ' fois', ko: '배' },
+  ' 傷害/層': { en: ' DMG/stack', fr: ' dégâts/cumul', ko: ' 대미지/중첩' },
+  '倍': { en: '×', fr: 'x', ko: '배' },
 };
 const UNIT_RE = new RegExp(`^(${NUM})(${Object.keys(UNITS).map(u => u.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|')})$`);
 
 /** 整句換字的固定詞（目標、成長規則的特例）。英文、韓文目標詞照抄客戶端 `target_*`；「範圍內」客戶端沒有。譯文不用破折號，「無此值」寫 N/A／없음。 */
 const WORDS: Record<string, PerLang<string>> = {
   '—': { en: 'N/A', fr: 'Sans objet', ko: '없음' },
-  '前方': { en: 'Front', fr: 'Devant', ko: '앞' },
+  '前方': { en: 'Front', fr: 'Premier', ko: '앞' },
   '隨機': { en: 'Random', fr: 'Aléatoire', ko: '무작위' },
   '高生命值': { en: 'High HP', fr: 'PV élevés', ko: '높은 체력' },
   '範圍內': { en: 'In range', fr: 'Dans la portée', ko: '범위 내' },
