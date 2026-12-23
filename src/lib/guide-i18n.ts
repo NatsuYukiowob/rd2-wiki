@@ -62,7 +62,23 @@ const ko: Partial<Record<GuideKey, string>> = {
 };
 
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const GUIDE_DICT: Record<Lang, Partial<Record<GuideKey, string>>> = { 'zh-Hant': zh, en, fr: {}, ko };
+const fr: Partial<Record<GuideKey, string>> = {
+  'kw.title': 'Glossaire',
+  'kw.description': 'Glossaire de Random Dice 2 : {total} termes marqués par # dans les descriptions des dés, classés selon leur couleur officielle.',
+  'kw.ledeBefore': 'Les mots précédés de ',
+  'kw.ledeTags': ' dans les descriptions des dés sont des termes officiels du jeu ({total} au total). Ils sont regroupés selon la ',
+  'kw.ledeColor': 'couleur de fond',
+  'kw.ledeGroups': ' attribuée à chaque terme par les données du jeu. Les noms des groupes viennent de ce site. Dans l’',
+  'kw.ledeLink': 'encyclopédie des dés',
+  'kw.ledeAfter': ', sélectionnez un terme sur une carte pour voir sa définition.',
+  'kw.tabsAria': 'Catégories du glossaire',
+  'kw.intro': '{intro} ({n} termes)',
+  'kw.aliases': 'Autres noms : {list}',
+  'kw.search': 'Rechercher #{term} dans l’arbre des dés',
+  'kw.unused': 'Ce terme n’apparaît dans aucun nœud de l’arbre des dés',
+  'listSep': ', ',
+};
+export const GUIDE_DICT: Record<Lang, Partial<Record<GuideKey, string>>> = { 'zh-Hant': zh, en, fr, ko };
 
 export function tg(lang: Lang, key: GuideKey, vars?: Record<string, string | number>): string {
   const s = GUIDE_DICT[lang][key] ?? zh[key];
@@ -85,6 +101,13 @@ const GROUP_TEXT: Partial<Record<Lang, Record<GroupSlug, { title: string; blurb:
     buffs: { title: '버프와 디버프', blurb: '능력치를 직접 올리거나 내리는 태그입니다.' },
     monsters: { title: '몬스터와 기본 용어', blurb: '몬스터 종류와 게임의 기본 용어로, 효과 자체는 아닙니다.' },
   },
+  fr: {
+    mechanics: { title: 'Mécaniques et déclenchements des dés', blurb: 'Fusion, accumulation et conditions qui déclenchent les effets des dés.' },
+    summons: { title: 'Invocations et projectiles', blurb: 'Projectiles, invocations et autres objets placés sur le terrain.' },
+    status: { title: 'Effets sur les monstres', blurb: 'Ralentissements, dégâts dans le temps et effets de contrôle.' },
+    buffs: { title: 'Bonus et malus', blurb: 'Termes qui augmentent ou réduisent directement une statistique.' },
+    monsters: { title: 'Monstres et termes généraux', blurb: 'Types de monstres et notions générales du jeu.' },
+  },
 };
 const TAB_TEXT: Partial<Record<Lang, Record<string, { title: string; intro: string }>>> = {
   en: {
@@ -98,6 +121,12 @@ const TAB_TEXT: Partial<Record<Lang, Record<string, { title: string; intro: stri
     summons: { title: '소환물과 투사체', intro: '주사위가 필드에 내보내는 것들입니다. 주사위 설명에 이 단어가 나오면 무언가에 거는 효과가 아니라 필드에 실제로 존재하는 오브젝트를 뜻합니다.' },
     status: { title: '상태 효과와 버프/디버프', intro: '몬스터나 주사위에 걸리는 효과입니다. 첫 번째 그룹은 몬스터에게 거는 제어 효과와 지속 대미지, 두 번째 그룹은 능력치를 직접 올리거나 내리는 태그입니다.' },
     monsters: { title: '몬스터와 기본 용어', intro: '몬스터 종류와 게임의 기본 용어입니다. 그 자체로 효과는 아니지만, 거의 모든 효과 설명이 이 용어를 참조합니다.' },
+  },
+  fr: {
+    mechanics: { title: 'Mécaniques et déclenchements des dés', intro: 'Fusion, accumulation et conditions qui déclenchent les effets des dés.' },
+    summons: { title: 'Invocations et projectiles', intro: 'Objets présents sur le terrain, plutôt qu’effets appliqués à une cible.' },
+    status: { title: 'Effets d’état, bonus et malus', intro: 'Contrôle des monstres, dégâts dans le temps et changements directs de statistiques.' },
+    monsters: { title: 'Monstres et termes généraux', intro: 'Types de monstres et notions générales cités dans les descriptions des effets.' },
   },
 };
 

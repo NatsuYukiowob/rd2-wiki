@@ -3,7 +3,8 @@
     "name": "Dé de feu",
     "label": "Feu",
     "description": "Les attaques de base infligent des dégâts de zone supplémentaires aux monstres environnants",
-    "awakening": "Inflige #{BURN} aux monstres touchés par des attaques de projectile"
+    "awakening": "Inflige #{BURN} aux monstres touchés par des attaques de projectile",
+    "unlockNote": "Débloqué par défaut"
   },
   "1002": {
     "name": "Dé d'épine",
@@ -27,7 +28,8 @@
     "name": "Dé de vent",
     "label": "Vent",
     "description": "Frappe rapidement les cibles grâce à une vitesse d'attaque élevée",
-    "awakening": "Dégâts +111 toutes les 111 attaques"
+    "awakening": "Dégâts +111 toutes les 111 attaques",
+    "unlockNote": "Débloqué par défaut"
   },
   "1006": {
     "name": "Dé de lumière",
@@ -39,7 +41,8 @@
     "name": "Dé de glace",
     "label": "Glace",
     "description": "Les attaques de base infligent #{FROZEN} au toucher",
-    "awakening": "Toutes les 10 s, tire des stalactites sur jusqu'à 7 monstres #{FROZEN}, infligeant 300 % des dégâts du dé"
+    "awakening": "Toutes les 10 s, tire des stalactites sur jusqu'à 7 monstres #{FROZEN}, infligeant 300 % des dégâts du dé",
+    "unlockNote": "Débloqué par défaut"
   },
   "1008": {
     "name": "Dé de poison",
@@ -222,7 +225,8 @@
     "name": "Dé de métal",
     "label": "Métal",
     "description": "Augmente les dégâts infligés aux #{BOSS_MONSTER}",
-    "awakening": "Lors d'une attaque sur un #{BOSS_MONSTER}, inflige 100 % de dégâts de zone aux monstres proches"
+    "awakening": "Lors d'une attaque sur un #{BOSS_MONSTER}, inflige 100 % de dégâts de zone aux monstres proches",
+    "unlockNote": "Débloqué par défaut"
   },
   "2002": {
     "name": "Dé de permutation",
@@ -460,7 +464,8 @@
     "name": "Dé électrique",
     "label": "Électrique",
     "description": "Les attaques de base infligent des dégâts en chaîne supplémentaires aux autres monstres",
-    "awakening": "Les attaques en chaîne ont 10 % de chances d'infliger brièvement #{STUN} à la cible"
+    "awakening": "Les attaques en chaîne ont 10 % de chances d'infliger brièvement #{STUN} à la cible",
+    "unlockNote": "Débloqué par défaut"
   },
   "3002": {
     "name": "Dé de résonance",
@@ -713,7 +718,8 @@
     "name": "Dé Yin-Yang",
     "label": "Yin-Yang",
     "description": "Placer des dés Yin-Yang sur toute une rangée ou colonne active #{TAEGEUK} sur cette ligne. Les dés affectés par #{TAEGEUK} dans les deux directions déclenchent #{HARMONY}",
-    "awakening": "Lors de l'invocation d'un dé #{TAEGEUK} à 7 points, transforme tous les dés de la même rangée et colonne en dés Yin-Yang"
+    "awakening": "Lors de l'invocation d'un dé #{TAEGEUK} à 7 points, transforme tous les dés de la même rangée et colonne en dés Yin-Yang",
+    "unlockNote": "Récompense du voyage de 7 jours à 700 points"
   },
   "4101": {
     "name": "Dégâts de tous les dés",
@@ -885,7 +891,8 @@
     "name": "Dé de terreur",
     "label": "Terreur",
     "description": "Inflige brièvement #{STUN} aux monstres proches après un certain nombre d'attaques",
-    "awakening": "Portée de #{STUN} x2"
+    "awakening": "Portée de #{STUN} x2",
+    "unlockNote": "Débloquer avec 8 noyaux de dé après avoir éliminé 900 monstres en coopération"
   },
   "5003": {
     "name": "Dé de tyran",
@@ -909,7 +916,8 @@
     "name": "Dé de cupidité",
     "label": "Cupidité",
     "description": "Lors de la fusion, invoque des #{TRANSFER} sur le chemin du joueur à hauteur du nombre de points de ce dé",
-    "awakening": "Invoque #{TRANSFER} à intervalles réguliers"
+    "awakening": "Invoque #{TRANSFER} à intervalles réguliers",
+    "unlockNote": "Récompense de raid après avoir éliminé 2 100 monstres en coopération (sans tenir compte des prérequis de l'arbre des dés)"
   },
   "5007": {
     "name": "Dé de prédateur",
@@ -921,7 +929,8 @@
     "name": "Dé du vide",
     "label": "Vide",
     "description": "Lors d'une attaque, a une chance d'exécuter un #{NORMAL_MONSTER} sous un certain seuil de PV",
-    "awakening": "Toutes les 10 s, tire 7 projectiles du Faucheur qui tuent instantanément les #{NORMAL_MONSTER}"
+    "awakening": "Toutes les 10 s, tire 7 projectiles du Faucheur qui tuent instantanément les #{NORMAL_MONSTER}",
+    "unlockNote": "Récompense du Pass d'arène à 300 points d'arène (sans tenir compte des prérequis de l'arbre des dés)"
   },
   "5009": {
     "name": "Dé de déclin",

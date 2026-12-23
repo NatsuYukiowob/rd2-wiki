@@ -80,7 +80,6 @@ const EN: Partial<Record<RewardsKey, string>> = {
   'fallback.cosmetic': 'Cosmetic',
   'fallback.other': 'Collectible',
 };
-
 // 韓文的數字與單位之間不空格（「{n}포인트」「{n}단계」）；佔位符後面不接助詞（{name}／{label} 的收尾音不定）。
 const KO: Partial<Record<RewardsKey, string>> = {
   'title': '보상',
@@ -117,7 +116,42 @@ const KO: Partial<Record<RewardsKey, string>> = {
   'fallback.cosmetic': '꾸미기 아이템',
   'fallback.other': '수집품',
 };
-export const REWARDS_DICT = { 'zh-Hant': ZH, en: EN, ko: KO } as const satisfies Partial<Record<Lang, Partial<Record<RewardsKey, string>>>>;
+const FR: Partial<Record<RewardsKey, string>> = {
+  'title': 'Récompenses',
+  'description': 'Récompenses de progression des modes, événements et succès de Random Dice 2, avec le total des ressources obtenues.',
+  'lede': 'Récompenses de progression des modes, événements et succès. Chaque catégorie affiche le total obtenu en récupérant toutes les récompenses ; celles qui se répètent sont présentées séparément.',
+  'modes': 'Catégories de récompenses',
+  'thresholdMeta': 'Paliers selon {label} : {n}',
+  'achievementMeta': 'Succès : {groups}. Paliers : {n}.',
+  'totals': 'Total des récompenses',
+  'currency': 'Monnaies',
+  'collectible': 'Objets de collection',
+  'taskPanel': 'Quêtes quotidiennes et points',
+  'dayAria': 'Quêtes du jour {n}',
+  'day': 'Jour {n}',
+  'dayTotal': 'Total du jour : {n} points',
+  'points': 'Points : {n}',
+  'rewards': 'Récompenses',
+  'tiersAria': 'Paliers de récompense : {name}',
+  'groupsAria': 'Groupes de succès',
+  'groupCount': 'Paliers : {n}',
+  'stageGoal': 'Palier / objectif',
+  'stageAria': 'Paliers : {name}',
+  'goal': 'Objectif {n}',
+  'daily': 'Quête quotidienne',
+  'dailyTotal': 'Total quotidien : {n} points',
+  'streakIcon': 'Icône de série de victoires',
+  'sectionAria': 'Récompenses : {title}',
+  'shopItem': 'Article',
+  'shopPrice': 'Prix',
+  'shopLimit': 'Limite hebdomadaire',
+  'shopAria': 'Articles de {title}',
+  'switched': 'Catégorie sélectionnée : {name}.',
+  'fallback.emote': 'Émote',
+  'fallback.cosmetic': 'Apparence',
+  'fallback.other': 'Objet de collection',
+};
+export const REWARDS_DICT = { 'zh-Hant': ZH, en: EN, fr: FR, ko: KO } as const satisfies Partial<Record<Lang, Partial<Record<RewardsKey, string>>>>;
 
 export function tw(lang: Lang, key: RewardsKey, vars: Record<string, string | number> = {}): string {
   const text = (REWARDS_DICT as Partial<Record<Lang, Partial<Record<RewardsKey, string>>>>)[lang]?.[key] ?? ZH[key];

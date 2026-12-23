@@ -18,9 +18,11 @@ describe('statText：數值文字換字', () => {
     }
     expect(values.size).toBeGreaterThan(100);
     for (const v of values) {
-      const out = statText(v, 'en');
-      expect(out, v).not.toMatch(HAN);
-      expect(out, v).not.toMatch(/[—–→←]/); // 英文不用破折號與箭頭（根目錄 CLAUDE.md〈多語言〉）
+      for (const lang of ['en', 'fr'] as const) {
+        const out = statText(v, lang);
+        expect(out, `${lang}: ${v}`).not.toMatch(HAN);
+        expect(out, `${lang}: ${v}`).not.toMatch(/[—–→←]/);
+      }
     }
   });
 
@@ -69,11 +71,14 @@ describe('statText：數值文字換字', () => {
     expect(() => statText('每秒回復 3', 'ko')).toThrow(/不認得的數值格式/);
   });
 
-  it('還沒有寫法的語言（法文）退回繁中，不會借用英文的句子', () => {
-    expect(statText('每提升1骰點：+60%', 'fr')).toBe('每提升1骰點：+60%');
-    expect(statText('0.143 秒/次', 'fr')).toBe('0.143 秒/次');
-    expect(statText('前方', 'fr')).toBe('前方');
-    expect(statText('1,200%', 'fr')).toBe('1,200%');
+  it('Les valeurs, cibles et progressions utilisent les termes français du jeu', () => {
+    expect(statText('每提升1骰點：+60%', 'fr')).toBe('À chaque point supplémentaire : +60 %');
+    expect(statText('0.143 秒/次', 'fr')).toBe('0.143 s/coup');
+    expect(statText('前方', 'fr')).toBe('Premier');
+    expect(statText('1,200%', 'fr')).toBe('1,200 %');
+    expect(statText('2s', 'fr')).toBe('2 s');
+    expect(statText('1.5倍', 'fr')).toBe('1.5x');
+    expect(statText('15 傷害/層', 'fr')).toBe('15 dégâts/cumul');
     expect(() => statText('每秒回復 3', 'fr')).toThrow(/不認得的數值格式/);
   });
   it('沒見過的形狀丟例外（不會安靜地印出中文）', () => {

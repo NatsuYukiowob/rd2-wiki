@@ -35,6 +35,7 @@ import { tb } from '../../lib/board-i18n';
 import { localizeStatParams } from '../../lib/dice-i18n';
 import offgameTemplatesEn from '../../../data/locales/en/offgame-effects.json';
 import offgameTemplatesKo from '../../../data/locales/ko/offgame-effects.json';
+import offgameTemplatesFr from '../../../data/locales/fr/offgame-effects.json';
 import { iconHashOf } from '../../lib/dice-icon';
 import { deriveTable, type StatParams } from '../../lib/dice-calc';
 import offgameRaw from '../../../data/offgame-effects.json';
@@ -91,6 +92,7 @@ const nodeTextOf = (t: TreeData): Record<string, { name: string; description: st
 const OFFGAME_TEMPLATES: Partial<Record<Lang, Record<string, { template?: string }>>> = {
   en: offgameTemplatesEn as Record<string, { template?: string }>,
   ko: offgameTemplatesKo as Record<string, { template?: string }>,
+  fr: offgameTemplatesFr as Record<string, { template?: string }>,
 };
 const offgamePayload = {
   effects: namedEffects(

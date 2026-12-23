@@ -83,7 +83,28 @@ const ko: Partial<Record<DiceKey, string>> = {
 };
 
 /** 測試用：逐鍵檢查譯文（佔位符一致、沒有漢字與破折號）。 */
-export const DICE_DICT: Record<Lang, Partial<Record<DiceKey, string>>> = { 'zh-Hant': zh, en, fr: {}, ko };
+const fr: Partial<Record<DiceKey, string>> = {
+  'title': 'Encyclopédie des dés',
+  'description': 'Random Dice 2 : effets de base, éveils à 7 points et statistiques des {n} dés.',
+  'lede': 'Effets de base, éveils à 7 points, statistiques et identifiants officiels des {n} dés.',
+  'ledeTree': 'Les runes, passifs de joueur et soutiens améliorent les dés ou le joueur. Retrouvez leur emplacement et leurs prérequis dans l’<a href="{href}">arbre des dés</a>.',
+  'filterBranch': 'Classe',
+  'filterAll': 'Tout',
+  'count': '{shown} / {total} affichés',
+  'listHeading': 'Liste des dés',
+  'termBack': 'Retour',
+  'termSearch': 'Rechercher #{term} dans l’arbre des dés',
+  'statModes': 'Mode de statistiques de {name}',
+  'powerUp': 'Amélioration en partie',
+  'unlock': 'Débloquer : {cost}',
+  'treeLink': 'Voir les prérequis dans l’arbre des dés',
+  'mode.base': 'Base',
+  'mode.dice7': '7 points',
+  'mode.lv15': 'Niv. 15',
+  'mode.lv15dice7': 'Niv. 15 + 7 points',
+  'growthNote': 'Points : {rule}',
+};
+export const DICE_DICT: Record<Lang, Partial<Record<DiceKey, string>>> = { 'zh-Hant': zh, en, fr, ko };
 
 /** 查字串並代入 `{名字}`。這個語言沒有這個鍵時退回繁中（同 `i18n.ts` 的 `t()`）。 */
 export function td(lang: Lang, key: DiceKey, vars?: Record<string, string | number>): string {
@@ -120,32 +141,32 @@ type PerLang<T> = { en: T } & Partial<Record<Exclude<Lang, 'zh-Hant' | 'en'>, T>
 
 /** 數字後面接的單位。繁中 → 譯文；空字串與英文單位兩邊相同。韓文的時間與倍數照客戶端（`3초`、`2배`，不空格）。 */
 const UNITS: Record<string, PerLang<string>> = {
-  '': { en: '', ko: '' },
-  's': { en: 's', ko: '초' },
-  '%': { en: '%', ko: '%' },
-  ' SP': { en: ' SP', ko: ' SP' },
-  ' 秒/次': { en: ' s/hit', ko: '초/회' },
-  ' 傷害/層': { en: ' DMG/stack', ko: ' 대미지/중첩' },
-  '倍': { en: '×', ko: '배' },
+  '': { en: '', fr: '', ko: '' },
+  's': { en: 's', fr: ' s', ko: '초' },
+  '%': { en: '%', fr: ' %', ko: '%' },
+  ' SP': { en: ' SP', fr: ' SP', ko: ' SP' },
+  ' 秒/次': { en: ' s/hit', fr: ' s/coup', ko: '초/회' },
+  ' 傷害/層': { en: ' DMG/stack', fr: ' dégâts/cumul', ko: ' 대미지/중첩' },
+  '倍': { en: '×', fr: 'x', ko: '배' },
 };
 const UNIT_RE = new RegExp(`^(${NUM})(${Object.keys(UNITS).map(u => u.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|')})$`);
 
 /** 整句換字的固定詞（目標、成長規則的特例）。英文、韓文目標詞照抄客戶端 `target_*`；「範圍內」客戶端沒有。譯文不用破折號，「無此值」寫 N/A／없음。 */
 const WORDS: Record<string, PerLang<string>> = {
-  '—': { en: 'N/A', ko: '없음' },
-  '前方': { en: 'Front', ko: '앞' },
-  '隨機': { en: 'Random', ko: '무작위' },
-  '高生命值': { en: 'High HP', ko: '높은 체력' },
-  '範圍內': { en: 'In range', ko: '범위 내' },
-  '無變化': { en: 'No change', ko: '변화 없음' },
-  '骰點不變': { en: 'Same at every dot count', ko: '눈금과 무관' },
-  '基礎值 ÷ 骰點': { en: 'Base value ÷ dots', ko: '기본값 ÷ 눈금' },
+  '—': { en: 'N/A', fr: 'Sans objet', ko: '없음' },
+  '前方': { en: 'Front', fr: 'Premier', ko: '앞' },
+  '隨機': { en: 'Random', fr: 'Aléatoire', ko: '무작위' },
+  '高生命值': { en: 'High HP', fr: 'PV élevés', ko: '높은 체력' },
+  '範圍內': { en: 'In range', fr: 'Dans la portée', ko: '범위 내' },
+  '無變化': { en: 'No change', fr: 'Aucun changement', ko: '변화 없음' },
+  '骰點不變': { en: 'Same at every dot count', fr: 'Identique quel que soit le nombre de points', ko: '눈금과 무관' },
+  '基礎值 ÷ 骰點': { en: 'Base value ÷ dots', fr: 'Valeur de base ÷ nombre de points', ko: '기본값 ÷ 눈금' },
 };
 
 type Growth = (n: string, v: string) => string;
 const GROWTH: { re: RegExp; tr: PerLang<Growth> }[] = [
-  { re: new RegExp(`^每提升(\\d+)骰點：(.+)$`), tr: { en: (n, v) => `Per +${n} dot: ${v}`, ko: (n, v) => `눈금 ${n} 증가당 ${v}` } },
-  { re: new RegExp(`^每強化(\\d+)級：(.+)$`), tr: { en: (n, v) => `Per +${n} Power-Up level: ${v}`, ko: (n, v) => `파워업 ${n}레벨당 ${v}` } },
+  { re: new RegExp(`^每提升(\\d+)骰點：(.+)$`), tr: { en: (n, v) => `Per +${n} dot: ${v}`, fr: (n, v) => n === '1' ? `À chaque point supplémentaire : ${v}` : `Tous les ${n} points supplémentaires : ${v}`, ko: (n, v) => `눈금 ${n} 증가당 ${v}` } },
+  { re: new RegExp(`^每強化(\\d+)級：(.+)$`), tr: { en: (n, v) => `Per +${n} Power-Up level: ${v}`, fr: (n, v) => n === '1' ? `À chaque niveau d’amélioration : ${v}` : `Tous les ${n} niveaux d’amélioration : ${v}`, ko: (n, v) => `파워업 ${n}레벨당 ${v}` } },
 ];
 
 /**
@@ -157,7 +178,10 @@ export function statText(v: string, lang: Lang): string {
   const word = WORDS[v];
   if (word) return word[lang] ?? v;
   const u = UNIT_RE.exec(v);
-  if (u) return `${u[1]}${UNITS[u[2]!]![lang] ?? u[2]}`;
+  if (u) {
+    const number = lang === 'fr' && u[1]!.endsWith('%') ? `${u[1]!.slice(0, -1)} %` : u[1]!;
+    return `${number}${UNITS[u[2]!]![lang] ?? u[2]}`;
+  }
   for (const g of GROWTH) {
     const m = g.re.exec(v);
     if (m) return g.tr[lang]?.(m[1]!, statText(m[2]!, lang)) ?? v;
