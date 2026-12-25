@@ -262,6 +262,24 @@ describe('活動資料的貨幣圖', () => {
     }
   });
 
+  it('聖誕兌換券的券碼、時段、獎勵與大恐慌核心門檻照官方公告（UTC+8 換成 UTC+9）', () => {
+    const event = events.find(e => e.id === 'xmas-coupon-2026')!;
+    const section = (title: string) => event.sections.find(s => s.title === title)!;
+    expect(event.period).toEqual({ begin: '2026-12-25', finish: '2026-12-29 11:59', tz: 'UTC+9' });
+    expect(section('聖誕兌換券').rows).toEqual([
+      ['XMAS2026', '12/25 12:00 ～ 12/26 11:59', { icon: 'treeSeed', text: '骰子樹種子 1' }, '—'],
+      ['BOXINGDAY', '12/26 12:00 ～ 12/27 11:59', { icon: 'arenaTicket', text: '競技場入場券 10' }, '—'],
+      ['YEAREND2026', '12/27 12:00 ～ 12/28 11:59', { icon: 'arenaTicket', text: '競技場入場券 5' }, { icon: 'coopTicket', text: '合作戰入場券 5' }],
+      ['HOLIDAY26', '12/28 12:00 ～ 12/29 11:59', { icon: 'relicCrystal', text: '裂縫結晶 3' }, '—'],
+    ]);
+    expect(section('登入獎勵').rows).toEqual([['12/25 09:00 ～ 12/26 08:59', { icon: 'flightticket', text: '雪橇搭乘券 5' }]]);
+    const panic = section('大恐慌超越登場紀念活動');
+    expect(panic.note).toContain('2026-12-25 00:00 ～ 2026-12-28 23:59（UTC+9）');
+    expect(panic.rows).toEqual([[1, 10, 10], [3, 15, 25], [5, 25, 50], [7, 50, 100], [10, 100, 200]].map(
+      ([n, amount, total]) => [`${n} 次`, { icon: 'panic', text: `大恐慌核心 ${amount}` }, `${total}`],
+    ));
+  });
+
   it('固定登記的貨幣與每一種超越核心都在合法清單裡', () => {
     // 清單只有一份（`CURRENCY_ICON_KINDS` ＋ `MYTHIC_CORES`）——這條守的是「有人又複製了
     // 第二份」：新登記一種超越核心卻沒進這裡的話，資料檔用它就會驗證失敗而畫面沒問題。

@@ -612,7 +612,7 @@ export interface GameEvent {
   screenshots?: EventShot[];
   /** 一段話介紹，由客戶端的活動說明（`event_*_guide_*`）接起來。 */
   summary: string;
-  /** 這場活動的專屬貨幣。 */
+  /** 這場活動的專屬貨幣；沒有專屬貨幣的兌換券活動列它發的資源。 */
   currencies: EventCurrency[];
   /**
    * ⚠️ **資料出處與上游矛盾的註記刻意不上站**（Yuki 2026-09-21）：那是維護者資訊，畫面上
