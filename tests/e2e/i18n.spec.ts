@@ -49,6 +49,41 @@ test('FR3. Les barres d’outils arbre et simulateur gardent la même hauteur', 
   expect(Math.abs(tree.y - sim.y)).toBeLessThanOrEqual(0.5);
 });
 
+test('FR4. Accueil, guide et contribution affichent les textes français', async ({ page }) => {
+  for (const [path, selector, text] of [
+    ['/fr/', '.home-tagline', 'Wiki non officiel de Random Dice 2'],
+    ['/fr/guide/', 'h1', 'Présentation'],
+    ['/fr/about/', '.contributing h1', 'Contribuer'],
+    ['/fr/404/', 'h1', 'Cette page est introuvable'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator(selector)).toContainText(text);
+    expect(await allText(page), path).not.toMatch(/[㐀-鿿]/);
+  }
+});
+
+test('FR5. Les pages de contenu affichent du français dans leur texte visible', async ({ page }) => {
+  for (const path of ['/fr/dice/', '/fr/tactic/', '/fr/boss/', '/fr/rift-shop/', '/fr/relic/', '/fr/season/', '/fr/guide/keywords/', '/fr/board/']) {
+    await page.goto(path);
+    const text = await page.locator('main').innerText();
+    expect(text.match(/.{0,30}[㐀-鿿].{0,30}/)?.[0], path).toBeUndefined();
+  }
+});
+
+test('FR6. Les pages françaises restent lisibles sur un écran étroit', async ({ page }) => {
+  for (const width of [320, 280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ['/fr/', '/fr/tree/', '/fr/sim/', '/fr/dice/', '/fr/guide/', '/fr/about/', '/fr/board/']) {
+      await page.goto(path);
+      const [scrollWidth, viewportWidth] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      // Chromium arrondit parfois une largeur fractionnaire à 1 px de plus.
+      expect(scrollWidth, `${path} @${width}`).toBeLessThanOrEqual(viewportWidth + 1);
+    }
+  }
+});
+
 // 英文版 /en/tree/（src/lib/i18n.ts、src/lib/localize-tree.ts）。同一支頁面依網址前綴輸出，
 // 這裡守：英文頁畫面上沒有退回繁中的字、名稱層第一幀就生效、繁中頁沒被波及、上線後可被收錄（canonical、沒有 noindex）、
 // 導覽列的語言切換（EN33、EN34）。

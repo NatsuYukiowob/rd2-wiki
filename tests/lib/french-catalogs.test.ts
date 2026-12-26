@@ -8,6 +8,7 @@ import { REWARDS_DICT } from '../../src/lib/rewards-i18n';
 import { readFileSync } from 'node:fs';
 import { namedEffects, type OffgameFile } from '../../src/lib/offgame';
 import { treeDataFor } from '../../src/lib/tree-data';
+import { PAGES_DICT } from '../../src/lib/pages-i18n';
 
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
 
@@ -15,7 +16,7 @@ describe('French site-owned catalogs', () => {
   it('preserves placeholders and has no Chinese fallback in translated entries', () => {
     for (const [catalog, dict] of Object.entries({
       battle: BATTLE_DICT, board: BOARD_DICT, dice: DICE_DICT,
-      guide: GUIDE_DICT, relic: RELIC_DICT, rewards: REWARDS_DICT,
+      guide: GUIDE_DICT, relic: RELIC_DICT, rewards: REWARDS_DICT, pages: PAGES_DICT,
     })) {
       const zh = dict['zh-Hant'] as Record<string, string>;
       const fr = dict.fr as Record<string, string>;
