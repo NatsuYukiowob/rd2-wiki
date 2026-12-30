@@ -14,7 +14,7 @@ Les noms et descriptions du jeu sont générés à partir de sa traduction offic
 ouvrez une issue avec une capture du jeu. Le guide de contribution précise quels champs propres au site peuvent être
 traduits directement dans `data/locales/fr/`.
 
-Les textes propres au site, comme les menus, les boutons et les explications, se trouvent dans `src/lib/i18n.ts` et
+Les textes propres au site, comme les menus, les boutons et les explications, se trouvent dans `src/lib/i18n-dicts.ts` et
 les fichiers `src/lib/*-i18n.ts`. Les propositions de traduction sont les bienvenues ; un texte manquant s'affiche
 en chinois traditionnel. La [discussion sur les langues](https://github.com/NatsuYukiowob/rd2-wiki/issues/146)
 indique l'avancement du français.

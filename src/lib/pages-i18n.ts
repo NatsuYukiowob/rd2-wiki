@@ -1,8 +1,8 @@
 // 首頁、`/guide`、`/about`、404 的頁面字（只在建置期用，理由同 `dice-i18n.ts`：不要從瀏覽器腳本 import）。
 //
 // 這幾頁沒有遊戲文字，全部是本站自己寫的句子；英文是手寫的。更新日誌（`data/changelog.json`）與 `/events`
-// 不翻：譯文頁不嵌入日誌內容，只連到繁中版。`/about` 的繁中內文是 CONTRIBUTING.md，英文、韓文內文是
-// `src/components/about-en.md`、`about-ko.md`，這裡只有標題與描述。
+// 不翻：譯文頁不嵌入日誌內容，只連到繁中版。`/about` 的繁中內文是 CONTRIBUTING.md，英文、法文、韓文內文是
+// `src/components/about-en.md`、`about-fr.md`、`about-ko.md`，這裡只有標題與描述。
 // 數量一律寫成「名稱：數字」的形式（同 `i18n.ts`），英文不用處理單複數。
 import type { Lang } from './i18n.js';
 
