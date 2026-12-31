@@ -525,7 +525,7 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 
 ## 10. 翻譯（其他語言版本）
 
-英文版、韓文版已上線（`/en/`、`/ko/` 開頭的網址，導覽列右端可切換語言），法文版製作中（`/fr/`，尚未上線），討論在 [issue #146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146)。
+英文版、法文版、韓文版已上線（`/en/`、`/fr/`、`/ko/` 開頭的網址，導覽列右端可切換語言），討論見 [issue #146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146)。
 更新日誌與活動頁不翻，譯文頁連到繁中版。新的語言上線前一樣可以直接打開 `/<語言>/` 開頭的網址預覽，
 但不會被搜尋引擎收錄，網站上也不放連結。
 
@@ -542,7 +542,7 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 - **數值的寫法**：`/dice` 卡片上的單位與「每提升1骰點」這類句子不在譯文檔，在 `src/lib/dice-i18n.ts`（建置期才用、不進瀏覽器）。
   `/tactic`、`/boss`、`/rift-shop` 的頁面文字（標題、篩選、分組名）在 `src/lib/battle-i18n.ts`，`/relic`、`/season` 的在 `src/lib/relic-i18n.ts`，`/guide/keywords` 的（含分組名稱）在 `src/lib/guide-i18n.ts`，`/rewards` 的在 `src/lib/rewards-i18n.ts`，首頁、`/guide`、`/about`、404 與 `/board` 的靜態文字在 `src/lib/pages-i18n.ts`（`/about` 的英文、法文、韓文內文是 `src/components/about-en.md`、`about-fr.md`、`about-ko.md`）。`/board` 在瀏覽器裡組出來的句子（播報、aria-label、卡片標題）在 `src/lib/board-i18n.ts`，局外加成的手寫說明樣板在 `data/locales/<語言>/offgame-effects.json`。
 - **客戶端沒有的表頭**：`data/locales/<語言>/relics.json` 的 `valueLabels`（有兩組數值的神器，逐級表的欄名）。
-- **新的語言**：遊戲客戶端另外還有日文、德文、法文、俄文、葡萄牙文、西班牙文。想做哪一種，
+- **新的語言**：遊戲客戶端另外還有日文、德文、俄文、葡萄牙文、西班牙文。想做哪一種，
   請先在 issue 說一聲，遊戲文字由維護者產生，介面文字再請你補。
 
 寫譯文時注意：
@@ -555,11 +555,11 @@ Checks 分頁展開「資料驗證」步驟的記錄檔），**不會**讓 PR �
 
 > **For translators (English summary).** Game text (node names, descriptions, keywords) is generated from the
 > official language columns of the game client, so please do not edit `data/locales/` by hand: open an issue with
-> an in-game screenshot instead. PRs are welcome for UI strings in `src/lib/i18n.ts`, `src/lib/dice-i18n.ts`, `src/lib/battle-i18n.ts`, `src/lib/relic-i18n.ts`, `src/lib/rewards-i18n.ts`, `src/lib/guide-i18n.ts`, `src/lib/board-i18n.ts` and `src/lib/pages-i18n.ts`, plus the hand-written `/board` effect templates in `data/locales/<lang>/offgame-effects.json` (missing keys fall back to
+> an in-game screenshot instead. PRs are welcome for UI strings in `src/lib/i18n-dicts.ts`, `src/lib/dice-i18n.ts`, `src/lib/battle-i18n.ts`, `src/lib/relic-i18n.ts`, `src/lib/rewards-i18n.ts`, `src/lib/guide-i18n.ts`, `src/lib/board-i18n.ts` and `src/lib/pages-i18n.ts`, plus the hand-written `/board` effect templates in `data/locales/<lang>/offgame-effects.json` (missing keys fall back to
 > Traditional Chinese, so partial translations are fine), for `unlockNote`, the dice stat `notes` and `site_` labels, the artifact `valueLabels`, and the site-authored fields in `rewards.json` (mode names and threshold labels, section notes, emote and skin names). Write keywords as `#{CODE}` (except in dice stat names and notes, which are plain text) and
 > never key anything by the Chinese source text. Missing translations do not fail CI. To start a new language,
-> please open an issue first. French is in progress: its pages build at `/fr/` (not indexed, no language switch to it
-> until launch), and the `/relic` units (`unit.*` in `src/lib/relic-i18n.ts`) must match the client's effect text,
+> please open an issue first. English, French and Korean are live at `/en/`, `/fr/` and `/ko/`. The `/relic` units
+> (`unit.*` in `src/lib/relic-i18n.ts`) must match the client's effect text,
 > e.g. ` %` for `{0} %` (rule 35(g)). Progress: [#146](https://github.com/NatsuYukiowob/rd2-wiki/issues/146).
 
 再次感謝你願意花時間幫忙維護這份資料，讓其他玩家能更清楚地規劃自己的骰子樹！
