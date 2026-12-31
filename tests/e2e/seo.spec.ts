@@ -60,6 +60,21 @@ const PAGES = [
   { request: '/en/guide', canonical: `${SITE}/en/guide/`, name: 'Overview' },
   { request: '/en/guide/keywords', canonical: `${SITE}/en/guide/keywords/`, name: 'Glossary' },
   { request: '/en/about', canonical: `${SITE}/en/about/`, name: 'Contribute' },
+  // Version française : toutes les pages traduites hors événements.
+  { request: '/fr/', canonical: `${SITE}/fr/`, name: 'Accueil' },
+  { request: '/fr/tree', canonical: `${SITE}/fr/tree/`, name: 'Arbre des dés' },
+  { request: '/fr/dice', canonical: `${SITE}/fr/dice/`, name: 'Encyclopédie des dés' },
+  { request: '/fr/board', canonical: `${SITE}/fr/board/`, name: 'Plateau' },
+  { request: '/fr/tactic', canonical: `${SITE}/fr/tactic/`, name: 'Tactiques' },
+  { request: '/fr/boss', canonical: `${SITE}/fr/boss/`, name: 'Codex des monstres' },
+  { request: '/fr/rift-shop', canonical: `${SITE}/fr/rift-shop/`, name: 'Boutique de la faille' },
+  { request: '/fr/relic', canonical: `${SITE}/fr/relic/`, name: 'Artefacts' },
+  { request: '/fr/season', canonical: `${SITE}/fr/season/`, name: 'Saisons' },
+  { request: '/fr/rewards', canonical: `${SITE}/fr/rewards/`, name: 'Récompenses' },
+  { request: '/fr/sim', canonical: `${SITE}/fr/sim/`, name: 'Simulateur de l’arbre des dés' },
+  { request: '/fr/guide', canonical: `${SITE}/fr/guide/`, name: 'Présentation' },
+  { request: '/fr/guide/keywords', canonical: `${SITE}/fr/guide/keywords/`, name: 'Glossaire' },
+  { request: '/fr/about', canonical: `${SITE}/fr/about/`, name: 'Contribuer' },
   // 韓文版（同上，`LAUNCHED_LANGS` 有 'ko'）。
   { request: '/ko/', canonical: `${SITE}/ko/`, name: '홈' },
   { request: '/ko/tree', canonical: `${SITE}/ko/tree/`, name: '다이스 트리' },
@@ -170,17 +185,18 @@ test('SEO-11. hreflang：有譯文版的頁各版本互相指向、各自指向�
       continue;
     }
     withAlt++;
-    const zh = url.replace(/^(https:\/\/[^/]+)\/(en|ko)\//, '$1/');
+    const zh = url.replace(/^(https:\/\/[^/]+)\/(en|fr|ko)\//, '$1/');
     const en = zh.replace(`${SITE}/`, `${SITE}/en/`);
+    const fr = zh.replace(`${SITE}/`, `${SITE}/fr/`);
     const ko = zh.replace(`${SITE}/`, `${SITE}/ko/`);
-    expect(alt, `${url} 的 hreflang`).toEqual({ 'zh-Hant': zh, en, ko, 'x-default': en });
+    expect(alt, `${url} 的 hreflang`).toEqual({ 'zh-Hant': zh, en, fr, ko, 'x-default': en });
     // 對方也要一字不差地列回來（雙向）。
-    for (const other of [zh, en, ko]) {
+    for (const other of [zh, en, fr, ko]) {
       expect(byUrl.get(other)?.alt, `${url} 指向 ${other}，對方沒有列回來`).toEqual(alt);
     }
   }
-  // 正向控制：上面的分支真的走到了（繁中、英文、韓文各 14 頁）。
-  expect(withAlt).toBe(42);
+  // 正向控制：四種語言各有 14 頁。
+  expect(withAlt).toBe(56);
 });
 
 test('SEO-12. 沒有譯文版的頁（/events/ 與活動頁）不輸出任何 alternate 連結', async ({ page }) => {
@@ -189,9 +205,9 @@ test('SEO-12. 沒有譯文版的頁（/events/ 與活動頁）不輸出任何 al
     await expect(page.locator('link[rel="alternate"]'), path).toHaveCount(0);
     await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute('href', `${SITE}${path}`);
   }
-  // 反面：有譯文版的頁確實有（否則上面那條永遠是綠的）：繁中、英文、韓文、x-default。
+  // 反面：有譯文版的頁確實有：繁中、英文、法文、韓文、x-default。
   await page.goto('/tree/');
-  await expect(page.locator('link[rel="alternate"]')).toHaveCount(4);
+  await expect(page.locator('link[rel="alternate"]')).toHaveCount(5);
 });
 
 test('SEO-10. 首頁帶著舊網域資源的 Search Console 驗證標記', async ({ request }) => {

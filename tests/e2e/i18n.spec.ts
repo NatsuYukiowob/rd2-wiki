@@ -3,11 +3,11 @@ import { test, expect, type Page } from './fixtures';
 import { readTree } from '../helpers/read-tree';
 import { DICT, type Lang } from '../../src/lib/i18n';
 
-test('FR1. Les interfaces de l’arbre et du simulateur sont en français sans publier la langue', async ({ page }) => {
+test('FR1. Les interfaces de l’arbre et du simulateur sont en français et indexables', async ({ page }) => {
   for (const [path, title] of [['/fr/tree/', 'Arbre des dés'], ['/fr/sim/', 'Simulateur de l’arbre des dés']] as const) {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expectIndexable(page, path);
     await expect(page.locator('h1')).toContainText(title);
     await expect(page.locator('#site-nav')).toContainText('Arbre des dés');
   }
@@ -24,7 +24,7 @@ test('FR2. La date ne fait pas grandir la navigation française et le menu de la
     if (width <= 960) await expect(updated).toBeHidden();
     else await expect(updated).toBeVisible();
     expect((await page.locator('#site-nav').boundingBox())!.height, `${width}px`).toBe(navHeight);
-    // 法文還沒上線：別的語言頁不放法文的切換，法文頁自己連到每一個已上線的語言（收在下拉裡）。
+    // La page française propose les trois autres langues dans le menu.
     await expect(page.locator('#site-nav .nav-lang')).toHaveCount(3);
     const last = (await page.locator('#site-nav .nav-lang-menu > summary').boundingBox())!;
     const nav = page.locator('#site-nav');
@@ -58,7 +58,8 @@ test('FR4. Accueil, guide et contribution affichent les textes français', async
   ] as const) {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    if (path === '/fr/404/') await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    else await expectIndexable(page, path);
     await expect(page.locator(selector)).toContainText(text);
     expect(await allText(page), path).not.toMatch(/[㐀-鿿]/);
   }
@@ -82,6 +83,25 @@ test('FR6. Les pages françaises restent lisibles sur un écran étroit', async 
       expect(scrollWidth, `${path} @${width}`).toBeLessThanOrEqual(viewportWidth + 1);
     }
   }
+});
+
+test('FR7. Le menu propose le français sur les autres versions du site', async ({ page }) => {
+  for (const [path, target] of [
+    ['/tree/', '/fr/tree/'],
+    ['/en/tree/', '/fr/tree/'],
+    ['/ko/tree/', '/fr/tree/'],
+    ['/events/', '/fr/'],
+  ] as const) {
+    await page.goto(path);
+    await page.locator('#site-nav .nav-lang-menu > summary').click();
+    const link = page.locator('#site-nav .nav-lang[lang="fr"]');
+    await expect(link).toHaveAttribute('href', target);
+    await expect(link).toHaveAccessibleName('Français');
+  }
+  await page.goto('/fr/tree/');
+  await page.locator('#site-nav .nav-lang-menu > summary').click();
+  await expect(page.locator('#site-nav .nav-lang[lang="fr"]')).toHaveCount(0);
+  await expect(page.locator('#site-nav .nav-lang[lang="en"]')).toHaveAttribute('href', '/en/tree/');
 });
 
 // 英文版 /en/tree/（src/lib/i18n.ts、src/lib/localize-tree.ts）。同一支頁面依網址前綴輸出，
@@ -698,6 +718,11 @@ const SWITCH = [
   ['/events/', '/ko/', 'ko', '한국어', '中文'],
   ['/ko/rewards/', '/rewards/', 'zh-Hant', '繁體中文', 'KO'],
   ['/ko/rewards/', '/en/rewards/', 'en', 'English', 'KO'],
+  ['/tree/', '/fr/tree/', 'fr', 'Français', '中文'],
+  ['/en/dice/', '/fr/dice/', 'fr', 'Français', 'EN'],
+  ['/events/', '/fr/', 'fr', 'Français', '中文'],
+  ['/fr/rewards/', '/rewards/', 'zh-Hant', '繁體中文', 'FR'],
+  ['/fr/rewards/', '/ko/rewards/', 'ko', '한국어', 'FR'],
 ] as const;
 /** 指名語言下拉裡的一條連結。 */
 const switchTo = (lang: string) => `${LANG_SWITCH}[hreflang="${lang}"]`;
@@ -709,7 +734,7 @@ async function pickLang(page: Page, lang: string) {
 
 test('EN33. 導覽列的語言切換：連同一頁的另一個語言（沒有就連那個語言的首頁），按下去就換過去', async ({ page }) => {
   // 名字＝看得見的字＋只給讀屏的「語言」（那一頁的語言寫的）。
-  const NAMES: Record<string, string> = { 中文: '中文 語言', EN: 'EN Language', KO: 'KO 언어' };
+  const NAMES: Record<string, string> = { 中文: '中文 語言', EN: 'EN Language', FR: 'FR Langue', KO: 'KO 언어' };
   for (const [from, to, lang, text, current] of SWITCH) {
     await page.goto(from);
     // 只有一個開關，寫目前的語言。
@@ -717,7 +742,7 @@ test('EN33. 導覽列的語言切換：連同一頁的另一個語言（沒有�
     await expect(menu, from).toHaveCount(1);
     await expect(menu, from).toHaveText(NAMES[current]!);
     await expect(menu, from).toHaveAccessibleName(NAMES[current]!);
-    await expect(page.locator(LANG_SWITCH), from).toHaveCount(2);
+    await expect(page.locator(LANG_SWITCH), from).toHaveCount(3);
     // 收合的 <details> 裡的連結不在無障礙樹上（名字讀出來是空的），先展開。
     await menu.click();
     const sw = page.locator(switchTo(lang));
@@ -794,9 +819,9 @@ test('EN34. 語言下拉在 280–1280 都完整看得見、點得到，展開�
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/dice/');
   const navH = (await page.locator('#site-nav').boundingBox())!.height;
-  for (const width of [280, 320, 390, 720, 721, 832, 833, 1280]) {
+  for (const width of [280, 320, 390, 720, 721, 832, 833, 960, 961, 1280]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ['/dice/', '/en/dice/', '/ko/dice/']) {
+    for (const path of ['/dice/', '/en/dice/', '/fr/dice/', '/ko/dice/']) {
       await page.goto(path);
       const at = `${path} @${width}`;
       const r = await page.evaluate(sel => {
@@ -822,7 +847,7 @@ test('EN34. 語言下拉在 280–1280 都完整看得見、點得到，展開�
       expect(r.rows, `${at}：導覽列折成 ${r.rows} 列`).toBe(1);
       expect(Math.abs(r.navH - navH), `${at}：導覽列高 ${r.navH}px（1280 是 ${navH}px）`).toBeLessThan(0.5);
       // 「上次更新」：繁中 721 起顯示；譯文的字比較寬，52em（832px）以下藏起來才放得下（chrome.css）。
-      const shown = width > 720 && (path === '/dice/' || width > 832);
+      const shown = width > 720 && (path === '/dice/' || (path === '/fr/dice/' ? width > 960 : width > 832));
       expect(r.updated, `${at}：「上次更新」${r.updated ? '顯示' : '隱藏'}`).toBe(shown);
       expect(Math.abs(r.rightGap), `${at}：語言下拉沒有貼在導覽列最右端（差 ${r.rightGap}px）`).toBeLessThan(1);
 
@@ -844,7 +869,7 @@ test('EN34. 語言下拉在 280–1280 都完整看得見、點得到，展開�
       }, LANG_SWITCH);
       expect(open.inside, `${at}：展開的面板伸出視窗`).toBe(true);
       expect(open.overflow, `${at}：展開後整頁橫捲 ${open.overflow}px`).toBeLessThanOrEqual(0);
-      expect(open.reach, `${at}：面板裡的連結點不到`).toEqual([true, true]);
+      expect(open.reach, `${at}：面板裡的連結點不到`).toEqual([true, true, true]);
     }
   }
 });

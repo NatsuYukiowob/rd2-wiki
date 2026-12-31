@@ -39,10 +39,10 @@ describe('i18n', () => {
     expect(langOfPath('/tree/')).toBe('zh-Hant');
   });
 
-  it('法文還沒上線：/fr/ 排除在 sitemap 外、不出現在 hreflang 與語言切換', () => {
-    expect(isUnlaunchedPath('/fr/tree/')).toBe(true);
-    expect(pageVersions('/tree/').map(v => v.lang)).toEqual(['zh-Hant', 'en', 'ko']);
-    expect(langSwitchLinks('/tree/').map(v => v.lang)).toEqual(['en', 'ko']);
+  it('法文已上線：/fr/ 可被收錄、出現在 hreflang 與語言切換', () => {
+    expect(isUnlaunchedPath('/fr/tree/')).toBe(false);
+    expect(pageVersions('/tree/').map(v => v.lang)).toEqual(['zh-Hant', 'en', 'fr', 'ko']);
+    expect(langSwitchLinks('/tree/').map(v => v.lang)).toEqual(['en', 'fr', 'ko']);
   });
 
   it('langPaths：繁中一定有，其他語言只在 LOCALIZED_PAGES 有這頁時才有', () => {
@@ -51,8 +51,9 @@ describe('i18n', () => {
     expect(langPaths('/events/')).toEqual([{ params: { lang: undefined } }]);
   });
 
-  it('英文、韓文已上線：譯文頁不再被排除（sitemap、noindex）', () => {
-    expect(LAUNCHED_LANGS).toEqual(['zh-Hant', 'en', 'ko']);
+  it('英文、法文、韓文已上線：譯文頁不再被排除（sitemap、noindex）', () => {
+    expect(LAUNCHED_LANGS).toEqual(['zh-Hant', 'en', 'fr', 'ko']);
+    expect(isUnlaunchedPath('/fr/tree/')).toBe(false);
     expect(isUnlaunchedPath('/ko/tree/')).toBe(false);
     expect(isUnlaunchedPath('/en/tree/')).toBe(false);
     expect(isUnlaunchedPath('/en/')).toBe(false);
@@ -71,28 +72,30 @@ describe('i18n', () => {
   });
 
   it('pageVersions：各已上線語言的版本（hreflang 用），沒有譯文版的頁只有繁中', () => {
-    const all = [{ lang: 'zh-Hant', path: '/tree/' }, { lang: 'en', path: '/en/tree/' }, { lang: 'ko', path: '/ko/tree/' }];
+    const all = [{ lang: 'zh-Hant', path: '/tree/' }, { lang: 'en', path: '/en/tree/' }, { lang: 'fr', path: '/fr/tree/' }, { lang: 'ko', path: '/ko/tree/' }];
     expect(pageVersions('/tree/')).toEqual(all);
     expect(pageVersions('/en/tree/')).toEqual(all);
     expect(pageVersions('/en/tree')).toEqual(all);
     expect(pageVersions('/ko/tree/')).toEqual(all);
-    expect(pageVersions('/')).toEqual([{ lang: 'zh-Hant', path: '/' }, { lang: 'en', path: '/en/' }, { lang: 'ko', path: '/ko/' }]);
-    expect(pageVersions('/en/')).toEqual([{ lang: 'zh-Hant', path: '/' }, { lang: 'en', path: '/en/' }, { lang: 'ko', path: '/ko/' }]);
-    expect(pageVersions('/guide/keywords/')).toEqual([{ lang: 'zh-Hant', path: '/guide/keywords/' }, { lang: 'en', path: '/en/guide/keywords/' }, { lang: 'ko', path: '/ko/guide/keywords/' }]);
+    expect(pageVersions('/fr/tree/')).toEqual(all);
+    expect(pageVersions('/')).toEqual([{ lang: 'zh-Hant', path: '/' }, { lang: 'en', path: '/en/' }, { lang: 'fr', path: '/fr/' }, { lang: 'ko', path: '/ko/' }]);
+    expect(pageVersions('/en/')).toEqual([{ lang: 'zh-Hant', path: '/' }, { lang: 'en', path: '/en/' }, { lang: 'fr', path: '/fr/' }, { lang: 'ko', path: '/ko/' }]);
+    expect(pageVersions('/guide/keywords/')).toEqual([{ lang: 'zh-Hant', path: '/guide/keywords/' }, { lang: 'en', path: '/en/guide/keywords/' }, { lang: 'fr', path: '/fr/guide/keywords/' }, { lang: 'ko', path: '/ko/guide/keywords/' }]);
     expect(pageVersions('/events/')).toEqual([{ lang: 'zh-Hant', path: '/events/' }]);
     expect(pageVersions('/events/rick-lab-2026/')).toEqual([{ lang: 'zh-Hant', path: '/events/rick-lab-2026/' }]);
   });
 
   it('langSwitchLinks：連同一頁的另一個語言，沒有就連那個語言的首頁；404 一律連首頁', () => {
-    expect(langSwitchLinks('/tree/')).toEqual([{ lang: 'en', path: '/en/tree/', samePage: true }, { lang: 'ko', path: '/ko/tree/', samePage: true }]);
-    expect(langSwitchLinks('/en/dice/')).toEqual([{ lang: 'zh-Hant', path: '/dice/', samePage: true }, { lang: 'ko', path: '/ko/dice/', samePage: true }]);
-    expect(langSwitchLinks('/ko/dice/')).toEqual([{ lang: 'zh-Hant', path: '/dice/', samePage: true }, { lang: 'en', path: '/en/dice/', samePage: true }]);
-    expect(langSwitchLinks('/events/')).toEqual([{ lang: 'en', path: '/en/', samePage: false }, { lang: 'ko', path: '/ko/', samePage: false }]);
-    expect(langSwitchLinks('/events/rick-lab-2026/')).toEqual([{ lang: 'en', path: '/en/', samePage: false }, { lang: 'ko', path: '/ko/', samePage: false }]);
-    expect(langSwitchLinks('/en/')).toEqual([{ lang: 'zh-Hant', path: '/', samePage: true }, { lang: 'ko', path: '/ko/', samePage: true }]);
-    expect(langSwitchLinks('/')).toEqual([{ lang: 'en', path: '/en/', samePage: true }, { lang: 'ko', path: '/ko/', samePage: true }]);
-    expect(langSwitchLinks('/404', false)).toEqual([{ lang: 'en', path: '/en/', samePage: false }, { lang: 'ko', path: '/ko/', samePage: false }]);
-    expect(langSwitchLinks('/en/404/', false)).toEqual([{ lang: 'zh-Hant', path: '/', samePage: false }, { lang: 'ko', path: '/ko/', samePage: false }]);
+    expect(langSwitchLinks('/tree/')).toEqual([{ lang: 'en', path: '/en/tree/', samePage: true }, { lang: 'fr', path: '/fr/tree/', samePage: true }, { lang: 'ko', path: '/ko/tree/', samePage: true }]);
+    expect(langSwitchLinks('/en/dice/')).toEqual([{ lang: 'zh-Hant', path: '/dice/', samePage: true }, { lang: 'fr', path: '/fr/dice/', samePage: true }, { lang: 'ko', path: '/ko/dice/', samePage: true }]);
+    expect(langSwitchLinks('/fr/dice/')).toEqual([{ lang: 'zh-Hant', path: '/dice/', samePage: true }, { lang: 'en', path: '/en/dice/', samePage: true }, { lang: 'ko', path: '/ko/dice/', samePage: true }]);
+    expect(langSwitchLinks('/ko/dice/')).toEqual([{ lang: 'zh-Hant', path: '/dice/', samePage: true }, { lang: 'en', path: '/en/dice/', samePage: true }, { lang: 'fr', path: '/fr/dice/', samePage: true }]);
+    expect(langSwitchLinks('/events/')).toEqual([{ lang: 'en', path: '/en/', samePage: false }, { lang: 'fr', path: '/fr/', samePage: false }, { lang: 'ko', path: '/ko/', samePage: false }]);
+    expect(langSwitchLinks('/events/rick-lab-2026/')).toEqual([{ lang: 'en', path: '/en/', samePage: false }, { lang: 'fr', path: '/fr/', samePage: false }, { lang: 'ko', path: '/ko/', samePage: false }]);
+    expect(langSwitchLinks('/en/')).toEqual([{ lang: 'zh-Hant', path: '/', samePage: true }, { lang: 'fr', path: '/fr/', samePage: true }, { lang: 'ko', path: '/ko/', samePage: true }]);
+    expect(langSwitchLinks('/')).toEqual([{ lang: 'en', path: '/en/', samePage: true }, { lang: 'fr', path: '/fr/', samePage: true }, { lang: 'ko', path: '/ko/', samePage: true }]);
+    expect(langSwitchLinks('/404', false)).toEqual([{ lang: 'en', path: '/en/', samePage: false }, { lang: 'fr', path: '/fr/', samePage: false }, { lang: 'ko', path: '/ko/', samePage: false }]);
+    expect(langSwitchLinks('/en/404/', false)).toEqual([{ lang: 'zh-Hant', path: '/', samePage: false }, { lang: 'fr', path: '/fr/', samePage: false }, { lang: 'ko', path: '/ko/', samePage: false }]);
   });
 
   it('代入變數；缺譯的鍵退回繁中', () => {
