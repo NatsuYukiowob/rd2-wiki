@@ -1,8 +1,8 @@
 // 首頁、`/guide`、`/about`、404 的頁面字（只在建置期用，理由同 `dice-i18n.ts`：不要從瀏覽器腳本 import）。
 //
 // 這幾頁沒有遊戲文字，全部是本站自己寫的句子；英文是手寫的。更新日誌（`data/changelog.json`）與 `/events`
-// 不翻：譯文頁不嵌入日誌內容，只連到繁中版。`/about` 的繁中內文是 CONTRIBUTING.md，英文、韓文內文是
-// `src/components/about-en.md`、`about-ko.md`，這裡只有標題與描述。
+// 不翻：譯文頁不嵌入日誌內容，只連到繁中版。`/about` 的繁中內文是 CONTRIBUTING.md，英文、法文、韓文內文是
+// `src/components/about-en.md`、`about-fr.md`、`about-ko.md`，這裡只有標題與描述。
 // 數量一律寫成「名稱：數字」的形式（同 `i18n.ts`），英文不用處理單複數。
 import type { Lang } from './i18n.js';
 
@@ -293,7 +293,97 @@ const ko: Partial<Record<PagesKey, string>> = {
   'zhOnly': ' (중국어)',
 };
 
-export const PAGES_DICT: Record<Lang, Partial<Record<PagesKey, string>>> = { 'zh-Hant': zh, en, fr: {}, ko };
+const fr: Partial<Record<PagesKey, string>> = {
+  'home.title': 'Accueil',
+  'home.description': 'Guide non officiel de Random Dice 2 : arbre des dés, encyclopédie des dés, plateau et simulateur, tactiques, monstres, événements et récompenses.',
+  'home.tagline': 'Wiki non officiel de Random Dice 2',
+  'home.ctaTree': 'Ouvrir l’arbre des dés',
+  'home.ctaDice': 'Voir les dés',
+  'home.version': 'Version du jeu : v{version} (mise à jour le {date})',
+  'home.thumbAria': 'Chaîne de prérequis de {name} ({n} nœuds)',
+  'home.boardTitle': 'Plateau',
+  'home.boardDesc': 'Placez vos dés sur le plateau pour voir les statistiques de chaque case et les bonus du plateau.',
+  'home.simTitle': 'Simulateur de l’arbre des dés',
+  'home.simDesc': 'Planifiez vos déblocages et vos améliorations pour calculer leur coût et les ressources manquantes.',
+  'home.eventsTitle': 'Événements',
+  'home.eventsDesc': 'Événements temporaires du jeu, présentés en détail.',
+  'home.guideTitle': 'Guide du jeu',
+  'home.guideDesc': 'Tactiques, monstres, artefacts, saisons et termes officiels précédés de # dans les descriptions des dés.',
+  'home.repo': 'Code source sur GitHub',
+  'home.changelog': 'Actualités du site',
+  'home.changelogZh': 'Journal des modifications (en chinois traditionnel)',
+  'home.hitBefore': 'Visiteur n° ',
+  'home.hitAfter': '',
+
+  'guide.title': 'Présentation',
+  'guide.description': 'Guide de Random Dice 2 : glossaire, tactiques, monstres, boutique de la faille, artefacts, saisons, événements et récompenses.',
+  'guide.lede': 'Termes du jeu, tactiques, monstres, boutique, artefacts, saisons, événements et récompenses.',
+  'guide.keywordsTitle': 'Glossaire',
+  'guide.keywordsIntro': 'Les termes officiels précédés de # dans les descriptions des dés, regroupés selon leur couleur : mécaniques, invocations, effets d’état, monstres et notions générales.',
+  'guide.keywordsCount': 'Termes : {n}',
+  'guide.tacticTitle': 'Tactiques',
+  'guide.tacticIntro': 'Effets tactiques en JcJ et en coopération, filtrables par phase et par mode.',
+  'guide.tacticCount': 'Tactiques : {n}',
+  'guide.bossTitle': 'Codex des monstres',
+  'guide.bossIntro': 'Monstres et boss du JcJ et de la coopération, avec leurs caractéristiques et compétences.',
+  'guide.bossCount': 'Monstres : {n}',
+  'guide.riftTitle': 'Boutique de la faille',
+  'guide.riftIntro': 'Boutique accessible en coopération difficile, en mode Enfer (bêta) et en arène : échangez les pièces de raid obtenues contre des effets de faille.',
+  'guide.riftCount': 'Effets : {n}',
+  'guide.relicTitle': 'Artefacts',
+  'guide.relicIntro': 'Effets, valeurs par niveau, coûts d’amélioration, bonus de collection et moyens d’obtenir des cristaux de faille.',
+  'guide.relicCount': 'Artefacts : {n}',
+  'guide.seasonTitle': 'Saisons',
+  'guide.seasonIntro': 'Dates des saisons de classement, condition de déblocage et changements entre les saisons.',
+  'guide.seasonCount': 'Saisons : {n}',
+  'guide.eventsTitle': 'Événements',
+  'guide.eventsIntro': 'Événements temporaires du jeu, présentés en détail.',
+  'guide.eventsCount': 'Événements : {n}',
+  'guide.rewardsTitle': 'Récompenses',
+  'guide.rewardsIntro': 'Récompenses des modes, événements et succès, avec le total des ressources de chaque catégorie.',
+  'guide.rewardsCount': 'Catégories : {n}',
+
+  'about.title': 'Contribuer',
+  'about.description': 'Signaler une erreur dans le wiki Random Dice 2 et proposer des corrections ou des traductions.',
+  '404.title': 'Page introuvable',
+  '404.heading': 'Cette page est introuvable',
+  '404.lede': 'L’adresse contient peut-être une erreur, ou la page a été déplacée.',
+  '404.tree': 'Ouvrir l’arbre des dés',
+  '404.home': 'Retour à l’accueil',
+
+  'board.title': 'Plateau',
+  'board.description': 'Outil de plateau de Random Dice 2 : choisissez et placez des dés en JcJ ou en coopération.',
+  'board.lede': 'Choisissez des dés et faites-les glisser sur le plateau.',
+  'board.coopAria': 'JcJ ou coopération',
+  'board.pvp': 'JcJ',
+  'board.coop': 'Coopération',
+  'board.offgame': 'Hors partie',
+  'board.offgameAria': 'Bonus hors partie',
+  'board.partnerOffgameAria': 'Bonus hors partie du coéquipier',
+  'board.nosaveBefore': 'Aucune sauvegarde de ',
+  'board.nosaveAfter': ' trouvée',
+  'board.pipsDec': '{prefix}Emplacement {slot} : réduire le nombre de points',
+  'board.pipsInc': '{prefix}Emplacement {slot} : augmenter le nombre de points',
+  'board.legend': 'Ligne du haut : points ; ligne du bas : niveau d’amélioration',
+  'board.pickerTitle': '{name} ({branch})',
+  'board.pickerTitleAria': 'Choisir un dé',
+  'board.pickerClose': 'Fermer la sélection',
+  'board.partnerGridAria': 'Plateau du coéquipier, 5 colonnes et 3 lignes',
+  'board.gridAria': 'Plateau, 5 colonnes et 3 lignes',
+  'board.clear': 'Vider le plateau',
+  'board.export': 'Créer une image à partager',
+  'board.hidePips': 'Masquer les points',
+  'board.detailTitle': 'Détail des bonus',
+  'board.detailEmpty': 'Sélectionnez un dé sur le plateau pour voir l’origine de ses bonus',
+  'board.detailOffgame': 'Hors partie',
+  'board.detailMechanic': 'Mécaniques',
+  'board.detailBoard': 'Plateau',
+  'board.cardAria': 'Statistiques du dé',
+  'board.exportHint': 'Si le téléchargement ne démarre pas sur mobile, appuyez longuement sur l’image pour l’enregistrer.',
+  'board.exportAlt': 'Image du plateau à partager',
+  'zhOnly': ' (en chinois)',
+};
+export const PAGES_DICT: Record<Lang, Partial<Record<PagesKey, string>>> = { 'zh-Hant': zh, en, fr, ko };
 
 export function tp(lang: Lang, key: PagesKey, vars?: Record<string, string | number>): string {
   const s = PAGES_DICT[lang][key] ?? zh[key];
