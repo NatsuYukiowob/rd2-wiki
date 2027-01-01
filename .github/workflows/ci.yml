@@ -52,7 +52,7 @@ jobs:
         # 預設會把 GITHUB_TOKEN 寫進 $RUNNER_TEMP 的憑證檔（.git/config 用 includeIf 引用），
         # 而這個 job 跑的是 PR 端的程式碼。
         with: { fetch-depth: 0, persist-credentials: false }
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: '24', cache: npm }
       # --ignore-scripts：fork PR 改得動 package.json 的 lifecycle script，而 `npm ci` 會在
       # runner 上執行它。這個 repo 的相依套件不需要安裝腳本也能用（sharp 的原生二進位走
@@ -206,7 +206,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         # 之後沒有 git 操作，不把 GITHUB_TOKEN 留在磁碟上（理由同 verify）。
         with: { persist-credentials: false }
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: '24', cache: npm }
       - run: npm ci --ignore-scripts
       # 瀏覽器與系統函式庫由上面的容器 image 提供，這裡**不** `npx playwright install`。
@@ -369,7 +369,7 @@ jobs:
         with:
           name: dist
           path: dist
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         # 明寫 Node 版本：wrangler 有 engines 下限，不要依賴 runner image 碰巧內建的那一版。
         # 不開 cache：deploy/ 的相依很少，快取省不了幾秒，還多一個要信任的來源。
         if: steps.creds.outputs.ready == 'true'

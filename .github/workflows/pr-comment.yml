@@ -70,7 +70,7 @@ jobs:
           # 後面沒有任何 git 操作，不把 token 寫進 $RUNNER_TEMP 的憑證檔（.git/config 用 includeIf 引用）。
           # download-artifact 與 github-script 各自拿 token，不受影響。
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: '24', cache: npm }
       - run: npm ci --ignore-scripts
       - name: 下載差異資料
